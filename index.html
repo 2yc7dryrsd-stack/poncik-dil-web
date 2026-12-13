@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="icon" href="data:," />
 <title>Poncik Dil</title>
-<meta name="version" content="1.4.0" />
+<meta name="version" content="1.4.1" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -244,7 +244,7 @@
   body.bigtext .streak { font-size: 15px; }
   body.bigtext #pronScore { font-size: 16px; }
 
-  /* v1.4.0 ikinci paket */
+  /* v1.4.0 ikinci paket; v1.4.1 sınav/test düzeltmesi */
   .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
   .tool-card{border:1.5px solid #d5e0f2;border-radius:16px;padding:14px;background:#fbfdff;text-align:start}
   .tool-card h3{margin:0 0 6px;font-size:16px}.tool-card p{margin:0 0 10px;color:#5b6b8c;font-size:13.5px;line-height:1.45}
@@ -255,6 +255,20 @@
   #photoPreview{max-width:100%;border-radius:12px;margin-top:10px}
   #photoResult,#examBox,#listenBox,#cardBox{white-space:pre-wrap;line-height:1.55;margin-top:10px}
   .opt{display:block;width:100%;text-align:start;margin:6px 0!important}
+  .tool-card select{min-height:44px;border-radius:10px;border:1.5px solid #c9d8f2;background:#fff;color:#24406f;font:inherit;font-weight:700;padding:6px 10px;margin:3px 2px}
+  .quiz-mode-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
+  .quiz-mode-label{font-weight:700;color:#44557a;font-size:14px;margin-inline-end:2px}
+  .tool-card button:disabled{opacity:.55;cursor:wait}
+  .quiz-box{margin-top:10px}
+  .quiz-box:empty{margin-top:0}
+  .quiz-loading{font-weight:700;color:#1559bd}
+  .quiz-note{font-size:13px;color:#9a6200;background:#fff4e0;border:1px solid #f3ddae;border-radius:10px;padding:8px 10px}
+  .quiz-q{font-weight:700;color:#14213d}
+  .quiz-sentence{font-size:17px;font-weight:650;background:#eef3fb;border-radius:12px;padding:12px;color:#14213d}
+  .quiz-input{width:100%;min-height:48px;border:1.5px solid #cfdcf2;border-radius:12px;padding:10px 12px;font:inherit;margin:6px 0;color:#14213d;background:#fff}
+  .quiz-feedback{font-weight:700;color:#14213d}
+  body.bigtext .quiz-sentence{font-size:20px}
+  body.bigtext .quiz-note{font-size:15.5px}
   .flash{font-size:28px;font-weight:800;text-align:center;padding:22px 8px}
   #reminderBanner{position:fixed;inset-inline:16px;top:max(env(safe-area-inset-top,0px),12px);z-index:50;background:#14213d;color:#fff;border-radius:16px;padding:16px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25)}
   #carExit{display:none}
@@ -351,17 +365,20 @@
         <button type="button" id="camBtn" data-t2="takePhoto">Fotoğraf çek / yükle</button></div>
       <div class="tool-card"><h3 data-t2="letter">Mektup okuma</h3><p data-t2="letterSub">Resmi mektubu çek; sade özet, yapılacak iş, son tarih ve tutar çıksın.</p>
         <button type="button" id="letterBtn" data-t2="readLetter">Mektubu oku</button></div>
-      <div class="tool-card"><h3 data-t2="exam">Sınav modu</h3><p data-t2="examSub">A2/B1 uyum sınavı tarzı dinleme ve konuşma, puanlı.</p>
-        <label><span data-t2="level">Seviye</span> <select id="examLevel"><option>A2</option><option selected>B1</option></select></label>
-        <button type="button" id="examBtn" data-t2="startExam">Sınava başla</button></div>
-      <div class="tool-card"><h3 data-t2="listening">Dinleme testi</h3><p data-t2="listeningSub">Kısa cümleyi dinle, doğru cevabı seç.</p>
-        <button type="button" id="listenBtn" data-t2="startListening">Teste başla</button></div>
+      <div class="tool-card" id="examCard"><h3 data-t2="exam">Sınav modu</h3><p data-t2="examSub">A1–C2 seviyelerinde dinleme/okuma ve konuşma/yazma, sesli veya yazılı, puanlı.</p>
+        <label><span data-t2="level">Seviye</span> <select id="examLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+        <div class="quiz-mode-row"><span class="quiz-mode-label" data-t2="quizMode">Mod</span><button type="button" class="quiz-mode-btn" data-quiz-target="exam" data-quiz-mode="voice" aria-pressed="true" data-t2="voiceMode">Sesli</button><button type="button" class="quiz-mode-btn" data-quiz-target="exam" data-quiz-mode="written" aria-pressed="false" data-t2="writtenMode">Yazılı</button></div>
+        <button type="button" id="examBtn" data-t2="startExam">Sınava başla</button>
+        <div id="examBox" class="quiz-box" role="status" aria-live="polite"></div></div>
+      <div class="tool-card" id="listenCard"><h3 data-t2="listening">Dinleme testi</h3><p data-t2="listeningSub">A1–C2: sesli dinle veya yazılı oku, doğru cevabı seç, söyle ya da yaz.</p>
+        <label><span data-t2="level">Seviye</span> <select id="listenLevel"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+        <div class="quiz-mode-row"><span class="quiz-mode-label" data-t2="quizMode">Mod</span><button type="button" class="quiz-mode-btn" data-quiz-target="listen" data-quiz-mode="voice" aria-pressed="true" data-t2="voiceMode">Sesli</button><button type="button" class="quiz-mode-btn" data-quiz-target="listen" data-quiz-mode="written" aria-pressed="false" data-t2="writtenMode">Yazılı</button></div>
+        <button type="button" id="listenBtn" data-t2="startListening">Teste başla</button>
+        <div id="listenBox" class="quiz-box" role="status" aria-live="polite"></div></div>
     </div>
     <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
     <img id="photoPreview" alt="" hidden>
     <div id="photoResult" role="status"></div>
-    <div id="examBox"></div>
-    <div id="listenBox"></div>
     <div class="tool-wide"><h3 data-t2="cards">Kelime kartları</h3><p data-t2="cardsSub">Kaydedilen kelimeler aralıklı tekrar kuyruğunda gelir.</p><div id="cardBox"></div></div>
     <div class="tool-wide"><h3 data-t2="speed">Konuşma hızı</h3><p data-t2="speedSub">Öğretmenin konuşma hızı. Yeni konuşmada geçerli olur.</p>
       <button type="button" class="speed-btn" data-speed="slow" data-t2="slow">Yavaş</button>
@@ -3197,10 +3214,10 @@ letter:["Mektup okuma","Brief lezen","Read a letter","Brief lesen","Lire une let
 letterSub:["Resmi mektubu çek; sade özet, yapılacak iş, son tarih ve tutar çıksın.","Fotografeer een officiële brief; eenvoudige samenvatting, actie, deadline en bedrag.","Photograph an official letter; plain summary, action, deadline and amount.","Fotografiere einen offiziellen Brief; einfache Zusammenfassung, Aufgabe, Frist und Betrag.","Photographiez une lettre officielle ; résumé simple, action, date limite et montant.","Fotografía una carta oficial; resumen sencillo, acción, fecha límite e importe.","Fotografa una lettera ufficiale; riassunto semplice, azione, scadenza e importo.","صوّر رسالة رسمية؛ ملخص بسيط وإجراء وموعد نهائي ومبلغ.","Снимай официално писмо; просто резюме, действие, срок и сума.","Fotografiši zvanično pismo; jednostavan sažetak, radnja, rok i iznos.","Zrób zdjęcie urzędowego pisma; proste podsumowanie, działanie, termin i kwota.","Fotografe uma carta oficial; resumo simples, ação, prazo e valor.","Сфотографируй официальное письмо; простое резюме, действие, срок и сумма.","Fotografiază o scrisoare oficială; rezumat simplu, acțiune, termen și sumă.","نامه رسمی را عکس بگیرید؛ خلاصه ساده، کار لازم، مهلت و مبلغ.","رسمي لیک انځور کړئ؛ ساده لنډیز، کار، وروستۍ نېټه او اندازه."],
 readLetter:["Mektubu oku","Brief lezen","Read letter","Brief lesen","Lire la lettre","Leer carta","Leggi lettera","اقرأ الرسالة","Прочети писмото","Pročitaj pismo","Czytaj list","Ler carta","Читать письмо","Citește scrisoarea","نامه را بخوان","لیک ولولئ"],
 exam:["Sınav modu","Examenmodus","Exam mode","Prüfungsmodus","Mode examen","Modo examen","Modalità esame","وضع الامتحان","Изпитен режим","Režim ispita","Tryb egzaminu","Modo exame","Режим экзамена","Mod examen","حالت امتحان","د ازموینې حالت"],
-examSub:["A2/B1 uyum sınavı tarzı dinleme ve konuşma, puanlı.","A2/B1 inburgeringsexamen: luisteren en spreken, met score.","A2/B1 integration-exam style listening and speaking, scored.","A2/B1 Integrationsprüfung: Hören und Sprechen, mit Punkten.","Examen d’intégration A2/B1 : écoute et expression, noté.","Examen de integración A2/B1: escucha y habla, con nota.","Esame di integrazione A2/B1: ascolto e parlato, con punteggio.","امتحان اندماج A2/B1: استماع وتحدث مع نقاط.","Интеграционен изпит A2/B1: слушане и говорене с точки.","Ispit integracije A2/B1: slušanje i govor, sa bodovima.","Egzamin integracyjny A2/B1: słuchanie i mówienie, z punktami.","Exame de integração A2/B1: ouvir e falar, com pontuação.","Интеграционный экзамен A2/B1: аудирование и говорение, с баллами.","Examen de integrare A2/B1: ascultare și vorbire, cu punctaj.","امتحان ادغام A2/B1: شنیدن و صحبت کردن با نمره.","د A2/B1 ادغام ازموینه: اورېدل او خبرې له نومرو سره."],
+examSub:["A1–C2 seviyelerinde dinleme/okuma ve konuşma/yazma, sesli veya yazılı, puanlı.", "A1–C2: luisteren/lezen en spreken/schrijven, gesproken of schriftelijk, met score.", "A1–C2 listening/reading and speaking/writing, voice or written, scored.", "A1–C2 Hören/Lesen und Sprechen/Schreiben, mündlich oder schriftlich, mit Punkten.", "A1–C2 : écoute/lecture et expression orale/écrite, oral ou écrit, noté.", "A1–C2: escucha/lectura y habla/escritura, oral o escrito, con nota.", "A1–C2: ascolto/lettura e parlato/scritto, orale o scritto, con punteggio.", "A1–C2: استماع/قراءة وتحدث/كتابة، صوتي أو كتابي، مع نقاط.", "A1–C2: слушане/четене и говорене/писане, устно или писмено, с точки.", "A1–C2: slušanje/čitanje i govor/pisanje, usmeno ili pismeno, sa bodovima.", "A1–C2: słuchanie/czytanie i mówienie/pisanie, ustnie lub pisemnie, z punktami.", "A1–C2: ouvir/ler e falar/escrever, oral ou escrito, com pontuação.", "A1–C2: аудирование/чтение и говорение/письмо, устно или письменно, с баллами.", "A1–C2: ascultare/citire și vorbire/scriere, oral sau scris, cu punctaj.", "A1–C2: شنیدن/خواندن و صحبت/نوشتن، صوتی یا نوشتاری، با نمره.", "A1–C2: اورېدل/لوستل او خبرې/لیکل، غږیز یا لیکلی، له نومرو سره."],
 startExam:["Sınava başla","Examen starten","Start exam","Prüfung starten","Commencer l’examen","Empezar examen","Inizia esame","ابدأ الامتحان","Започни изпита","Počni ispit","Rozpocznij egzamin","Começar exame","Начать экзамен","Începe examenul","امتحان را شروع کن","ازموینه پیل کړئ"],
 listening:["Dinleme testi","Luistertest","Listening test","Hörtest","Test d’écoute","Prueba de escucha","Test di ascolto","اختبار الاستماع","Тест за слушане","Test slušanja","Test słuchania","Teste de audição","Тест на аудирование","Test de ascultare","تست شنیدن","د اورېدلو ټېسټ"],
-listeningSub:["Kısa cümleyi dinle, doğru cevabı seç.","Luister naar de korte zin, kies het juiste antwoord.","Listen to the short sentence, choose the correct answer.","Höre den kurzen Satz, wähle die richtige Antwort.","Écoutez la phrase courte, choisissez la bonne réponse.","Escucha la frase corta, elige la respuesta correcta.","Ascolta la frase breve, scegli la risposta giusta.","استمع إلى الجملة القصيرة واختر الإجابة الصحيحة.","Слушай краткото изречение, избери верния отговор.","Slušaj kratku rečenicu, izaberi tačan odgovor.","Posłuchaj krótkiego zdania, wybierz poprawną odpowiedź.","Ouça a frase curta, escolha a resposta certa.","Послушай короткое предложение, выбери правильный ответ.","Ascultă propoziția scurtă, alege răspunsul corect.","جمله کوتاه را بشنوید، پاسخ درست را انتخاب کنید.","لنډه جمله واورئ، سم ځواب وټاکئ."],
+listeningSub:["A1–C2: sesli dinle veya yazılı oku, doğru cevabı seç, söyle ya da yaz.", "A1–C2: luister of lees, kies, spreek of typ het juiste antwoord.", "A1–C2: listen or read, then choose, say or type the correct answer.", "A1–C2: hören oder lesen, dann die richtige Antwort wählen, sprechen oder schreiben.", "A1–C2 : écoutez ou lisez, puis choisissez, dites ou écrivez la bonne réponse.", "A1–C2: escucha o lee y elige, di o escribe la respuesta correcta.", "A1–C2: ascolta o leggi, poi scegli, di' o scrivi la risposta giusta.", "A1–C2: استمع أو اقرأ، ثم اختر الإجابة الصحيحة أو قلها أو اكتبها.", "A1–C2: слушай или чети, после избери, кажи или напиши верния отговор.", "A1–C2: slušaj ili čitaj, pa izaberi, reci ili napiši tačan odgovor.", "A1–C2: posłuchaj lub przeczytaj, potem wybierz, powiedz lub wpisz poprawną odpowiedź.", "A1–C2: ouça ou leia e escolha, diga ou escreva a resposta certa.", "A1–C2: послушай или прочитай, затем выбери, скажи или напиши правильный ответ.", "A1–C2: ascultă sau citește, apoi alege, spune sau scrie răspunsul corect.", "A1–C2: بشنوید یا بخوانید، بعد پاسخ درست را انتخاب کنید، بگویید یا بنویسید.", "A1–C2: واورئ یا ولولئ، بیا سم ځواب وټاکئ، ووایئ یا ولیکئ."],
 startListening:["Teste başla","Test starten","Start test","Test starten","Commencer le test","Empezar prueba","Inizia test","ابدأ الاختبار","Започни теста","Počni test","Rozpocznij test","Começar teste","Начать тест","Începe testul","تست را شروع کن","ټېسټ پیل کړئ"],
 cards:["Kelime kartları","Woordkaarten","Word cards","Wortkarten","Cartes de mots","Tarjetas de palabras","Carte parola","بطاقات الكلمات","Карти с думи","Kartice reči","Fiszki","Cartões de palavras","Карточки слов","Carduri cu cuvinte","کارت‌های کلمه","د کلمو کارتونه"],
 cardsSub:["Kaydedilen kelimeler aralıklı tekrar kuyruğunda gelir.","Opgeslagen woorden komen in herhalingsrij.","Saved words come in a spaced-repetition queue.","Gespeicherte Wörter kommen in die Wiederholung.","Les mots enregistrés arrivent en révision espacée.","Las palabras guardadas vienen en repaso espaciado.","Le parole salvate arrivano in ripetizione spaziata.","الكلمات المحفوظة تأتي في قائمة مراجعة متباعدة.","Запазените думи идват за повторение.","Sačuvane reči dolaze za ponavljanje.","Zapisane słowa wracają do powtórek.","Palavras guardadas vêm para revisão espaçada.","Сохранённые слова приходят на повторение.","Cuvintele salvate vin la repetare.","کلمه‌های ذخیره‌شده برای تکرار می‌آیند.","ساتل شوي کلمې د تکرار لپاره راځي."],
@@ -3236,7 +3253,22 @@ noCards:["Tekrar kartı yok. Kelime listene kelime ekle.","Geen kaarten. Voeg wo
 dueCards:["Tekrar kartı","Kaarten te herhalen","Cards due","Karten fällig","Cartes à réviser","Tarjetas pendientes","Carte da ripetere","بطاقات للمراجعة","Карти за повторение","Kartice za ponavljanje","Fiszki do powtórki","Cartões pendentes","Карточек к повторению","Carduri de repetat","کارت برای تکرار","د تکرار کارتونه"],
 reminderSaved:["Hatırlatma kaydedildi: ","Herinnering opgeslagen: ","Reminder saved: ","Erinnerung gespeichert: ","Rappel enregistré : ","Recordatorio guardado: ","Promemoria salvato: ","تم حفظ التذكير: ","Напомнянето е запазено: ","Podsetnik sačuvan: ","Przypomnienie zapisane: ","Lembrete guardado: ","Напоминание сохранено: ","Memento salvat: ","یادآوری ذخیره شد: ","یادونه وساتل شوه: "],
 reminderMsg:["Pratik zamanı! 5 dakika Poncik Dil.","Oefentijd! 5 minuten Poncik Dil.","Practice time! 5 minutes of Poncik Dil.","Übungszeit! 5 Minuten Poncik Dil.","C’est l’heure de pratiquer ! 5 minutes.","¡Hora de practicar! 5 minutos.","Tempo di pratica! 5 minuti.","وقت التدريب! 5 دقائق.","Време за упражнение! 5 минути.","Vreme za vežbu! 5 minuta.","Czas na ćwiczenia! 5 minut.","Hora de praticar! 5 minutos.","Время практики! 5 минут.","Timp de practică! 5 minute.","وقت تمرین است! ۵ دقیقه.","د تمرین وخت دی! ۵ دقیقې."],
-loading:["Hazırlanıyor…","Bezig…","Preparing…","Wird vorbereitet…","Préparation…","Preparando…","Preparazione…","جارٍ التحضير…","Подготовка…","Priprema…","Przygotowywanie…","A preparar…","Подготовка…","Se pregătește…","آماده می‌شود…","چمتو کېږي…"]
+loading:["Hazırlanıyor…","Bezig…","Preparing…","Wird vorbereitet…","Préparation…","Preparando…","Preparazione…","جارٍ التحضير…","Подготовка…","Priprema…","Przygotowywanie…","A preparar…","Подготовка…","Se pregătește…","آماده می‌شود…","چمتو کېږي…"],
+quizMode:["Mod", "Modus", "Mode", "Modus", "Mode", "Modo", "Modalità", "الوضع", "Режим", "Režim", "Tryb", "Modo", "Режим", "Mod", "حالت", "حالت"],
+voiceMode:["Sesli", "Gesproken", "Voice", "Mündlich", "Oral", "Oral", "Orale", "صوتي", "Устно", "Usmeno", "Ustnie", "Oral", "Устно", "Oral", "صوتی", "غږیز"],
+writtenMode:["Yazılı", "Schriftelijk", "Written", "Schriftlich", "Écrit", "Escrito", "Scritto", "كتابي", "Писмено", "Pismeno", "Pisemnie", "Escrito", "Письменно", "Scris", "نوشتاری", "لیکلی"],
+fallbackNote:["Gemini kullanılamadı; hazır sorularla devam ediliyor.", "Gemini is niet beschikbaar; we gaan verder met kant-en-klare vragen.", "Gemini is unavailable; continuing with built-in questions.", "Gemini ist nicht verfügbar; es geht mit fertigen Fragen weiter.", "Gemini n’est pas disponible ; poursuite avec les questions intégrées.", "Gemini no está disponible; seguimos con preguntas preparadas.", "Gemini non è disponibile; si continua con domande già pronte.", "Gemini غير متاح؛ نتابع بأسئلة جاهزة.", "Gemini не е достъпен; продължаваме с готови въпроси.", "Gemini nije dostupan; nastavljamo sa pripremljenim pitanjima.", "Gemini jest niedostępny; kontynuujemy z gotowymi pytaniami.", "O Gemini não está disponível; continuamos com perguntas preparadas.", "Gemini недоступен; продолжаем с готовыми вопросами.", "Gemini nu este disponibil; continuăm cu întrebări pregătite.", "Gemini در دسترس نیست؛ با سوال‌های آماده ادامه می‌دهیم.", "Gemini نشته؛ په چمتو پوښتنو دوام ورکوو."],
+quizFail:["Bir sorun oldu, tekrar dene.", "Er ging iets mis, probeer opnieuw.", "Something went wrong, please try again.", "Etwas ist schiefgelaufen, bitte erneut versuchen.", "Un problème est survenu, réessayez.", "Algo salió mal, inténtalo de nuevo.", "Qualcosa è andato storto, riprova.", "حدث خطأ، حاول مرة أخرى.", "Нещо се обърка, опитай отново.", "Nešto nije u redu, pokušaj ponovo.", "Coś poszło nie tak, spróbuj ponownie.", "Algo correu mal, tente outra vez.", "Что-то пошло не так, попробуй снова.", "Ceva nu a mers, încearcă din nou.", "مشکلی پیش آمد، دوباره امتحان کنید.", "ستونزه رامنځته شوه، بیا وازمویئ."],
+voiceInstruction:["Soruyu dinle; cevabı söyle veya şıklardan seç.", "Luister naar de vraag; spreek je antwoord of kies een optie.", "Listen to the question; say your answer or choose an option.", "Höre die Frage; sprich deine Antwort oder wähle eine Option.", "Écoutez la question ; dites votre réponse ou choisissez une option.", "Escucha la pregunta; di tu respuesta o elige una opción.", "Ascolta la domanda; di la risposta o scegli un’opzione.", "استمع إلى السؤال؛ قل إجابتك أو اختر خيارًا.", "Слушай въпроса; кажи отговора или избери вариант.", "Slušaj pitanje; reci odgovor ili izaberi opciju.", "Posłuchaj pytania; powiedz odpowiedź lub wybierz opcję.", "Ouça a pergunta; diga a resposta ou escolha uma opção.", "Послушай вопрос; скажи ответ или выбери вариант.", "Ascultă întrebarea; spune răspunsul sau alege o opțiune.", "سوال را بشنوید؛ پاسخ را بگویید یا یک گزینه انتخاب کنید.", "پوښتنه واورئ؛ ځواب ووایئ یا یو انتخاب وټاکئ."],
+writtenInstruction:["Soruyu oku; cevabı yaz veya şıklardan seç.", "Lees de vraag; typ je antwoord of kies een optie.", "Read the question; type your answer or choose an option.", "Lies die Frage; schreibe deine Antwort oder wähle eine Option.", "Lisez la question ; écrivez votre réponse ou choisissez une option.", "Lee la pregunta; escribe tu respuesta o elige una opción.", "Leggi la domanda; scrivi la risposta o scegli un’opzione.", "اقرأ السؤال؛ اكتب إجابتك أو اختر خيارًا.", "Прочети въпроса; напиши отговора или избери вариант.", "Pročitaj pitanje; napiši odgovor ili izaberi opciju.", "Przeczytaj pytanie; wpisz odpowiedź lub wybierz opcję.", "Leia a pergunta; escreva a resposta ou escolha uma opção.", "Прочитай вопрос; напиши ответ или выбери вариант.", "Citește întrebarea; scrie răspunsul sau alege o opțiune.", "سوال را بخوانید؛ پاسخ را بنویسید یا یک گزینه انتخاب کنید.", "پوښتنه ولولئ؛ ځواب ولیکئ یا یو انتخاب وټاکئ."],
+skip:["Geç", "Overslaan", "Skip", "Überspringen", "Passer", "Saltar", "Salta", "تخطَّ", "Пропусни", "Preskoči", "Pomiń", "Saltar", "Пропустить", "Sari peste", "رد کن", "پرېږده"],
+emptyAnswer:["Önce cevap ver veya Geç’e bas.", "Geef eerst antwoord of tik op Overslaan.", "Answer first or tap Skip.", "Antworte zuerst oder tippe auf Überspringen.", "Répondez d’abord ou touchez Passer.", "Responde primero o toca Saltar.", "Rispondi prima o tocca Salta.", "أجب أولًا أو اضغط تخطَّ.", "Първо отговори или докосни Пропусни.", "Prvo odgovori ili dodirni Preskoči.", "Najpierw odpowiedz lub dotknij Pomiń.", "Responda primeiro ou toque em Saltar.", "Сначала ответь или нажми «Пропустить».", "Răspunde mai întâi sau atinge Sari peste.", "اول پاسخ بدهید یا «رد کن» را لمس کنید.", "لومړی ځواب ورکړئ یا «پرېږده» لمس کړئ."],
+speakingLocalNote:["Gemini yok: basit yerel puan verildi (cevabın uzunluğuna göre).", "Geen Gemini: eenvoudige lokale score (op basis van de lengte van je antwoord).", "No Gemini: a simple local score was given (based on answer length).", "Kein Gemini: einfache lokale Punktzahl (nach Länge der Antwort).", "Pas de Gemini : note locale simple (selon la longueur de la réponse).", "Sin Gemini: nota local simple (según la longitud de la respuesta).", "Niente Gemini: punteggio locale semplice (in base alla lunghezza della risposta).", "لا يوجد Gemini: نتيجة محلية بسيطة (حسب طول الإجابة).", "Без Gemini: даден е прост местен резултат (според дължината на отговора).", "Bez Gemini-ja: jednostavan lokalni rezultat (prema dužini odgovora).", "Bez Gemini: prosty lokalny wynik (według długości odpowiedzi).", "Sem Gemini: pontuação local simples (pelo comprimento da resposta).", "Без Gemini: простая местная оценка (по длине ответа).", "Fără Gemini: punctaj local simplu (după lungimea răspunsului).", "Gemini نیست: نمرهٔ سادهٔ محلی داده شد (بر اساس طول پاسخ).", "Gemini نشته: ساده ځايي نومرې ورکړل شوې (د ځواب اوږدوالي له مخې)."],
+finalGreat:["Çok iyi! Bu seviyede güçlüsün.", "Heel goed! Je bent sterk op dit niveau.", "Very good! You are strong at this level.", "Sehr gut! Du bist auf diesem Niveau stark.", "Très bien ! Vous êtes fort à ce niveau.", "¡Muy bien! Dominas este nivel.", "Molto bene! Sei forte a questo livello.", "أحسنت! أنت قوي في هذا المستوى.", "Много добре! Силен си на това ниво.", "Vrlo dobro! Jak si na ovom nivou.", "Bardzo dobrze! Jesteś mocny na tym poziomie.", "Muito bem! Está forte neste nível.", "Очень хорошо! Ты силён на этом уровне.", "Foarte bine! Ești puternic la acest nivel.", "آفرین! در این سطح قوی هستید.", "ډېر ښه! په دې کچه پیاوړی یې."],
+finalGood:["İyi gidiyorsun; biraz daha pratikle daha iyi olur.", "Goed bezig; met wat meer oefening wordt het nog beter.", "You are doing well; a bit more practice will make it even better.", "Du machst das gut; mit etwas mehr Übung wird es noch besser.", "Vous progressez bien ; un peu plus de pratique et ce sera encore mieux.", "Vas bien; con un poco más de práctica será aún mejor.", "Stai andando bene; con un po’ più di pratica andrà ancora meglio.", "أنت تتقدم جيدًا؛ مع مزيد من التدريب سيكون أفضل.", "Справяш се добре; с още малко упражнение ще е още по-добре.", "Dobro ti ide; uz još malo vežbe biće još bolje.", "Idzie ci dobrze; z odrobiną więcej ćwiczeń będzie jeszcze lepiej.", "Está a ir bem; com um pouco mais de prática fica ainda melhor.", "У тебя получается; ещё немного практики — и будет ещё лучше.", "Te descurci bine; cu puțin mai mult exercițiu va fi și mai bine.", "خوب پیش می‌روید؛ با کمی تمرین بیشتر بهتر می‌شود.", "ښه روان یې؛ لږ نور تمرین سره به لا ښه شي."],
+finalPractice:["Pratiğe devam et; tekrar denersen puanın yükselir.", "Blijf oefenen; als je het opnieuw probeert, stijgt je score.", "Keep practising; try again and your score will rise.", "Übe weiter; beim nächsten Versuch steigt deine Punktzahl.", "Continuez à pratiquer ; réessayez et votre score montera.", "Sigue practicando; inténtalo otra vez y tu nota subirá.", "Continua a esercitarti; riprova e il punteggio salirà.", "واصل التدريب؛ حاول مرة أخرى وسترتفع نتيجتك.", "Продължавай да упражняваш; опитай пак и резултатът ти ще се повиши.", "Nastavi da vežbaš; pokušaj ponovo i rezultat će porasti.", "Ćwicz dalej; spróbuj ponownie, a wynik wzrośnie.", "Continue a praticar; tente outra vez e a pontuação sobe.", "Продолжай заниматься; попробуй снова, и результат вырастет.", "Continuă să exersezi; încearcă din nou și scorul va crește.", "تمرین را ادامه بدهید؛ دوباره امتحان کنید تا نمره‌تان بالا برود.", "تمرین ته دوام ورکړئ؛ بیا وازمویئ، نومرې به مو لوړې شي."],
+speakTask1:["Kendini tanıt: adın, yaşadığın yer ve işin ya da okulun hakkında {level} seviyesinde, öğrenilen dilde konuş.", "Stel jezelf voor: praat op niveau {level} in de taal die je leert over je naam, waar je woont en je werk of school.", "Introduce yourself: speak at {level} level in the language you are learning about your name, where you live and your work or school.", "Stelle dich vor: Sprich auf Niveau {level} in der Lernsprache über deinen Namen, deinen Wohnort und deine Arbeit oder Schule.", "Présentez-vous : parlez au niveau {level}, dans la langue apprise, de votre nom, de votre lieu de vie et de votre travail ou école.", "Preséntate: habla en nivel {level}, en el idioma que aprendes, de tu nombre, dónde vives y tu trabajo o escuela.", "Presentati: parla a livello {level}, nella lingua che stai imparando, del tuo nome, di dove vivi e del tuo lavoro o scuola.", "عرّف بنفسك: تحدث بمستوى {level} باللغة التي تتعلمها عن اسمك ومكان سكنك وعملك أو مدرستك.", "Представи се: говори на ниво {level} на езика, който учиш, за името си, къде живееш и работата или училището си.", "Predstavi se: govori na nivou {level}, na jeziku koji učiš, o svom imenu, gde živiš i poslu ili školi.", "Przedstaw się: mów na poziomie {level} w języku, którego się uczysz, o swoim imieniu, miejscu zamieszkania i pracy lub szkole.", "Apresente-se: fale no nível {level}, na língua que está a aprender, sobre o seu nome, onde vive e o seu trabalho ou escola.", "Представься: расскажи на уровне {level} на изучаемом языке о своём имени, где живёшь и о работе или учёбе.", "Prezintă-te: vorbește la nivelul {level}, în limba pe care o înveți, despre numele tău, unde locuiești și munca sau școala ta.", "خودتان را معرفی کنید: در سطح {level} به زبانی که یاد می‌گیرید دربارهٔ نام، محل زندگی و کار یا مکتب‌تان صحبت کنید.", "ځان معرفي کړئ: په {level} کچه په هغه ژبه چې زده کوئ د خپل نوم، اوسېدو ځای او کار یا ښوونځي په اړه خبرې وکړئ."],
+speakTask2:["Günlük planlarını ve gelecekte yapmak istediklerini {level} seviyesinde, öğrenilen dilde anlat.", "Vertel op niveau {level} in de taal die je leert over je dagelijkse plannen en wat je in de toekomst wilt doen.", "Talk at {level} level in the language you are learning about your daily plans and what you want to do in the future.", "Erzähle auf Niveau {level} in der Lernsprache von deinen täglichen Plänen und was du in Zukunft tun möchtest.", "Parlez au niveau {level}, dans la langue apprise, de vos plans quotidiens et de ce que vous voulez faire à l’avenir.", "Habla en nivel {level}, en el idioma que aprendes, de tus planes diarios y de lo que quieres hacer en el futuro.", "Parla a livello {level}, nella lingua che stai imparando, dei tuoi piani quotidiani e di ciò che vuoi fare in futuro.", "تحدث بمستوى {level} باللغة التي تتعلمها عن خططك اليومية وما تريد فعله في المستقبل.", "Говори на ниво {level} на езика, който учиш, за ежедневните си планове и какво искаш да правиш в бъдеще.", "Govori na nivou {level}, na jeziku koji učiš, o svojim dnevnim planovima i šta želiš da radiš u budućnosti.", "Mów na poziomie {level} w języku, którego się uczysz, o swoich codziennych planach i tym, co chcesz robić w przyszłości.", "Fale no nível {level}, na língua que está a aprender, sobre os seus planos diários e o que quer fazer no futuro.", "Расскажи на уровне {level} на изучаемом языке о своих ежедневных планах и о том, что хочешь делать в будущем.", "Vorbește la nivelul {level}, în limba pe care o înveți, despre planurile tale zilnice și ce vrei să faci în viitor.", "در سطح {level} به زبانی که یاد می‌گیرید دربارهٔ برنامه‌های روزانه و کارهایی که در آینده می‌خواهید انجام دهید صحبت کنید.", "په {level} کچه په هغه ژبه چې زده کوئ د خپلو ورځنیو پلانونو او راتلونکي غوښتنو په اړه خبرې وکړئ."]
 };
 function appLang(){var v=null;try{v=localStorage.getItem("poncik-dil-app-lang")}catch(e){}return ORDER.indexOf(v)>=0?v:"tr"}
 function t(k){var row=T[k];return row?row[ORDER.indexOf(appLang())]||row[0]:k}
@@ -3265,8 +3297,9 @@ function gemini(parts,json){
  }
  return attempt(0);
 }
-function speak(text){
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=TTS[langCode()]||"nl-BE";
+var APP_TTS={tr:"tr-TR",nl:"nl-BE",en:"en-GB",de:"de-DE",fr:"fr-FR",es:"es-ES",it:"it-IT",ar:"ar-SA",bg:"bg-BG",sr:"sr-RS",pl:"pl-PL",pt:"pt-PT",ru:"ru-RU",ro:"ro-RO",fa:"fa-AF",ps:"ps-AF"};
+function speak(text,locale){
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=locale||TTS[langCode()]||"nl-BE";
  u.rate=ls("poncik-dil-speed")==="slow"?0.65:ls("poncik-dil-speed")==="fast"?1.15:0.9;speechSynthesis.speak(u)}catch(e){}
 }
 
@@ -3295,53 +3328,216 @@ photoInput.onchange=function(){
  img.src=url;photoInput.value="";
 };
 
-/* 3 exam + 5 listening */
-function quiz(boxId,count,exam){
- var box=document.getElementById(boxId);box.textContent=t("loading");
- var lvl=exam?document.getElementById("examLevel").value:"A2";
- var prompt="Create a "+lvl+" integration-exam style test in "+(LANGEN[langCode()]||"Dutch")+". Return ONLY JSON: {\"listening\":[{\"sentence\":\"short spoken sentence\",\"question\":\"question in "+(APPEN[appLang()]||"Turkish")+"\",\"options\":[\"a\",\"b\",\"c\"],\"answer\":0}],\"speaking\":[\"speaking task in "+(APPEN[appLang()]||"Turkish")+"\"]}. Listening items: "+count+". Speaking tasks: "+(exam?2:0)+". Options in "+(LANGEN[langCode()]||"Dutch")+".";
+/* 3 exam + 5 listening (v1.4.1: A1-C2, sesli/yazili, yedek sorular) */
+var LEVELS=["A1","A2","B1","B2","C1","C2"];
+var LEVEL_DESC={A1:"very simple everyday words, short present-tense sentences",A2:"simple daily-life language, basic past and future",B1:"intermediate language: plans, opinions and reasons",B2:"upper-intermediate language: abstract topics, conditionals and argumentation",C1:"advanced, nuanced and idiomatic language",C2:"near-native, complex and subtle language with idioms and fine distinctions"};
+var quizModeState={exam:ls("poncik-dil-exam-mode")==="written"?"written":"voice",
+ listen:ls("poncik-dil-listen-mode")==="written"?"written":"voice"};
+function markQuizModes(){
+ document.querySelectorAll(".quiz-mode-btn").forEach(function(b){
+  b.setAttribute("aria-pressed",quizModeState[b.dataset.quizTarget]===b.dataset.quizMode?"true":"false")});
+}
+document.querySelectorAll(".quiz-mode-btn").forEach(function(b){
+ b.onclick=function(){quizModeState[b.dataset.quizTarget]=b.dataset.quizMode;
+  setLs(b.dataset.quizTarget==="exam"?"poncik-dil-exam-mode":"poncik-dil-listen-mode",b.dataset.quizMode);
+  if(b.dataset.quizMode==="written"){try{speechSynthesis.cancel()}catch(e){}}
+  markQuizModes()};
+});
+markQuizModes();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function scrollBox(box){setTimeout(function(){try{box.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){try{box.scrollIntoView()}catch(e2){}}},60)}
+/* Yerlesik yedek sorular: [soru, dogru, yanlis, yanlis]; diger ogrenme dillerinde Ingilizce yedek */
+var FALLBACK={"nl": {"A1": [["Hoe heet je?", "Ik heet Anna.", "Ik woon in Brussel.", "Het is maandag."], ["Waar woon je?", "Ik woon in Gent.", "Ik drink water.", "Zij is mijn zus."], ["Hoe laat is het?", "Het is tien uur.", "Ik heb een hond.", "Het boek is rood."]], "A2": [["Wat heb je gisteren gedaan?", "Ik heb de hele dag gewerkt.", "Ik ga morgen werken.", "Ik werk elke dag om acht uur."], ["Hoe ga je naar je werk?", "Met de bus.", "Om zeven uur.", "In de keuken."], ["Wanneer begint de les?", "Om negen uur.", "In het klaslokaal.", "Met mijn vriend."]], "B1": [["Waarom leer je Nederlands?", "Omdat ik in België woon en werk.", "Omdat het gisteren regende.", "Omdat ik morgen jarig ben."], ["Wat zou je doen als je meer tijd had?", "Ik zou vaker sporten.", "Ik heb gisteren gesport.", "Ik sportte vroeger nooit."], ["Kunt u mij vertellen waar het station is?", "Ja, het is aan het einde van deze straat.", "Ja, ik ben gisteren naar het station gegaan.", "Ja, het station was gesloten."]], "B2": [["Welke maatregel zou het verkeer in de stad het meest verminderen?", "Beter openbaar vervoer en veilige fietspaden.", "Meer parkeerplaatsen in het centrum.", "Hogere snelheid op alle wegen."], ["Hoewel het project duur was, werd het toch goedgekeurd. Waarom?", "Omdat de voordelen op lange termijn groter waren.", "Omdat niemand het plan had gelezen.", "Omdat het project al afgerond was."], ["Wat is het belangrijkste verschil tussen huren en kopen?", "Bij kopen bouw je eigendom op, bij huren betaal je voor gebruik.", "Huren is altijd gratis.", "Kopen kan alleen in het buitenland."]], "C1": [["In hoeverre kan thuiswerken de productiviteit beïnvloeden?", "Het hangt af van de functie, discipline en communicatie binnen het team.", "Thuiswerken maakt vergaderingen altijd overbodig.", "Productiviteit verdwijnt zodra iemand thuis is."], ["Welke nuance zit er in de zin: 'Hij zou het gedaan hebben'?", "Het is een bewering waarvan de spreker niet zeker is.", "Het is een bevel.", "Het gebeurde zeker gisteren."], ["Waarom is een compromis soms beter dan een volledige overwinning?", "Omdat beide partijen dan kunnen blijven samenwerken.", "Omdat niemand dan iets hoeft te doen.", "Omdat afspraken dan niet meer nodig zijn."]], "C2": [["Wat impliceert de uitspraak dat beleid 'symboolpolitiek' is?", "Dat het vooral bedoeld is om een signaal af te geven, niet om het probleem op te lossen.", "Dat het beleid juridisch perfect is uitgewerkt.", "Dat alle betrokkenen het ermee eens zijn."], ["Welke formulering is het meest diplomatiek?", "Uw voorstel verdient nadere overweging, al zien wij nog enkele bezwaren.", "Uw voorstel is onzin en moet van tafel.", "Wij doen wat u zegt, zonder discussie."], ["Wat betekent 'de kat uit de boom kijken'?", "Eerst afwachten hoe de situatie zich ontwikkelt.", "Een dier uit een boom redden.", "Meteen een beslissing nemen."]]}, "en": {"A1": [["What is your name?", "My name is Anna.", "I live in London.", "It is Monday."], ["Where do you live?", "I live in Manchester.", "I drink tea.", "She is my sister."], ["What time is it?", "It is ten o'clock.", "I have a dog.", "The book is red."]], "A2": [["What did you do yesterday?", "I worked all day.", "I will work tomorrow.", "I work at eight every day."], ["How do you get to work?", "By bus.", "At seven o'clock.", "In the kitchen."], ["When does the lesson start?", "At nine o'clock.", "In the classroom.", "With my friend."]], "B1": [["Why are you learning English?", "Because I live and work here.", "Because it rained yesterday.", "Because it is my birthday tomorrow."], ["What would you do if you had more time?", "I would exercise more often.", "I exercised yesterday.", "I never used to exercise."], ["Could you tell me where the station is?", "Yes, it is at the end of this street.", "Yes, I went to the station yesterday.", "Yes, the station was closed."]], "B2": [["Which measure would reduce city traffic most?", "Better public transport and safe cycle lanes.", "More parking in the centre.", "Higher speed limits on every road."], ["Although the project was expensive, it was approved. Why?", "Because its long-term benefits were greater.", "Because nobody had read the plan.", "Because it was already finished."], ["What is the main difference between renting and buying?", "Buying builds ownership; renting pays for use.", "Renting is always free.", "Buying is only possible abroad."]], "C1": [["To what extent can working from home affect productivity?", "It depends on the job, discipline and team communication.", "It always makes meetings unnecessary.", "Productivity disappears as soon as someone is at home."], ["What nuance is in 'He is said to have done it'?", "It reports a claim the speaker is not certain about.", "It is a command.", "It certainly happened yesterday."], ["Why can a compromise be better than a complete victory?", "Because both sides can keep working together.", "Because nobody then has to do anything.", "Because agreements are no longer needed."]], "C2": [["What does calling a policy 'symbolic politics' imply?", "It is mainly meant to send a signal rather than solve the problem.", "It is legally flawless.", "Everyone involved agrees with it."], ["Which wording is most diplomatic?", "Your proposal merits further consideration, though we still see some objections.", "Your proposal is nonsense and must be dropped.", "We will do as you say without discussion."], ["What does 'to sit on the fence' mean?", "To avoid taking a position.", "To repair a fence.", "To decide immediately."]]}, "de": {"A1": [["Wie heißt du?", "Ich heiße Anna.", "Ich wohne in Berlin.", "Es ist Montag."], ["Wo wohnst du?", "Ich wohne in Köln.", "Ich trinke Tee.", "Sie ist meine Schwester."], ["Wie viel Uhr ist es?", "Es ist zehn Uhr.", "Ich habe einen Hund.", "Das Buch ist rot."]], "A2": [["Was hast du gestern gemacht?", "Ich habe den ganzen Tag gearbeitet.", "Ich werde morgen arbeiten.", "Ich arbeite jeden Tag um acht."], ["Wie fährst du zur Arbeit?", "Mit dem Bus.", "Um sieben Uhr.", "In der Küche."], ["Wann beginnt der Unterricht?", "Um neun Uhr.", "Im Klassenzimmer.", "Mit meinem Freund."]], "B1": [["Warum lernst du Deutsch?", "Weil ich hier wohne und arbeite.", "Weil es gestern geregnet hat.", "Weil ich morgen Geburtstag habe."], ["Was würdest du tun, wenn du mehr Zeit hättest?", "Ich würde öfter Sport machen.", "Ich habe gestern Sport gemacht.", "Ich habe früher nie Sport gemacht."], ["Können Sie mir sagen, wo der Bahnhof ist?", "Ja, er ist am Ende dieser Straße.", "Ja, ich bin gestern zum Bahnhof gegangen.", "Ja, der Bahnhof war geschlossen."]], "B2": [["Welche Maßnahme würde den Stadtverkehr am stärksten verringern?", "Besserer öffentlicher Verkehr und sichere Radwege.", "Mehr Parkplätze im Zentrum.", "Höhere Geschwindigkeit auf allen Straßen."], ["Obwohl das Projekt teuer war, wurde es genehmigt. Warum?", "Weil die langfristigen Vorteile größer waren.", "Weil niemand den Plan gelesen hatte.", "Weil es schon fertig war."], ["Was ist der wichtigste Unterschied zwischen Mieten und Kaufen?", "Beim Kaufen erwirbt man Eigentum, beim Mieten zahlt man für die Nutzung.", "Mieten ist immer kostenlos.", "Kaufen geht nur im Ausland."]], "C1": [["Inwieweit kann Homeoffice die Produktivität beeinflussen?", "Es hängt von Aufgabe, Disziplin und Kommunikation im Team ab.", "Es macht Besprechungen immer überflüssig.", "Produktivität verschwindet, sobald jemand zu Hause ist."], ["Welche Nuance steckt in „Er soll es getan haben“?", "Es ist eine Behauptung, derer der Sprecher nicht sicher ist.", "Es ist ein Befehl.", "Es geschah sicher gestern."], ["Warum kann ein Kompromiss besser sein als ein vollständiger Sieg?", "Weil beide Seiten weiter zusammenarbeiten können.", "Weil dann niemand etwas tun muss.", "Weil Vereinbarungen nicht mehr nötig sind."]], "C2": [["Was bedeutet es, Politik als „Symbolpolitik“ zu bezeichnen?", "Sie soll vor allem ein Signal senden, statt das Problem zu lösen.", "Sie ist rechtlich vollkommen ausgearbeitet.", "Alle Beteiligten sind einverstanden."], ["Welche Formulierung ist am diplomatischsten?", "Ihr Vorschlag verdient weitere Prüfung, auch wenn wir noch Einwände sehen.", "Ihr Vorschlag ist Unsinn und muss vom Tisch.", "Wir tun ohne Diskussion, was Sie sagen."], ["Was bedeutet „um den heißen Brei herumreden“?", "Nicht direkt zur Sache kommen.", "Einen Brei kochen.", "Sofort entscheiden."]]}, "fr": {"A1": [["Comment tu t'appelles ?", "Je m'appelle Anna.", "J'habite à Paris.", "Nous sommes lundi."], ["Où habites-tu ?", "J'habite à Lyon.", "Je bois du thé.", "C'est ma sœur."], ["Quelle heure est-il ?", "Il est dix heures.", "J'ai un chien.", "Le livre est rouge."]], "A2": [["Qu'as-tu fait hier ?", "J'ai travaillé toute la journée.", "Je travaillerai demain.", "Je travaille tous les jours à huit heures."], ["Comment vas-tu au travail ?", "En bus.", "À sept heures.", "Dans la cuisine."], ["Quand commence le cours ?", "À neuf heures.", "Dans la salle de classe.", "Avec mon ami."]], "B1": [["Pourquoi apprends-tu le français ?", "Parce que j'habite et je travaille ici.", "Parce qu'il a plu hier.", "Parce que c'est mon anniversaire demain."], ["Que ferais-tu si tu avais plus de temps ?", "Je ferais du sport plus souvent.", "J'ai fait du sport hier.", "Je ne faisais jamais de sport avant."], ["Pouvez-vous me dire où est la gare ?", "Oui, elle est au bout de cette rue.", "Oui, je suis allé à la gare hier.", "Oui, la gare était fermée."]], "B2": [["Quelle mesure réduirait le plus la circulation en ville ?", "De meilleurs transports publics et des pistes cyclables sûres.", "Plus de parkings au centre.", "Une vitesse plus élevée partout."], ["Bien que le projet soit coûteux, il a été approuvé. Pourquoi ?", "Parce que ses avantages à long terme étaient plus grands.", "Parce que personne n'avait lu le plan.", "Parce qu'il était déjà terminé."], ["Quelle est la principale différence entre louer et acheter ?", "Acheter crée un patrimoine ; louer paie l'usage.", "Louer est toujours gratuit.", "Acheter n'est possible qu'à l'étranger."]], "C1": [["Dans quelle mesure le télétravail peut-il influencer la productivité ?", "Cela dépend du poste, de la discipline et de la communication dans l'équipe.", "Il rend toujours les réunions inutiles.", "La productivité disparaît dès que quelqu'un est chez lui."], ["Quelle nuance y a-t-il dans « Il l'aurait fait » ?", "C'est une affirmation dont le locuteur n'est pas certain.", "C'est un ordre.", "Cela s'est certainement passé hier."], ["Pourquoi un compromis peut-il valoir mieux qu'une victoire totale ?", "Parce que les deux parties peuvent continuer à travailler ensemble.", "Parce que personne n'a alors rien à faire.", "Parce que les accords deviennent inutiles."]], "C2": [["Que signifie qualifier une politique de « politique symbolique » ?", "Elle vise surtout à envoyer un signal plutôt qu'à résoudre le problème.", "Elle est juridiquement parfaite.", "Toutes les parties sont d'accord."], ["Quelle formulation est la plus diplomatique ?", "Votre proposition mérite un examen approfondi, même si nous voyons encore quelques objections.", "Votre proposition est absurde et doit être abandonnée.", "Nous ferons ce que vous dites sans discuter."], ["Que signifie « tourner autour du pot » ?", "Ne pas aller directement au sujet.", "Cuisiner un plat.", "Décider immédiatement."]]}, "es": {"A1": [["¿Cómo te llamas?", "Me llamo Anna.", "Vivo en Madrid.", "Es lunes."], ["¿Dónde vives?", "Vivo en Valencia.", "Bebo té.", "Es mi hermana."], ["¿Qué hora es?", "Son las diez.", "Tengo un perro.", "El libro es rojo."]], "A2": [["¿Qué hiciste ayer?", "Trabajé todo el día.", "Trabajaré mañana.", "Trabajo cada día a las ocho."], ["¿Cómo vas al trabajo?", "En autobús.", "A las siete.", "En la cocina."], ["¿Cuándo empieza la clase?", "A las nueve.", "En el aula.", "Con mi amigo."]], "B1": [["¿Por qué aprendes español?", "Porque vivo y trabajo aquí.", "Porque ayer llovió.", "Porque mañana es mi cumpleaños."], ["¿Qué harías si tuvieras más tiempo?", "Haría deporte más a menudo.", "Ayer hice deporte.", "Antes nunca hacía deporte."], ["¿Puede decirme dónde está la estación?", "Sí, está al final de esta calle.", "Sí, ayer fui a la estación.", "Sí, la estación estaba cerrada."]], "B2": [["¿Qué medida reduciría más el tráfico en la ciudad?", "Mejor transporte público y carriles bici seguros.", "Más aparcamientos en el centro.", "Mayor velocidad en todas las calles."], ["Aunque el proyecto era caro, se aprobó. ¿Por qué?", "Porque sus ventajas a largo plazo eran mayores.", "Porque nadie había leído el plan.", "Porque ya estaba terminado."], ["¿Cuál es la principal diferencia entre alquilar y comprar?", "Comprar crea propiedad; alquilar paga el uso.", "Alquilar es siempre gratis.", "Comprar solo es posible en el extranjero."]], "C1": [["¿En qué medida puede el teletrabajo afectar a la productividad?", "Depende del puesto, la disciplina y la comunicación del equipo.", "Siempre hace innecesarias las reuniones.", "La productividad desaparece en cuanto alguien está en casa."], ["¿Qué matiz hay en «Habría hecho eso»?", "Es una afirmación de la que el hablante no está seguro.", "Es una orden.", "Seguro que ocurrió ayer."], ["¿Por qué un compromiso puede ser mejor que una victoria total?", "Porque ambas partes pueden seguir trabajando juntas.", "Porque entonces nadie tiene que hacer nada.", "Porque los acuerdos ya no son necesarios."]], "C2": [["¿Qué implica llamar a una política «política simbólica»?", "Busca sobre todo enviar una señal, no resolver el problema.", "Es jurídicamente perfecta.", "Todas las partes están de acuerdo."], ["¿Qué formulación es más diplomática?", "Su propuesta merece un examen más detenido, aunque aún vemos algunas objeciones.", "Su propuesta es absurda y debe retirarse.", "Haremos lo que diga sin discutir."], ["¿Qué significa «andarse por las ramas»?", "No ir directamente al tema.", "Cocinar un plato.", "Decidir de inmediato."]]}, "it": {"A1": [["Come ti chiami?", "Mi chiamo Anna.", "Abito a Roma.", "È lunedì."], ["Dove abiti?", "Abito a Milano.", "Bevo tè.", "È mia sorella."], ["Che ora è?", "Sono le dieci.", "Ho un cane.", "Il libro è rosso."]], "A2": [["Che cosa hai fatto ieri?", "Ho lavorato tutto il giorno.", "Lavorerò domani.", "Lavoro ogni giorno alle otto."], ["Come vai al lavoro?", "In autobus.", "Alle sette.", "In cucina."], ["Quando comincia la lezione?", "Alle nove.", "In classe.", "Con il mio amico."]], "B1": [["Perché impari l'italiano?", "Perché abito e lavoro qui.", "Perché ieri ha piovuto.", "Perché domani è il mio compleanno."], ["Che cosa faresti se avessi più tempo?", "Farei sport più spesso.", "Ieri ho fatto sport.", "Prima non facevo mai sport."], ["Può dirmi dov'è la stazione?", "Sì, è in fondo a questa strada.", "Sì, ieri sono andato alla stazione.", "Sì, la stazione era chiusa."]], "B2": [["Quale misura ridurrebbe di più il traffico in città?", "Trasporti pubblici migliori e piste ciclabili sicure.", "Più parcheggi in centro.", "Velocità più alta su tutte le strade."], ["Anche se il progetto era costoso, è stato approvato. Perché?", "Perché i vantaggi a lungo termine erano maggiori.", "Perché nessuno aveva letto il piano.", "Perché era già finito."], ["Qual è la principale differenza tra affittare e comprare?", "Comprare crea proprietà; affittare paga l'uso.", "Affittare è sempre gratis.", "Comprare è possibile solo all'estero."]], "C1": [["In che misura lo smart working può influenzare la produttività?", "Dipende dal ruolo, dalla disciplina e dalla comunicazione nel team.", "Rende sempre inutili le riunioni.", "La produttività sparisce appena qualcuno è a casa."], ["Che sfumatura c'è in «L'avrebbe fatto»?", "È un'affermazione di cui chi parla non è sicuro.", "È un ordine.", "È successo certamente ieri."], ["Perché un compromesso può essere meglio di una vittoria totale?", "Perché entrambe le parti possono continuare a lavorare insieme.", "Perché allora nessuno deve fare niente.", "Perché gli accordi non servono più."]], "C2": [["Che cosa implica definire una politica «politica simbolica»?", "Serve soprattutto a mandare un segnale, non a risolvere il problema.", "È giuridicamente perfetta.", "Tutte le parti sono d'accordo."], ["Quale formulazione è più diplomatica?", "La sua proposta merita un esame più approfondito, anche se vediamo ancora alcune obiezioni.", "La sua proposta è assurda e va ritirata.", "Faremo ciò che dice senza discutere."], ["Che cosa significa «menare il can per l'aia»?", "Non andare direttamente al punto.", "Portare un cane in campagna.", "Decidere subito."]]}, "pt": {"A1": [["Como te chamas?", "Chamo-me Anna.", "Moro em Lisboa.", "É segunda-feira."], ["Onde moras?", "Moro no Porto.", "Bebo chá.", "É a minha irmã."], ["Que horas são?", "São dez horas.", "Tenho um cão.", "O livro é vermelho."]], "A2": [["O que fizeste ontem?", "Trabalhei todo o dia.", "Vou trabalhar amanhã.", "Trabalho todos os dias às oito."], ["Como vais para o trabalho?", "De autocarro.", "Às sete horas.", "Na cozinha."], ["Quando começa a aula?", "Às nove horas.", "Na sala de aula.", "Com o meu amigo."]], "B1": [["Porque aprendes português?", "Porque moro e trabalho aqui.", "Porque ontem choveu.", "Porque amanhã faço anos."], ["O que farias se tivesses mais tempo?", "Faria desporto mais vezes.", "Ontem fiz desporto.", "Antes nunca fazia desporto."], ["Pode dizer-me onde fica a estação?", "Sim, fica no fim desta rua.", "Sim, ontem fui à estação.", "Sim, a estação estava fechada."]], "B2": [["Que medida reduziria mais o trânsito na cidade?", "Melhores transportes públicos e ciclovias seguras.", "Mais estacionamentos no centro.", "Velocidade maior em todas as ruas."], ["Embora o projeto fosse caro, foi aprovado. Porquê?", "Porque as vantagens a longo prazo eram maiores.", "Porque ninguém tinha lido o plano.", "Porque já estava terminado."], ["Qual é a principal diferença entre arrendar e comprar?", "Comprar cria propriedade; arrendar paga o uso.", "Arrendar é sempre grátis.", "Comprar só é possível no estrangeiro."]], "C1": [["Em que medida pode o teletrabalho afetar a produtividade?", "Depende da função, da disciplina e da comunicação na equipa.", "Torna sempre as reuniões desnecessárias.", "A produtividade desaparece assim que alguém está em casa."], ["Que nuance há em «Ele teria feito isso»?", "É uma afirmação da qual quem fala não tem a certeza.", "É uma ordem.", "Aconteceu de certeza ontem."], ["Porque pode um compromisso ser melhor do que uma vitória total?", "Porque ambas as partes podem continuar a trabalhar juntas.", "Porque então ninguém tem de fazer nada.", "Porque os acordos deixam de ser necessários."]], "C2": [["O que implica chamar a uma política «política simbólica»?", "Serve sobretudo para enviar um sinal, não para resolver o problema.", "É juridicamente perfeita.", "Todas as partes concordam."], ["Que formulação é mais diplomática?", "A sua proposta merece uma análise mais aprofundada, embora ainda vejamos algumas objeções.", "A sua proposta é absurda e deve ser retirada.", "Faremos o que disser sem discutir."], ["O que significa «andar às voltas»?", "Não ir diretamente ao assunto.", "Cozinhar um prato.", "Decidir de imediato."]]}};
+function fallbackData(count,exam,lvl){
+ var bank=FALLBACK[langCode()]||FALLBACK.en;
+ var idx=LEVELS.indexOf(lvl);if(idx<0)idx=1;
+ var pool=(bank[lvl]||[]).slice();
+ [idx-1,idx+1,idx-2,idx+2,idx-3,idx+3].forEach(function(k){
+  if(pool.length<count&&k>=0&&k<LEVELS.length)pool=pool.concat(bank[LEVELS[k]]||[])});
+ var items=shuffle(pool.slice(0,count)).map(function(q){
+  var opts=shuffle([q[1],q[2],q[3]]);
+  return {sentence:q[0],question:"",options:opts,answer:opts.indexOf(q[1])}});
+ var speaking=exam?[t("speakTask1").replace("{level}",lvl),t("speakTask2").replace("{level}",lvl)]:[];
+ return {listening:items,speaking:speaking};
+}
+function normAns(s){
+ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9\u00e0-\u024f\u0370-\u03ff\u0400-\u04ff\u0590-\u05ff\u0600-\u06ff\u0900-\u097f ]/g," ")
+  .replace(/\s+/g," ").trim();
+}
+function answerMatches(input,correct){
+ var a=normAns(input),c=normAns(correct);
+ if(!a||!c)return false;
+ if(a===c||a.indexOf(c)>=0)return true;
+ if(a.length>=3&&c.indexOf(a)>=0)return true;
+ var aw=a.split(" "),cw=c.split(" "),hit=0;
+ cw.forEach(function(w){if(aw.indexOf(w)>=0)hit++});
+ return cw.length>0&&hit/cw.length>=0.6;
+}
+function localSpeakingScore(text,lvl){
+ var words=normAns(text)?normAns(text).split(" ").length:0;
+ var need={A1:3,A2:5,B1:8,B2:12,C1:16,C2:20}[lvl]||8;
+ if(!words)return 0;
+ return Math.round(Math.min(1,words/need)*4)/4;
+}
+function quiz(btn,boxId,count,exam){
+ var box=document.getElementById(boxId);
+ var lvl=exam?document.getElementById("examLevel").value:document.getElementById("listenLevel").value;
+ var mode=exam?quizModeState.exam:quizModeState.listen;
+ if(mode==="written"){try{speechSynthesis.cancel()}catch(e){}}
+ btn.disabled=true;btn.textContent=t("loading");
+ box.innerHTML="";
+ var lp=document.createElement("p");lp.className="quiz-loading";lp.textContent=t("loading");box.appendChild(lp);
+ scrollBox(box);
+ function done(data,fallback){
+  btn.disabled=false;btn.textContent=t(exam?"startExam":"startListening");
+  runQuiz(box,data,exam,{mode:mode,level:lvl,fallback:fallback});
+  scrollBox(box);
+ }
+ function fail(){
+  btn.disabled=false;btn.textContent=t(exam?"startExam":"startListening");
+  box.innerHTML="";var p=document.createElement("p");p.className="quiz-feedback";p.textContent=t("quizFail");box.appendChild(p);
+  scrollBox(box);
+ }
+ var key=(ls("poncik-dil-api-key")||"").trim();
+ if(!key){try{done(fallbackData(count,exam,lvl),true)}catch(e){fail()}return}
+ var modeDesc=mode==="voice"
+  ?"The sentence will be read aloud to the learner (listening); do not reveal the answer in the question."
+  :"The sentence will be shown as written text (reading); there is no audio.";
+ var prompt="Create a "+lvl+" level ("+(LEVEL_DESC[lvl]||"")+") integration-exam style test in "+(LANGEN[langCode()]||"Dutch")+". "+modeDesc+" Return ONLY JSON: {\"listening\":[{\"sentence\":\"question or short text in "+(LANGEN[langCode()]||"Dutch")+"\",\"question\":\"short instruction/question in "+(APPEN[appLang()]||"Turkish")+"\",\"options\":[\"a\",\"b\",\"c\"],\"answer\":0}],\"speaking\":[\"task in "+(APPEN[appLang()]||"Turkish")+" asking the learner to answer in "+(LANGEN[langCode()]||"Dutch")+" at "+lvl+" level\"]}. Listening items: "+count+". Speaking tasks: "+(exam?2:0)+". Options in "+(LANGEN[langCode()]||"Dutch")+", exactly one correct, difficulty strictly "+lvl+".";
  gemini([{text:prompt}],true).then(function(txt){
   var data=JSON.parse(txt.replace(/```json|```/g,"").trim());
-  runQuiz(box,data,exam);
- }).catch(function(e){box.textContent=e.message==="nokey"?t("noKey"):t("photoFail")});
+  if(!data||!data.listening||!data.listening.length)throw new Error("empty");
+  data.listening=data.listening.filter(function(q){return q&&q.sentence&&q.options&&q.options.length>=2&&q.answer>=0&&q.answer<q.options.length});
+  if(!data.listening.length)throw new Error("empty");
+  if(exam&&(!data.speaking||!data.speaking.length))data.speaking=fallbackData(count,true,lvl).speaking;
+  done(data,false);
+ }).catch(function(){
+  try{done(fallbackData(count,exam,lvl),true)}catch(e){fail()}
+ });
 }
-function runQuiz(box,data,exam){
- var items=data.listening||[],i=0,score=0,total=items.length+(exam?(data.speaking||[]).length:0);
+function runQuiz(box,data,exam,meta){
+ var items=data.listening||[],speaking=exam?(data.speaking||[]):[],i=0,score=0,total=items.length+speaking.length;
+ var voice=meta.mode==="voice";
+ if(!voice){try{speechSynthesis.cancel()}catch(e){}}
+ function addNote(){
+  if(!meta.fallback)return;
+  var n=document.createElement("p");n.className="quiz-note";n.textContent=t("fallbackNote");box.appendChild(n);
+ }
+ function addInstruction(){
+  var p=document.createElement("p");p.className="quiz-note";
+  p.textContent=t(voice?"voiceInstruction":"writtenInstruction");box.appendChild(p);
+ }
+ function nextBtn(fn){
+  var n=document.createElement("button");n.type="button";n.textContent=t("next");n.onclick=fn;box.appendChild(n);return n;
+ }
  function showListening(){
-  if(i>=items.length){if(exam&&data.speaking&&data.speaking.length)showSpeaking(0);else finish();return}
-  var q=items[i];box.innerHTML="";
-  var h=document.createElement("p");h.textContent=t("question")+" "+(i+1)+"/"+total+" — "+(q.question||"");box.appendChild(h);
-  var lb=document.createElement("button");lb.textContent="🔊 "+t("listenAgain");lb.onclick=function(){speak(q.sentence)};box.appendChild(lb);
-  speak(q.sentence);
+  if(i>=items.length){if(speaking.length)showSpeaking(0);else finish();return}
+  var q=items[i];box.innerHTML="";addNote();
+  var h=document.createElement("p");h.className="quiz-q";
+  h.textContent=t("question")+" "+(i+1)+"/"+total+(q.question?" — "+q.question:"");box.appendChild(h);
+  addInstruction();
+  if(voice){
+   var lb=document.createElement("button");lb.type="button";lb.textContent="🔊 "+t("listenAgain");
+   lb.onclick=function(){speak(q.sentence)};box.appendChild(lb);
+   speak(q.sentence);
+  }else{
+   var sp=document.createElement("p");sp.className="quiz-sentence";sp.textContent=q.sentence;box.appendChild(sp);
+  }
+  var done=false;
+  var feedback=document.createElement("p");feedback.className="quiz-feedback";
+  var optBtns=[];
+  function finishAnswer(ok){
+   if(done)return;done=true;
+   if(ok)score++;
+   optBtns.forEach(function(x){x.disabled=true});
+   inp.disabled=true;checkBtn.disabled=true;skipBtn.disabled=true;if(micBtn)micBtn.disabled=true;
+   feedback.textContent=ok?t("correct"):(t("wrong")+" — "+q.options[q.answer]);
+   box.appendChild(feedback);
+   nextBtn(function(){i++;showListening()});
+  }
   (q.options||[]).forEach(function(opt,idx){
-   var b=document.createElement("button");b.className="opt";b.textContent=opt;
-   b.onclick=function(){var ok=idx===q.answer;if(ok)score++;h.textContent=(ok?t("correct"):t("wrong")+" — "+q.options[q.answer]);box.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-    var n=document.createElement("button");n.textContent=t("next");n.onclick=function(){i++;showListening()};box.appendChild(n)};
-   box.appendChild(b);
+   var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=opt;
+   b.onclick=function(){finishAnswer(idx===q.answer)};
+   optBtns.push(b);box.appendChild(b);
   });
+  var inp=document.createElement("input");inp.className="quiz-input";inp.placeholder=t("typeAnswer");box.appendChild(inp);
+  var checkBtn=document.createElement("button");checkBtn.type="button";checkBtn.textContent=t("check");
+  checkBtn.onclick=function(){
+   if(!inp.value.trim()){feedback.textContent=t("emptyAnswer");box.appendChild(feedback);return}
+   finishAnswer(answerMatches(inp.value,q.options[q.answer]));
+  };
+  box.appendChild(checkBtn);
+  var micBtn=null;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(voice&&SR){
+   micBtn=document.createElement("button");micBtn.type="button";micBtn.textContent="🎤 "+t("speakAnswer");
+   micBtn.onclick=function(){
+    try{var r=new SR();r.lang=TTS[langCode()]||"nl-BE";
+     r.onresult=function(e){var said=e.results[0][0].transcript;inp.value=said;finishAnswer(answerMatches(said,q.options[q.answer]))};
+     r.start()}catch(e){}
+   };
+   box.appendChild(micBtn);
+  }
+  var skipBtn=document.createElement("button");skipBtn.type="button";skipBtn.textContent=t("skip");
+  skipBtn.onclick=function(){finishAnswer(false)};box.appendChild(skipBtn);
  }
  function showSpeaking(j){
-  if(j>=(data.speaking||[]).length){finish();return}
-  box.innerHTML="";var h=document.createElement("p");h.textContent=t("question")+" "+(items.length+j+1)+"/"+total+" — "+data.speaking[j];box.appendChild(h);
-  var inp=document.createElement("input");inp.placeholder=t("typeAnswer");inp.style.width="100%";inp.style.minHeight="48px";box.appendChild(inp);
+  if(j>=speaking.length){finish();return}
+  box.innerHTML="";addNote();
+  var h=document.createElement("p");h.className="quiz-q";
+  h.textContent=t("question")+" "+(items.length+j+1)+"/"+total+" — "+speaking[j];box.appendChild(h);
+  addInstruction();
+  if(voice){
+   var lb=document.createElement("button");lb.type="button";lb.textContent="🔊 "+t("listenAgain");
+   lb.onclick=function(){speak(speaking[j],APP_TTS[appLang()]||"tr-TR")};box.appendChild(lb);
+   speak(speaking[j],APP_TTS[appLang()]||"tr-TR");
+  }
+  var inp=document.createElement("textarea");inp.className="quiz-input";inp.rows=3;inp.placeholder=t("typeAnswer");box.appendChild(inp);
+  var feedback=document.createElement("p");feedback.className="quiz-feedback";
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){var mb=document.createElement("button");mb.textContent="🎤 "+t("speakAnswer");
-   mb.onclick=function(){var r=new SR();r.lang=TTS[langCode()]||"nl-BE";r.onresult=function(e){inp.value=e.results[0][0].transcript};r.start()};box.appendChild(mb)}
-  var cb=document.createElement("button");cb.textContent=t("check");box.appendChild(cb);
-  cb.onclick=function(){cb.disabled=true;
-   gemini([{text:"Grade this "+(LANGEN[langCode()]||"Dutch")+" exam speaking answer from 0 to 1 (1=good, 0.5=understandable with errors, 0=wrong/empty). Task: "+data.speaking[j]+" Answer: "+inp.value+" Return ONLY JSON {\"score\":0.5,\"feedback\":\"short feedback in "+(APPEN[appLang()]||"Turkish")+"\"}"}],true)
-   .then(function(txt){var d=JSON.parse(txt.replace(/```json|```/g,"").trim());score+=Math.max(0,Math.min(1,Number(d.score)||0));
-     var p=document.createElement("p");p.textContent=d.feedback||"";box.appendChild(p);
-     var n=document.createElement("button");n.textContent=t("next");n.onclick=function(){showSpeaking(j+1)};box.appendChild(n)})
-   .catch(function(){var n=document.createElement("button");n.textContent=t("next");n.onclick=function(){showSpeaking(j+1)};box.appendChild(n)});
+  if(voice&&SR){
+   var mb=document.createElement("button");mb.type="button";mb.textContent="🎤 "+t("speakAnswer");
+   mb.onclick=function(){
+    try{var r=new SR();r.lang=TTS[langCode()]||"nl-BE";
+     r.onresult=function(e){inp.value=(inp.value?inp.value+" ":"")+e.results[0][0].transcript};
+     r.start()}catch(e){}
+   };
+   box.appendChild(mb);
+  }
+  var cb=document.createElement("button");cb.type="button";cb.textContent=t("check");box.appendChild(cb);
+  var skipBtn=document.createElement("button");skipBtn.type="button";skipBtn.textContent=t("skip");
+  skipBtn.onclick=function(){if(!voice){try{speechSynthesis.cancel()}catch(e){}}showSpeaking(j+1)};
+  box.appendChild(skipBtn);
+  function showResult(points,text){
+   score+=points;feedback.textContent=text;box.appendChild(feedback);
+   nextBtn(function(){showSpeaking(j+1)});
+  }
+  cb.onclick=function(){
+   if(!inp.value.trim()){feedback.textContent=t("emptyAnswer");box.appendChild(feedback);return}
+   cb.disabled=true;skipBtn.disabled=true;inp.disabled=true;
+   var key=(ls("poncik-dil-api-key")||"").trim();
+   if(meta.fallback||!key){showResult(localSpeakingScore(inp.value,meta.level),t("speakingLocalNote"));return}
+   gemini([{text:"Grade this "+meta.level+" level "+(LANGEN[langCode()]||"Dutch")+" exam answer from 0 to 1 (1=good for the level, 0.5=understandable with errors, 0=wrong/empty). Task: "+speaking[j]+" Answer: "+inp.value+" Return ONLY JSON {\"score\":0.5,\"feedback\":\"short feedback in "+(APPEN[appLang()]||"Turkish")+"\"}"}],true)
+   .then(function(txt){var d=JSON.parse(txt.replace(/```json|```/g,"").trim());
+     showResult(Math.max(0,Math.min(1,Number(d.score)||0)),d.feedback||t("speakingLocalNote"))})
+   .catch(function(){showResult(localSpeakingScore(inp.value,meta.level),t("speakingLocalNote"))});
   };
  }
- function finish(){box.innerHTML="";var p=document.createElement("p");p.style.fontSize="20px";p.style.fontWeight="800";
-  p.textContent=t("score")+": "+score+" / "+total;box.appendChild(p)}
+ function finish(){
+  try{speechSynthesis.cancel()}catch(e){}
+  box.innerHTML="";addNote();
+  var p=document.createElement("p");p.style.fontSize="20px";p.style.fontWeight="800";
+  p.textContent=t("score")+": "+score+" / "+total;box.appendChild(p);
+  var ratio=total?score/total:0;
+  var f=document.createElement("p");f.className="quiz-feedback";
+  f.textContent=t(ratio>=0.8?"finalGreat":ratio>=0.5?"finalGood":"finalPractice");box.appendChild(f);
+  scrollBox(box);
+ }
  showListening();
 }
-document.getElementById("examBtn").onclick=function(){quiz("examBox",5,true)};
-document.getElementById("listenBtn").onclick=function(){quiz("listenBox",5,false)};
+document.getElementById("examBtn").onclick=function(){quiz(this,"examBox",5,true)};
+document.getElementById("listenBtn").onclick=function(){quiz(this,"listenBox",5,false)};
 
 /* 6 flashcards SRS */
 function srs(){try{return JSON.parse(ls("poncik-dil-srs")||"{}")}catch(e){return{}}}
