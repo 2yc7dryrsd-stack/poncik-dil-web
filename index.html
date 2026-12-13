@@ -279,6 +279,9 @@
   }
   .voice-note { font-size: 13.5px; color: #9a6200; margin: 8px 0 0; line-height: 1.45; }
   .voice-note[hidden] { display: none; }
+  .voice-status { font-size: 13.5px; color: #2c3d63; margin: 8px 0 0; line-height: 1.45; font-weight: 600; }
+  .voice-status[hidden] { display: none; }
+  .voice-silent-note { font-size: 12.5px; color: #71809f; margin: 6px 0 0; line-height: 1.45; }
   .voice-toast {
     position: fixed; left: 16px; right: 16px; z-index: 60;
     bottom: max(env(safe-area-inset-bottom, 0px), 16px);
@@ -373,6 +376,8 @@
   .phrase-main { flex: 1; min-width: 0; text-align: start; border: 0; background: transparent; padding: 4px 0; color: inherit; }
   .phrase-text { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
   .phrase-tr { display: block; font-size: 14px; color: #44557a; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
+  .phrase-item { flex-wrap: wrap; }
+  .phrase-tr-btn { flex: none; }
   .fav-btn { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #d5e0f2; background: #fff; color: #b9c6dd; font-size: 22px; line-height: 1; }
   .fav-btn[aria-pressed="true"] { color: #f2a900; border-color: #f3ddae; background: #fff8e6; }
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
@@ -687,7 +692,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Poncik Dil v1.5.1</p>
+    <p class="version-line" id="versionLine">Poncik Dil v1.5.2</p>
   </section>
 </main>
 
@@ -736,16 +741,27 @@
       <span class="desc" id="gemVoiceDesc">Canlı konuşmada Poncik bu sesle konuşur. Değişiklik bir sonraki konuşmada geçerli olur.</span>
       <label for="gemVoiceSelect" id="gemVoiceLabel">Öğretmen / çevirmen sesi</label>
       <select class="voice-select" id="gemVoiceSelect"></select>
+      <div class="actions">
+        <button type="button" id="gemVoicePreviewBtn">Sesi dinle</button>
+      </div>
+      <p class="voice-status" id="gemVoicePreviewStatus" role="status" hidden></p>
+      <p class="voice-silent-note" id="gemSilentNote">Not: Telefon sessiz moddaysa önizleme sesi çıkmayabilir.</p>
     </div>
     <div class="setting-block">
       <strong id="ttsVoiceTitle">Hazır cümle / kelime sesi</strong>
       <span class="desc" id="ttsVoiceDesc">Seçili dil için cihazındaki sesler.</span>
+      <label for="ttsModeSelect" id="ttsModeLabel">Ses türü</label>
+      <select class="voice-select" id="ttsModeSelect"></select>
+      <span class="desc" id="ttsModeDesc">Varsayılan önceki cihaz sesi. Doğal ses, saklı Gemini anahtarınla üretilir.</span>
       <label for="ttsVoiceSelect" id="ttsVoiceLabel">Hazır cümle / kelime sesi</label>
       <select class="voice-select" id="ttsVoiceSelect"></select>
       <p class="voice-note" id="ttsVoiceNote" hidden></p>
       <div class="actions">
         <button type="button" id="ttsVoicePreviewBtn">Sesi dinle</button>
+        <button type="button" id="ttsTurkishPreviewBtn">Türkçe doğal sesi dinle</button>
       </div>
+      <p class="voice-status" id="ttsVoicePreviewStatus" role="status" hidden></p>
+      <p class="voice-silent-note" id="ttsSilentNote">Not: Telefon sessiz moddaysa önizleme sesi çıkmayabilir.</p>
     </div>
     <div class="setting-block">
       <strong id="reminderTitle">Günlük hatırlatma</strong>
@@ -1923,6 +1939,33 @@
     startingMic: ["Mikrofon açılıyor…", "Microfoon wordt geopend…", "Opening the microphone…", "Mikrofon wird geöffnet…", "Ouverture du microphone…", "Abriendo el micrófono…", "Apertura del microfono…", "جارٍ فتح الميكروفون…", "Микрофонът се отваря…", "Mikrofon se otvara…", "Otwieranie mikrofonu…", "A abrir o microfone…", "Открывается микрофон…", "Se deschide microfonul…", "میکروفون باز می‌شود…", "مایکروفون پرانیستل کېږي…"]
   };
   Object.keys(I18N_V151).forEach(function (key) { I18N[key] = I18N_V151[key]; });
+  /* v1.5.2 ses önizleme metinleri: her satır 16 uygulama dilinde
+     (tr, nl, en, de, fr, es, it, ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var I18N_V152 = {
+    voicePreviewPlaying: ["Ses çalınıyor…", "Stem wordt afgespeeld…", "Playing the voice…", "Stimme wird abgespielt…", "Lecture de la voix…", "Reproduciendo la voz…", "Riproduzione della voce…", "جارٍ تشغيل الصوت…", "Гласът се възпроизвежда…", "Glas se reprodukuje…", "Odtwarzanie głosu…", "A reproduzir a voz…", "Воспроизведение голоса…", "Se redă vocea…", "در حال پخش صدا…", "غږ غږېږي…"],
+    voicePreviewDone: ["Önizleme bitti.", "Voorbeeld klaar.", "Preview finished.", "Vorschau beendet.", "Aperçu terminé.", "Vista previa terminada.", "Anteprima terminata.", "انتهت المعاينة.", "Прегледът приключи.", "Pregled je završen.", "Podgląd zakończony.", "Pré-visualização terminada.", "Предпрослушивание завершено.", "Previzualizarea s-a încheiat.", "پیش‌نمایش تمام شد.", "مخکتنه پای ته ورسېده."],
+    voicePreviewFailed: ["Ses çalınamadı ({reason}). Telefonun sesini açıp tekrar dokun.", "Stem kon niet worden afgespeeld ({reason}). Zet het geluid aan en tik opnieuw.", "The voice could not be played ({reason}). Turn the volume up and tap again.", "Stimme konnte nicht abgespielt werden ({reason}). Lautstärke erhöhen und erneut tippen.", "La voix n’a pas pu être lue ({reason}). Montez le volume et touchez à nouveau.", "No se pudo reproducir la voz ({reason}). Sube el volumen y toca de nuevo.", "Impossibile riprodurre la voce ({reason}). Alza il volume e tocca di nuovo.", "تعذر تشغيل الصوت ({reason}). ارفع الصوت والمس مجددًا.", "Гласът не можа да се възпроизведе ({reason}). Увеличи звука и докосни отново.", "Glas nije mogao da se reprodukuje ({reason}). Pojačaj zvuk i dodirni ponovo.", "Nie udało się odtworzyć głosu ({reason}). Zwiększ głośność i dotknij ponownie.", "Não foi possível reproduzir a voz ({reason}). Aumente o volume e toque novamente.", "Не удалось воспроизвести голос ({reason}). Прибавьте громкость и нажмите ещё раз.", "Vocea nu a putut fi redată ({reason}). Mărește volumul și atinge din nou.", "صدا پخش نشد ({reason}). صدای تلفن را زیاد کنید و دوباره بزنید.", "غږ ونه غږېد ({reason}). د ټیلیفون غږ لوړ کړئ او بیا ټک وکړئ."],
+    voicePreviewNotStarted: ["Ses başlamadı. Telefon sessiz moddaysa ses çıkmayabilir; sessiz modu kapatıp tekrar dokun.", "Het geluid startte niet. In stille modus hoor je misschien niets; zet stille modus uit en tik opnieuw.", "The sound did not start. In silent mode you may hear nothing; turn silent mode off and tap again.", "Der Ton startete nicht. Im Stummmodus ist vielleicht nichts zu hören; Stummmodus ausschalten und erneut tippen.", "Le son n’a pas démarré. En mode silencieux, vous n’entendrez peut-être rien ; désactivez-le et touchez à nouveau.", "El sonido no empezó. En modo silencioso puede que no oigas nada; desactívalo y toca de nuevo.", "Il suono non è partito. In modalità silenziosa potresti non sentire nulla; disattivala e tocca di nuovo.", "لم يبدأ الصوت. في الوضع الصامت قد لا تسمع شيئًا؛ أوقف الوضع الصامت والمس مجددًا.", "Звукът не започна. В безшумен режим може да не чуеш нищо; изключи го и докосни отново.", "Zvuk nije počeo. U tihom režimu možda ništa ne čuješ; isključi ga i dodirni ponovo.", "Dźwięk się nie rozpoczął. W trybie cichym możesz nic nie słyszeć; wyłącz go i dotknij ponownie.", "O som não começou. No modo silencioso pode não ouvir nada; desative-o e toque novamente.", "Звук не начался. В беззвучном режиме может быть ничего не слышно; выключите его и нажмите ещё раз.", "Sunetul nu a pornit. În modul silențios s-ar putea să nu auzi nimic; dezactivează-l și atinge din nou.", "صدا شروع نشد. در حالت بی‌صدا ممکن است چیزی نشنوید؛ آن را خاموش کنید و دوباره بزنید.", "غږ پیل نه شو. په چوپ حالت کې ښايي هېڅ وانه ورئ؛ چوپ حالت بند کړئ او بیا ټک وکړئ."],
+    voiceSilentNote: ["Not: Telefon sessiz moddaysa önizleme sesi çıkmayabilir.", "Let op: in stille modus hoor je het voorbeeld misschien niet.", "Note: in silent mode you may not hear the preview.", "Hinweis: Im Stummmodus ist die Vorschau vielleicht nicht zu hören.", "Remarque : en mode silencieux, vous n’entendrez peut-être pas l’aperçu.", "Nota: en modo silencioso puede que no oigas la vista previa.", "Nota: in modalità silenziosa potresti non sentire l’anteprima.", "ملاحظة: في الوضع الصامت قد لا تسمع المعاينة.", "Забележка: в безшумен режим може да не чуеш прегледа.", "Napomena: u tihom režimu možda ne čuješ pregled.", "Uwaga: w trybie cichym możesz nie usłyszeć podglądu.", "Nota: no modo silencioso pode não ouvir a pré-visualização.", "Примечание: в беззвучном режиме предпрослушивание может быть не слышно.", "Notă: în modul silențios s-ar putea să nu auzi previzualizarea.", "توجه: در حالت بی‌صدا ممکن است پیش‌نمایش را نشنوید.", "یادونه: په چوپ حالت کې ښايي مخکتنه وانه ورئ."],
+    gemPreviewConnecting: ["Bağlanıyor…", "Verbinden…", "Connecting…", "Verbindung wird hergestellt…", "Connexion…", "Conectando…", "Connessione…", "جارٍ الاتصال…", "Свързване…", "Povezivanje…", "Łączenie…", "A ligar…", "Подключение…", "Se conectează…", "در حال اتصال…", "نښلول کېږي…"],
+    gemPreviewNoKey: ["Önce Gemini API anahtarını ekleyip Kaydet’e dokun.", "Voeg eerst je Gemini API-sleutel toe en tik op Opslaan.", "First add your Gemini API key and tap Save.", "Zuerst den Gemini API-Schlüssel hinzufügen und auf Speichern tippen.", "Ajoutez d’abord votre clé API Gemini et touchez Enregistrer.", "Primero añade tu clave API de Gemini y toca Guardar.", "Prima aggiungi la chiave API Gemini e tocca Salva.", "أضف أولًا مفتاح Gemini API والمس حفظ.", "Първо добави Gemini API ключа си и докосни Запази.", "Prvo dodaj Gemini API ključ i dodirni Sačuvaj.", "Najpierw dodaj klucz API Gemini i dotknij Zapisz.", "Primeiro adicione a sua chave API Gemini e toque em Guardar.", "Сначала добавьте ключ Gemini API и нажмите Сохранить.", "Mai întâi adaugă cheia API Gemini și atinge Salvează.", "نخست کلید Gemini API را بیفزایید و ذخیره را بزنید.", "لومړی د Gemini API کیلي ورزیاته کړئ او خوندي کول ټک کړئ."],
+    gemPreviewBusy: ["Canlı konuşma sürerken önizleme başlatılamaz. Önce konuşmayı bitir.", "Tijdens een live gesprek kan geen voorbeeld starten. Beëindig eerst het gesprek.", "A preview cannot start during a live conversation. End the conversation first.", "Während eines Live-Gesprächs kann keine Vorschau starten. Gespräch zuerst beenden.", "L’aperçu ne peut pas démarrer pendant une conversation en direct. Terminez d’abord la conversation.", "La vista previa no puede empezar durante una conversación en vivo. Termina primero la conversación.", "L’anteprima non può partire durante una conversazione dal vivo. Termina prima la conversazione.", "لا يمكن بدء المعاينة أثناء محادثة مباشرة. أنهِ المحادثة أولًا.", "Прегледът не може да започне по време на жив разговор. Първо приключи разговора.", "Pregled ne može da počne tokom razgovora uživo. Prvo završi razgovor.", "Podgląd nie może się rozpocząć podczas rozmowy na żywo. Najpierw zakończ rozmowę.", "A pré-visualização não pode começar durante uma conversa ao vivo. Termine primeiro a conversa.", "Предпрослушивание нельзя начать во время живого разговора. Сначала завершите разговор.", "Previzualizarea nu poate porni în timpul unei conversații live. Încheie mai întâi conversația.", "پیش‌نمایش هنگام گفتگوی زنده شروع نمی‌شود. نخست گفتگو را پایان دهید.", "مخکتنه د ژوندۍ خبرې پر مهال نه پیلېږي. لومړی خبرې پای ته ورسوئ."],
+    gemPreviewFailed: ["Öğretmen sesi önizlenemedi ({reason}). Anahtarını ve interneti kontrol edip tekrar dokun.", "Leraarstem kon niet worden beluisterd ({reason}). Controleer je sleutel en internet en tik opnieuw.", "The teacher voice could not be previewed ({reason}). Check your key and internet, then tap again.", "Lehrerstimme konnte nicht angehört werden ({reason}). Schlüssel und Internet prüfen und erneut tippen.", "Impossible d’écouter la voix du professeur ({reason}). Vérifiez votre clé et Internet, puis touchez à nouveau.", "No se pudo escuchar la voz del profesor ({reason}). Revisa tu clave e internet y toca de nuevo.", "Impossibile ascoltare la voce dell’insegnante ({reason}). Controlla chiave e internet e tocca di nuovo.", "تعذر سماع صوت المعلم ({reason}). تحقق من المفتاح والإنترنت والمس مجددًا.", "Гласът на учителя не можа да се чуе ({reason}). Провери ключа и интернета и докосни отново.", "Glas učitelja nije mogao da se čuje ({reason}). Proveri ključ i internet i dodirni ponovo.", "Nie udało się odsłuchać głosu nauczyciela ({reason}). Sprawdź klucz i internet i dotknij ponownie.", "Não foi possível ouvir a voz do professor ({reason}). Verifique a chave e a internet e toque novamente.", "Не удалось прослушать голос учителя ({reason}). Проверьте ключ и интернет и нажмите ещё раз.", "Vocea profesorului nu a putut fi ascultată ({reason}). Verifică cheia și internetul și atinge din nou.", "صدای آموزگار شنیده نشد ({reason}). کلید و اینترنت را بررسی کنید و دوباره بزنید.", "د ښوونکي غږ وانه ورېدل شو ({reason}). کیلي او انټرنېټ وګورئ او بیا ټک وکړئ."],
+    ttsModeLabel: ["Ses türü", "Stemtype", "Voice type", "Stimmtyp", "Type de voix", "Tipo de voz", "Tipo di voce", "نوع الصوت", "Тип глас", "Tip glasa", "Rodzaj głosu", "Tipo de voz", "Тип голоса", "Tip de voce", "نوع صدا", "د غږ ډول"],
+    ttsModeDesc: ["Varsayılan önceki cihaz sesi. Doğal ses, saklı Gemini anahtarınla yumuşak insan sesiyle üretilir; üretilen ses önbelleğe alınır.", "Standaard is de vorige toestelstem. De natuurlijke stem wordt met je bewaarde Gemini-sleutel als zachte menselijke stem gemaakt; geluid wordt bewaard.", "Default is the previous device voice. The natural voice is generated as a soft human voice with your saved Gemini key; audio is cached.", "Standard ist die bisherige Gerätestimme. Die natürliche Stimme wird mit deinem gespeicherten Gemini-Schlüssel als weiche menschliche Stimme erzeugt; Audio wird zwischengespeichert.", "Par défaut, c’est l’ancienne voix de l’appareil. La voix naturelle est générée comme une voix humaine douce avec votre clé Gemini enregistrée ; l’audio est mis en cache.", "Por defecto es la voz anterior del dispositivo. La voz natural se genera como voz humana suave con tu clave Gemini guardada; el audio se guarda en caché.", "Predefinita è la voce precedente del dispositivo. La voce naturale è generata come voce umana morbida con la chiave Gemini salvata; l’audio è in cache.", "الافتراضي هو صوت الجهاز السابق. يُنتج الصوت الطبيعي كصوت بشري ناعم بمفتاح Gemini المحفوظ؛ ويُحفظ الصوت مؤقتًا.", "По подразбиране е предишният глас на устройството. Естественият глас се създава като мек човешки глас със запазения Gemini ключ; звукът се кешира.", "Podrazumevano je prethodni glas uređaja. Prirodan glas se pravi kao mek ljudski glas sačuvanim Gemini ključem; zvuk se kešira.", "Domyślnie poprzedni głos urządzenia. Naturalny głos jest tworzony jako miękki ludzki głos zapisanym kluczem Gemini; dźwięk jest buforowany.", "O predefinido é a voz anterior do dispositivo. A voz natural é gerada como voz humana suave com a sua chave Gemini guardada; o áudio fica em cache.", "По умолчанию прежний голос устройства. Естественный голос создаётся как мягкий человеческий голос с сохранённым ключом Gemini; звук кэшируется.", "Implicit este vocea anterioară a dispozitivului. Vocea naturală este generată ca voce umană blândă cu cheia Gemini salvată; sunetul este păstrat în cache.", "پیش‌فرض صدای قبلی دستگاه است. صدای طبیعی با کلید ذخیره‌شده Gemini به‌صورت صدای نرم انسانی ساخته می‌شود؛ صدا ذخیره می‌شود.", "ډیفالټ د وسیلې پخوانی غږ دی. طبیعي غږ ستاسو په خوندي Gemini کیلي سره د نرم انساني غږ په توګه جوړېږي؛ غږ ساتل کېږي."],
+    ttsModeDevice: ["Önceki ses (cihaz)", "Vorige stem (toestel)", "Previous voice (device)", "Bisherige Stimme (Gerät)", "Voix précédente (appareil)", "Voz anterior (dispositivo)", "Voce precedente (dispositivo)", "الصوت السابق (الجهاز)", "Предишен глас (устройство)", "Prethodni glas (uređaj)", "Poprzedni głos (urządzenie)", "Voz anterior (dispositivo)", "Прежний голос (устройство)", "Vocea anterioară (dispozitiv)", "صدای قبلی (دستگاه)", "پخوانی غږ (وسیله)"],
+    ttsModeNaturalFemale: ["Doğal kadın sesi (Gemini)", "Natuurlijke vrouwenstem (Gemini)", "Natural female voice (Gemini)", "Natürliche Frauenstimme (Gemini)", "Voix féminine naturelle (Gemini)", "Voz femenina natural (Gemini)", "Voce femminile naturale (Gemini)", "صوت نسائي طبيعي (Gemini)", "Естествен женски глас (Gemini)", "Prirodan ženski glas (Gemini)", "Naturalny głos kobiecy (Gemini)", "Voz feminina natural (Gemini)", "Естественный женский голос (Gemini)", "Voce feminină naturală (Gemini)", "صدای طبیعی زن (Gemini)", "طبیعي ښځینه غږ (Gemini)"],
+    ttsModeNaturalMale: ["Doğal erkek sesi (Gemini)", "Natuurlijke mannenstem (Gemini)", "Natural male voice (Gemini)", "Natürliche Männerstimme (Gemini)", "Voix masculine naturelle (Gemini)", "Voz masculina natural (Gemini)", "Voce maschile naturale (Gemini)", "صوت رجالي طبيعي (Gemini)", "Естествен мъжки глас (Gemini)", "Prirodan muški glas (Gemini)", "Naturalny głos męski (Gemini)", "Voz masculina natural (Gemini)", "Естественный мужской голос (Gemini)", "Voce masculină naturală (Gemini)", "صدای طبیعی مرد (Gemini)", "طبیعي نارینه غږ (Gemini)"],
+    naturalVoiceNoKey: ["Doğal ses için Gemini anahtarı gerekli; cihaz sesiyle söylendi.", "Voor natuurlijke stem is een Gemini-sleutel nodig; toestelstem gebruikt.", "A Gemini key is needed for the natural voice; device voice used.", "Für die natürliche Stimme ist ein Gemini-Schlüssel nötig; Gerätestimme verwendet.", "Une clé Gemini est nécessaire pour la voix naturelle ; voix de l’appareil utilisée.", "Se necesita una clave Gemini para la voz natural; se usó la voz del dispositivo.", "Serve una chiave Gemini per la voce naturale; usata la voce del dispositivo.", "يلزم مفتاح Gemini للصوت الطبيعي؛ استُخدم صوت الجهاز.", "За естествения глас е нужен Gemini ключ; използван е гласът на устройството.", "Za prirodan glas potreban je Gemini ključ; korišćen je glas uređaja.", "Do naturalnego głosu potrzebny jest klucz Gemini; użyto głosu urządzenia.", "É necessária uma chave Gemini para a voz natural; usada a voz do dispositivo.", "Для естественного голоса нужен ключ Gemini; использован голос устройства.", "Pentru vocea naturală este necesară o cheie Gemini; s-a folosit vocea dispozitivului.", "برای صدای طبیعی کلید Gemini لازم است؛ صدای دستگاه استفاده شد.", "د طبیعي غږ لپاره Gemini کیلي اړینه ده؛ د وسیلې غږ وکارول شو."],
+    naturalVoiceFailed: ["Doğal ses üretilemedi ({reason}); cihaz sesiyle söylendi.", "Natuurlijke stem kon niet worden gemaakt ({reason}); toestelstem gebruikt.", "Natural voice could not be generated ({reason}); device voice used.", "Natürliche Stimme konnte nicht erzeugt werden ({reason}); Gerätestimme verwendet.", "La voix naturelle n’a pas pu être générée ({reason}) ; voix de l’appareil utilisée.", "No se pudo generar la voz natural ({reason}); se usó la voz del dispositivo.", "Voce naturale non generata ({reason}); usata la voce del dispositivo.", "تعذر إنتاج الصوت الطبيعي ({reason})؛ استُخدم صوت الجهاز.", "Естественият глас не можа да се създаде ({reason}); използван е гласът на устройството.", "Prirodan glas nije mogao da se napravi ({reason}); korišćen je glas uređaja.", "Nie udało się utworzyć naturalnego głosu ({reason}); użyto głosu urządzenia.", "Não foi possível gerar a voz natural ({reason}); usada a voz do dispositivo.", "Не удалось создать естественный голос ({reason}); использован голос устройства.", "Vocea naturală nu a putut fi generată ({reason}); s-a folosit vocea dispozitivului.", "صدای طبیعی ساخته نشد ({reason})؛ صدای دستگاه استفاده شد.", "طبیعي غږ جوړ نه شو ({reason})؛ د وسیلې غږ وکارول شو."],
+    ttsModeNaturalFemaleNamed: ["{name} — doğal kadın sesi (Gemini)", "{name} — natuurlijke vrouwenstem (Gemini)", "{name} — natural female voice (Gemini)", "{name} — natürliche Frauenstimme (Gemini)", "{name} — voix féminine naturelle (Gemini)", "{name} — voz femenina natural (Gemini)", "{name} — voce femminile naturale (Gemini)", "{name} — صوت نسائي طبيعي (Gemini)", "{name} — естествен женски глас (Gemini)", "{name} — prirodan ženski glas (Gemini)", "{name} — naturalny głos kobiecy (Gemini)", "{name} — voz feminina natural (Gemini)", "{name} — естественный женский голос (Gemini)", "{name} — voce feminină naturală (Gemini)", "{name} — صدای طبیعی زن (Gemini)", "{name} — طبیعي ښځینه غږ (Gemini)"],
+    ttsModeNaturalMaleNamed: ["{name} — doğal erkek sesi (Gemini)", "{name} — natuurlijke mannenstem (Gemini)", "{name} — natural male voice (Gemini)", "{name} — natürliche Männerstimme (Gemini)", "{name} — voix masculine naturelle (Gemini)", "{name} — voz masculina natural (Gemini)", "{name} — voce maschile naturale (Gemini)", "{name} — صوت رجالي طبيعي (Gemini)", "{name} — естествен мъжки глас (Gemini)", "{name} — prirodan muški glas (Gemini)", "{name} — naturalny głos męski (Gemini)", "{name} — voz masculina natural (Gemini)", "{name} — естественный мужской голос (Gemini)", "{name} — voce masculină naturală (Gemini)", "{name} — صدای طبیعی مرد (Gemini)", "{name} — طبیعي نارینه غږ (Gemini)"],
+    voicePreviewPlayingNamed: ["{name} çalınıyor…", "{name} wordt afgespeeld…", "Playing {name}…", "{name} wird abgespielt…", "Lecture de {name}…", "Reproduciendo {name}…", "Riproduzione di {name}…", "جارٍ تشغيل {name}…", "{name} се възпроизвежда…", "{name} se reprodukuje…", "Odtwarzanie: {name}…", "A reproduzir {name}…", "Воспроизведение: {name}…", "Se redă {name}…", "در حال پخش {name}…", "{name} غږېږي…"],
+    listenTurkishMeaning: ["Türkçe anlamı dinle", "Beluister de Turkse betekenis", "Listen to the Turkish meaning", "Türkische Bedeutung anhören", "Écouter le sens en turc", "Escuchar el significado en turco", "Ascolta il significato in turco", "استمع إلى المعنى بالتركية", "Чуй значението на турски", "Poslušaj značenje na turskom", "Posłuchaj znaczenia po turecku", "Ouvir o significado em turco", "Прослушать значение по-турецки", "Ascultă sensul în turcă", "گوش دادن به معنی ترکی", "په ترکي کې معنی واورئ"],
+    turkishNaturalPreview: ["Türkçe doğal sesi dinle", "Beluister de natuurlijke Turkse stem", "Listen to the natural Turkish voice", "Natürliche türkische Stimme anhören", "Écouter la voix turque naturelle", "Escuchar la voz turca natural", "Ascolta la voce turca naturale", "استمع إلى الصوت التركي الطبيعي", "Чуй естествения турски глас", "Poslušaj prirodan turski glas", "Posłuchaj naturalnego tureckiego głosu", "Ouvir a voz turca natural", "Прослушать естественный турецкий голос", "Ascultă vocea turcă naturală", "گوش دادن به صدای طبیعی ترکی", "طبیعي ترکي غږ واورئ"]
+  };
+  Object.keys(I18N_V152).forEach(function (key) { I18N[key] = I18N_V152[key]; });
+
 
   LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
   LANG_NAMES.sr = ["Sırpça", "Servisch", "Serbian", "Serbisch", "serbe", "serbio", "serbo"];
@@ -2539,6 +2582,8 @@
   var LS_MISTAKES = "poncik-dil-mistakes";
   var LS_GEM_VOICE = "poncik-dil-gemini-voice";
   var LS_TTS_VOICES = "poncik-dil-tts-voices";
+  var LS_TTS_MODE = "poncik-dil-tts-mode";
+  var LS_TTS_CACHE = "poncik-dil-tts-cache";
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -2783,12 +2828,28 @@
      bir utterance ile kilit açılır. getVoices() ilk anda boş dönebilir;
      seçili ses varsa voiceschanged beklenir (en fazla 900 ms), yoksa
      varsayılan sesle hemen konuşulur. Hatalar sessizce yutulmaz: toast. */
+  /* Görünen adlar güzel Türkçe isimlerdir; name (voiceName) değerleri
+     Gemini'ye aynen gönderilir. Varsayılan/önceki güzel ses: Elif. */
   var GEM_VOICES = [
-    { name: "Aoede", gender: "female" }, { name: "Kore", gender: "female" },
-    { name: "Leda", gender: "female" }, { name: "Zephyr", gender: "female" },
-    { name: "Puck", gender: "male" }, { name: "Charon", gender: "male" },
-    { name: "Fenrir", gender: "male" }, { name: "Orus", gender: "male" }
+    { name: "Kore", display: "Elif", gender: "female" },
+    { name: "Aoede", display: "Zeynep", gender: "female" },
+    { name: "Leda", display: "Meryem", gender: "female" },
+    { name: "Zephyr", display: "Deniz", gender: "female" },
+    { name: "Charon", display: "Emre", gender: "male" },
+    { name: "Puck", display: "Mert", gender: "male" },
+    { name: "Fenrir", display: "Kaan", gender: "male" },
+    { name: "Orus", display: "Yusuf", gender: "male" }
   ];
+  function gemVoiceEntry(voiceName) {
+    for (var i = 0; i < GEM_VOICES.length; i++) {
+      if (GEM_VOICES[i].name === voiceName) return GEM_VOICES[i];
+    }
+    return GEM_VOICES[0];
+  }
+  function gemVoiceLabel(voiceName) {
+    var v = gemVoiceEntry(voiceName);
+    return v.display + " (" + t(v.gender === "female" ? "voiceFemale" : "voiceMale") + ")";
+  }
   function selectedGemVoice() {
     var v = lsGet(LS_GEM_VOICE);
     for (var i = 0; i < GEM_VOICES.length; i++) if (GEM_VOICES[i].name === v) return v;
@@ -2805,20 +2866,28 @@
   }
   var ttsUnlocked = false;
   var ttsUnlockTried = {};
+  var unlockUtterance = null; // kuyruktaki sessiz kilit utterance'ı
   function unlockTTS(kind) {
-    /* iOS'ta pointerdown bazen aktivasyon sayılmaz; touchend'de de bir kez dene */
+    /* iOS'ta pointerdown bazen aktivasyon sayılmaz; touchend'de de bir kez dene.
+       v1.5.2: konuşma sürerken/kuyruk doluyken sessiz utterance EKLEME;
+       gerçek konuşmanın önüne geçip onu geciktiriyordu. */
     if (kind) { if (ttsUnlockTried[kind]) return; ttsUnlockTried[kind] = true; }
     else if (ttsUnlocked) return;
     try {
       if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+      var synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) return;
       var u = new SpeechSynthesisUtterance(" ");
       u.volume = 0;
       u.rate = 1;
-      window.speechSynthesis.speak(u);
-      if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+      unlockUtterance = u;
+      u.onend = function () { if (unlockUtterance === u) unlockUtterance = null; };
+      u.onerror = function () { if (unlockUtterance === u) unlockUtterance = null; };
+      synth.speak(u);
+      if (synth.resume) synth.resume();
       ttsUnlocked = true;
       refreshTTSVoices();
-    } catch (e) { /* kilit açılamadıysa gerçek konuşmada hata gösterilir */ }
+    } catch (e) { unlockUtterance = null; /* kilit açılamadıysa gerçek konuşmada hata gösterilir */ }
   }
   /* İlk dokunuşta (herhangi bir düğme) kilidi aç: Dinle/küre tıklamasından
      önce pointerdown gelir, böylece konuşma dokunuş bağlamında başlar. */
@@ -2838,6 +2907,38 @@
     return ttsVoicesCache;
   }
   function ttsStoredVoices() { return lsGetJSON(LS_TTS_VOICES, {}); }
+  /* v1.5.2 doğal ses: varsayılan ÖNCEKİ cihaz sesi (değişmedi); kullanıcı
+     seçerse Elif (önceki güzel kadın sesi) / Emre (erkek) doğal sesi.
+     Türkçe metin her durumda doğal sesle söylenir: erkek seçiliyse Emre,
+     değilse varsayılan Elif (bkz. speakText/speakNatural). */
+  var NATURAL_VOICES = { "natural-female": "Kore", "natural-male": "Charon" };
+  function ttsMode() {
+    var m = lsGet(LS_TTS_MODE);
+    return (m === "natural-female" || m === "natural-male") ? m : "device";
+  }
+  function naturalVoiceName() { return NATURAL_VOICES[ttsMode()] || null; }
+  /* Üretilen PCM önbelleği: metin+dil+ses anahtarı, en fazla 50 kayıt ve
+     toplam ~2,5M karakter (localStorage kotasını zorlamamak için). */
+  function ttsCacheGet(key) {
+    var cache = lsGetJSON(LS_TTS_CACHE, {});
+    var hit = cache[key];
+    return hit && hit.pcm ? hit.pcm : null;
+  }
+  function ttsCachePut(key, pcmB64) {
+    if (!pcmB64 || pcmB64.length > 600000) return;
+    try {
+      var cache = lsGetJSON(LS_TTS_CACHE, {});
+      cache[key] = { pcm: pcmB64, at: Date.now() };
+      var keys = Object.keys(cache).sort(function (a, b) { return (cache[a].at || 0) - (cache[b].at || 0); });
+      var total = keys.reduce(function (n, k) { return n + (cache[k].pcm || "").length; }, 0);
+      while (keys.length > 50 || total > 2500000) {
+        var old = keys.shift();
+        total -= (cache[old].pcm || "").length;
+        delete cache[old];
+      }
+      lsSetJSON(LS_TTS_CACHE, cache);
+    } catch (e) { /* kota doluysa önbelleksiz devam */ }
+  }
   function voiceLangPrefix(voice) {
     return String((voice && voice.lang) || "").toLowerCase().split(/[-_]/)[0];
   }
@@ -2855,8 +2956,8 @@
     return null;
   }
   /* Ses adından kadın/erkek tahmini (bilinmiyorsa null) */
-  var FEMALE_VOICE_NAMES = ["samantha","karen","moira","tessa","fiona","veena","zira","aria","jenny","michelle","ana","ellen","claire","anna","petra","amelie","amélie","audrey","aurelie","aurélie","monica","mónica","paulina","alice","federica","paola","milena","katya","zosia","ewa","joana","luciana","ioana","filiz","laila","daria","female","woman","kadın","weiblich","feminin","féminin","femme","mujer","donna","женский","kobiecy","feminina","feminină"];
-  var MALE_VOICE_NAMES = ["daniel","alex","fred","david","guy","christopher","eric","roger","xander","markus","yannick","thomas","jorge","diego","luca","maged","yuri","pavel","krzysztof","marek","felipe","joaquim","cem","dariush","male","man","erkek","männlich","masculin","homme","hombre","uomo","мужской","męski","masculina","masculin"];
+  var FEMALE_VOICE_NAMES = ["samantha","karen","moira","tessa","fiona","veena","zira","aria","jenny","michelle","ana","ellen","claire","anna","petra","amelie","amélie","audrey","aurelie","aurélie","monica","mónica","paulina","alice","federica","paola","milena","katya","zosia","ewa","joana","luciana","ioana","filiz","laila","daria","elif","zeynep","meryem","ayşe","fatma","hatice","emine","seda","selin","merve","ebru","derya","female","woman","kadın","weiblich","feminin","féminin","femme","mujer","donna","женский","kobiecy","feminina","feminină"];
+  var MALE_VOICE_NAMES = ["daniel","alex","fred","david","guy","christopher","eric","roger","xander","markus","yannick","thomas","jorge","diego","luca","maged","yuri","pavel","krzysztof","marek","felipe","joaquim","cem","dariush","emre","mert","kaan","yusuf","ahmet","mehmet","mustafa","hasan","hüseyin","ibrahim","ömer","burak","male","man","erkek","männlich","masculin","homme","hombre","uomo","мужской","męski","masculina","masculin"];
   function guessVoiceGender(voice) {
     var name = String((voice && voice.name) || "").toLowerCase();
     var i;
@@ -2868,22 +2969,64 @@
     }
     return null;
   }
-  function doSpeak(text, locale) {
+  /* Cihaz seslerine güzel Türkçe isimler: teknik ses adı listede/durumda
+     hiç görünmez. Aynı cinsiyetten sesler sırayla farklı isim alır;
+     isim çakışırsa (havuz biterse vb.) ayırt edici ek gelir: Elif 2. */
+  var DEVICE_FEMALE_NAMES = ["Elif", "Zeynep", "Meryem", "Deniz", "Ayşe", "Fatma", "Hatice", "Emine", "Seda", "Selin", "Merve", "Ebru", "Derya", "Gül", "Nur", "Pınar"];
+  var DEVICE_MALE_NAMES = ["Emre", "Mert", "Kaan", "Yusuf", "Ahmet", "Mehmet", "Mustafa", "Ali", "Hasan", "Hüseyin", "İbrahim", "Ömer", "Burak", "Serkan", "Tolga", "Onur"];
+  var DEVICE_NEUTRAL_NAMES = ["Yağmur", "Rüzgâr", "Umut", "Özgür", "Barış", "Deniz", "Eren", "Çağlar"];
+  function deviceVoiceLabels(list) {
+    var used = {}, counters = { female: 0, male: 0, neutral: 0 };
+    return (list || []).map(function (voice) {
+      var gender = guessVoiceGender(voice);
+      var pool = gender === "female" ? DEVICE_FEMALE_NAMES
+        : gender === "male" ? DEVICE_MALE_NAMES : DEVICE_NEUTRAL_NAMES;
+      var key = gender || "neutral";
+      var base = pool[counters[key] % pool.length];
+      counters[key]++;
+      var nice = base, suffix = 2;
+      while (used[nice]) { nice = base + " " + suffix; suffix++; }
+      used[nice] = true;
+      return {
+        voice: voice, gender: gender, niceName: nice,
+        label: nice + (gender ? " (" + t(gender === "female" ? "voiceFemale" : "voiceMale") + ")" : "")
+      };
+    });
+  }
+  function deviceVoiceLabel(voice) {
+    if (!voice) return t("ttsVoiceDefault");
+    var labels = deviceVoiceLabels(matchingTTSVoices(voiceLangPrefix(voice)));
+    for (var i = 0; i < labels.length; i++) {
+      if (labels[i].voice === voice ||
+          (voice.voiceURI && labels[i].voice.voiceURI === voice.voiceURI) ||
+          labels[i].voice.name === voice.name) return labels[i].label;
+    }
+    return deviceVoiceLabels([voice])[0].label;
+  }
+  /* opts: { voice (undefined=seçili ses, null=varsayılan), rate,
+     onStart, onEnd, onError(reason) } — önizleme bunları kullanır. */
+  function doSpeak(text, locale, opts) {
+    opts = opts || {};
     var synth = window.speechSynthesis;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = locale || "nl-BE";
-    u.rate = speechSpeed === "slow" ? 0.62 : (speechSpeed === "fast" ? 1.02 : 0.82);
-    var voice = pickTTSVoice(u.lang);
-    if (voice) { u.voice = voice; if (voice.lang) u.lang = voice.lang; }
+    u.volume = 1;
+    u.rate = opts.rate || (speechSpeed === "slow" ? 0.62 : (speechSpeed === "fast" ? 1.02 : 0.82));
+    var voice = opts.voice !== undefined ? opts.voice : pickTTSVoice(u.lang);
+    if (voice) u.voice = voice; /* u.lang istenen yerel kodda kalır (örn. nl-BE); ses seçimi dili ezmez */
     var started = false, finished = false;
+    function fail(reason) {
+      if (opts.onError) opts.onError(reason);
+      else showVoiceToast(t("ttsError", { reason: reason }));
+    }
     var watchdog = setTimeout(function () {
       if (!started && !finished) {
         try { if (synth.resume) synth.resume(); } catch (e) {}
-        showVoiceToast(t("ttsError", { reason: "timeout" }));
+        fail("timeout");
       }
     }, 4000);
-    u.onstart = function () { started = true; clearTimeout(watchdog); };
-    u.onend = function () { finished = true; clearTimeout(watchdog); };
+    u.onstart = function () { started = true; clearTimeout(watchdog); if (opts.onStart) opts.onStart(); };
+    u.onend = function () { finished = true; clearTimeout(watchdog); if (opts.onEnd) opts.onEnd(); };
     u.onerror = function (ev) {
       finished = true;
       clearTimeout(watchdog);
@@ -2891,28 +3034,29 @@
       /* Önceki konuşmayı cancel() etmek iOS'ta interrupted/canceled üretir;
          bu bizim kendi iptalimizdir, kullanıcıya hata gösterme. */
       if (reason === "interrupted" || reason === "canceled" || reason === "cancelled") return;
-      showVoiceToast(t("ttsError", { reason: reason }));
+      fail(reason);
     };
-    /* iOS: cancel() hemen ardından speak() bazen takılır; konuşma sürüyorsa
-       iptal edip kısa bekleyerek konuş, sonra resume() ile kilidi çöz. */
+    /* v1.5.2 KRİTİK: cancel gerekiyorsa AYNI senkron çağrıda cancel+speak.
+       Eski setTimeout(60ms) speak'i dokunuş bağlamı dışına taşıyor, iOS da
+       sessizce engelliyordu (ses yok, hata da yok). Sessiz kilit utterance'ı
+       kuyruktaysa o da burada senkron temizlenir. */
     var wasBusy = false;
     try { wasBusy = !!(synth.speaking || synth.pending); } catch (e) {}
-    if (wasBusy) {
-      try { synth.cancel(); } catch (e) {}
-      setTimeout(function () {
-        try {
-          synth.speak(u);
-          if (synth.resume) synth.resume();
-        } catch (e) { clearTimeout(watchdog); showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); }
-      }, 60);
-    } else {
+    try {
+      if (wasBusy || unlockUtterance) {
+        unlockUtterance = null;
+        try { synth.cancel(); } catch (e) {}
+      }
       synth.speak(u);
       if (synth.resume) synth.resume();
+    } catch (e) {
+      clearTimeout(watchdog);
+      fail(String((e && e.message) || e));
     }
+    return u;
   }
-  function speakText(text, locale) {
+  function speakDeviceText(text, locale) {
     if (!text) return;
-    unlockTTS();
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
       showVoiceToast(t("ttsUnsupported"));
       return;
@@ -2923,6 +3067,9 @@
     /* Seçili ses var ama liste henüz boş: voiceschanged'i kısa süre bekle,
        gelmezse varsayılan sesle konuş (sessiz kalma). */
     if (!voices.length && ttsStoredVoices()[code]) {
+      /* Bekleme sırasında kilit bu dokunuşta açılsın; gerçek speak senkron
+         yolda ayrıca unlock kuyruğuna takılmaz. */
+      unlockTTS();
       pendingSpeak = { text: text, locale: loc };
       if (pendingSpeakTimer) clearTimeout(pendingSpeakTimer);
       pendingSpeakTimer = setTimeout(function () {
@@ -2932,6 +3079,21 @@
     }
     try { doSpeak(text, loc); }
     catch (e) { showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); }
+  }
+  /* Hazır cümle/kelime/çocuk/Dinle: doğal ses seçiliyse Gemini, değilse
+     önceki cihaz sesi (varsayılan). Türkçe metin ise her durumda doğal
+     insan sesiyle (Elif/Emre seçimine göre) söylenir; anahtar yoksa
+     speakNatural sebebi gösterip cihaz sesine düşer. */
+  function isTurkishLocale(locale) {
+    return String(locale || "").toLowerCase().split(/[-_]/)[0] === "tr";
+  }
+  function speakText(text, locale, opts) {
+    if (!text) return;
+    if (isTurkishLocale(locale) || ttsMode() !== "device") {
+      speakNatural(text, locale, opts);
+      return;
+    }
+    speakDeviceText(text, locale);
   }
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
     window.speechSynthesis.addEventListener("voiceschanged", function () {
@@ -2947,6 +3109,7 @@
     });
   }
   var TTS_PREVIEW_TEXT = {
+    tr: "Merhaba, sesim böyle çıkıyor.",
     nl: "Hallo, zo klinkt mijn stem.", en: "Hello, this is how my voice sounds.",
     de: "Hallo, so klingt meine Stimme.", fr: "Bonjour, voici ma voix.",
     es: "Hola, así suena mi voz.", it: "Ciao, questa è la mia voce.",
@@ -2965,11 +3128,26 @@
     GEM_VOICES.forEach(function (v) {
       var o = document.createElement("option");
       o.value = v.name;
-      o.textContent = v.name + " (" + t(v.gender === "female" ? "voiceFemale" : "voiceMale") + ")";
+      o.textContent = gemVoiceLabel(v.name);
       if (v.name === curGem) o.selected = true;
       gemSel.appendChild(o);
     });
     gemSel.value = curGem;
+    var modeSel = document.getElementById("ttsModeSelect");
+    if (modeSel) {
+      var curMode = ttsMode();
+      modeSel.innerHTML = "";
+      [["device", t("ttsModeDevice")],
+       ["natural-female", t("ttsModeNaturalFemaleNamed", { name: "Elif" })],
+       ["natural-male", t("ttsModeNaturalMaleNamed", { name: "Emre" })]].forEach(function (pair) {
+        var o = document.createElement("option");
+        o.value = pair[0];
+        o.textContent = pair[1];
+        if (pair[0] === curMode) o.selected = true;
+        modeSel.appendChild(o);
+      });
+      modeSel.value = curMode;
+    }
     var desc = document.getElementById("ttsVoiceDesc");
     if (desc) desc.textContent = t("ttsVoiceDesc", { lang: langName(langCode) });
     var stored = ttsStoredVoices()[langCode] || "";
@@ -2980,11 +3158,11 @@
     def.textContent = t("ttsVoiceDefault");
     ttsSel.appendChild(def);
     var foundStored = false;
-    list.forEach(function (v) {
+    deviceVoiceLabels(list).forEach(function (item) {
+      var v = item.voice;
       var o = document.createElement("option");
       o.value = v.voiceURI || v.name;
-      var gender = guessVoiceGender(v);
-      o.textContent = v.name + " (" + v.lang + (gender ? ", " + t(gender === "female" ? "voiceFemale" : "voiceMale") : "") + ")";
+      o.textContent = item.label;
       if (o.value === stored || v.name === stored) { o.selected = true; foundStored = true; }
       ttsSel.appendChild(o);
     });
@@ -2996,7 +3174,263 @@
       else { note.textContent = ""; note.hidden = true; }
     }
   }
+
+  /* ---------- v1.5.2: ses önizlemeleri (görünür durum + toast) ---------- */
+  function setPreviewStatus(id, msg, toast) {
+    var el = document.getElementById(id);
+    if (el) { el.textContent = msg || ""; el.hidden = !msg; }
+    if (toast && msg) showVoiceToast(msg);
+  }
+  /* Hazır cümle/kelime sesi: select'te seçili sesi DOĞRUDAN kullan
+     (saklı seçim aramasına bağımlı değil), metin sesin kendi dilinde. */
+  function previewTTSVoice() {
+    var statusId = "ttsVoicePreviewStatus";
+    if (ttsMode() !== "device") {
+      speakNatural(TTS_PREVIEW_TEXT[langCode] || TTS_PREVIEW_TEXT.nl, currentLang().tts, { statusId: statusId });
+      return;
+    }
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+      setPreviewStatus(statusId, t("ttsUnsupported"), true);
+      return;
+    }
+    var sel = document.getElementById("ttsVoiceSelect");
+    var wanted = sel ? sel.value : "";
+    var voice = null;
+    if (wanted) {
+      var list = refreshTTSVoices();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].voiceURI === wanted || list[i].name === wanted) { voice = list[i]; break; }
+      }
+    }
+    var text, locale;
+    if (voice) {
+      var code = voiceLangPrefix(voice);
+      text = TTS_PREVIEW_TEXT[code] || TTS_PREVIEW_TEXT.en;
+      locale = voice.lang || currentLang().tts;
+    } else {
+      text = TTS_PREVIEW_TEXT[langCode] || TTS_PREVIEW_TEXT.nl;
+      locale = currentLang().tts;
+    }
+    var displayLabel = deviceVoiceLabel(voice);
+    setPreviewStatus(statusId, t("voicePreviewPlayingNamed", { name: displayLabel }), false);
+    try {
+      doSpeak(text, locale, {
+        voice: voice,
+        rate: 0.9,
+        onStart: function () { setPreviewStatus(statusId, t("voicePreviewPlayingNamed", { name: displayLabel }), false); },
+        onEnd: function () { setPreviewStatus(statusId, displayLabel + " · " + t("voicePreviewDone"), false); },
+        onError: function (reason) {
+          var msg = reason === "timeout"
+            ? t("voicePreviewNotStarted")
+            : t("voicePreviewFailed", { reason: reason });
+          setPreviewStatus(statusId, displayLabel + " · " + msg, true);
+        }
+      });
+    } catch (e) {
+      setPreviewStatus(statusId, displayLabel + " · " + t("voicePreviewFailed", { reason: String((e && e.message) || e) }), true);
+    }
+  }
+  /* Türkçe doğal ses önizlemesi: Elif/Emre seçimine göre (erkek seçili
+     değilse varsayılan Elif), Türkçe tanıtım metniyle. */
+  function previewTurkishVoice() {
+    speakText(TTS_PREVIEW_TEXT.tr, "tr-TR", { statusId: "ttsVoicePreviewStatus" });
+  }
+
+  var GEM_PREVIEW_GREETING = {
+    tr: "Merhaba, ben Poncik.", nl: "Hallo, ik ben Poncik.",
+    en: "Hello, I am Poncik.", de: "Hallo, ich bin Poncik.",
+    fr: "Bonjour, je suis Poncik.", es: "Hola, soy Poncik.",
+    it: "Ciao, sono Poncik.", ar: "مرحبا، أنا بونجيك.",
+    bg: "Здравей, аз съм Пончик.", sr: "Zdravo, ja sam Pončik.",
+    pl: "Cześć, jestem Poncik.", pt: "Olá, sou o Poncik.",
+    ru: "Привет, я Пончик.", ro: "Salut, sunt Poncik.",
+    fa: "سلام، من پونجیک هستم.", ps: "سلام، زه پونجیک یم."
+  };
+  var gemPreviewSocket = null;
+  var activeGemSpeak = null; // süren tek seferlik Gemini konuşması
+  /* Tek seferlik Gemini Live konuşması: bağımsız mini bağlantı, ana canlı
+     bağlantıya (ws/connect) dokunmaz; ensureAudio/playPcm24 ortak
+     altyapısını kullanır. opts: { voiceName, sayText, cacheKey,
+     onConnecting, onPlaying, onDone, onError(reason) }.
+     cacheKey varsa PCM önbelleğe alınır; isabette istek açılmaz. */
+  function gemSpeakOnce(opts) {
+    if (opts.cacheKey) {
+      var cached = ttsCacheGet(opts.cacheKey);
+      if (cached) {
+        try {
+          ensureAudio();
+          if (opts.onPlaying) opts.onPlaying();
+          playPcm24(cached);
+          if (opts.onDone) opts.onDone();
+        } catch (e) { if (opts.onError) opts.onError(String((e && e.message) || e)); }
+        return;
+      }
+    }
+    var key = storedApiKey();
+    if (!key) { if (opts.onError) opts.onError("no-key"); return; }
+    try { ensureAudio(); }
+    catch (e) { if (opts.onError) opts.onError(String((e && e.message) || e)); return; }
+    if (activeGemSpeak) activeGemSpeak.cancel();
+    if (opts.onConnecting) opts.onConnecting();
+    var url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + encodeURIComponent(key);
+    var socket;
+    try { socket = new WebSocket(url); }
+    catch (e) { if (opts.onError) opts.onError(String((e && e.message) || e)); return; }
+    var done = false, gotAudio = false, chunks = [];
+    var timer = setTimeout(function () { finish(false, "timeout"); }, 20000);
+    var handle = {
+      cancel: function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (activeGemSpeak === handle) activeGemSpeak = null;
+        try { socket.close(); } catch (e) {}
+      }
+    };
+    activeGemSpeak = handle;
+    function finish(ok, reason) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (activeGemSpeak === handle) activeGemSpeak = null;
+      try { socket.close(); } catch (e) {}
+      if (ok) {
+        if (opts.cacheKey && chunks.length) {
+          try {
+            var total = chunks.reduce(function (n, c) { return n + c.length; }, 0);
+            var merged = new Uint8Array(total), off = 0;
+            chunks.forEach(function (c) { merged.set(c, off); off += c.length; });
+            ttsCachePut(opts.cacheKey, bytesToBase64(merged));
+          } catch (e) {}
+        }
+        if (opts.onDone) opts.onDone();
+      } else if (opts.onError) opts.onError(reason || "unknown");
+    }
+    socket.onopen = function () {
+      socket.send(JSON.stringify({
+        setup: {
+          model: "models/gemini-4-live",
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: opts.voiceName } }
+            }
+          },
+          systemInstruction: { parts: [{ text: "You are Poncik. Say only the exact text the user asks for, word for word and in full, in a soft, natural human voice, nothing else. Pronounce every word, including the article at the start (for example de/het, der/die/das, le/la, el/la, il/la, o/a); never drop, shorten or skip the article or any other word." + (opts.locale ? " The text is in locale " + opts.locale + "; pronounce it with that locale." : "") }] }
+        }
+      }));
+    };
+    socket.onmessage = function (event) {
+      var handleMsg = function (raw) {
+        var msg;
+        try { msg = JSON.parse(raw); } catch (e) { return; }
+        if (msg.error) { finish(false, (msg.error && (msg.error.message || msg.error.status)) || "error"); return; }
+        if (msg.setupComplete) {
+          if (opts.onPlaying) opts.onPlaying();
+          socket.send(JSON.stringify({
+            clientContent: {
+              turns: [{ role: "user", parts: [{ text: "Say exactly this text in full and nothing else, pronouncing every word including any article at the start (never drop the article): \"" + opts.sayText + "\"" }] }],
+              turnComplete: true
+            }
+          }));
+          return;
+        }
+        var sc = msg.serverContent;
+        if (!sc) return;
+        if (sc.modelTurn && sc.modelTurn.parts) {
+          sc.modelTurn.parts.forEach(function (part) {
+            if (part.inlineData && part.inlineData.data) {
+              gotAudio = true;
+              if (opts.cacheKey) { try { chunks.push(base64ToBytes(part.inlineData.data)); } catch (e) {} }
+              if (opts.onPlaying) opts.onPlaying();
+              try { playPcm24(part.inlineData.data); }
+              catch (e) { finish(false, String((e && e.message) || e)); }
+            }
+          });
+        }
+        if (sc.turnComplete) finish(gotAudio, gotAudio ? null : "no-audio");
+      };
+      if (typeof event.data === "string") handleMsg(event.data);
+      else if (event.data && event.data.text) event.data.text().then(handleMsg);
+    };
+    socket.onerror = function () { /* onclose sebebi gösterir */ };
+    socket.onclose = function (ev) {
+      if (!done) finish(false, ev && ev.code ? String(ev.code) : "closed");
+    };
+    return handle;
+  }
+
+  /* Doğal sesle söyle; anahtar yoksa/başarısızsa sebebi görünür gösterip
+     önceki cihaz sesine düş. opts.statusId önizleme durum satırı içindir. */
+  function speakNatural(text, locale, opts) {
+    opts = opts || {};
+    var statusId = opts.statusId || null;
+    var voiceName = opts.voiceName || naturalVoiceName() ||
+      (isTurkishLocale(locale)
+        ? (ttsMode() === "natural-male" ? "Charon" : "Kore")
+        : null);
+    var displayLabel = voiceName ? gemVoiceLabel(voiceName) : "";
+    function fallback(reason) {
+      var msg = reason === "no-key" ? t("naturalVoiceNoKey") : t("naturalVoiceFailed", { reason: reason });
+      if (statusId) setPreviewStatus(statusId, (displayLabel ? displayLabel + " · " : "") + msg, true);
+      else showVoiceToast(msg);
+      speakDeviceText(text, locale);
+    }
+    if (!voiceName) { speakDeviceText(text, locale); return; }
+    if (phase === "live" || phase === "connecting") { fallback(t("gemPreviewBusy")); return; }
+    if (!storedApiKey()) { fallback("no-key"); return; }
+    gemSpeakOnce({
+      voiceName: voiceName,
+      sayText: text, /* tam metin aynen: artikel dahil, kısaltma yok */
+      locale: locale || "",
+      cacheKey: "tam-metin-v2|" + voiceName + "|" + (locale || "") + "|" + text,
+      onConnecting: function () { if (statusId) setPreviewStatus(statusId, displayLabel + " · " + t("gemPreviewConnecting"), false); },
+      onPlaying: function () { if (statusId) setPreviewStatus(statusId, t("voicePreviewPlayingNamed", { name: displayLabel }), false); },
+      onDone: function () { if (statusId) setPreviewStatus(statusId, displayLabel + " · " + t("voicePreviewDone"), false); },
+      onError: fallback
+    });
+  }
+
+  /* Öğretmen/çevirmen sesi önizlemesi: seçili canlı sesle kısa tanıtım.
+     Uygulama dili Türkçe ise tanıtım Türkçe söylenir. Varsayılan canlı
+     ses Elif olarak korundu (selectedGemVoice). */
+  function previewGemVoice() {
+    var statusId = "gemVoicePreviewStatus";
+    var btn = document.getElementById("gemVoicePreviewBtn");
+    if (gemPreviewSocket) return;
+    if (phase === "live" || phase === "connecting") {
+      setPreviewStatus(statusId, t("gemPreviewBusy"), true);
+      return;
+    }
+    if (!storedApiKey()) {
+      setPreviewStatus(statusId, t("gemPreviewNoKey"), true);
+      return;
+    }
+    var sel = document.getElementById("gemVoiceSelect");
+    var voiceName = (sel && sel.value) || selectedGemVoice();
+    if (!GEM_VOICES.some(function (v) { return v.name === voiceName; })) voiceName = selectedGemVoice();
+    var displayLabel = gemVoiceLabel(voiceName);
+    gemPreviewSocket = true;
+    if (btn) btn.disabled = true;
+    function release() {
+      gemPreviewSocket = null;
+      if (btn) btn.disabled = false;
+    }
+    gemSpeakOnce({
+      voiceName: voiceName,
+      sayText: GEM_PREVIEW_GREETING[appLang] || GEM_PREVIEW_GREETING.tr,
+      locale: appLocale(),
+      onConnecting: function () { setPreviewStatus(statusId, displayLabel + " · " + t("gemPreviewConnecting"), false); },
+      onPlaying: function () { setPreviewStatus(statusId, t("voicePreviewPlayingNamed", { name: displayLabel }), false); },
+      onDone: function () { release(); setPreviewStatus(statusId, displayLabel + " · " + t("voicePreviewDone"), false); },
+      onError: function (reason) {
+        release();
+        setPreviewStatus(statusId, displayLabel + " · " + t("gemPreviewFailed", { reason: reason }), true);
+      }
+    });
+  }
   function speakWord(word, code) {
+    if ((code || langCode) === "tr") { speakText(word, "tr-TR"); return; }
     var l = langByCode(code || langCode);
     speakText(word, l ? l.tts : "nl-BE");
   }
@@ -3026,7 +3460,7 @@
       }
       var listen = document.createElement("button");
       listen.type = "button"; listen.className = "mini-btn"; listen.textContent = t("listen");
-      listen.addEventListener("click", function () { speakWord(w[0].replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode); });
+      listen.addEventListener("click", function () { speakWord(w[0], langCode) /* tam metin: artikel dahil (örn. "de kat") */; });
       var learn = document.createElement("button");
       learn.type = "button"; learn.className = "mini-btn";
       var isLearned = !!learned[key];
@@ -3304,8 +3738,8 @@
     });
     if (!known) {
       (WORD_BANK[langCode] || []).forEach(function (w) {
-        var bare = w[0].replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, "");
-        if (bare.toLowerCase() === word.toLowerCase() || w[0].toLowerCase() === word.toLowerCase()) {
+        var fullWord = w[0].toLowerCase(), tapped = word.toLowerCase();
+        if (fullWord === tapped || fullWord.slice(-(tapped.length + 1)) === " " + tapped) {
           known = { word: w[0], lang: langCode, meaning: w[1], pron: w[2], example: "" };
         }
       });
@@ -4037,9 +4471,12 @@
     else delete map[langCode];
     lsSetJSON(LS_TTS_VOICES, map);
   });
-  document.getElementById("ttsVoicePreviewBtn").addEventListener("click", function () {
-    speakText(TTS_PREVIEW_TEXT[langCode] || TTS_PREVIEW_TEXT.nl, currentLang().tts);
+  document.getElementById("ttsModeSelect").addEventListener("change", function (e) {
+    lsSet(LS_TTS_MODE, e.target.value);
   });
+  document.getElementById("ttsVoicePreviewBtn").addEventListener("click", previewTTSVoice);
+  document.getElementById("ttsTurkishPreviewBtn").addEventListener("click", previewTurkishVoice);
+  document.getElementById("gemVoicePreviewBtn").addEventListener("click", previewGemVoice);
 
   function refreshKeyState() {
     keyState.textContent = storedApiKey() ? t("keySavedState") : t("keyNoneState");
@@ -4102,8 +4539,15 @@
     reset("#langs", "");
     reset("#gemVoiceSelect", "");
     reset("#ttsVoiceSelect", "");
+    reset("#ttsModeSelect", "");
     var vt = clone.querySelector("#voiceToast");
     if (vt) { vt.textContent = ""; vt.hidden = true; }
+    ["#ttsVoicePreviewStatus", "#gemVoicePreviewStatus"].forEach(function (sel) {
+      var el = clone.querySelector(sel);
+      if (el) { el.textContent = ""; el.setAttribute("hidden", ""); }
+    });
+    var gpb = clone.querySelector("#gemVoicePreviewBtn");
+    if (gpb) gpb.removeAttribute("disabled");
     var st = clone.querySelector("#status");
     if (st) st.textContent = t("ready");
     var o = clone.querySelector("#orb");
@@ -4296,6 +4740,12 @@
     setText("ttsVoiceTitle", t("ttsVoiceTitle"));
     setText("ttsVoiceLabel", t("ttsVoiceTitle"));
     setText("ttsVoicePreviewBtn", t("ttsVoicePreview"));
+    setText("ttsTurkishPreviewBtn", t("turkishNaturalPreview"));
+    setText("gemVoicePreviewBtn", t("ttsVoicePreview"));
+    setText("ttsModeLabel", t("ttsModeLabel"));
+    setText("ttsModeDesc", t("ttsModeDesc"));
+    setText("ttsSilentNote", t("voiceSilentNote"));
+    setText("gemSilentNote", t("voiceSilentNote"));
     renderVoiceSettings();
     bigTextBtn.textContent = document.body.classList.contains("bigtext") ? t("on") : t("off");
     refreshKeyState();
@@ -5484,7 +5934,17 @@
       main.appendChild(txt);
       main.appendChild(tr);
       main.addEventListener("click", function () {
-        speakWord(phraseText(p), langCode);
+        if (p.x && p.x[langCode]) speakWord(phraseText(p), langCode);
+        else speakText(phraseText(p), "tr-TR");
+        markActivity();
+      });
+      var trListen = document.createElement("button");
+      trListen.type = "button";
+      trListen.className = "mini-btn phrase-tr-btn";
+      trListen.textContent = "🇹🇷 " + t("listenTurkishMeaning");
+      trListen.setAttribute("aria-label", t("listenTurkishMeaning") + ": " + p.tr);
+      trListen.addEventListener("click", function () {
+        speakText(p.tr, "tr-TR");
         markActivity();
       });
       var fav = document.createElement("button");
@@ -5502,6 +5962,7 @@
         renderPhrases();
       });
       row.appendChild(main);
+      row.appendChild(trListen);
       row.appendChild(fav);
       box.appendChild(row);
     });
@@ -5657,7 +6118,7 @@
       b.appendChild(w);
       b.appendChild(tr);
       b.addEventListener("click", function () {
-        speakWord(kidsWord(k).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+        speakWord(kidsWord(k), langCode) /* tam metin: artikel dahil (örn. "de kat") */;
         markActivity();
       });
       box.appendChild(b);
@@ -5691,7 +6152,7 @@
       btn.addEventListener("click", function () { answerKids(k, btn); });
       box.appendChild(btn);
     });
-    speakWord(kidsWord(target).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+    speakWord(kidsWord(target), langCode) /* tam metin: artikel dahil */;
   }
   function answerKids(k, btn) {
     if (!kidsState || kidsState.answered) return;
@@ -5702,7 +6163,7 @@
       document.getElementById("kidsFeedback").textContent = t("kidsCorrect");
       document.getElementById("kidsScore").textContent = "⭐ " + t("kidsScore", { n: kidsStars });
       document.getElementById("kidsNextBtn").hidden = false;
-      speakWord(kidsWord(k).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+      speakWord(kidsWord(k), langCode) /* tam metin: artikel dahil (örn. "de kat") */;
       markActivity();
     } else {
       btn.classList.add("wrong");
@@ -5719,7 +6180,7 @@
   });
   document.getElementById("kidsNextBtn").addEventListener("click", kidsNextQuestion);
   document.getElementById("kidsListenBtn").addEventListener("click", function () {
-    if (kidsState) speakWord(kidsWord(kidsState.target).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+    if (kidsState) speakWord(kidsWord(kidsState.target), langCode) /* tam metin: artikel dahil */;
   });
   function renderKids() {
     renderKidsWords();
