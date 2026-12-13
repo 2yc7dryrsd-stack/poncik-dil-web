@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="1.8.1">
+<meta name="version" content="1.9.0">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -179,6 +179,22 @@ table.mat input{width:96px;text-align:right;padding:6px 8px;min-height:34px}
 .priceListGrid label{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
 .priceListGrid label span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .priceListGrid input{width:96px;flex:none}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calDow{text-align:center;font-size:12px;font-weight:800;color:#93a5bf;padding:4px 0;text-transform:capitalize}
+.calDay{position:relative;border:1px solid #24344d;background:#0b1220;color:#e8eef7;border-radius:12px;min-height:56px;padding:6px;font-weight:700;text-align:left}
+.calDay.other{opacity:.35}
+.calDay.today{border-color:#38bdf8}
+.calDay.sel{background:#f5a623;color:#1a1205;border-color:#f5a623}
+.calDay .dots{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}
+.calDay .dot{width:8px;height:8px;border-radius:999px;background:#f5a623}
+.calDay.sel .dot{background:#1a1205}
+.stockWarn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.45);border-radius:14px;padding:13px;margin:12px 0}
+.stockWarn ul{margin:6px 0 0;padding-left:18px;color:#fef3c7;font-size:14px}
+.stockOk{color:#6ee7b7;font-weight:800}
+.stockLow{color:#fcd34d;font-weight:800}
+.stockShort{color:#fca5a5;font-weight:800}
+.wireLegend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.wireLegend .sw{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px}
 @media print{.bottomNav,.edHead,.floorBar,aside.panel,.zoomBox,.selBar{display:none!important}.editor{height:auto}}
 </style>
 </head>
@@ -209,6 +225,16 @@ tr: {
   photoBefore: "\u00D6ncesi", photoAfter: "Sonras\u0131", photoOther: "Di\u011Fer", addBefore: "\u00D6ncesi foto\u011Fraf ekle", addAfter: "Sonras\u0131 foto\u011Fraf ekle",
   caption: "A\u00E7\u0131klama", deletePhoto: "Foto\u011Fraf\u0131 sil", noPhotos: "Hen\u00FCz foto\u011Fraf yok.", reportPdf: "Foto\u011Frafl\u0131 rapor PDF indir",
   photoLimit: "En fazla 24 foto\u011Fraf eklenebilir.", photoKind: "Foto\u011Fraf t\u00FCr\u00FC",
+  shareQuote: "Teklifi payla\u015F", shareWhatsApp: "WhatsApp ile g\u00F6nder", shareEmail: "E-posta ile g\u00F6nder",
+  shareNote: "Teklif PDF'i payla\u015F\u0131m ekran\u0131yla g\u00F6nderilir; m\u00FC\u015Fteri telefonu/e-postas\u0131 haz\u0131r gelir. Payla\u015F\u0131m desteklenmezse PDF indirilir.",
+  shareFallback: "Payla\u015F\u0131m a\u00E7\u0131lamad\u0131, PDF indirildi \u2014 WhatsApp/e-postaya ekleyerek g\u00F6nderin.",
+  stockTitle: "Stok takibi", stockNote: "Elinizdeki malzeme miktar\u0131n\u0131 girin; bu projede gereken miktar d\u00FC\u015F\u00FClerek kalan g\u00F6sterilir. Az kal\u0131nca veya yetmeyince uyar\u0131 \u00E7\u0131kar. Stok bu cihazda saklan\u0131r.",
+  stockCol: "Stok", remaining: "Kalan", stockLow: "Az kald\u0131", stockShort: "Stok yetmiyor", stockOk: "Stok yeterli",
+  stockDeduct: "Bu projenin malzemesini stoktan d\u00FC\u015F", stockRestore: "Stoktan d\u00FC\u015F\u00FCleni geri ekle",
+  stockDeducted: "Bu projenin malzemesi stoktan d\u00FC\u015F\u00FCld\u00FC.", stockCable: "Kablo sto\u011Fu (m)",
+  calendarTitle: "Takvim", calendarNote: "Randevulu i\u015Fler ay takviminde; bir g\u00FCne dokunun, o g\u00FCn\u00FCn i\u015Fleri listelensin.",
+  noJobsDay: "Bu g\u00FCn i\u00E7in randevulu i\u015F yok.", today: "Bug\u00FCn", prevMonth: "\u00D6nceki ay", nextMonth: "Sonraki ay",
+  cableColors: "Kablo renk kodlar\u0131", phaseL: "Faz (L)", neutralN: "N\u00F6tr (N)", earthPE: "Toprak (PE)",
   select: "Se\u00E7 / ta\u015F\u0131", roomTool: "Oda \u00E7iz", door: "Kap\u0131", window: "Pencere", stairs: "Merdiven", pan: "Kayd\u0131r",
   addFloor: "Kat ekle", floor: "Kat", floorName: "Kat ad\u0131", addRoomHint: "Tuvalde s\u00FCr\u00FCkleyerek oda \u00E7izin veya haz\u0131r oda ekleyin:",
   snap: "Izgara yap\u0131\u015F", zoomIn: "Yak\u0131nla\u015Ft\u0131r", zoomOut: "Uzakla\u015Ft\u0131r", fit: "S\u0131\u011Fd\u0131r", undo: "Geri al", redo: "\u0130leri al",
@@ -289,6 +315,16 @@ nl: {
   photoBefore: "Voor", photoAfter: "Na", photoOther: "Andere", addBefore: "Foto voor toevoegen", addAfter: "Foto na toevoegen",
   caption: "Beschrijving", deletePhoto: "Foto verwijderen", noPhotos: "Nog geen foto's.", reportPdf: "Rapport met foto's als PDF",
   photoLimit: "Maximaal 24 foto's.", photoKind: "Soort foto",
+  shareQuote: "Offerte delen", shareWhatsApp: "Versturen via WhatsApp", shareEmail: "Versturen via e-mail",
+  shareNote: "De offerte-PDF gaat via het deelscherm; telefoon/e-mail van de klant staat klaar. Als delen niet ondersteund wordt, wordt de PDF gedownload.",
+  shareFallback: "Delen kon niet openen, PDF is gedownload \u2014 voeg ze toe aan WhatsApp/e-mail.",
+  stockTitle: "Voorraadbeheer", stockNote: "Vul uw voorraad in; de benodigde hoeveelheid voor dit project wordt afgetrokken en het restant getoond. Bij weinig of te weinig voorraad komt er een waarschuwing. Voorraad blijft op dit toestel bewaard.",
+  stockCol: "Voorraad", remaining: "Restant", stockLow: "Bijna op", stockShort: "Voorraad onvoldoende", stockOk: "Voorraad voldoende",
+  stockDeduct: "Materiaal van dit project van voorraad aftrekken", stockRestore: "Afgetrokken voorraad terugzetten",
+  stockDeducted: "Materiaal van dit project is van de voorraad afgetrokken.", stockCable: "Kabelvoorraad (m)",
+  calendarTitle: "Kalender", calendarNote: "Werken met afspraak in de maandkalender; tik op een dag om de werken van die dag te zien.",
+  noJobsDay: "Geen werken met afspraak op deze dag.", today: "Vandaag", prevMonth: "Vorige maand", nextMonth: "Volgende maand",
+  cableColors: "Kabelkleurcodes", phaseL: "Fase (L)", neutralN: "Nulleider (N)", earthPE: "Aarding (PE)",
   select: "Selecteren / verplaatsen", roomTool: "Kamer tekenen", door: "Deur", window: "Venster", stairs: "Trap", pan: "Verschuiven",
   addFloor: "Verdieping toevoegen", floor: "Verdieping", floorName: "Naam verdieping", addRoomHint: "Sleep op het canvas om een kamer te tekenen of voeg een kant-en-klare kamer toe:",
   snap: "Rastermagneet", zoomIn: "Inzoomen", zoomOut: "Uitzoomen", fit: "Passend maken", undo: "Ongedaan maken", redo: "Opnieuw",
@@ -390,6 +426,149 @@ function statusLabel(st) {
 }
 function paymentLabel(pay) {
   return t({ odenmedi: "payOdenmedi", kismi: "payKismi", odendi: "payOdendi" }[pay] || "payOdenmedi");
+}
+var LS_STOCK = "elektrik-stok-v1";
+function loadStock() {
+  try {
+    var rawS = localStorage.getItem(LS_STOCK);
+    if (rawS) { var st = JSON.parse(rawS); if (st && typeof st === "object") return { items: st.items || {}, cable: st.cable || 0 }; }
+  } catch (e) { /* ignore */ }
+  return { items: {}, cable: 0 };
+}
+function storeStock(st) { try { localStorage.setItem(LS_STOCK, JSON.stringify(st)); } catch (e) { /* full */ } }
+function stockOf(key) { var st = loadStock(); return Math.max(0, Number(st.items[key]) || 0); }
+function cableStockOf() { return Math.max(0, Number(loadStock().cable) || 0); }
+function stockNeeds(p) {
+  var needs = materialRows(p).map(function (row) {
+    return { key: row.priceKey, name: row.label || symName(row.symbol), qty: row.qty, stock: stockOf(row.priceKey) };
+  });
+  var cableM = 0;
+  p.circuits.forEach(function (c) { cableM += cableEstimate(p, c); });
+  return { items: needs, cableM: cableM, cableStock: cableStockOf() };
+}
+function stockState(need, stock, lowAt) {
+  var rem = stock - need;
+  if (rem < 0) return "short";
+  if (rem <= lowAt) return "low";
+  return "ok";
+}
+function stockWarnings(p) {
+  var n = stockNeeds(p), out = [];
+  n.items.forEach(function (it) {
+    var state = stockState(it.qty, it.stock, 2);
+    if (state !== "ok") out.push({ name: it.name, need: it.qty, stock: it.stock, rem: it.stock - it.qty, state: state, unit: "" });
+  });
+  if (n.cableM > 0) {
+    var cs = stockState(n.cableM, n.cableStock, 10);
+    if (cs !== "ok") out.push({ name: t("cableEst"), need: n.cableM, stock: n.cableStock, rem: n.cableStock - n.cableM, state: cs, unit: " m" });
+  }
+  return out;
+}
+function stockWarningsHtml(p) {
+  var warns = stockWarnings(p);
+  if (!warns.length) return '<p class="stockOk" style="margin:10px 0 0">\u2713 ' + esc(t("stockOk")) + "</p>";
+  var out = '<div class="stockWarn"><b>\u26A0 ' + esc(t("stockTitle")) + "</b><ul>";
+  warns.forEach(function (w) {
+    out += "<li>" + esc(w.name) + ": " + esc(w.state === "short" ? t("stockShort") : t("stockLow")) +
+      " (" + esc(t("stockCol")) + " " + w.stock + w.unit + ", " + esc(t("qty")) + " " + w.need + w.unit +
+      ", " + esc(t("remaining")) + " " + w.rem + w.unit + ")</li>";
+  });
+  return out + "</ul></div>";
+}
+function deductStock() {
+  if (!project || project.stockDeducted) return;
+  var n = stockNeeds(project), st = loadStock(), record = { items: {}, cable: 0 };
+  n.items.forEach(function (it) {
+    var take = Math.min(it.qty, Math.max(0, Number(st.items[it.key]) || 0));
+    st.items[it.key] = Math.max(0, (Number(st.items[it.key]) || 0) - take);
+    record.items[it.key] = take;
+  });
+  record.cable = Math.min(n.cableM, Math.max(0, Number(st.cable) || 0));
+  st.cable = Math.max(0, (Number(st.cable) || 0) - record.cable);
+  storeStock(st);
+  project.stockDeducted = record;
+  persist(); renderAll();
+  showNotice(t("stockDeducted"));
+}
+function restoreStock() {
+  if (!project || !project.stockDeducted) return;
+  var st = loadStock(), record = project.stockDeducted;
+  Object.keys(record.items || {}).forEach(function (k) {
+    st.items[k] = (Number(st.items[k]) || 0) + (Number(record.items[k]) || 0);
+  });
+  st.cable = (Number(st.cable) || 0) + (Number(record.cable) || 0);
+  storeStock(st);
+  delete project.stockDeducted;
+  persist(); renderAll();
+}
+function customerPhone(p) {
+  ensureCustomer(p);
+  var c = p.customer;
+  return c.type === "company" ? (c.companyPhone || c.phone || "") : (c.phone || "");
+}
+function customerEmail(p) {
+  ensureCustomer(p);
+  var c = p.customer;
+  return c.type === "company" ? (c.companyEmail || c.email || "") : (c.email || "");
+}
+function normalizePhoneBE(v) {
+  var d = String(v || "").replace(/[^0-9]/g, "");
+  if (d.indexOf("00") === 0) d = d.slice(2);
+  else if (d.charAt(0) === "0") d = "32" + d.slice(1);
+  return d;
+}
+function quoteTotals(p) {
+  var grand = 0;
+  materialRows(p).forEach(function (row) { grand += priceOf(p, row.priceKey) * row.qty; });
+  p.circuits.forEach(function (c) { grand += cableEstimate(p, c) * cablePriceOf(p); });
+  var labor = (p.laborHours || 0) * (p.laborRate || 0);
+  var subtotal = grand + labor;
+  var vat = subtotal * (effectiveVatRate(p) / 100);
+  return { material: grand, labor: labor, subtotal: subtotal, vat: vat, total: subtotal + vat };
+}
+function quoteShareText(p) {
+  var tr = lang === "tr", tot = quoteTotals(p);
+  ensureCustomer(p);
+  var name = customerDisplayName(p);
+  var lines = [(tr ? "Merhaba" : "Hallo") + (name ? " " + name : "") + ",",
+    (tr ? "Teklifiniz haz\u0131r: " : "Uw offerte is klaar: ") + p.name +
+    (p.customer.quoteNumber ? " (" + (tr ? "Teklif no" : "Offertenummer") + ": " + p.customer.quoteNumber + ")" : ""),
+    (tr ? "Genel toplam: \u20AC " : "Totaal: \u20AC ") + tot.total.toFixed(2) +
+    (tr ? " (KDV dahil)" : " (incl. btw)"),
+    tr ? "Detaylar ekteki PDF'tedir." : "Details staan in de bijgevoegde PDF."];
+  return lines.join("\n");
+}
+function deliverShare(blob, filename, mode) {
+  var text = quoteShareText(project);
+  var title = (lang === "tr" ? "Teklif" : "Offerte") + " \u2014 " + project.name;
+  var file = null;
+  try { file = new File([blob], filename, { type: "application/pdf" }); } catch (e) { file = null; }
+  function fallback() {
+    downloadBlob(blob, filename);
+    if (mode === "whatsapp") {
+      var phone = normalizePhoneBE(customerPhone(project));
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank");
+    } else if (mode === "email") {
+      window.location.href = "mailto:" + encodeURIComponent(customerEmail(project)) +
+        "?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text);
+    }
+    showNotice(t("shareFallback"));
+  }
+  if (file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+    navigator.share({ title: title, text: text, files: [file] }).then(function () {
+      showNotice("\u2713 " + title);
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      fallback();
+    });
+  } else if (mode === "share" && navigator.share) {
+    navigator.share({ title: title, text: text }).then(function () {
+      downloadBlob(blob, filename);
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      fallback();
+    });
+  } else fallback();
 }
 var LS_LANG = "elektrik-plani-lang";
 var lang = "tr";
@@ -592,7 +771,7 @@ function emptyProject(name) {
     id: uid(), name: name, client: "", address: "", date: new Date().toISOString().slice(0, 10),
     notes: "", preparer: "", floors: [emptyFloor(lang === "tr" ? "Zemin kat" : "Gelijkvloers")],
     circuits: defaultCircuits(), prices: clone(pl0.prices || {}), cablePrice: pl0.cablePrice || 0, cablePriceSet: !!pl0.cablePrice, symbolScale: 1,
-    job: { status: "teklif", appointment: "", payment: "odenmedi" }, reportPhotos: [],
+    job: { status: "teklif", appointment: "", payment: "odenmedi" }, reportPhotos: [], cableColors: false,
     laborHours: 0, laborRate: 45, vatRate: 21, checklist: {}, customer: emptyCustomer(), ownCompany: emptyOwnCompany(),
     updatedAt: new Date().toISOString()
   };
@@ -1416,6 +1595,7 @@ try {
 var project = null;
 var floorIdx = 0, tab = "draw", panelOpen = false, tool = "select", placing = "";
 var sel = null, snapOn = true, search = "", helpOpen = false, confirmDel = "", statusFilter = "all";
+var calCursor = null, calDay = "";
 var view = { scale: 46, ox: 30, oy: 30 };
 var canvasSize = { w: 900, h: 620 };
 var paper = "a4", orient = "landscape";
@@ -2109,6 +2289,19 @@ function selObj() {
   for (var i = 0; i < list.length; i++) if (list[i].id === sel.id) return list[i];
   return null;
 }
+function offsetPoints(points, dist) {
+  return points.map(function (pt, i) {
+    var prev = points[Math.max(0, i - 1)], next = points[Math.min(points.length - 1, i + 1)];
+    var dx = next.x - prev.x, dy = next.y - prev.y;
+    var len = Math.hypot(dx, dy) || 1;
+    return { x: pt.x + (-dy / len) * dist, y: pt.y + (dx / len) * dist };
+  });
+}
+var WIRE_COLORS = [
+  { key: "L", dark: "#e08a3c", light: "#92400e", off: -1 },
+  { key: "N", dark: "#38bdf8", light: "#2563eb", off: 0 },
+  { key: "PE", dark: "#4ade80", light: "#16a34a", off: 1 }
+];
 function planSvg() {
   var f = floor();
   if (!f) return "";
@@ -2200,9 +2393,20 @@ function planSvg() {
     var circuit = null;
     project.circuits.forEach(function (c) { if (c.id === run.circuitId) circuit = c; });
     var mid = run.points[Math.floor(run.points.length / 2)];
-    var g = '<polyline points="' + run.points.map(function (pt) { return SX(pt.x) + "," + SY(pt.y); }).join(" ") +
-      '" fill="none" stroke="' + (selected ? "#f5a623" : "#38bdf8") + '" stroke-width="' + (selected ? 3.4 : 2.4) +
-      '" stroke-dasharray="7 4" stroke-linejoin="round"/>';
+    var g = "";
+    if (project.cableColors && !selected) {
+      var offM = 3.2 / view.scale;
+      WIRE_COLORS.forEach(function (wire) {
+        var pts = offsetPoints(run.points, wire.off * offM);
+        g += '<polyline points="' + pts.map(function (pt) { return SX(pt.x) + "," + SY(pt.y); }).join(" ") +
+          '" fill="none" stroke="' + wire.dark + '" stroke-width="2.2" stroke-linejoin="round"' +
+          (wire.key === "PE" ? ' stroke-dasharray="6 3"' : "") + "/>";
+      });
+    } else {
+      g = '<polyline points="' + run.points.map(function (pt) { return SX(pt.x) + "," + SY(pt.y); }).join(" ") +
+        '" fill="none" stroke="' + (selected ? "#f5a623" : "#38bdf8") + '" stroke-width="' + (selected ? 3.4 : 2.4) +
+        '" stroke-dasharray="7 4" stroke-linejoin="round"/>';
+    }
     run.points.forEach(function (pt) {
       g += '<circle cx="' + SX(pt.x) + '" cy="' + SY(pt.y) + '" r="3" fill="' + (selected ? "#f5a623" : "#38bdf8") + '"/>';
     });
@@ -2736,6 +2940,16 @@ function drawPanelHtml() {
   });
   out += '<button type="button" class="btn' + (multiMode ? " active" : "") + '" data-act="multi-toggle">' +
     esc(lang === "tr" ? "\u00C7oklu se\u00E7im" : "Meerdere selecteren") + "</button></div>";
+  out += '<div style="background:#0b1220;border:1px solid #24344d;border-radius:12px;padding:12px;margin-bottom:14px">' +
+    '<button type="button" class="btn' + (project.cableColors ? " active" : "") + '" data-act="cable-colors" aria-pressed="' +
+    !!project.cableColors + '" style="width:100%;padding:12px">\u{1f308} ' + esc(t("cableColors")) +
+    (project.cableColors ? " \u2713" : "") + "</button>" +
+    (project.cableColors
+      ? '<div class="wireLegend" style="margin-top:10px">' +
+        '<span><span class="sw" style="background:#e08a3c"></span>' + esc(t("phaseL")) + "</span>" +
+        '<span><span class="sw" style="background:#38bdf8"></span>' + esc(t("neutralN")) + "</span>" +
+        '<span><span class="sw" style="background:repeating-linear-gradient(45deg,#4ade80 0 6px,#facc15 6px 12px)"></span>' + esc(t("earthPE")) + "</span></div>"
+      : "") + "</div>";
   out += '<p style="font-weight:700;font-size:14px;margin:0 0 8px">' + esc(t("addRoomHint")) + '</p><div class="chipRow">';
   ROOM_TYPES.forEach(function (rt) {
     out += '<button type="button" class="chip" data-act="add-room" data-arg="' + rt.id + '" style="background:' + rt.color +
@@ -3345,6 +3559,12 @@ function customerViewHtml() {
   out += "</section></div></div>";
   return out;
 }
+function stockRemHtml(need, stock, lowAt, unit) {
+  var rem = stock - need, state = stockState(need, stock, lowAt);
+  var cls = state === "short" ? "stockShort" : state === "low" ? "stockLow" : "stockOk";
+  var mark = state === "short" ? "\u26A0 " : state === "low" ? "\u26A0 " : "\u2713 ";
+  return '<span class="' + cls + '">' + mark + rem + unit + "</span>";
+}
 function materialsViewHtml() {
   var rows = materialRows(project);
   var grand = 0;
@@ -3360,7 +3580,8 @@ function materialsViewHtml() {
     esc(customerDisplayName(project) ? (lang === "tr" ? "D\u00FCzenle" : "Bewerken") : (lang === "tr" ? "M\u00FC\u015Fteri ekle" : "Klant toevoegen")) +
     "</button></section>";
   out += '<div style="overflow-x:auto"><table class="mat"><thead><tr><th>' + esc(t("material")) + '</th><th class="num">' + esc(t("qty")) +
-    '</th><th class="num">' + esc(t("unitPrice")) + '</th><th class="num">' + esc(t("total")) + "</th></tr></thead><tbody>";
+    '</th><th class="num">' + esc(t("unitPrice")) + '</th><th class="num">' + esc(t("total")) +
+    '</th><th class="num">' + esc(t("stockCol")) + '</th><th class="num">' + esc(t("remaining")) + "</th></tr></thead><tbody>";
   rows.forEach(function (row) {
     var price = priceOf(project, row.priceKey);
     var rowName = row.label || symName(row.symbol);
@@ -3369,7 +3590,10 @@ function materialsViewHtml() {
       '</span></td><td class="num" style="font-weight:800">' + row.qty + '</td><td class="num">' +
       '<input type="number" inputmode="decimal" min="0" step="0.01" data-bind="price:' + row.priceKey + '" data-num="1" value="' +
       (price || "") + '" placeholder="0.00" aria-label="' + esc(t("unitPrice") + " " + rowName) + '"></td>' +
-      '<td class="num" id="rowTotal-' + row.priceKey + '">' + (price ? "\u20AC " + (price * row.qty).toFixed(2) : "\u2014") + "</td></tr>";
+      '<td class="num" id="rowTotal-' + row.priceKey + '">' + (price ? "\u20AC " + (price * row.qty).toFixed(2) : "\u2014") + '</td>' +
+      '<td class="num"><input type="number" inputmode="numeric" min="0" step="1" data-bind="stock:' + row.priceKey + '" data-num="1" value="' +
+      (stockOf(row.priceKey) || "") + '" placeholder="0" aria-label="' + esc(t("stockCol") + " " + rowName) + '"></td>' +
+      '<td class="num" id="stockRem-' + row.priceKey + '">' + stockRemHtml(row.qty, stockOf(row.priceKey), 2, "") + "</td></tr>";
   });
   project.circuits.forEach(function (c) {
     var m = cableEstimate(project, c);
@@ -3380,7 +3604,10 @@ function materialsViewHtml() {
       '<td class="num" style="font-weight:800">' + m + ' m</td><td class="num">' +
       '<input type="number" inputmode="decimal" min="0" step="0.01" data-bind="cablePrice" data-num="1" value="' +
       (cp0 || "") + '" placeholder="\u20AC/m" aria-label="' + esc(t("unitPrice") + " " + t("cableEst")) + '"></td>' +
-      '<td class="num" id="cableTotal-' + c.id + '">' + (cp0 ? "\u20AC " + (m * cp0).toFixed(2) : "\u2014") + "</td></tr>";
+      '<td class="num" id="cableTotal-' + c.id + '">' + (cp0 ? "\u20AC " + (m * cp0).toFixed(2) : "\u2014") + '</td>' +
+      '<td class="num"><input type="number" inputmode="decimal" min="0" step="1" data-bind="stockCable" data-num="1" value="' +
+      (cableStockOf() || "") + '" placeholder="0 m" aria-label="' + esc(t("stockCable")) + '"></td>' +
+      '<td class="num" id="stockRemCable-' + c.id + '">' + stockRemHtml(stockNeeds(project).cableM, cableStockOf(), 10, " m") + "</td></tr>";
   });
   out += '</tbody></table></div><p style="text-align:right;font-size:19px;font-weight:800">' + esc(t("grandTotal")) +
     ': <span style="color:#f5a623" id="grandTotal">\u20AC ' + grand.toFixed(2) + "</span></p>";
@@ -3396,6 +3623,23 @@ function materialsViewHtml() {
   out += '<label><span>\u{1f9f5} ' + esc(t("cableEst")) + ' (\u20AC/m)</span>' +
     '<input type="number" inputmode="decimal" min="0" step="0.01" data-bind="cablePrice" data-num="1" value="' +
     (cablePriceOf(project) || "") + '" placeholder="0.00" aria-label="' + esc(t("unitPrice") + " " + t("cableEst")) + '"></label>';
+  out += "</div></details>";
+  out += '<details class="card" style="margin-top:18px" open><summary style="font-weight:800;cursor:pointer">\u{1f4e6} ' +
+    esc(t("stockTitle")) + '</summary><p class="muted small" style="line-height:1.5">' + esc(t("stockNote")) + "</p>" +
+    '<div id="stockWarnBox">' + stockWarningsHtml(project) + "</div>" +
+    (project.stockDeducted
+      ? '<p class="stockOk">\u2713 ' + esc(t("stockDeducted")) + '</p>' +
+        '<button type="button" class="btn" data-act="stock-restore" style="padding:12px 16px">\u21A9 ' + esc(t("stockRestore")) + "</button>"
+      : '<button type="button" class="btn active" data-act="stock-deduct" style="padding:12px 16px">\u{1f4e6} ' + esc(t("stockDeduct")) + "</button>") +
+    '<div class="priceListGrid" style="margin-top:14px">';
+  SYMBOLS.forEach(function (sym) {
+    out += '<label><span>' + esc(lang === "tr" ? sym.tr : sym.nl) + '</span>' +
+      '<input type="number" inputmode="numeric" min="0" step="1" data-bind="stock:' + sym.id + '" data-num="1" value="' +
+      (stockOf(sym.id) || "") + '" placeholder="0" aria-label="' + esc(t("stockCol") + " " + (lang === "tr" ? sym.tr : sym.nl)) + '"></label>';
+  });
+  out += '<label><span>\u{1f9f5} ' + esc(t("stockCable")) + '</span>' +
+    '<input type="number" inputmode="decimal" min="0" step="1" data-bind="stockCable" data-num="1" value="' +
+    (cableStockOf() || "") + '" placeholder="0" aria-label="' + esc(t("stockCable")) + '"></label>';
   out += "</div></details>";
   out += '<div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px">';
   out += '<section class="card"><h3 style="margin-top:0">' + esc(t("byRoom")) + "</h3>";
@@ -3449,7 +3693,14 @@ function materialsViewHtml() {
     '<button type="button" class="btn active" data-act="export-quote" style="padding:13px">\u2B07 ' +
     esc(lang === "tr" ? "Teklif PDF" : "Offerte PDF") + "</button>" +
     '<button type="button" class="btn" data-act="export-invoice" style="padding:13px">\u{1f9fe} ' +
-    esc(lang === "tr" ? "Fatura PDF" : "Factuur PDF") + "</button></div></section>";
+    esc(lang === "tr" ? "Fatura PDF" : "Factuur PDF") + "</button></div>" +
+    '<p class="muted small" style="line-height:1.5;margin:12px 0 8px">' + esc(t("shareNote")) +
+    (customerPhone(project) ? " \u{1f4f1} " + esc(customerPhone(project)) : "") +
+    (customerEmail(project) ? " \u2709 " + esc(customerEmail(project)) : "") + "</p>" +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' +
+    '<button type="button" class="btn active" data-act="share-quote" style="padding:13px">\u{1f4e4} ' + esc(t("shareQuote")) + "</button>" +
+    '<button type="button" class="btn" data-act="share-whatsapp" style="padding:13px">\u{1f4ac} ' + esc(t("shareWhatsApp")) + "</button>" +
+    '<button type="button" class="btn" data-act="share-email" style="padding:13px">\u2709 ' + esc(t("shareEmail")) + "</button></div></section>";
   out += '<button type="button" class="btn" data-act="export-csv" style="margin-top:20px;padding:13px 20px">\u{1f4ca} ' + esc(t("downloadCsv")) + "</button></div>";
   return out;
 }
@@ -3522,6 +3773,9 @@ function exportViewHtml() {
       esc(lang === "tr" ? "Teklif PDF (malzeme + i\u015F\u00E7ilik + KDV)" : "Offerte PDF (materiaal + arbeid + btw)") + "</button>" +
     '<button type="button" class="btn big" data-act="export-invoice">\u{1f9fe} ' +
       esc(lang === "tr" ? "Fatura PDF (IBAN + \u00F6deme bilgisiyle)" : "Factuur PDF (met IBAN + betalingsgegevens)") + "</button>" +
+    '<button type="button" class="btn big" data-act="share-quote">\u{1f4e4} ' + esc(t("shareQuote")) + " (PDF)</button>" +
+    '<button type="button" class="btn big" data-act="share-whatsapp">\u{1f4ac} ' + esc(t("shareWhatsApp")) + "</button>" +
+    '<button type="button" class="btn big" data-act="share-email">\u2709 ' + esc(t("shareEmail")) + "</button>" +
     '<button type="button" class="btn big" data-act="tab" data-arg="customer">\u{1f464} ' +
       esc(lang === "tr" ? "M\u00FC\u015Fteri / fatura bilgileri" : "Klant- / factuurgegevens") +
       (customerDisplayName(project) ? " \u2014 " + esc(customerDisplayName(project)) : "") + "</button>" +
@@ -3565,6 +3819,71 @@ function helpHtml() {
   out += '</ol><p class="disclaimer">' + esc(t("disclaimer")) + "</p></section>";
   return out;
 }
+function isoOf(y, m, d) {
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  return y + "-" + pad(m + 1) + "-" + pad(d);
+}
+function calendarHtml() {
+  var now = new Date();
+  if (!calCursor) calCursor = { y: now.getFullYear(), m: now.getMonth() };
+  if (!calDay) calDay = isoOf(now.getFullYear(), now.getMonth(), now.getDate());
+  var y = calCursor.y, m = calCursor.m;
+  var first = new Date(y, m, 1);
+  var startOffset = (first.getDay() + 6) % 7; /* Monday first */
+  var daysInMonth = new Date(y, m + 1, 0).getDate();
+  var daysPrev = new Date(y, m, 0).getDate();
+  var byDay = {};
+  projects.forEach(function (pr) {
+    var appt = jobOf(pr).appointment;
+    if (appt) { (byDay[appt] = byDay[appt] || []).push(pr); }
+  });
+  var locale = lang === "tr" ? "tr-TR" : "nl-BE";
+  var monthLabel = first.toLocaleDateString(locale, { month: "long", year: "numeric" });
+  var out = '<section class="card" style="margin-top:16px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
+    '<h3 style="margin:0;flex:1;text-transform:capitalize">\u{1f4c5} ' + esc(t("calendarTitle")) + " \u2014 " + esc(monthLabel) + "</h3>" +
+    '<button type="button" class="btn" data-act="cal-prev" aria-label="' + esc(t("prevMonth")) + '">\u2190</button>' +
+    '<button type="button" class="btn" data-act="cal-today">' + esc(t("today")) + "</button>" +
+    '<button type="button" class="btn" data-act="cal-next" aria-label="' + esc(t("nextMonth")) + '">\u2192</button></div>' +
+    '<p class="muted small" style="margin:0 0 10px">' + esc(t("calendarNote")) + '</p><div class="calGrid">';
+  for (var dow = 0; dow < 7; dow++) {
+    var dowDate = new Date(2024, 0, 1 + dow); /* 2024-01-01 was a Monday */
+    out += '<div class="calDow">' + esc(dowDate.toLocaleDateString(locale, { weekday: "short" })) + "</div>";
+  }
+  var todayIso = isoOf(now.getFullYear(), now.getMonth(), now.getDate());
+  for (var cell = 0; cell < 42; cell++) {
+    var dayNum = cell - startOffset + 1, cy = y, cm = m, other = false;
+    if (dayNum < 1) { dayNum = daysPrev + dayNum; cm = m - 1; other = true; }
+    else if (dayNum > daysInMonth) { dayNum = dayNum - daysInMonth; cm = m + 1; other = true; }
+    if (cm < 0) { cm = 11; cy = y - 1; } else if (cm > 11) { cm = 0; cy = y + 1; }
+    var iso = isoOf(cy, cm, dayNum);
+    var jobs = byDay[iso] || [];
+    out += '<button type="button" class="calDay' + (other ? " other" : "") + (iso === todayIso ? " today" : "") +
+      (iso === calDay ? " sel" : "") + '" data-act="cal-day" data-arg="' + iso + '" aria-label="' + esc(iso) +
+      '" aria-pressed="' + (iso === calDay) + '">' + dayNum +
+      (jobs.length ? '<span class="dots">' + jobs.slice(0, 4).map(function () { return '<span class="dot"></span>'; }).join("") +
+        (jobs.length > 4 ? '<span style="font-size:10px">+' + (jobs.length - 4) + "</span>" : "") + "</span>" : "") +
+      "</button>";
+    if (cell >= startOffset + daysInMonth - 1 && (cell + 1) % 7 === 0) break;
+  }
+  out += "</div>";
+  var dayJobs = byDay[calDay] || [];
+  out += '<h4 style="margin:14px 0 8px">\u{1f4c5} ' + esc(fmtDateBE(calDay)) + "</h4>";
+  if (!dayJobs.length) out += '<p class="muted" style="margin:0">' + esc(t("noJobsDay")) + "</p>";
+  else {
+    out += '<div style="display:grid;gap:8px">';
+    dayJobs.forEach(function (pr) {
+      var jb = jobOf(pr);
+      out += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#0b1220;border:1px solid #24344d;border-radius:12px;padding:10px 12px">' +
+        '<div style="flex:1;min-width:160px"><b>' + esc(pr.name) + "</b>" +
+        (customerDisplayName(pr) || pr.client ? '<div class="muted small">' + esc(customerDisplayName(pr) || pr.client) + "</div>" : "") + "</div>" +
+        '<span class="statusBadge">' + esc(statusLabel(jb.status)) + '</span><span class="payBadge">' +
+        esc(t("jobPayment") + ": " + paymentLabel(jb.payment)) + "</span>" +
+        '<button type="button" class="btn active" data-act="open" data-arg="' + pr.id + '">' + esc(t("open")) + "</button></div>";
+    });
+    out += "</div>";
+  }
+  return out + "</section>";
+}
 function homeHtml() {
   var out = '<div class="homeWrap"><header class="homeHead"><div><h1><span class="bolt">\u26A1</span> ' + esc(t("appName")) +
     "</h1><p>" + esc(t("tagline")) + '</p></div><div style="display:flex;gap:8px;align-items:center">' + langToggleHtml() +
@@ -3597,6 +3916,7 @@ function homeHtml() {
       '<button type="button" class="btn" data-act="backup-snooze">' +
         esc(lang === "tr" ? "14 g\u00FCn sonra hat\u0131rlat" : "Herinner over 14 dagen") + "</button></div></section>";
   }
+  out += calendarHtml();
   out += '<h2 style="margin:28px 0 12px">' + esc(t("projects")) + "</h2>";
   if (projects.length) {
     out += '<div class="filterRow" role="group" aria-label="' + esc(t("filterByStatus")) + '">';
@@ -5100,6 +5420,17 @@ function refreshTotals() {
   var laborR = (project.laborHours || 0) * (project.laborRate || 0);
   var subR = grand + laborR;
   var vatR = subR * (effectiveVatRate(project) / 100);
+  materialRows(project).forEach(function (row) {
+    var remCell = document.getElementById("stockRem-" + row.priceKey);
+    if (remCell) remCell.innerHTML = stockRemHtml(row.qty, stockOf(row.priceKey), 2, "");
+  });
+  var cableNeed = stockNeeds(project).cableM;
+  project.circuits.forEach(function (c) {
+    var remC = document.getElementById("stockRemCable-" + c.id);
+    if (remC) remC.innerHTML = stockRemHtml(cableNeed, cableStockOf(), 10, " m");
+  });
+  var warnBox = document.getElementById("stockWarnBox");
+  if (warnBox) warnBox.innerHTML = stockWarningsHtml(project);
   [["quoteMaterial", grand], ["quoteLabor", laborR], ["quoteSubtotal", subR], ["quoteVat", vatR], ["quoteTotal", subR + vatR]]
     .forEach(function (pair) {
       var el2 = document.getElementById(pair[0]);
@@ -5334,6 +5665,23 @@ function applyBind(bind, value, isNum, el) {
     var _de = selDeviceEntry();
     if (_de) rememberDevice(_de.device);
     renderBox();
+    return;
+  }
+  if (path === "stock") {
+    var sk = bind.slice(6), sv = Math.max(0, Math.round(num));
+    var st1 = loadStock(); st1.items[sk] = sv; storeStock(st1);
+    document.querySelectorAll('[data-bind="stock:' + sk + '"]').forEach(function (inp) {
+      if (inp !== el) inp.value = sv || "";
+    });
+    refreshTotals();
+    return;
+  }
+  if (path === "stockCable") {
+    var st2 = loadStock(); st2.cable = Math.max(0, num); storeStock(st2);
+    document.querySelectorAll('[data-bind="stockCable"]').forEach(function (inp) {
+      if (inp !== el) inp.value = st2.cable || "";
+    });
+    refreshTotals();
     return;
   }
   if (path === "price") {
@@ -6038,6 +6386,29 @@ document.addEventListener("click", function (e) {
     renderAll();
   }
   else if (act === "export-label") exportPanelLabelPdf();
+  else if (act === "share-quote" && project) exportQuoteInvoicePdf("quote", "share");
+  else if (act === "share-whatsapp" && project) exportQuoteInvoicePdf("quote", "whatsapp");
+  else if (act === "share-email" && project) exportQuoteInvoicePdf("quote", "email");
+  else if (act === "stock-deduct") deductStock();
+  else if (act === "stock-restore") restoreStock();
+  else if (act === "cable-colors" && project) {
+    project.cableColors = !project.cableColors;
+    persist(); renderPanel(); renderCanvas();
+  }
+  else if (act === "cal-prev" || act === "cal-next") {
+    if (!calCursor) { var nowC = new Date(); calCursor = { y: nowC.getFullYear(), m: nowC.getMonth() }; }
+    calCursor.m += act === "cal-prev" ? -1 : 1;
+    if (calCursor.m < 0) { calCursor.m = 11; calCursor.y--; }
+    else if (calCursor.m > 11) { calCursor.m = 0; calCursor.y++; }
+    renderAll();
+  }
+  else if (act === "cal-today") {
+    var nowT = new Date();
+    calCursor = { y: nowT.getFullYear(), m: nowT.getMonth() };
+    calDay = isoOf(nowT.getFullYear(), nowT.getMonth(), nowT.getDate());
+    renderAll();
+  }
+  else if (act === "cal-day") { calDay = arg; renderAll(); }
 });
 
 
@@ -6228,15 +6599,29 @@ function drawPlan(ctx, f, areaX, areaY, areaW, areaH) {
     ctx.beginPath(); ctx.moveTo(X(wl.x1), Y(wl.y1)); ctx.lineTo(X(wl.x2), Y(wl.y2)); ctx.stroke();
   });
   (f.cables || []).forEach(function (run) {
-    ctx.strokeStyle = "#0284c7";
-    ctx.lineWidth = Math.max(2.5, scale * 0.035);
-    ctx.setLineDash([9, 6]);
-    ctx.beginPath();
-    run.points.forEach(function (pt, i) {
-      if (i === 0) ctx.moveTo(X(pt.x), Y(pt.y)); else ctx.lineTo(X(pt.x), Y(pt.y));
-    });
-    ctx.stroke();
-    ctx.setLineDash([]);
+    if (project.cableColors) {
+      WIRE_COLORS.forEach(function (wire) {
+        ctx.strokeStyle = wire.light;
+        ctx.lineWidth = Math.max(2, scale * 0.028);
+        ctx.setLineDash(wire.key === "PE" ? [8, 5] : []);
+        ctx.beginPath();
+        offsetPoints(run.points, wire.off * 0.055).forEach(function (pt, i) {
+          if (i === 0) ctx.moveTo(X(pt.x), Y(pt.y)); else ctx.lineTo(X(pt.x), Y(pt.y));
+        });
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    } else {
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = Math.max(2.5, scale * 0.035);
+      ctx.setLineDash([9, 6]);
+      ctx.beginPath();
+      run.points.forEach(function (pt, i) {
+        if (i === 0) ctx.moveTo(X(pt.x), Y(pt.y)); else ctx.lineTo(X(pt.x), Y(pt.y));
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     var circuit = null;
     project.circuits.forEach(function (c) { if (c.id === run.circuitId) circuit = c; });
     var mid = run.points[Math.floor(run.points.length / 2)];
@@ -6891,7 +7276,7 @@ function exportDxf() {
   downloadBlob(new Blob([dxfText()], { type: "application/dxf;charset=utf-8" }), safeName(project.name) + ".dxf");
   showNotice("DXF \u2713");
 }
-function simpleTextPdf(title, lines, filename, logoImg) {
+function simpleTextPdf(title, lines, filename, logoImg, opts) {
   var pages = [], canvas = null, ctx = null, y = 150;
   function newPage(first) {
     canvas = document.createElement("canvas");
@@ -7005,9 +7390,12 @@ function simpleTextPdf(title, lines, filename, logoImg) {
   }
   push(xref);
   push("trailer\n<< /Size " + totalObjs + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
-  downloadBlob(new Blob(chunks, { type: "application/pdf" }), filename);
+  var blob = new Blob(chunks, { type: "application/pdf" });
+  if (opts && opts.onBlob) opts.onBlob(blob, filename);
+  else downloadBlob(blob, filename);
+  return blob;
 }
-function exportQuoteInvoicePdf(kind) {
+function exportQuoteInvoicePdf(kind, shareMode) {
   var tr = lang === "tr";
   ensureCustomer(project);
   var c = project.customer;
@@ -7118,8 +7506,14 @@ function exportQuoteInvoicePdf(kind) {
         lines.push({ text: tr ? "Tarih: ____ / ____ / ________" : "Datum: ____ / ____ / ________", size: 26 });
       }
     }
-    simpleTextPdf(title, lines, filename, logoImg);
-    showNotice(title + " PDF \u2713");
+    if (shareMode) {
+      simpleTextPdf(title, lines, filename, logoImg, {
+        onBlob: function (blob, fname) { deliverShare(blob, fname, shareMode); }
+      });
+    } else {
+      simpleTextPdf(title, lines, filename, logoImg);
+      showNotice(title + " PDF \u2713");
+    }
   }
   function loadImg(src, cb) {
     if (!src) { cb(null); return; }
