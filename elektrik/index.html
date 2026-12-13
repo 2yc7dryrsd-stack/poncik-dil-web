@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="1.9.0">
+<meta name="app-version" content="1.9.1">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -164,6 +164,12 @@ table.mat input{width:96px;text-align:right;padding:6px 8px;min-height:34px}
 .bottomNav button.active{background:#f5a623;color:#1a1205}
 .bottomNav .badge{position:absolute;top:3px;right:calc(50% - 22px);background:#ef4444;color:#fff;border-radius:999px;min-width:17px;height:17px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 #notice{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;background:#059669;color:#fff;font-weight:800;border-radius:999px;padding:10px 18px;box-shadow:0 10px 28px rgba(0,0,0,.5);display:none;max-width:92vw;text-align:center}
+#updateBanner{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;background:#f5a623;color:#1a1205;border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 28px rgba(0,0,0,.5);max-width:94vw}
+#updateBanner[hidden]{display:none}
+#updateRefreshBtn{border:0;background:transparent;color:inherit;font-weight:800;font-size:14px;padding:8px 2px;text-align:left}
+#updateDismissBtn{border:0;background:rgba(26,18,5,.14);color:inherit;font-weight:800;border-radius:999px;width:34px;height:34px;flex:0 0 auto}
+.versionLine{color:#93a5bf;font-size:12px;margin-top:4px}
+.homeFooter{text-align:center;color:#93a5bf;font-size:13px;margin:36px 0 4px}
 .helpBox{background:#131c2e;border:1px solid #24344d;border-radius:16px;padding:16px;margin:14px 0;line-height:1.55;font-size:15px}
 .helpBox ol{margin:0;padding-left:20px}
 .helpBox li{margin-bottom:7px}
@@ -199,11 +205,13 @@ table.mat input{width:96px;text-align:right;padding:6px 8px;min-height:34px}
 </style>
 </head>
 <body>
+<div id="updateBanner" role="alert" hidden><button type="button" id="updateRefreshBtn"></button><button type="button" id="updateDismissBtn" aria-label="Kapat">✕</button></div>
 <div id="app"></div>
 <div id="notice" role="status"></div>
 <script>
 "use strict";
 var INIT_LANG = "tr";
+var APP_VERSION = "1.9.1";
 var SYMBOLS = [{"id":"priz","cat":"priz","tr":"Priz (topraklı, çocuk korumalı)","nl":"Contactdoos (aarding + kinderveilig)","glyph":"socket","tag":"","arei":true},{"id":"priz-toprak","cat":"priz","tr":"Priz (topraklı)","nl":"Contactdoos (met aarding)","glyph":"socketEarth","tag":"","arei":true},{"id":"priz-cocuk","cat":"priz","tr":"Priz (çocuk korumalı, topraksız)","nl":"Contactdoos (kinderveilig, zonder aarding)","glyph":"socketChild","tag":"","arei":true},{"id":"priz-genel","cat":"priz","tr":"Priz (genel)","nl":"Contactdoos (algemeen)","glyph":"socketPlain","tag":"","arei":true},{"id":"priz2","cat":"priz","tr":"Çift priz","nl":"Dubbele contactdoos","glyph":"socket2","tag":"","arei":true},{"id":"priz3","cat":"priz","tr":"Üçlü priz","nl":"Driedubbele contactdoos","glyph":"socket3","tag":"","arei":true},{"id":"priz-su","cat":"priz","tr":"Su geçirmez / hermetik priz (h)","nl":"Half-waterdichte / hermetische contactdoos (h)","glyph":"socketW","tag":"h","arei":true},{"id":"priz-anahtarli","cat":"priz","tr":"Anahtarlı priz (çift kutuplu)","nl":"Contactdoos met tweepolige schakelaar","glyph":"socketSwitch","tag":"","arei":true},{"id":"priz-usb","cat":"priz","tr":"USB priz (etiketli)","nl":"USB-contactdoos (met label)","glyph":"usb","tag":"USB","arei":false},{"id":"priz-zemin","cat":"priz","tr":"Zemin prizi (etiketli)","nl":"Vloercontactdoos (met label)","glyph":"socketF","tag":"","arei":false},{"id":"anahtar","cat":"anahtar","tr":"Anahtar (tek kutuplu)","nl":"Schakelaar (eenpolig)","glyph":"switch","tag":"","arei":true},{"id":"anahtar2","cat":"anahtar","tr":"Çift anahtar (omschakelaar)","nl":"Omschakelaar (dubbele aansteking)","glyph":"switch2","tag":"","arei":true},{"id":"anahtar2p","cat":"anahtar","tr":"Çift kutuplu anahtar","nl":"Tweepolige schakelaar","glyph":"switch2p","tag":"","arei":true},{"id":"vavien","cat":"anahtar","tr":"Vavien (iki yollu)","nl":"Wisselschakelaar","glyph":"vavien","tag":"","arei":true},{"id":"ara-vavien","cat":"anahtar","tr":"Ara vavien (kruis)","nl":"Kruisschakelaar","glyph":"kruis","tag":"","arei":true},{"id":"dimmer","cat":"anahtar","tr":"Dimmer","nl":"Dimmer","glyph":"dimmer","tag":"","arei":true},{"id":"buton","cat":"anahtar","tr":"Buton / puls (drukknop)","nl":"Drukknop","glyph":"button","tag":"","arei":true},{"id":"buton-verklikker","cat":"anahtar","tr":"Sinyal lambalı buton (verklikker)","nl":"Drukknop met verklikkerlamp","glyph":"buttonVerklikker","tag":"","arei":true},{"id":"anahtar-verklikker","cat":"anahtar","tr":"Verklikker lambalı anahtar","nl":"Schakelaar met verklikkerlamp","glyph":"switchVerklikker","tag":"","arei":true},{"id":"anahtar-sinyal","cat":"anahtar","tr":"Sinyal lambalı anahtar","nl":"Schakelaar met signalisatielamp","glyph":"switchSignal","tag":"","arei":true},{"id":"sensor","cat":"anahtar","tr":"Hareket sensörü","nl":"Bewegingssensor","glyph":"sensor","tag":"","arei":true},{"id":"zaman","cat":"anahtar","tr":"Zaman anahtarı (tijdschakelaar)","nl":"Tijdschakelaar","glyph":"timer","tag":"t","arei":true},{"id":"impuls","cat":"anahtar","tr":"İmpuls rölesi / teleruptor","nl":"Impulsschakelaar / teleruptor","glyph":"impuls","tag":"","arei":true},{"id":"termostat","cat":"anahtar","tr":"Termostat","nl":"Thermostaat","glyph":"thermo","tag":"","arei":true},{"id":"lamba","cat":"aydinlatma","tr":"Tavan lambası (lichtpunt)","nl":"Lichtpunt","glyph":"lamp","tag":"","arei":true},{"id":"duvar-lamba","cat":"aydinlatma","tr":"Duvar lambası","nl":"Wandlichtpunt","glyph":"walllamp","tag":"","arei":true},{"id":"led-spot","cat":"aydinlatma","tr":"LED spot / projektör","nl":"Spot / projector","glyph":"led","tag":"","arei":true},{"id":"lineer","cat":"aydinlatma","tr":"Lineer armatür (TL/LED)","nl":"Lineaire armatuur (TL/LED)","glyph":"linear","tag":"","arei":true},{"id":"led-serit","cat":"aydinlatma","tr":"LED şerit (etiketli)","nl":"LED-strip (met label)","glyph":"strip","tag":"LED","arei":false},{"id":"avize","cat":"aydinlatma","tr":"Avize (lichtpunt)","nl":"Luchter (lichtpunt)","glyph":"chandelier","tag":"","arei":true},{"id":"dis-aydinlatma","cat":"aydinlatma","tr":"Dış aydınlatma (projektör)","nl":"Buitenverlichting (projector)","glyph":"outdoor","tag":"","arei":true},{"id":"acil","cat":"aydinlatma","tr":"Acil aydınlatma (otonom)","nl":"Noodverlichting (autonoom)","glyph":"emergency","tag":"","arei":true},{"id":"pano","cat":"pano","tr":"Elektrik kasası / sigorta panosu","nl":"Zekeringkast / verdeelbord","glyph":"panel","tag":"","arei":true},{"id":"sayac","cat":"pano","tr":"Sayaç (kWh)","nl":"kWh-meter","glyph":"meter","tag":"kWh","arei":true},{"id":"ana-salter","cat":"pano","tr":"Ana şalter","nl":"Hoofdschakelaar","glyph":"mainswitch","tag":"","arei":true},{"id":"kacak","cat":"pano","tr":"Kaçak akım rölesi (differentieel)","nl":"Differentieelschakelaar","glyph":"rcd","tag":"Δ","arei":true},{"id":"sigorta","cat":"pano","tr":"Otomatik sigorta (automaat)","nl":"Automaat","glyph":"breaker","tag":"","arei":true},{"id":"toprak","cat":"pano","tr":"Topraklama (aardelektrode)","nl":"Aarding (aardelektrode)","glyph":"earth","tag":"","arei":true},{"id":"toprak-ayirici","cat":"pano","tr":"Toprak ayırıcı","nl":"Aardingsonderbreker","glyph":"earthbreak","tag":"","arei":true},{"id":"buvat","cat":"pano","tr":"Bağlantı / buvat kutusu (aftakdoos)","nl":"Verbindings-/aftakdoos","glyph":"box","tag":"","arei":true},{"id":"kasa","cat":"pano","tr":"Sıva altı kasa (inbouwdoos)","nl":"Inbouwdoos","glyph":"inbouwdoos","tag":"","arei":true},{"id":"data","cat":"data","tr":"İnternet / data (RJ45)","nl":"Datacontactdoos (RJ45)","glyph":"data","tag":"RJ45","arei":true},{"id":"tv","cat":"data","tr":"TV / koaksiyel (etiketli)","nl":"TV / coax (met label)","glyph":"tv","tag":"TV","arei":false},{"id":"telefon","cat":"data","tr":"Telefon (etiketli)","nl":"Telefoon (met label)","glyph":"phone","tag":"TEL","arei":false},{"id":"kamera","cat":"data","tr":"Kamera (etiketli)","nl":"Camera (met label)","glyph":"camera","tag":"CAM","arei":false},{"id":"interkom","cat":"data","tr":"İnterkom (etiketli)","nl":"Parlofoon (met label)","glyph":"interkom","tag":"INT","arei":false},{"id":"zil","cat":"data","tr":"Zil (bel)","nl":"Bel","glyph":"bell","tag":"","arei":true},{"id":"duman","cat":"guvenlik","tr":"Duman dedektörü (etiketli)","nl":"Rookmelder (met label)","glyph":"smoke","tag":"R","arei":false},{"id":"co","cat":"guvenlik","tr":"CO dedektörü (etiketli)","nl":"CO-melder (met label)","glyph":"co","tag":"CO","arei":false},{"id":"alarm","cat":"guvenlik","tr":"Alarm sensörü (etiketli)","nl":"Alarmsensor (met label)","glyph":"alarm","tag":"AL","arei":false},{"id":"havalandirma","cat":"cihaz","tr":"Havalandırma (ventilator)","nl":"Ventilator","glyph":"vent","tag":"","arei":true},{"id":"klima","cat":"cihaz","tr":"Klima (etiketli)","nl":"Airco (met label)","glyph":"ac","tag":"AC","arei":false},{"id":"isi-pompasi","cat":"cihaz","tr":"Isı pompası (etiketli)","nl":"Warmtepomp (met label)","glyph":"heatpump","tag":"WP","arei":false},{"id":"kombi","cat":"cihaz","tr":"Boiler / kombi","nl":"Boiler / CV-ketel","glyph":"boiler","tag":"","arei":true},{"id":"isitici","cat":"cihaz","tr":"Elektrikli ısıtıcı / radyatör","nl":"Verwarmingstoestel","glyph":"heater","tag":"","arei":true},{"id":"firin","cat":"cihaz","tr":"Ocak / kookplaat","nl":"Fornuis / kookplaat","glyph":"oven","tag":"","arei":true},{"id":"ankastre-firin","cat":"cihaz","tr":"Ankastre fırın","nl":"Inbouwoven","glyph":"ovenInbouw","tag":"","arei":true},{"id":"mikrodalga","cat":"cihaz","tr":"Mikrodalga fırın","nl":"Microgolfoven","glyph":"micro","tag":"","arei":true},{"id":"bulasik","cat":"cihaz","tr":"Bulaşık makinesi","nl":"Vaatwasser","glyph":"dish","tag":"","arei":true},{"id":"camasir","cat":"cihaz","tr":"Çamaşır makinesi","nl":"Wasmachine","glyph":"wash","tag":"","arei":true},{"id":"kurutma","cat":"cihaz","tr":"Kurutma makinesi","nl":"Droogkast","glyph":"dry","tag":"","arei":true},{"id":"buzdolabi","cat":"cihaz","tr":"Buzdolabı","nl":"Koelkast","glyph":"fridge","tag":"","arei":true},{"id":"dondurucu","cat":"cihaz","tr":"Derin dondurucu","nl":"Diepvriezer","glyph":"freezer","tag":"","arei":true},{"id":"ev-sarj","cat":"enerji","tr":"EV şarj istasyonu","nl":"Laadinrichting EV","glyph":"ev","tag":"EV","arei":true},{"id":"gunes","cat":"enerji","tr":"Güneş paneli (PV)","nl":"Fotovoltaïsch paneel","glyph":"solar","tag":"PV","arei":true},{"id":"inverter","cat":"enerji","tr":"İnverter (DC→AC)","nl":"Omvormer (DC→AC)","glyph":"inverter","tag":"","arei":true},{"id":"batarya","cat":"enerji","tr":"Batarya (etiketli)","nl":"Thuisbatterij (met label)","glyph":"battery","tag":"BAT","arei":false},{"id":"jenerator","cat":"enerji","tr":"Jeneratör / UPS (etiketli)","nl":"Generator / UPS (met label)","glyph":"gen","tag":"G","arei":false},{"id":"motor","cat":"diger","tr":"Motor / pompa","nl":"Motor / pomp","glyph":"motor","tag":"M","arei":true},{"id":"panjur","cat":"diger","tr":"Panjur / stor (etiketli)","nl":"Rolluik / zonwering (met label)","glyph":"shutter","tag":"","arei":false},{"id":"kilit","cat":"diger","tr":"Elektrikli kapı kilidi","nl":"Elektrisch deurslot","glyph":"lock","tag":"","arei":true},{"id":"domotica","cat":"diger","tr":"Akıllı ev / domotica modülü","nl":"Domotica-sturingseenheid","glyph":"domotica","tag":"","arei":true},{"id":"not","cat":"diger","tr":"Not işareti","nl":"Notitie","glyph":"note","tag":"!","arei":false},{"id":"ozel","cat":"diger","tr":"Özel sembol (lejantta açıklayın)","nl":"Speciaal symbool (verklaar in legende)","glyph":"custom","tag":"?","arei":false}];
 var CATEGORIES = [{"id":"priz","tr":"Prizler","nl":"Contactdozen"},{"id":"anahtar","tr":"Anahtarlar","nl":"Schakelaars"},{"id":"aydinlatma","tr":"Aydınlatma","nl":"Verlichting"},{"id":"pano","tr":"Elektrik Kasası & Koruma","nl":"Zekeringkast & Beveiliging"},{"id":"data","tr":"Data / TV / Zil","nl":"Data / TV / Bel"},{"id":"guvenlik","tr":"Güvenlik","nl":"Beveiliging"},{"id":"cihaz","tr":"Cihazlar","nl":"Toestellen"},{"id":"enerji","tr":"Enerji","nl":"Energie"},{"id":"diger","tr":"Diğer","nl":"Andere"}];
 var ROOM_TYPES = [{"id":"salon","tr":"Salon","nl":"Woonkamer","color":"#f59e0b"},{"id":"mutfak","tr":"Mutfak","nl":"Keuken","color":"#38bdf8","wet":true},{"id":"banyo","tr":"Banyo","nl":"Badkamer","color":"#22d3ee","wet":true},{"id":"wc","tr":"WC","nl":"WC","color":"#67e8f9","wet":true},{"id":"yatak","tr":"Yatak odası","nl":"Slaapkamer","color":"#a78bfa"},{"id":"cocuk","tr":"Çocuk odası","nl":"Kinderkamer","color":"#f472b6"},{"id":"koridor","tr":"Koridor / hol","nl":"Gang / hal","color":"#94a3b8"},{"id":"merdiven","tr":"Merdiven","nl":"Trap","color":"#cbd5e1"},{"id":"garaj","tr":"Garaj","nl":"Garage","color":"#78716c"},{"id":"teknik","tr":"Teknik oda","nl":"Technische ruimte","color":"#f87171"},{"id":"camasirlik","tr":"Çamaşır odası","nl":"Wasplaats","color":"#2dd4bf","wet":true},{"id":"ofis","tr":"Ofis / çalışma","nl":"Bureau","color":"#34d399"},{"id":"dis","tr":"Dış alan / bahçe","nl":"Buiten / tuin","color":"#4ade80"},{"id":"diger","tr":"Diğer","nl":"Andere","color":"#e2e8f0"}];
@@ -211,7 +219,7 @@ var FLOOR_PRESETS = [{"tr":"Bodrum","nl":"Kelder"},{"tr":"Zemin kat","nl":"Gelij
 var GLYPHS = {"socket":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M10.9 24.35 H29.1"],["p","M9.1 29 H14.1"],["p","M25.9 29 H30.9"]],"socketEarth":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M10.9 24.35 H29.1"]],"socketChild":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M9.1 29 H14.1"],["p","M25.9 29 H30.9"]],"socketPlain":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"]],"socket2":[["p","M20 5.5 V16.3"],["p","M13.8 22.5 A6.2 6.2 0 0 1 26.2 22.5"],["p","M12.200000000000001 18.656 H27.8"],["p","M10.4 22.5 H15.4"],["p","M24.599999999999998 22.5 H29.599999999999998"],["p","M13.8 32.5 A6.2 6.2 0 0 1 26.2 32.5"],["p","M12.200000000000001 28.656 H27.8"],["p","M10.4 32.5 H15.4"],["p","M24.599999999999998 32.5 H29.599999999999998"]],"socket3":[["p","M20 5.5 V14"],["p","M15 19 A5 5 0 0 1 25 19"],["p","M13.4 15.9 H26.6"],["p","M11.6 19 H16.6"],["p","M23.4 19 H28.4"],["p","M15 26.5 A5 5 0 0 1 25 26.5"],["p","M13.4 23.4 H26.6"],["p","M11.6 26.5 H16.6"],["p","M23.4 26.5 H28.4"],["p","M15 34 A5 5 0 0 1 25 34"],["p","M13.4 30.9 H26.6"],["p","M11.6 34 H16.6"],["p","M23.4 34 H28.4"]],"socketW":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M10.9 24.35 H29.1"],["p","M9.1 29 H14.1"],["p","M25.9 29 H30.9"],["t",32.5,23.5,"h",12]],"socketSwitch":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M10.9 24.35 H29.1"],["p","M9.1 29 H14.1"],["p","M25.9 29 H30.9"],["p","M24.5 23.5 L31.5 12.5 M31.5 12.5 L35.5 14.8 M29.3 15.5 L33.3 17.8"]],"usb":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M10.9 24.35 H29.1"],["p","M9.1 29 H14.1"],["p","M25.9 29 H30.9"],["t",20,37.5,"USB",7.5]],"socketF":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5 29"],["p","M10.9 24.35 H29.1"],["p","M9.1 29 H14.1"],["p","M25.9 29 H30.9"],["p","M7 34.5 H33 M11 34.5 L8.5 37.5 M19 34.5 L16.5 37.5 M27 34.5 L24.5 37.5"]],"switch":[["c",15,27,3.6],["p","M17.5 24.5 L29 12.5 M29 12.5 L33.2 14.8"]],"switch2p":[["c",15,27,3.6],["p","M17.5 24.5 L29 12.5 M29 12.5 L33.2 14.8 M26.8 15.2 L31 17.5"]],"switch2":[["c",20,29,3.6],["p","M17.8 26.2 L11 13 M11 13 L6.8 15.2 M22.2 26.2 L29 13 M29 13 L33.2 15.2"]],"vavien":[["c",20,20,3.6],["p","M11.5 28.5 L28.5 11.5 M28.5 11.5 L32.7 13.8 M11.5 28.5 L7.3 26.2"]],"kruis":[["c",20,20,3.4],["p","M17.6 17.4 L11 10.5 M11 10.5 L6.8 12.7 M22.4 17.4 L29 10.5 M29 10.5 L33.2 12.7"],["p","M17.6 22.6 L11 29.5 M11 29.5 L6.8 27.3 M22.4 22.6 L29 29.5 M29 29.5 L33.2 27.3"]],"dimmer":[["c",15,27,3.6],["p","M17.5 24.5 L27.5 14.5 M27.5 14.5 L35 11.8 L33.6 19.6 Z"]],"button":[["c",20,20,11],["c",20,20,3.6]],"buttonVerklikker":[["c",20,20,11],["c",20,20,4.4],["p","M17.4 17.4 L22.6 22.6 M22.6 17.4 L17.4 22.6"]],"switchVerklikker":[["c",16,26,5],["p","M13 23 L19 29 M19 23 L13 29"],["p","M19.6 22.4 L30 11.5"]],"switchSignal":[["c",10.5,26,4.6],["p","M7.8 23.3 L13.2 28.7 M13.2 23.3 L7.8 28.7"],["p","M15.1 26 H20.9"],["c",24.5,26,3.6],["p","M27 23.5 L33.5 13.5 M33.5 13.5 L37 15.5"]],"sensor":[["r",12,5.5,16,29],["p","M17.5 12.5 A6.5 6.5 0 0 1 17.5 22.5 M21.5 10.5 A9.5 9.5 0 0 1 21.5 24.5 M12 27 H28"],["t",20,33.2,"*",11]],"timer":[["r",5.5,14,29,12],["t",20,24.6,"t",13]],"impuls":[["r",5.5,14,29,12],["p","M10.5 22.5 H15.5 V18 M24.5 18 V22.5 H29.5"]],"thermo":[["r",5.5,14,29,12],["c",20,20,4.6],["p","M15.4 20 H24.6"]],"lamp":[["p","M11 11 L29 29 M29 11 L11 29"]],"walllamp":[["p","M9.5 12 L23.5 26 M23.5 12 L9.5 26 M30.5 6.5 V33.5"]],"led":[["c",21.5,20,9],["p","M15.1 13.6 L27.9 26.4 M27.9 13.6 L15.1 26.4"],["p","M9.5 9.5 A14 14 0 0 0 9.5 30.5"]],"outdoor":[["c",17.5,20,8],["p","M11.8 14.3 L23.2 25.7 M23.2 14.3 L11.8 25.7"],["p","M6.5 10.5 A12.5 12.5 0 0 0 6.5 29.5"],["p","M28 13.5 L34.5 10 M34.5 10 L33.8 14.2 M34.5 10 L30.4 10.6"],["p","M28 26.5 L34.5 30 M34.5 30 L33.8 25.8 M34.5 30 L30.4 29.4"]],"linear":[["p","M6 20 H34 M6 13 V27 M34 13 V27"]],"strip":[["p","M6 17.5 H34 M6 11.5 V23.5 M34 11.5 V23.5"],["t",20,33.5,"LED",8]],"chandelier":[["p","M20 4.5 V12.5 M12.5 14.5 L27.5 29.5 M27.5 14.5 L12.5 29.5"]],"emergency":[["r",8,8,24,24],["p","M13.5 13.5 L26.5 26.5 M26.5 13.5 L13.5 26.5"],["d",20,20,2.7]],"panel":[["r",5,13,30,14],["p","M11 13 V7 M20 13 V7 M29 13 V7 M20 27 V33.5"]],"meter":[["r",10,8.5,20,23],["p","M10 14.5 H30"],["t",20,25.5,"kWh",8.5]],"mainswitch":[["p","M22.5 4.5 V14.5"],["p","M15.5 26.5 L21 16"],["f","M19.2 14.6 L22.6 15.8 L21.4 19.2 L18 18 Z"],["p","M15.5 26.5 V35.5"]],"rcd":[["p","M22.5 4.5 V14.5"],["p","M15.5 26.5 L21 16"],["f","M19.2 14.6 L22.6 15.8 L21.4 19.2 L18 18 Z"],["p","M15.5 26.5 V35.5"],["t",30,24.5,"Δ",13]],"breaker":[["p","M22.5 4.5 V14.5"],["p","M15.5 26.5 L21 16"],["f","M19.2 14.6 L22.6 15.8 L21.4 19.2 L18 18 Z"],["p","M15.5 26.5 V35.5"],["p","M21 16 L26.5 13.8"]],"earth":[["p","M20 5.5 V18.5 M7.5 18.5 H32.5 M11.5 24.5 H28.5 M15.5 30.5 H24.5"]],"earthbreak":[["p","M3.5 20 H13 M27 20 H36.5 M15 13 V27 M18 13 V27 M22 13 V27 M25 13 V27"]],"box":[["c",20,20,11],["d",20,20,3.1]],"inbouwdoos":[["c",20,20,11]],"data":[["p","M4.5 20 H19 M19 10.5 V29.5 M19 10.5 H26.5 M19 29.5 H26.5"],["t",20,37.5,"RJ45",7]],"tv":[["p","M4.5 20 H19 M19 10.5 V29.5 M19 10.5 H26.5 M19 29.5 H26.5"],["t",20,37.5,"TV",8]],"phone":[["p","M4.5 20 H19 M19 10.5 V29.5 M19 10.5 H26.5 M19 29.5 H26.5"],["t",20,37.5,"TEL",7.5]],"camera":[["r",9,11,22,18],["t",20,24,"CAM",8.5]],"interkom":[["r",9,11,22,18],["t",20,24,"INT",8.5]],"bell":[["p","M4.5 20 H17.5 M17.5 9.5 V30.5 M17.5 9.5 A10.5 10.5 0 0 1 17.5 30.5"]],"smoke":[["r",9,11,22,18],["t",20,24,"R",11]],"co":[["r",9,11,22,18],["t",20,24,"CO",10]],"alarm":[["r",9,11,22,18],["t",20,24,"AL",10]],"vent":[["r",9,10,22,20],["c",16,20,4],["c",24,20,4]],"ac":[["r",9,11,22,18],["t",20,24,"AC",10]],"heatpump":[["r",9,11,22,18],["t",20,24,"WP",10]],"boiler":[["c",20,20,12],["p","M13.8 10.2 V29.8 M17.4 8.6 V31.4 M21 8.4 V31.6 M24.6 9.6 V30.4"]],"heater":[["r",11,11,18,18],["p","M15.5 11 V29 M20 11 V29 M24.5 11 V29"]],"oven":[["r",10,10,20,20],["d",16,16,2.3],["d",24,16,2.3],["d",20,24,2.3]],"ovenInbouw":[["r",10,8.5,20,23],["p","M10 14.5 H30"],["d",20,23,2.7]],"micro":[["r",9,11,22,18],["p","M13.5 17 C15.5 15 17.5 15 19.5 17 C21.5 19 23.5 19 25.5 17 M13.5 23.5 C15.5 21.5 17.5 21.5 19.5 23.5 C21.5 25.5 23.5 25.5 25.5 23.5"]],"dish":[["r",10,10,20,20],["c",20,20,3.4],["p","M10 10 L17.2 17.2 M30 10 L22.8 17.2 M10 30 L17.2 22.8 M30 30 L22.8 22.8"]],"wash":[["r",10,8.5,20,23],["c",20,20.5,7],["d",20,20.5,2.5]],"dry":[["r",10,8.5,20,23],["c",16.5,16,3],["c",23.5,16,3],["d",20,25.5,2.5]],"fridge":[["r",11,10,18,20],["p","M20 13.5 V26.5 M14.344999999999999 16.75 L25.655 23.25 M25.655 16.75 L14.344999999999999 23.25"]],"freezer":[["r",7.5,12,25,16],["p","M13.5 16.6 V23.4 M10.542 18.3 L16.458 21.7 M16.458 18.3 L10.542 21.7"],["p","M20 16.6 V23.4 M17.042 18.3 L22.958 21.7 M22.958 18.3 L17.042 21.7"],["p","M26.5 16.6 V23.4 M23.542 18.3 L29.458 21.7 M29.458 18.3 L23.542 21.7"]],"ev":[["r",11.5,6,15,27],["r",14.5,10,9,7],["t",19,27,"EV",8.5],["p","M8.5 35.5 H29.5 M26.5 12 H30.5 V20"],["f","M29 8.5 H32.5 V13 H29 Z"]],"solar":[["r",9,9,22,22],["p","M9 20 H31"],["p","M13.5 12.5 L17.5 16.5 M17.5 16.5 L14 16.2 M17.5 16.5 L17.2 13"],["p","M21.5 12.5 L25.5 16.5 M25.5 16.5 L22 16.2 M25.5 16.5 L25.2 13"]],"inverter":[["r",9,9,22,22],["p","M9 31 L31 9 M12.5 14.5 H19 M12.5 17.5 H19 M21.5 25.5 C23.3 23.7 25.1 23.7 26.9 25.5"]],"battery":[["p","M6 20 H13 M27 20 H34 M14.5 11 V29 M18.5 15 V25 M21.5 11 V29 M25.5 15 V25"],["t",20,37.5,"BAT",7]],"gen":[["c",20,20,12.5],["t",20,25.5,"G",13]],"motor":[["c",20,20,12.5],["t",20,25.5,"M",13]],"shutter":[["r",10,7.5,20,25],["p","M10 13.5 H30 M10 19.5 H30 M10 25.5 H30"]],"lock":[["r",10,7.5,20,25],["d",20,16.5,3.4],["f","M18.3 18.5 H21.7 L23.2 26.5 H16.8 Z"]],"domotica":[["r",11,5.5,18,29],["p","M11 14.5 H29"],["p","M15 8.2 A3.4 3.4 0 0 1 15 11.8 M17.8 7.4 A4.6 4.6 0 0 1 17.8 12.6"],["c",24.5,10,2.7],["p","M24.5 8.2 V10 L25.8 10.8"],["c",16.5,27.5,3],["p","M18.7 25.3 L24.5 19 M24.5 19 L27.5 20.6"]],"note":[["p","M11 5.5 H24 L30.5 12 V34.5 H11 Z M24 5.5 V12 H30.5"],["t",20.5,28,"!",14]],"custom":[["c",20,20,12],["t",20,25.5,"?",13]]};
 var L = {
 tr: {
-  appName: "Elektrik Plan\u0131", tagline: "Kat, oda, priz, anahtar, LED \u2014 plan \u00E7iz, devre kur, PDF g\u00F6nder. \u0130nternetsiz \u00E7al\u0131\u015F\u0131r, projeler bu cihazda saklan\u0131r.",
+  appName: "Elektrik Plan\u0131", versionLabel: "S\u00FCr\u00FCm v{version}", updateAvailable: "Yeni s\u00FCr\u00FCm var (v{version}) \u2014 yenilemek i\u00E7in dokun", tagline: "Kat, oda, priz, anahtar, LED \u2014 plan \u00E7iz, devre kur, PDF g\u00F6nder. \u0130nternetsiz \u00E7al\u0131\u015F\u0131r, projeler bu cihazda saklan\u0131r.",
   blank: "Bo\u015F plan", templateHouse: "2 katl\u0131 ev \u015Fablonu", templateFlat: "Apartman \u015Fablonu", templateShop: "D\u00FCkk\u00E2n \u015Fablonu", example: "\u00D6rnek dolu proje",
   importJson: "JSON yede\u011Fi i\u00E7e aktar", projects: "Projelerim", noProjects: "Hen\u00FCz proje yok. Bo\u015F plan, \u015Fablon veya \u00F6rnek projeyle ba\u015Flay\u0131n.",
   open: "A\u00E7", duplicate: "\u00C7o\u011Falt", del: "Sil", updated: "G\u00FCncellendi", back: "Projeler", saved: "Kaydedildi (bu cihaz)",
@@ -301,7 +309,7 @@ tr: {
   ]
 },
 nl: {
-  appName: "Elektrisch Plan", tagline: "Verdiepingen, kamers, contactdozen, schakelaars, LED \u2014 teken, kringen, PDF. Werkt offline; projecten blijven op dit toestel.",
+  appName: "Elektrisch Plan", versionLabel: "Versie v{version}", updateAvailable: "Er is een nieuwe versie (v{version}) \u2014 tik om te vernieuwen", tagline: "Verdiepingen, kamers, contactdozen, schakelaars, LED \u2014 teken, kringen, PDF. Werkt offline; projecten blijven op dit toestel.",
   blank: "Leeg plan", templateHouse: "Sjabloon huis 2 verdiepingen", templateFlat: "Sjabloon appartement", templateShop: "Sjabloon winkel", example: "Voorbeeldproject (gevuld)",
   importJson: "JSON-back-up importeren", projects: "Mijn projecten", noProjects: "Nog geen projecten. Start met een leeg plan, sjabloon of voorbeeldproject.",
   open: "Openen", duplicate: "Dupliceren", del: "Verwijderen", updated: "Bijgewerkt", back: "Projecten", saved: "Opgeslagen (dit toestel)",
@@ -3886,7 +3894,7 @@ function calendarHtml() {
 }
 function homeHtml() {
   var out = '<div class="homeWrap"><header class="homeHead"><div><h1><span class="bolt">\u26A1</span> ' + esc(t("appName")) +
-    "</h1><p>" + esc(t("tagline")) + '</p></div><div style="display:flex;gap:8px;align-items:center">' + langToggleHtml() +
+    "</h1><p>" + esc(t("tagline")) + '</p><div class="versionLine">' + esc(t("versionLabel").replace("{version}", APP_VERSION)) + '</div></div><div style="display:flex;gap:8px;align-items:center">' + langToggleHtml() +
     '<button type="button" class="btn" data-act="help" aria-label="' + esc(t("help")) + '">?</button></div></header>';
   out += helpHtml();
   out += '<div class="createGrid">' +
@@ -3984,6 +3992,7 @@ function homeHtml() {
     });
     out += "</div>";
   }
+  out += '<footer class="homeFooter">' + esc(t("versionLabel").replace("{version}", APP_VERSION)) + "</footer>";
   out += "</div>";
   return out;
 }
@@ -4395,6 +4404,7 @@ function editorHtml() {
 }
 function renderAll() {
   document.documentElement.lang = lang;
+  renderUpdateBanner();
   document.title = t("appName");
   document.getElementById("app").innerHTML = project ? editorHtml() : homeHtml();
   var wrap = document.getElementById("canvasWrap");
@@ -7575,8 +7585,91 @@ function exportPanelLabelPdf() {
   showNotice(lang === "tr" ? "Pano etiketi PDF \u2713" : "Bordlabel PDF \u2713");
 }
 
+
+/* ---------- v1.9.1: açılışta güncelleme kontrolü ----------
+   Aynı sayfa adresi cache-busting sorgusuyla (vcheck) çekilir; dönen
+   HTML'deki app-version meta'sı gömülü APP_VERSION'dan yeniyse tek
+   dokunuşla önbelleği kırıp yenileyen, kapatılabilir bildirim gösterilir.
+   Ağ hatası / çevrimdışı / yerel dosya (file:) sessizce geçilir, uygulama
+   çalışır. Aynı/eski sürümde bildirim yok; yenileme yalnızca dokununca
+   olur, bu yüzden sonsuz yenileme döngüsü oluşmaz. */
+var updatePendingVersion = null;
+function parseVersionParts(v) {
+  var m = String(v == null ? "" : v).trim().replace(/^v/i, "").match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+  if (!m) return null;
+  return [parseInt(m[1], 10) || 0, parseInt(m[2], 10) || 0, parseInt(m[3], 10) || 0];
+}
+function isNewerVersion(remote, current) {
+  var r = parseVersionParts(remote), c = parseVersionParts(current);
+  if (!r || !c) return false;
+  for (var i = 0; i < 3; i++) {
+    if (r[i] > c[i]) return true;
+    if (r[i] < c[i]) return false;
+  }
+  return false;
+}
+function updateReloadUrl() {
+  var u = new URL(window.location.href);
+  u.searchParams.set("update", String(Date.now()));
+  u.searchParams.delete("vcheck");
+  return u.toString();
+}
+function renderUpdateBanner() {
+  var banner = document.getElementById("updateBanner");
+  if (!banner) return;
+  if (!updatePendingVersion) { banner.hidden = true; return; }
+  document.getElementById("updateRefreshBtn").textContent =
+    t("updateAvailable").replace("{version}", updatePendingVersion);
+  document.getElementById("updateDismissBtn").setAttribute("aria-label", t("close"));
+  banner.hidden = false;
+}
+function checkForUpdate() {
+  try {
+    if (!window.fetch || !window.location) return;
+    var proto = window.location.protocol;
+    if (proto !== "http:" && proto !== "https:") return; /* yerel dosya: sessiz */
+    var u = new URL(window.location.href);
+    u.searchParams.set("vcheck", String(Date.now()));
+    u.searchParams.delete("update");
+    window.fetch(u.toString(), { cache: "no-store", headers: { "Cache-Control": "no-cache" } })
+      .then(function (res) { return res && res.ok ? res.text() : null; })
+      .then(function (html) {
+        if (!html) return;
+        var m = html.match(/<meta[^>]+name=["']app-version["'][^>]+content=["']([^"']+)["']/i) ||
+                html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']app-version["']/i);
+        if (!m) return;
+        var remote = String(m[1]).trim().replace(/^v/i, "");
+        if (isNewerVersion(remote, APP_VERSION)) {
+          updatePendingVersion = remote;
+          renderUpdateBanner();
+        }
+      })
+      .catch(function () { /* ağ hatası: sessiz geç, uygulama çalışmaya devam eder */ });
+  } catch (e) { /* kontrol başarısızsa uygulama yine açılır */ }
+}
+(function wireUpdateBanner() {
+  var refreshBtn = document.getElementById("updateRefreshBtn");
+  var dismissBtn = document.getElementById("updateDismissBtn");
+  if (refreshBtn) refreshBtn.addEventListener("click", function () {
+    try { window.location.replace(updateReloadUrl()); }
+    catch (e) { try { window.location.href = updateReloadUrl(); } catch (e2) {} }
+  });
+  if (dismissBtn) dismissBtn.addEventListener("click", function () {
+    updatePendingVersion = null;
+    renderUpdateBanner();
+  });
+})();
+/* Test/doğrulama için küçük kanca (kullanıcı verisi içermez) */
+window.__elektrikVersionCheck = {
+  APP_VERSION: APP_VERSION,
+  isNewerVersion: isNewerVersion,
+  checkForUpdate: checkForUpdate,
+  updateReloadUrl: updateReloadUrl
+};
+
 /* ---------- init ---------- */
 renderAll();
+checkForUpdate();
 </script>
 </body>
 </html>
