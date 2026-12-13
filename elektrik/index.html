@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="1.6.0">
+<meta name="version" content="1.6.1">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -197,6 +197,10 @@ tr: {
   copy: "Kopyala", rotate: "D\u00F6nd\u00FCr", searchSymbol: "Sembol ara\u2026",
   placeHint: "Sembol se\u00E7in, sonra plana dokunarak yerle\u015Ftirin. Tekrar dokunarak \u00E7o\u011Faltabilirsiniz.",
   tapPlace: "Yerle\u015Ftirmek i\u00E7in plana dokunun", cancel: "Vazge\u00E7", edit: "D\u00FCzenle", close: "Kapat", help: "Yard\u0131m",
+  doorPlace: "Kap\u0131 \u2014 plana dokunduk\u00E7a eklenir, bitince \u0130ptal'e bas\u0131n",
+  windowPlace: "Pencere \u2014 plana dokunduk\u00E7a eklenir, bitince \u0130ptal'e bas\u0131n",
+  stairsPlace: "Merdiven \u2014 plana dokunduk\u00E7a eklenir, bitince \u0130ptal'e bas\u0131n",
+  roomLabelHint: "Oda ismini (\u00F6l\u00E7\u00FCs\u00FCyle birlikte) planda s\u00FCr\u00FCkleyerek istedi\u011Finiz k\u00F6\u015Feye ta\u015F\u0131yabilirsiniz.",
   label: "Etiket", qty: "Adet", height: "Y\u00FCkseklik (cm)", brand: "Marka / model", power: "G\u00FC\u00E7 (W)", note: "Not",
   circuit: "Devre", noCircuit: "\u2014 Devresiz \u2014", unassigned: "Atanmam\u0131\u015F",
   roomName: "Oda ad\u0131", roomType: "Oda tipi", width: "Geni\u015Flik (m)", depth: "Derinlik (m)", color: "Renk",
@@ -230,7 +234,7 @@ tr: {
   installBody: "Bu tek dosya internetsiz \u00E7al\u0131\u015F\u0131r. PC'de dosyay\u0131 saklay\u0131p \u00E7ift t\u0131klayarak a\u00E7\u0131n; isterseniz masa\u00FCst\u00FCne k\u0131sayol olu\u015Fturun. Telefonda dosyay\u0131 taray\u0131c\u0131yla a\u00E7\u0131p men\u00FCden Ana ekrana ekle se\u00E7ene\u011Fini kullan\u0131n. Projeler bu cihaz\u0131n taray\u0131c\u0131s\u0131nda saklan\u0131r; JSON yede\u011Fiyle PC ve telefon aras\u0131nda ta\u015F\u0131yabilirsiniz.",
   helpBody: [
     "Kat se\u00E7in veya yeni kat ekleyin (bodrum, zemin, 1. kat\u2026).",
-    "\u00C7iz sekmesinde Oda \u00E7iz ile tuvalde s\u00FCr\u00FCkleyerek oda olu\u015Fturun; \u00F6l\u00E7\u00FCleri metre olarak d\u00FCzenleyin. Kap\u0131, pencere ve merdiven ekleyin.",
+    "\u00C7iz sekmesinde Oda \u00E7iz ile tuvalde s\u00FCr\u00FCkleyerek oda olu\u015Fturun; \u00F6l\u00E7\u00FCleri metre olarak d\u00FCzenleyin. Kap\u0131, pencere ve merdiven \u0130ptal'e basana kadar plana dokunduk\u00E7a eklenir. Oda ismini s\u00FCr\u00FCkleyerek istedi\u011Finiz k\u00F6\u015Feye ta\u015F\u0131yabilirsiniz.",
     "Sembol sekmesinden priz, anahtar, lamba, LED vb. se\u00E7ip plana dokunarak yerle\u015Ftirin. S\u00FCr\u00FCkleyerek ta\u015F\u0131y\u0131n, d\u00F6nd\u00FCr\u00FCn, \u00E7o\u011Falt\u0131n.",
     "Her sembole etiket, y\u00FCkseklik, marka, g\u00FC\u00E7 ve devre (A, B, C\u2026) atay\u0131n; kodlar A1, A2 diye otomatik verilir.",
     "Devre sekmesinde sigorta amperi (2\u2013125 A, 20 A dahil), ka\u00E7ak ak\u0131m (30/100/300/500 mA) ve kablo (\u00F6rn. XVB 3G2,5) girin; uyar\u0131lar\u0131 kontrol edin.",
@@ -256,6 +260,10 @@ nl: {
   copy: "Kopi\u00EBren", rotate: "Draaien", searchSymbol: "Symbool zoeken\u2026",
   placeHint: "Kies een symbool en tik op het plan om te plaatsen. Tik opnieuw om meer te plaatsen.",
   tapPlace: "Tik op het plan om te plaatsen", cancel: "Annuleren", edit: "Bewerken", close: "Sluiten", help: "Help",
+  doorPlace: "Deur \u2014 tik telkens om toe te voegen, Annuleren om te stoppen",
+  windowPlace: "Venster \u2014 tik telkens om toe te voegen, Annuleren om te stoppen",
+  stairsPlace: "Trap \u2014 tik telkens om toe te voegen, Annuleren om te stoppen",
+  roomLabelHint: "Sleep de kamernaam (met de maten) op het plan naar de hoek die u wilt.",
   label: "Label", qty: "Aantal", height: "Hoogte (cm)", brand: "Merk / model", power: "Vermogen (W)", note: "Notitie",
   circuit: "Kring", noCircuit: "\u2014 Geen kring \u2014", unassigned: "Niet toegewezen",
   roomName: "Kamernaam", roomType: "Kamertype", width: "Breedte (m)", depth: "Diepte (m)", color: "Kleur",
@@ -289,7 +297,7 @@ nl: {
   installBody: "Dit ene bestand werkt offline. Bewaar het op de PC en open het met een dubbelklik; maak eventueel een snelkoppeling op het bureaublad. Open het op de telefoon in de browser en kies Toevoegen aan beginscherm. Projecten worden in de browser van dit toestel bewaard; verplaats ze met een JSON-back-up tussen PC en telefoon.",
   helpBody: [
     "Kies een verdieping of voeg er een toe (kelder, gelijkvloers, 1e verdieping\u2026).",
-    "Teken kamers door te slepen in het tabblad Tekenen; pas de maten in meter aan. Voeg deuren, vensters en trappen toe.",
+    "Teken kamers door te slepen in het tabblad Tekenen; pas de maten in meter aan. Deuren, vensters en trappen worden bij elke tik toegevoegd tot u op Annuleren drukt. Sleep de kamernaam naar de hoek die u wilt.",
     "Kies in Symbolen een contactdoos, schakelaar, lamp, LED enz. en tik op het plan om te plaatsen. Sleep om te verplaatsen, draai en dupliceer.",
     "Geef elk symbool een label, hoogte, merk, vermogen en kring (A, B, C\u2026); codes A1, A2 worden automatisch toegekend.",
     "Vul in Kringen de automaat (2\u2013125 A, incl. 20 A), differentieel (30/100/300/500 mA) en kabel (bv. XVB 3G2,5) in en controleer de waarschuwingen.",
@@ -380,6 +388,18 @@ function safeImg(v) {
   return typeof v === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : "";
 }
 function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+/* Room-name + dimensions label offset (meters from room top-left), kept
+   inside the room; absent on older projects = default top-left spot. */
+function roomLabelOffset(r) {
+  function finite(v, fallback) { return typeof v === "number" && Number.isFinite(v) ? v : fallback; }
+  var labelW = Math.min(Math.max(String(r.name || "").length * 0.17, 1.45), Math.max(0.5, r.w - 0.1));
+  var maxDx = Math.max(0.05, r.w - labelW - 0.05);
+  var maxDy = Math.max(0, r.h - 0.85);
+  return {
+    dx: clamp(finite(r.labelDx, 0.15), 0.02, maxDx),
+    dy: clamp(finite(r.labelDy, 0.02), 0, maxDy)
+  };
+}
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -959,7 +979,9 @@ function normalizeProject(p) {
         id: freshRoomId, name: str(r.name) || t("newRoom"), type: type,
         x: num(r.x, 0), y: num(r.y, 0),
         w: clamp(num(r.w, 3), 0.3, 80), h: clamp(num(r.h, 3), 0.3, 80),
-        color: /^#[0-9a-fA-F]{6}$/.test(r.color || "") ? r.color : roomTypeById(type).color
+        color: /^#[0-9a-fA-F]{6}$/.test(r.color || "") ? r.color : roomTypeById(type).color,
+        labelDx: typeof r.labelDx === "number" && Number.isFinite(r.labelDx) ? clamp(r.labelDx, 0, 80) : undefined,
+        labelDy: typeof r.labelDy === "number" && Number.isFinite(r.labelDy) ? clamp(r.labelDy, 0, 80) : undefined
       });
     });
     var itemIdMap = {};
@@ -1789,10 +1811,16 @@ function planSvg() {
       '" width="' + Math.max(0, roomPxW - 4) + '" height="' + Math.max(0, r.h * view.scale - 4) + '"/></clipPath>');
     out.push('<rect x="' + SX(r.x) + '" y="' + SY(r.y) + '" width="' + roomPxW + '" height="' + (r.h * view.scale) +
       '" fill="' + r.color + '" fill-opacity="' + (selected ? 0.34 : 0.2) + '" stroke="' + (selected ? "#f5a623" : "#dbe7f5") + '" stroke-width="' + (selected ? 3.5 : 2.4) + '"/>');
-    out.push('<g clip-path="url(#' + clipId + ')">' +
-      '<text x="' + (SX(r.x) + 8) + '" y="' + (SY(r.y) + 20) + '" font-size="' + (roomPxW < 84 ? 11.5 : 14) +
+    var labelOff = roomLabelOffset(r);
+    var labelX = SX(r.x + labelOff.dx), labelY = SY(r.y + labelOff.dy);
+    var labelWPx = Math.max(String(r.name || "").length * 8.4, dims.length * 7) + 12;
+    out.push('<g clip-path="url(#' + clipId + ')"' + (tool === "select" ? ' style="cursor:grab"' : "") + ">" +
+      (selected
+        ? '<rect x="' + (labelX - 4) + '" y="' + (labelY + 3) + '" width="' + labelWPx + '" height="42" rx="6" fill="none" stroke="#f5a623" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.75"/>'
+        : "") +
+      '<text x="' + labelX + '" y="' + (labelY + 20) + '" font-size="' + (roomPxW < 84 ? 11.5 : 14) +
       '" font-weight="700" fill="#eef4fc" style="paint-order:stroke;stroke:rgba(11,18,32,0.65);stroke-width:3">' + esc(r.name) + "</text>" +
-      '<text x="' + (SX(r.x) + 8) + '" y="' + (SY(r.y) + 38) + '" font-size="' + (roomPxW < 84 ? 10 : 11.5) +
+      '<text x="' + labelX + '" y="' + (labelY + 38) + '" font-size="' + (roomPxW < 84 ? 10 : 11.5) +
       '" fill="#c9d9ee" font-family="ui-monospace,monospace" style="paint-order:stroke;stroke:rgba(11,18,32,0.65);stroke-width:3">' +
       dims + "</text></g>");
     if (selected) {
@@ -1943,7 +1971,7 @@ function renderCanvas() {
 }
 function canvasOverlayHtml() {
   var f = floor(), out = "";
-  if (tool !== "place") {
+  if (tool !== "place" && tool !== "door" && tool !== "window" && tool !== "stairs") {
     out += '<div class="quickAdd">' +
       '<button type="button" class="qaRoom" data-act="add-quick-room" data-arg="diger" aria-label="' + esc(t("addRoom")) + '">+ ' + esc(t("roomShort")) + "</button>" +
       '<button type="button" class="qaCorridor" data-act="add-quick-room" data-arg="koridor" aria-label="' + esc(t("addCorridor")) + '">+ ' + esc(t("corridorShort")) + "</button>" +
@@ -1962,7 +1990,14 @@ function canvasOverlayHtml() {
     out += '<div class="placeBar">' + glyphSvg(placing, 22, "#1a1205") + "<span>" + esc(symName(placing)) + " \u2014 " + esc(t("tapPlace")) + "</span>" +
       '<button type="button" data-act="cancel-place" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
   }
-  if (f && f.rooms.length === 0 && f.items.length === 0 && tool !== "place") {
+  if (tool === "door" || tool === "window" || tool === "stairs") {
+    out += '<div class="placeBar"><span style="font-size:20px;flex:none">' +
+      (tool === "door" ? "\u{1f6aa}" : tool === "window" ? "\u{1fa9f}" : "\u{1fa9c}") + "</span>" +
+      '<span style="white-space:normal;line-height:1.25">' +
+      esc(t(tool === "door" ? "doorPlace" : tool === "window" ? "windowPlace" : "stairsPlace")) + "</span>" +
+      '<button type="button" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
+  }
+  if (f && f.rooms.length === 0 && f.items.length === 0 && tool !== "place" && tool !== "door" && tool !== "window" && tool !== "stairs") {
     out += '<div class="emptyHint"><div style="font-size:36px">\u{1f4d0}</div><p>' + esc(t("emptyPlan")) + "</p></div>";
   }
   if (tool === "cable") {
@@ -1979,16 +2014,13 @@ function canvasOverlayHtml() {
         ? (lang === "tr" ? "Kalibrasyon: ikinci noktaya dokunun" : "Kalibratie: tik het tweede punt aan")
         : (lang === "tr" ? "\u0130ki nokta se\u00E7ildi \u2014 \u00C7iz sekmesinden aradaki metreyi girip uygulay\u0131n" : "Twee punten gekozen \u2014 voer de afstand in meters in via Tekenen en pas toe")) + "</span>" +
       '<button type="button" class="cancelBtn" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
-  } else if (tool === "dim" || tool === "wall" || tool === "door" || tool === "window" || tool === "stairs" || tool === "room") {
+  } else if (tool === "dim" || tool === "wall" || tool === "room") {
     out += '<div class="selBar"><span class="selName">' + esc(tool === "dim"
       ? (dimDraft ? (lang === "tr" ? "\u00D6l\u00E7\u00FC: ikinci noktaya dokunun" : "Maat: tik het tweede punt aan")
         : (lang === "tr" ? "\u00D6l\u00E7\u00FC: birinci noktaya dokunun" : "Maat: tik het eerste punt aan"))
       : tool === "wall"
         ? (lang === "tr" ? "Duvar \u00E7izin (" + Math.round(wallThickness * 100) + " cm) \u2014 u\u00E7lar duvara yap\u0131\u015F\u0131r"
           : "Teken muur (" + Math.round(wallThickness * 100) + " cm) \u2014 uiteinden klikken vast")
-        : tool === "door" ? (lang === "tr" ? "Kap\u0131: plana dokunun" : "Deur: tik op het plan")
-        : tool === "window" ? (lang === "tr" ? "Pencere: plana dokunun" : "Raam: tik op het plan")
-        : tool === "stairs" ? (lang === "tr" ? "Merdiven: plana dokunun" : "Trap: tik op het plan")
         : (lang === "tr" ? "Oda: s\u00FCr\u00FCkleyerek \u00E7izin" : "Kamer: sleep om te tekenen")) + "</span>" +
       '<button type="button" class="cancelBtn" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
   } else if (multiMode) {
@@ -2157,7 +2189,8 @@ function selectionPropsHtml() {
       field(t("width"), numInput("room.w", obj.w)) +
       field(t("depth"), numInput("room.h", obj.h)) +
       field(t("color"), '<input type="color" data-bind="room.color" value="' + esc(obj.color) + '" style="height:42px;padding:4px">') +
-      "</div>";
+      "</div>" +
+      '<p class="muted small" style="margin:8px 0 0">' + esc(t("roomLabelHint")) + "</p>";
   } else if (sel.kind === "wall") {
     out += '<section class="selProps"><div style="font-weight:800;margin-bottom:10px">' +
       esc((lang === "tr" ? "Duvar" : "Muur") + " \u2022 " + Math.hypot(obj.x2 - obj.x1, obj.y2 - obj.y1).toFixed(2) + " m") + "</div>" +
@@ -3799,7 +3832,8 @@ function onPointerDown(e) {
     }
     update(function (p) { p.floors[floorIdx].openings.push(opening); });
     sel = { kind: "opening", id: opening.id };
-    tool = "select";
+    /* Stay in the tool: each tap adds another door/window/stairs until
+       \u2715 \u0130ptal / Annuleren (or Esc / right-click). */
     renderCanvas(); renderPanel();
     return;
   }
@@ -3927,6 +3961,25 @@ function onPointerDown(e) {
     drag = { mode: "resize-room", id: selRoom.id, startX: w.x, startY: w.y, origW: selRoom.w, origH: selRoom.h, moved: false };
     return;
   }
+  /* Room name + dimensions label: drag to move it inside the room;
+     a plain tap just selects the room. */
+  hit = null;
+  for (i = f.rooms.length - 1; i >= 0; i--) {
+    var lr = f.rooms[i];
+    var loff = roomLabelOffset(lr);
+    var lx = lr.x + loff.dx, ly = lr.y + loff.dy;
+    var labelWPx2 = Math.max(String(lr.name || "").length * 8.4, 92) + 14;
+    if (w.x >= lx - 4 / view.scale && w.x <= Math.min(lx + labelWPx2 / view.scale, lr.x + lr.w) &&
+        w.y >= ly - 2 / view.scale && w.y <= Math.min(ly + 48 / view.scale, lr.y + lr.h)) { hit = lr; break; }
+  }
+  if (hit) {
+    var hitOff = roomLabelOffset(hit);
+    sel = { kind: "room", id: hit.id };
+    pushUndo();
+    drag = { mode: "move-room-label", id: hit.id, startX: w.x, startY: w.y, origX: hitOff.dx, origY: hitOff.dy, moved: false };
+    renderCanvas(); renderPanel();
+    return;
+  }
   hit = null;
   for (i = f.rooms.length - 1; i >= 0; i--) {
     var r = f.rooms[i];
@@ -3967,7 +4020,9 @@ function onPointerMove(e) {
   }
   var w = toWorld(e.clientX, e.clientY);
   var dx = w.x - drag.startX, dy = w.y - drag.startY;
-  if (Math.abs(dx) + Math.abs(dy) > 0.02) drag.moved = true;
+  if (drag.mode === "move-room-label") {
+    if (Math.hypot(dx, dy) * view.scale >= 7) drag.moved = true;
+  } else if (Math.abs(dx) + Math.abs(dy) > 0.02) drag.moved = true;
   if (drag.mode === "create-wall") {
     var ex = snapV(w.x), ey = snapV(w.y);
     if (snapOn) {
@@ -4036,6 +4091,17 @@ function onPointerMove(e) {
       dm.x2 = snapV(drag.origW + dx); dm.y2 = snapV(drag.origH + dy);
     }
   });
+  if (drag.mode === "move-room-label") {
+    if (!drag.moved) return;
+    f.rooms.forEach(function (r) {
+      if (r.id !== drag.id) return;
+      r.labelDx = Math.round((drag.origX + dx) * 20) / 20;
+      r.labelDy = Math.round((drag.origY + dy) * 20) / 20;
+      var off2 = roomLabelOffset(r);
+      r.labelDx = off2.dx;
+      r.labelDy = off2.dy;
+    });
+  }
   if (drag.mode === "move-room") f.rooms.forEach(function (r) {
     if (r.id === drag.id) { r.x = snapV(drag.origX + dx); r.y = snapV(drag.origY + dy); }
   });
@@ -4082,7 +4148,7 @@ function onPointerUp(e) {
     renderCanvas(); renderPanel();
     return;
   }
-  if (["move-item", "move-room", "move-opening", "resize-room", "move-wall", "move-cable", "move-dim"].indexOf(d.mode) >= 0) {
+  if (["move-item", "move-room", "move-room-label", "move-opening", "resize-room", "move-wall", "move-cable", "move-dim"].indexOf(d.mode) >= 0) {
     if (!d.moved) undoStack.pop();
     else { persist(); renderPanel(); }
   }
@@ -5150,9 +5216,10 @@ function drawPlan(ctx, f, areaX, areaY, areaW, areaH) {
     ctx.fillStyle = "#0f172a";
     ctx.font = "bold " + Math.max(15, scale * 0.24) + "px system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(r.name, X(r.x) + 8, Y(r.y) + Math.max(20, scale * 0.32));
+    var labelOff3 = roomLabelOffset(r);
+    ctx.fillText(r.name, X(r.x + labelOff3.dx), Y(r.y + labelOff3.dy) + Math.max(20, scale * 0.32));
     ctx.font = Math.max(12, scale * 0.19) + "px system-ui, sans-serif";
-    ctx.fillText(r.w.toFixed(1) + " \u00D7 " + r.h.toFixed(1) + " m", X(r.x) + 8, Y(r.y) + Math.max(38, scale * 0.56));
+    ctx.fillText(r.w.toFixed(1) + " \u00D7 " + r.h.toFixed(1) + " m", X(r.x + labelOff3.dx), Y(r.y + labelOff3.dy) + Math.max(38, scale * 0.56));
   });
   (f.walls || []).forEach(function (wl) {
     ctx.strokeStyle = "#0f172a";
@@ -5706,7 +5773,8 @@ function dxfText() {
       line("ROOMS", ox + r.x + r.w, oy + r.y, ox + r.x + r.w, oy + r.y + r.h);
       line("ROOMS", ox + r.x + r.w, oy + r.y + r.h, ox + r.x, oy + r.y + r.h);
       line("ROOMS", ox + r.x, oy + r.y + r.h, ox + r.x, oy + r.y);
-      text("TEXT", ox + r.x + 0.15, oy + r.y + 0.4, 0.28, r.name + " " + r.w.toFixed(1) + "x" + r.h.toFixed(1) + "m");
+      var labelOff4 = roomLabelOffset(r);
+      text("TEXT", ox + r.x + labelOff4.dx, oy + r.y + labelOff4.dy + 0.4, 0.28, r.name + " " + r.w.toFixed(1) + "x" + r.h.toFixed(1) + "m");
     });
     (f.walls || []).forEach(function (wl) {
       var dx = wl.x2 - wl.x1, dy = wl.y2 - wl.y1;
