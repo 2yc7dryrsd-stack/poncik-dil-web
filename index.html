@@ -330,6 +330,28 @@
   .flash-answer { margin-top: 12px; font-size: 18px; font-weight: 650; color: #1559bd; overflow-wrap: anywhere; }
   .flash-progress { color: #71809f; font-size: 13.5px; margin-top: 10px; }
   .flash-card .row { justify-content: center; }
+  /* v1.5.4 ek özellikler: günlük ders, resimli kartlar, konuşma geçmişi, seviye testi */
+  .lesson-card, .pic-card {
+    margin-top: 12px; border: 1.5px solid #d5e0f2; background: #fbfdff;
+    border-radius: 16px; padding: 20px 16px; text-align: center;
+  }
+  .lesson-card[hidden], .pic-card[hidden] { display: none; }
+  .lesson-step, .pic-progress { color: #71809f; font-size: 13.5px; margin-top: 10px; }
+  .lesson-text { font-size: 24px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+  .lesson-meaning, .pic-meaning { margin-top: 8px; font-size: 16px; color: #44557a; overflow-wrap: anywhere; }
+  .lesson-repeat { margin-top: 8px; font-size: 13.5px; color: #71809f; }
+  .lesson-card .row, .pic-card .row { justify-content: center; }
+  .pic-card { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .pic-emoji { font-size: 84px; line-height: 1.15; }
+  .pic-word { font-size: 30px; font-weight: 800; overflow-wrap: anywhere; }
+  .pic-swipe { margin-top: 8px; font-size: 13.5px; color: #71809f; }
+  .conv-item { padding: 10px 0; border-top: 1px solid #eef2f9; }
+  .conv-item:first-of-type { border-top: 0; }
+  .conv-head { display: flex; align-items: center; gap: 10px; }
+  .conv-meta { flex: 1; min-width: 0; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
+  .conv-lines { margin-top: 8px; font-size: 14.5px; line-height: 1.55; }
+  .conv-lines p { margin: 4px 0; overflow-wrap: anywhere; }
+  .level-result { font-size: 17px; font-weight: 750; margin: 12px 0 0; overflow-wrap: anywhere; }
   #carOverlay {
     position: fixed; inset: 0; z-index: 30; background: #0b1526; color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
@@ -896,6 +918,25 @@
     <p class="empty" id="transcriptEmpty">Konuştukların burada yazı olarak da görünür. Bilmediğin kelimeye dokun, anlamı çıksın.</p>
   </section>
 
+  <section class="panel" id="dailyLessonPanel">
+    <h2 id="dailyLessonTitle">Günlük 5 dakika dersi</h2>
+    <p class="sub" id="dailyLessonSub">Tek dokunuşla kısa hazır ders: gündelik kelimeler ve cümleler, dinle ve tekrarla.</p>
+    <div class="row">
+      <button type="button" id="dailyLessonStartBtn">Derse başla</button>
+    </div>
+    <p class="quiz-feedback" id="dailyLessonDone" role="status" hidden></p>
+    <div class="lesson-card" id="dailyLessonCard" hidden>
+      <div class="lesson-text" id="dailyLessonText"></div>
+      <div class="lesson-meaning" id="dailyLessonMeaning"></div>
+      <div class="lesson-repeat" id="dailyLessonRepeat"></div>
+      <div class="row">
+        <button type="button" id="dailyLessonListenBtn">Dinle</button>
+        <button type="button" id="dailyLessonNextBtn">Sonraki</button>
+      </div>
+      <div class="lesson-step" id="dailyLessonStep"></div>
+    </div>
+  </section>
+
   <section class="panel" id="scenarioPanel">
     <h2 id="scenariosTitle">Senaryolar</h2>
     <p class="sub" id="scenariosSub">Bir senaryoya dokun, seçili dilde hemen başlasın. Poncik karşı tarafı oynar, sen kendin olursun.</p>
@@ -1002,12 +1043,48 @@
       <button type="button" id="listeningNextBtn" hidden>Sonraki soru</button>
     </div>
     <p class="quiz-feedback" id="listeningFeedback" hidden></p>
+    <h3 id="levelTestTitle">Seviye testi</h3>
+    <p class="sub" id="levelTestSub">12 soruyla A1–C2 arası seviyeni ölçer; sonuç saklanır, testi tekrar edebilirsin.</p>
+    <div class="row">
+      <button type="button" id="levelTestStartBtn">Seviye testine başla</button>
+    </div>
+    <div class="notice" id="levelTestNotice" role="status" hidden></div>
+    <p class="quiz-q" id="levelTestQuestion" hidden></p>
+    <p class="quiz-stimulus" id="levelTestStimulus" hidden></p>
+    <div class="quiz-options" id="levelTestOptions"></div>
+    <div class="row" id="levelTestActions" hidden>
+      <button type="button" id="levelTestNextBtn">Sonraki soru</button>
+    </div>
+    <p class="quiz-feedback" id="levelTestFeedback" hidden></p>
+    <p class="level-result" id="levelTestResult" role="status" hidden></p>
+    <p class="sub" id="levelTestSaved" hidden></p>
   </section>
 
   <section class="panel" id="dailyPanel">
     <h2><span id="dailyTitle">Günün kelimeleri</span> <span class="streak" id="streakBadge">Seri: 0 gün</span></h2>
     <p class="sub" id="dailySub">Her gün 5 yeni kelime. Dinle, öğrenince işaretle; serin büyüsün.</p>
     <div id="dailyWords"></div>
+  </section>
+
+  <section class="panel" id="picPanel">
+    <h2 id="picTitle">Resimli kelime kartları</h2>
+    <p class="sub" id="picSub">Resme bak, kelimeyi dinle. Biliyorsan sağa, bilmiyorsan sola kaydır; bilmiyorum dediklerin tekrar listene eklenir.</p>
+    <div class="row">
+      <button type="button" id="picStartBtn">Kartlara başla</button>
+    </div>
+    <p class="quiz-feedback" id="picDone" role="status" hidden></p>
+    <div class="pic-card" id="picCard" hidden>
+      <div class="pic-emoji" id="picEmoji" aria-hidden="true"></div>
+      <div class="pic-word" id="picWord"></div>
+      <div class="pic-meaning" id="picMeaning"></div>
+      <div class="pic-swipe" id="picSwipe"></div>
+      <div class="row">
+        <button type="button" id="picListenBtn">Dinle</button>
+        <button type="button" id="picDontKnowBtn">Bilmiyorum</button>
+        <button type="button" id="picKnowBtn">Biliyorum ✓</button>
+      </div>
+      <div class="pic-progress" id="picProgress"></div>
+    </div>
   </section>
 
   <section class="panel" id="savedPanel">
@@ -1039,6 +1116,15 @@
     <div id="historyList"></div>
     <div class="row" id="historyActions" hidden>
       <button type="button" class="danger" id="clearHistoryBtn">Geçmişi sil</button>
+    </div>
+  </section>
+
+  <section class="panel" id="convHistoryPanel">
+    <h2 id="convHistoryTitle">Konuşma geçmişi</h2>
+    <p class="sub" id="convHistorySub">Öğretmenle konuşmaların yazıyla bu cihazda saklanır. İstediğini silebilirsin.</p>
+    <div id="convHistoryList"></div>
+    <div class="row" id="convHistoryActions" hidden>
+      <button type="button" class="danger" id="clearConvHistoryBtn">Geçmişi sil</button>
     </div>
   </section>
 
@@ -2435,6 +2521,39 @@
     settingsStoppedLive: ["Ayarlar açıldı; canlı konuşma durduruldu, mikrofon kapatıldı.", "Instellingen geopend; live gesprek gestopt, microfoon is uit.", "Settings opened; live conversation stopped, microphone is off.", "Einstellungen geöffnet; Live-Gespräch gestoppt, Mikrofon ist aus.", "Réglages ouverts ; conversation en direct arrêtée, micro éteint.", "Ajustes abiertos; conversación en vivo detenida, micrófono apagado.", "Impostazioni aperte; conversazione dal vivo fermata, microfono spento.", "فُتحت الإعدادات؛ توقفت المحادثة المباشرة والميكروفون مغلق.", "Настройките са отворени; живият разговор е спрян, микрофонът е изключен.", "Podešavanja su otvorena; razgovor uživo je zaustavljen, mikrofon je isključen.", "Otwarto ustawienia; rozmowa na żywo zatrzymana, mikrofon wyłączony.", "Definições abertas; conversa ao vivo parada, microfone desligado.", "Настройки открыты; живой разговор остановлен, микрофон выключен.", "Setările sunt deschise; conversația live a fost oprită, microfonul este oprit.", "تنظیمات باز شد؛ گفتگوی زنده متوقف شد و میکروفون خاموش است.", "تنظیمات پرانیستل شول؛ ژوندۍ خبرې ودرول شوې، مایکروفون بند دی."]
   };
   Object.keys(I18N_V154).forEach(function (key) { I18N[key] = I18N_V154[key]; });
+  /* v1.5.4 ek özellik metinleri: her satır 16 uygulama dilinde
+     (tr, nl, en, de, fr, es, it, ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var I18N_V154_FEATURES = {
+    dailyLessonTitle: ["Günlük 5 dakika dersi", "Dagelijkse les van 5 minuten", "Daily 5-minute lesson", "Tägliche 5-Minuten-Lektion", "Leçon quotidienne de 5 minutes", "Lección diaria de 5 minutos", "Lezione quotidiana di 5 minuti", "درس يومي لمدة 5 دقائق", "Ежедневен урок от 5 минути", "Dnevna lekcija od 5 minuta", "Codzienna 5-minutowa lekcja", "Lição diária de 5 minutos", "Ежедневный 5-минутный урок", "Lecția zilnică de 5 minute", "درس روزانهٔ ۵ دقیقه‌ای", "ورځنی ۵ دقیقې درس"],
+    dailyLessonSub: ["Tek dokunuşla kısa hazır ders: gündelik kelimeler ve cümleler, dinle ve tekrarla.", "Eén tik voor een korte kant-en-klare les: alledaagse woorden en zinnen, luister en herhaal.", "One tap for a short ready-made lesson: everyday words and phrases, listen and repeat.", "Ein Tipp für eine kurze fertige Lektion: Alltagswörter und Sätze, zuhören und wiederholen.", "Un toucher pour une courte leçon prête : mots et phrases du quotidien, écoutez et répétez.", "Un toque para una lección corta preparada: palabras y frases cotidianas, escucha y repite.", "Un tocco per una breve lezione pronta: parole e frasi quotidiane, ascolta e ripeti.", "لمسة واحدة لدرس قصير جاهز: كلمات وعبارات يومية، استمع وكرر.", "Едно докосване за кратък готов урок: ежедневни думи и изрази, слушай и повтаряй.", "Jedan dodir za kratku gotovu lekciju: svakodnevne reči i izrazi, slušaj i ponavljaj.", "Jedno dotknięcie i krótka gotowa lekcja: codzienne słowa i zwroty, słuchaj i powtarzaj.", "Um toque para uma lição curta pronta: palavras e frases do dia a dia, ouça e repita.", "Одно касание — короткий готовый урок: повседневные слова и фразы, слушайте и повторяйте.", "O atingere pentru o lecție scurtă gata pregătită: cuvinte și expresii zilnice, ascultă și repetă.", "با یک لمس، درس کوتاه آماده: کلمه‌ها و جمله‌های روزمره، گوش دهید و تکرار کنید.", "په یوه لمس لنډ چمتو درس: ورځني کلمې او جملې، واورئ او تکرار یې کړئ."],
+    dailyLessonStart: ["Derse başla", "Start de les", "Start the lesson", "Lektion starten", "Commencer la leçon", "Empezar la lección", "Inizia la lezione", "ابدأ الدرس", "Започни урока", "Počni lekciju", "Rozpocznij lekcję", "Começar a lição", "Начать урок", "Începe lecția", "درس را شروع کنید", "درس پیل کړئ"],
+    dailyLessonAgain: ["Dersi tekrarla", "Herhaal de les", "Repeat the lesson", "Lektion wiederholen", "Refaire la leçon", "Repetir la lección", "Ripeti la lezione", "كرر الدرس", "Повтори урока", "Ponovi lekciju", "Powtórz lekcję", "Repetir a lição", "Повторить урок", "Repetă lecția", "درس را تکرار کنید", "درس تکرار کړئ"],
+    dailyLessonStep: ["Adım {i}/{n}", "Stap {i}/{n}", "Step {i}/{n}", "Schritt {i}/{n}", "Étape {i}/{n}", "Paso {i}/{n}", "Passo {i}/{n}", "خطوة {i}/{n}", "Стъпка {i}/{n}", "Korak {i}/{n}", "Krok {i}/{n}", "Passo {i}/{n}", "Шаг {i}/{n}", "Pasul {i}/{n}", "گام {i}/{n}", "ګام {i}/{n}"],
+    dailyLessonRepeat: ["Dinle, sonra yüksek sesle tekrarla.", "Luister en herhaal hardop.", "Listen, then repeat out loud.", "Höre zu und wiederhole laut.", "Écoutez, puis répétez à voix haute.", "Escucha y repite en voz alta.", "Ascolta e ripeti ad alta voce.", "استمع ثم كرر بصوت عالٍ.", "Слушай и повтори на глас.", "Slušaj i ponovi naglas.", "Słuchaj i powtórz na głos.", "Ouça e repita em voz alta.", "Слушайте и повторяйте вслух.", "Ascultă și repetă cu voce tare.", "گوش دهید و با صدای بلند تکرار کنید.", "واورئ او په لوړ غږ یې تکرار کړئ."],
+    dailyLessonNext: ["Sonraki", "Volgende", "Next", "Weiter", "Suivant", "Siguiente", "Avanti", "التالي", "Следващ", "Sledeći", "Dalej", "Seguinte", "Далее", "Următorul", "بعدی", "بل"],
+    dailyLessonFinish: ["Dersi bitir", "Les afronden", "Finish the lesson", "Lektion beenden", "Terminer la leçon", "Terminar la lección", "Finisci la lezione", "إنهاء الدرس", "Приключи урока", "Završi lekciju", "Zakończ lekcję", "Terminar a lição", "Завершить урок", "Termină lecția", "درس را تمام کنید", "درس پای ته ورسوئ"],
+    dailyLessonDone: ["Bugünkü ders tamam! 🎉 Yarın yeni ders seni bekliyor.", "Les van vandaag klaar! 🎉 Morgen wacht een nieuwe les.", "Today's lesson is done! 🎉 A new lesson awaits tomorrow.", "Lektion für heute fertig! 🎉 Morgen wartet eine neue.", "Leçon du jour terminée ! 🎉 Une nouvelle vous attend demain.", "¡Lección de hoy terminada! 🎉 Mañana te espera una nueva.", "Lezione di oggi finita! 🎉 Domani ti aspetta una nuova.", "انتهى درس اليوم! 🎉 درس جديد بانتظارك غدًا.", "Урокът за днес е готов! 🎉 Утре те чака нов.", "Današnja lekcija je gotova! 🎉 Sutra te čeka nova.", "Dzisiejsza lekcja skończona! 🎉 Jutro czeka nowa.", "Lição de hoje terminada! 🎉 Amanhã espera uma nova.", "Урок на сегодня завершён! 🎉 Завтра ждёт новый.", "Lecția de azi e gata! 🎉 Mâine te așteaptă una nouă.", "درس امروز تمام شد! 🎉 فردا درس تازه‌ای منتظر شماست.", "د نن درس بشپړ شو! 🎉 سبا نوی درس درته انتظار کوي."],
+    picTitle: ["Resimli kelime kartları", "Woordkaarten met plaatjes", "Picture word cards", "Wortkarten mit Bildern", "Cartes de mots en images", "Tarjetas de palabras con imágenes", "Carte parole con immagini", "بطاقات كلمات بالصور", "Карти с думи и картинки", "Kartice reči sa slikama", "Karty słów z obrazkami", "Cartões de palavras com imagens", "Карточки слов с картинками", "Carduri de cuvinte cu imagini", "کارت‌های کلمهٔ تصویری", "انځوریز د کلمو کارتونه"],
+    picSub: ["Resme bak, kelimeyi dinle. Biliyorsan sağa, bilmiyorsan sola kaydır; bilmiyorum dediklerin tekrar listene eklenir.", "Kijk naar het plaatje en beluister het woord. Veeg naar rechts als je het weet, naar links als je het niet weet; wat je niet weet komt op je herhaallijst.", "Look at the picture and listen to the word. Swipe right if you know it, left if you don't; the ones you don't know go to your review list.", "Sieh dir das Bild an und höre das Wort. Wische nach rechts, wenn du es weißt, nach links, wenn nicht; was du nicht weißt, kommt auf deine Wiederholungsliste.", "Regardez l'image et écoutez le mot. Balayez à droite si vous savez, à gauche sinon ; ce que vous ne savez pas va dans votre liste de révision.", "Mira la imagen y escucha la palabra. Desliza a la derecha si la sabes, a la izquierda si no; las que no sabes van a tu lista de repaso.", "Guarda l'immagine e ascolta la parola. Scorri a destra se la sai, a sinistra se non la sai; quelle che non sai vanno nella tua lista di ripasso.", "انظر إلى الصورة واستمع إلى الكلمة. مرر يمينًا إن كنت تعرفها ويسارًا إن لم تعرفها؛ ما لا تعرفه يضاف إلى قائمة المراجعة.", "Погледни картинката и чуй думата. Плъзни надясно, ако я знаеш, наляво, ако не; незнаещите отиват в списъка за повторение.", "Pogledaj sliku i poslušaj reč. Prevuci desno ako znaš, levo ako ne znaš; ono što ne znaš ide na tvoju listu za ponavljanje.", "Spójrz na obrazek i posłuchaj słowa. Przesuń w prawo, jeśli wiesz, w lewo, jeśli nie; te, których nie wiesz, trafiają na listę powtórek.", "Olhe para a imagem e ouça a palavra. Deslize para a direita se souber, para a esquerda se não souber; as que não sabe vão para a sua lista de revisão.", "Посмотрите на картинку и послушайте слово. Смахните вправо, если знаете, влево — если нет; незнакомые попадут в список повторения.", "Privește imaginea și ascultă cuvântul. Glisează la dreapta dacă știi, la stânga dacă nu știi; cele neștiute ajung în lista de repetare.", "به تصویر نگاه کنید و کلمه را بشنوید. اگر می‌دانید به راست و اگر نمی‌دانید به چپ بکشید؛ ندانسته‌ها به فهرست تکرار افزوده می‌شود.", "انځور ته وګورئ او کلمه واورئ. که پوهېږئ ښي لور ته او که نه پوهېږئ کيڼ لور ته یې کش کړئ؛ نه پوهېدونکي د تکرار لېست ته ځي."],
+    picStart: ["Kartlara başla", "Start de kaarten", "Start the cards", "Karten starten", "Commencer les cartes", "Empezar las tarjetas", "Inizia le carte", "ابدأ البطاقات", "Започни картите", "Počni kartice", "Rozpocznij karty", "Começar os cartões", "Начать карточки", "Începe cardurile", "کارت‌ها را شروع کنید", "کارتونه پیل کړئ"],
+    picKnow: ["Biliyorum ✓", "Ik weet het ✓", "I know it ✓", "Ich weiß es ✓", "Je sais ✓", "Lo sé ✓", "Lo so ✓", "أعرفها ✓", "Знам ✓", "Znam ✓", "Wiem ✓", "Eu sei ✓", "Знаю ✓", "Știu ✓", "می‌دانم ✓", "پوهېږم ✓"],
+    picDontKnow: ["Bilmiyorum", "Ik weet het niet", "I don't know", "Ich weiß es nicht", "Je ne sais pas", "No lo sé", "Non lo so", "لا أعرفها", "Не знам", "Ne znam", "Nie wiem", "Não sei", "Не знаю", "Nu știu", "نمی‌دانم", "نه پوهېږم"],
+    picProgress: ["Kart {i}/{n} · bildiğin {known}", "Kaart {i}/{n} · gekend {known}", "Card {i}/{n} · known {known}", "Karte {i}/{n} · gewusst {known}", "Carte {i}/{n} · sues {known}", "Tarjeta {i}/{n} · sabidas {known}", "Carta {i}/{n} · sapute {known}", "بطاقة {i}/{n} · عرفتها {known}", "Карта {i}/{n} · знаеш {known}", "Kartica {i}/{n} · znaš {known}", "Karta {i}/{n} · wiesz {known}", "Cartão {i}/{n} · sabe {known}", "Карточка {i}/{n} · знаете {known}", "Cardul {i}/{n} · știi {known}", "کارت {i}/{n} · می‌دانید {known}", "کارت {i}/{n} · پوهېږئ {known}"],
+    picDone: ["Kartlar bitti: {known}/{n} bildin. 🎉 Bilmiyorum dediklerin tekrar listende.", "Kaarten klaar: je kende er {known}/{n}. 🎉 Wat je niet wist staat op je herhaallijst.", "Cards done: you knew {known}/{n}. 🎉 The ones you didn't know are on your review list.", "Karten fertig: Du wusstest {known}/{n}. 🎉 Was du nicht wusstest, steht auf deiner Wiederholungsliste.", "Cartes terminées : vous en saviez {known}/{n}. 🎉 Celles que vous ne saviez pas sont dans votre liste de révision.", "Tarjetas terminadas: sabías {known}/{n}. 🎉 Las que no sabías están en tu lista de repaso.", "Carte finite: ne sapevi {known}/{n}. 🎉 Quelle che non sapevi sono nella tua lista di ripasso.", "انتهت البطاقات: عرفت {known}/{n}. 🎉 ما لم تعرفه في قائمة المراجعة.", "Картите свършиха: знаеш {known}/{n}. 🎉 Незнаещите са в списъка за повторение.", "Kartice su gotove: znaš {known}/{n}. 🎉 Ono što ne znaš je na listi za ponavljanje.", "Karty skończone: wiesz {known}/{n}. 🎉 Te, których nie wiesz, są na liście powtórek.", "Cartões terminados: sabe {known}/{n}. 🎉 Os que não sabe estão na lista de revisão.", "Карточки завершены: вы знаете {known}/{n}. 🎉 Незнакомые — в списке повторения.", "Cardurile s-au terminat: știi {known}/{n}. 🎉 Cele neștiute sunt în lista de repetare.", "کارت‌ها تمام شد: {known}/{n} را می‌دانید. 🎉 ندانسته‌ها در فهرست تکرار است.", "کارتونه بشپړ شول: په {known}/{n} پوهېږئ. 🎉 نه پوهېدونکي د تکرار په لېست کې دي."],
+    picSwipe: ["Kaydır: sağa biliyorum, sola bilmiyorum.", "Veeg: rechts is ik weet het, links is ik weet het niet.", "Swipe: right means I know it, left means I don't.", "Wischen: rechts heißt ich weiß es, links heißt ich weiß es nicht.", "Balayez : à droite je sais, à gauche je ne sais pas.", "Desliza: derecha es lo sé, izquierda es no lo sé.", "Scorri: destra significa lo so, sinistra non lo so.", "مرر: اليمين يعني أعرفها، واليسار يعني لا أعرفها.", "Плъзни: надясно значи знам, наляво значи не знам.", "Prevuci: desno znači znam, levo znači ne znam.", "Przesuń: prawo znaczy wiem, lewo znaczy nie wiem.", "Deslize: direita significa eu sei, esquerda significa não sei.", "Смахните: вправо — знаю, влево — не знаю.", "Glisează: dreapta înseamnă știu, stânga înseamnă nu știu.", "بکشید: راست یعنی می‌دانم، چپ یعنی نمی‌دانم.", "کش کړئ: ښي لور یعنې پوهېږم، کيڼ لور یعنې نه پوهېږم."],
+    convHistoryTitle: ["Konuşma geçmişi", "Gespreksgeschiedenis", "Conversation history", "Gesprächsverlauf", "Historique des conversations", "Historial de conversaciones", "Cronologia conversazioni", "سجل المحادثات", "История на разговорите", "Istorija razgovora", "Historia rozmów", "Histórico de conversas", "История разговоров", "Istoricul conversațiilor", "تاریخچهٔ گفتگو", "د خبرو تاریخچه"],
+    convHistorySub: ["Öğretmenle konuşmaların yazıyla bu cihazda saklanır. İstediğini silebilirsin.", "Je gesprekken met de leraar worden als tekst op dit toestel bewaard. Je kunt wissen wat je wilt.", "Your conversations with the teacher are saved as text on this device. You can delete any of them.", "Deine Gespräche mit dem Lehrer werden als Text auf diesem Gerät gespeichert. Du kannst löschen, was du willst.", "Vos conversations avec le professeur sont enregistrées en texte sur cet appareil. Vous pouvez les supprimer.", "Tus conversaciones con el profesor se guardan como texto en este dispositivo. Puedes borrar las que quieras.", "Le tue conversazioni con l'insegnante sono salvate come testo su questo dispositivo. Puoi eliminarle.", "تُحفظ محادثاتك مع المعلم كنص على هذا الجهاز. يمكنك حذف ما تريد.", "Разговорите ти с учителя се пазят като текст на това устройство. Можеш да изтриеш който искаш.", "Tvoji razgovori sa nastavnikom čuvaju se kao tekst na ovom uređaju. Možeš da obrišeš koji želiš.", "Twoje rozmowy z nauczycielem są zapisywane jako tekst na tym urządzeniu. Możesz usuwać, które chcesz.", "As suas conversas com o professor são guardadas como texto neste dispositivo. Pode apagar as que quiser.", "Ваши разговоры с учителем сохраняются текстом на этом устройстве. Можно удалять любые.", "Conversațiile tale cu profesorul sunt salvate ca text pe acest dispozitiv. Le poți șterge pe care vrei.", "گفتگوهای شما با آموزگار به‌صورت نوشته در این دستگاه ذخیره می‌شود. هر کدام را می‌توانید حذف کنید.", "له ښوونکي سره ستاسو خبرې په دې وسیله کې د متن په توګه ساتل کېږي. هر یو ړنګولی شئ."],
+    convHistoryEmpty: ["Henüz kayıtlı konuşma yok. Öğretmenle konuşunca burada görünür.", "Nog geen bewaard gesprek. Als je met de leraar praat, verschijnt het hier.", "No saved conversation yet. When you talk with the teacher, it will appear here.", "Noch kein gespeichertes Gespräch. Wenn du mit dem Lehrer sprichst, erscheint es hier.", "Aucune conversation enregistrée. Quand vous parlerez avec le professeur, elle apparaîtra ici.", "Aún no hay conversación guardada. Cuando hables con el profesor, aparecerá aquí.", "Nessuna conversazione salvata. Quando parlerai con l'insegnante, apparirà qui.", "لا محادثة محفوظة بعد. عندما تتحدث مع المعلم ستظهر هنا.", "Все още няма запазен разговор. Когато говориш с учителя, ще се появи тук.", "Još nema sačuvanog razgovora. Kada budeš razgovarao sa nastavnikom, pojaviće se ovde.", "Nie ma jeszcze zapisanej rozmowy. Gdy porozmawiasz z nauczycielem, pojawi się tutaj.", "Ainda não há conversa guardada. Quando falar com o professor, aparece aqui.", "Пока нет сохранённых разговоров. Когда поговорите с учителем, они появятся здесь.", "Încă nu există conversație salvată. Când vorbești cu profesorul, va apărea aici.", "هنوز گفتگوی ذخیره‌شده‌ای نیست. وقتی با آموزگار صحبت کنید اینجا دیده می‌شود.", "لا تر اوسه ساتل شوې خبرې نشته. کله چې له ښوونکي سره خبرې وکړئ دلته به ښکاره شي."],
+    convLines: ["{n} satır", "{n} regels", "{n} lines", "{n} Zeilen", "{n} lignes", "{n} líneas", "{n} righe", "{n} أسطر", "{n} реда", "{n} redova", "{n} wierszy", "{n} linhas", "{n} строк", "{n} rânduri", "{n} سطر", "{n} کرښې"],
+    levelTestTitle: ["Seviye testi", "Niveautest", "Level test", "Niveautest", "Test de niveau", "Prueba de nivel", "Test di livello", "اختبار المستوى", "Тест за ниво", "Test nivoa", "Test poziomu", "Teste de nível", "Тест уровня", "Test de nivel", "آزمون سطح", "د کچې ټیسټ"],
+    levelTestSub: ["12 soruyla A1–C2 arası seviyeni ölçer; sonuç saklanır, testi tekrar edebilirsin.", "Meet je niveau van A1 tot C2 met 12 vragen; het resultaat wordt bewaard en je kunt de test herhalen.", "Measures your level from A1 to C2 with 12 questions; the result is saved and you can repeat the test.", "Misst dein Niveau von A1 bis C2 mit 12 Fragen; das Ergebnis wird gespeichert und du kannst den Test wiederholen.", "Mesure votre niveau de A1 à C2 avec 12 questions ; le résultat est enregistré et vous pouvez refaire le test.", "Mide tu nivel de A1 a C2 con 12 preguntas; el resultado se guarda y puedes repetir la prueba.", "Misura il tuo livello da A1 a C2 con 12 domande; il risultato è salvato e puoi ripetere il test.", "يقيس مستواك من A1 إلى C2 بـ12 سؤالًا؛ تُحفظ النتيجة ويمكنك تكرار الاختبار.", "Измерва нивото ти от A1 до C2 с 12 въпроса; резултатът се запазва и можеш да повториш теста.", "Meri tvoj nivo od A1 do C2 sa 12 pitanja; rezultat se čuva i možeš da ponoviš test.", "Mierzy twój poziom od A1 do C2 w 12 pytaniach; wynik jest zapisywany i możesz powtórzyć test.", "Mede o seu nível de A1 a C2 com 12 perguntas; o resultado fica guardado e pode repetir o teste.", "Определяет ваш уровень от A1 до C2 по 12 вопросам; результат сохраняется, тест можно повторить.", "Îți măsoară nivelul de la A1 la C2 cu 12 întrebări; rezultatul este salvat și poți repeta testul.", "سطح شما را با ۱۲ پرسش از A1 تا C2 می‌سنجد؛ نتیجه ذخیره می‌شود و می‌توانید آزمون را تکرار کنید.", "ستاسو کچه په ۱۲ پوښتنو له A1 تر C2 اندازه کوي؛ پایله ساتل کېږي او ټیسټ تکرارولی شئ."],
+    levelTestStart: ["Seviye testine başla", "Start de niveautest", "Start the level test", "Niveautest starten", "Commencer le test de niveau", "Empezar la prueba de nivel", "Inizia il test di livello", "ابدأ اختبار المستوى", "Започни теста за ниво", "Počni test nivoa", "Rozpocznij test poziomu", "Começar o teste de nível", "Начать тест уровня", "Începe testul de nivel", "آزمون سطح را شروع کنید", "د کچې ټیسټ پیل کړئ"],
+    levelTestAgain: ["Testi tekrarla", "Herhaal de test", "Repeat the test", "Test wiederholen", "Refaire le test", "Repetir la prueba", "Ripeti il test", "كرر الاختبار", "Повтори теста", "Ponovi test", "Powtórz test", "Repetir o teste", "Повторить тест", "Repetă testul", "آزمون را تکرار کنید", "ټیسټ تکرار کړئ"],
+    levelTestLoading: ["Seviye testi hazırlanıyor…", "Niveautest wordt voorbereid…", "Preparing the level test…", "Niveautest wird vorbereitet…", "Préparation du test de niveau…", "Preparando la prueba de nivel…", "Preparazione del test di livello…", "جارٍ تحضير اختبار المستوى…", "Тестът за ниво се подготвя…", "Test nivoa se priprema…", "Przygotowywanie testu poziomu…", "A preparar o teste de nível…", "Тест уровня готовится…", "Testul de nivel se pregătește…", "آزمون سطح آماده می‌شود…", "د کچې ټیسټ چمتو کېږي…"],
+    levelTestResult: ["Seviyen: {level} ({correct}/{total} doğru) 🎉", "Je niveau: {level} ({correct}/{total} juist) 🎉", "Your level: {level} ({correct}/{total} correct) 🎉", "Dein Niveau: {level} ({correct}/{total} richtig) 🎉", "Votre niveau : {level} ({correct}/{total} correctes) 🎉", "Tu nivel: {level} ({correct}/{total} correctas) 🎉", "Il tuo livello: {level} ({correct}/{total} corrette) 🎉", "مستواك: {level} ({correct}/{total} صحيحة) 🎉", "Твоето ниво: {level} ({correct}/{total} верни) 🎉", "Tvoj nivo: {level} ({correct}/{total} tačnih) 🎉", "Twój poziom: {level} ({correct}/{total} poprawnych) 🎉", "O seu nível: {level} ({correct}/{total} certas) 🎉", "Ваш уровень: {level} ({correct}/{total} верно) 🎉", "Nivelul tău: {level} ({correct}/{total} corecte) 🎉", "سطح شما: {level} ({correct}/{total} درست) 🎉", "ستاسو کچه: {level} ({correct}/{total} سم) 🎉"],
+    levelTestSaved: ["Son sonucun: {level} · {lang} · {date}", "Je laatste resultaat: {level} · {lang} · {date}", "Your latest result: {level} · {lang} · {date}", "Dein letztes Ergebnis: {level} · {lang} · {date}", "Votre dernier résultat : {level} · {lang} · {date}", "Tu último resultado: {level} · {lang} · {date}", "Il tuo ultimo risultato: {level} · {lang} · {date}", "نتيجتك الأخيرة: {level} · {lang} · {date}", "Последният ти резултат: {level} · {lang} · {date}", "Tvoj poslednji rezultat: {level} · {lang} · {date}", "Twój ostatni wynik: {level} · {lang} · {date}", "O seu último resultado: {level} · {lang} · {date}", "Ваш последний результат: {level} · {lang} · {date}", "Ultimul tău rezultat: {level} · {lang} · {date}", "آخرین نتیجهٔ شما: {level} · {lang} · {date}", "ستاسو وروستۍ پایله: {level} · {lang} · {date}"]
+  };
+  Object.keys(I18N_V154_FEATURES).forEach(function (key) { I18N[key] = I18N_V154_FEATURES[key]; });
 
 
   LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
@@ -3055,6 +3174,10 @@
   var LS_TTS_MODE = "poncik-dil-tts-mode";
   var LS_TTS_CACHE = "poncik-dil-tts-cache";
   var LS_THEME = "poncik-dil-theme";
+  var LS_DAILY_LESSON = "poncik-dil-daily-lesson";
+  var LS_PIC = "poncik-dil-picture-cards";
+  var LS_CONV = "poncik-dil-conversation-history";
+  var LS_LEVEL = "poncik-dil-level-test";
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -4298,6 +4421,9 @@
     var meText = partialMe.trim();
     var poncikText = partialPoncik.trim();
     if (meText) lines.push({ who: "me", text: meText });
+    if (mode === "teacher" && (meText || poncikText)) {
+      recordConvLines(meText, poncikText);
+    }
     if (poncikText) {
       lines.push({ who: "poncik", text: poncikText });
       lastPoncikText = poncikText;
@@ -4846,6 +4972,7 @@
   }
   function start() {
     if (startInFlight) return;
+    if (mode === "teacher") convSessionId = "c" + Date.now();
     /* Dokunuş anında: TTS kilidi + AudioContext oluştur/resume (iOS şartı) */
     unlockTTS();
     var key = storedApiKey();
@@ -5036,6 +5163,7 @@
       micStream = null;
     }
     flushPartials();
+    convSessionId = null;
     setMuted(false);
     setPhase("idle", statusText || t("ready"));
   }
@@ -5287,6 +5415,10 @@
     reset("#appLangList", "");
     reset("#savedWords", "");
     reset("#historyList", "");
+    reset("#convHistoryList", "");
+    reset("#dailyLessonText", "");
+    reset("#picWord", "");
+    reset("#levelTestOptions", "");
     reset("#dailyWords", "");
     reset("#scenWork", "");
     reset("#scenDaily", "");
@@ -5318,7 +5450,11 @@
      "#carOverlay", "#examScore", "#listeningQuestion", "#listeningFeedback",
      "#listeningReplayBtn", "#listeningNextBtn", "#examNotice", "#examQuestion",
      "#examStimulus", "#examHint", "#examAnswer", "#examActions", "#examFeedback",
-     "#listeningNotice", "#listeningStimulus", "#listeningActions"].forEach(function (sel) {
+     "#listeningNotice", "#listeningStimulus", "#listeningActions",
+     "#dailyLessonCard", "#dailyLessonDone", "#picCard", "#picDone",
+     "#convHistoryActions", "#levelTestNotice", "#levelTestQuestion",
+     "#levelTestStimulus", "#levelTestActions", "#levelTestFeedback",
+     "#levelTestResult", "#levelTestSaved"].forEach(function (sel) {
       var el = clone.querySelector(sel);
       if (el) el.setAttribute("hidden", "");
     });
@@ -5545,6 +5681,10 @@
     renderPronScore();
     renderExam();
     renderQuizStatic();
+    renderDailyLesson();
+    renderPicCards();
+    renderConvHistory();
+    renderLevelTest();
     renderFlashInfo();
     renderSpeed();
     renderReminderUI();
@@ -6887,6 +7027,587 @@
     mistakePracticeItem = null;
     document.getElementById("mistakePractice").hidden = true;
     renderMistakes();
+  });
+
+  /* ---------- v1.5.4 ek özellikler ----------
+     Günlük 5 dakika dersi, resimli kelime kartları, konuşma geçmişi ve
+     seviye testi. İçerik gündelik hayattandır; elektrikçi/meslek içeriği
+     kullanılmaz (kelime bankasındaki meslek kelimeleri süzülür). */
+  var WORK_MEANINGS = {
+    "elektrikçi": 1, "priz": 1, "anahtar": 1, "anahtar (düğme)": 1,
+    "sigorta": 1, "sigorta kutusu / pano": 1, "kablo": 1, "tel / kablo": 1,
+    "gerilim": 1, "gerilim (voltaj)": 1, "akım / elektrik": 1, "arıza": 1,
+    "kısa devre": 1, "kaçak akım rölesi": 1, "aydınlatma": 1, "lamba": 1,
+    "teklif (fiyat teklifi)": 1, "fiyat teklifi": 1, "teklif": 1,
+    "KDV": 1, "müşteri": 1, "malzeme": 1, "işçilik (çalışma saatleri)": 1,
+    "güvenlik": 1, "tamir etmek": 1, "tamir": 1, "kurmak / döşemek": 1,
+    "kurmak": 1, "bağlamak": 1, "ölçmek": 1, "çalışmak": 1
+  };
+  function everydayBankWords() {
+    return translatedBankWords().filter(function (w) { return !WORK_MEANINGS[w[1]]; });
+  }
+  function seededShuffle(list, seedStr) {
+    var seed = 0;
+    for (var i = 0; i < seedStr.length; i++) {
+      seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+    }
+    var a = list.slice();
+    for (var j = a.length - 1; j > 0; j--) {
+      seed = (seed * 1103515245 + 12345) >>> 0;
+      var k = seed % (j + 1);
+      var tmp = a[j]; a[j] = a[k]; a[k] = tmp;
+    }
+    return a;
+  }
+
+  /* ----- günlük 5 dakika dersi: 3 kelime + 2 gündelik cümle ----- */
+  var lessonState = null;
+  function dailyLessonSteps() {
+    var words = seededShuffle(everydayBankWords(), todayStr() + "|ders|" + langCode)
+      .slice(0, 3)
+      .map(function (w) {
+        return { text: w[0], meaning: meaningText(w[1]) };
+      });
+    var cats = PHRASE_CATS.filter(function (c) { return c.cat !== "fav"; });
+    var cat = cats[Math.floor(Date.now() / 86400000) % cats.length].cat;
+    var phrases = PHRASES.filter(function (ph) { return ph.cat === cat; })
+      .map(function (ph) {
+        return { text: phraseText(ph), meaning: appLang === "tr" ? ph.tr : "" };
+      });
+    var steps = [];
+    if (words[0]) steps.push(words[0]);
+    if (phrases[0]) steps.push(phrases[0]);
+    if (words[1]) steps.push(words[1]);
+    if (phrases[1]) steps.push(phrases[1]);
+    if (words[2]) steps.push(words[2]);
+    return steps;
+  }
+  function renderDailyLesson() {
+    setText("dailyLessonTitle", t("dailyLessonTitle"));
+    setText("dailyLessonSub", t("dailyLessonSub"));
+    setText("dailyLessonRepeat", t("dailyLessonRepeat"));
+    setText("dailyLessonListenBtn", t("listen"));
+    var saved = lsGetJSON(LS_DAILY_LESSON, null);
+    var doneToday = saved && saved.date === todayStr() && saved.lang === langCode;
+    var startBtn = document.getElementById("dailyLessonStartBtn");
+    startBtn.textContent = (doneToday || (lessonState && lessonState.done))
+      ? t("dailyLessonAgain") : t("dailyLessonStart");
+    var doneEl = document.getElementById("dailyLessonDone");
+    if (lessonState && lessonState.done) {
+      doneEl.hidden = false;
+      doneEl.textContent = t("dailyLessonDone");
+    } else if (doneToday && !lessonState) {
+      doneEl.hidden = false;
+      doneEl.textContent = t("dailyLessonDone");
+    } else {
+      doneEl.hidden = true;
+      doneEl.textContent = "";
+    }
+    var card = document.getElementById("dailyLessonCard");
+    if (!lessonState || lessonState.done) { card.hidden = true; return; }
+    card.hidden = false;
+    var step = lessonState.steps[lessonState.index];
+    document.getElementById("dailyLessonText").textContent = step.text;
+    document.getElementById("dailyLessonMeaning").textContent = step.meaning || "";
+    document.getElementById("dailyLessonStep").textContent =
+      t("dailyLessonStep", { i: lessonState.index + 1, n: lessonState.steps.length });
+    document.getElementById("dailyLessonNextBtn").textContent =
+      lessonState.index + 1 >= lessonState.steps.length
+        ? t("dailyLessonFinish") : t("dailyLessonNext");
+  }
+  function speakLessonStep() {
+    if (!lessonState || lessonState.done) return;
+    speakWord(lessonState.steps[lessonState.index].text, langCode);
+  }
+  document.getElementById("dailyLessonStartBtn").addEventListener("click", function () {
+    lessonState = { steps: dailyLessonSteps(), index: 0, done: false };
+    statsAddSession();
+    startPracticeTimer();
+    renderDailyLesson();
+    speakLessonStep();
+    document.getElementById("dailyLessonCard")
+      .scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.getElementById("dailyLessonListenBtn").addEventListener("click", speakLessonStep);
+  document.getElementById("dailyLessonNextBtn").addEventListener("click", function () {
+    if (!lessonState || lessonState.done) return;
+    if (lessonState.index + 1 >= lessonState.steps.length) {
+      lessonState.done = true;
+      var saved = lsGetJSON(LS_DAILY_LESSON, { count: 0 });
+      lsSetJSON(LS_DAILY_LESSON, {
+        date: todayStr(), lang: langCode, count: (saved.count || 0) + 1
+      });
+      markActivity();
+      stopPracticeTimer();
+      renderDailyLesson();
+      return;
+    }
+    lessonState.index++;
+    renderDailyLesson();
+    speakLessonStep();
+  });
+
+  /* ----- resimli kelime kartları: kaydır + biliyorum/bilmiyorum ----- */
+  var PIC_EMOJI = {
+    "ev": "🏠", "mutfak": "🍳", "banyo": "🛁", "yatak odası": "🛏️",
+    "oturma odası": "🛋️", "bahçe": "🌳", "kapı": "🚪", "pencere": "🪟",
+    "duvar": "🧱", "tavan": "⬆️", "zemin / döşeme": "🟫", "merdiven": "🪜",
+    "belediye": "🏛️", "aile doktoru": "🩺", "doktor": "🩺", "okul": "🏫",
+    "market / mağaza": "🛒", "fiyat": "💶", "ödemek": "💳",
+    "hesap / fatura": "🧾", "fatura": "🧾", "yarın": "📅", "bugün": "☀️",
+    "hafta": "🗓️", "adres": "📍", "telefon numarası": "📱",
+    "teşekkürler": "🙏", "buyurun / lütfen": "🙂", "lütfen": "🙂",
+    "anlamak": "💡", "yavaş": "🐢", "yavaşça": "🐢", "tekrarlamak": "🔁",
+    "soru": "❓", "cevap": "💬", "randevu": "📅", "güvenli": "🛡️",
+    "bozuk": "💔"
+  };
+  var picState = null;
+  function picDeck() {
+    var deck = [];
+    var seen = {};
+    KIDS_WORDS.forEach(function (k) {
+      var word = kidsWord(k);
+      if (seen[word]) return;
+      seen[word] = 1;
+      deck.push({
+        emoji: k.emoji, word: word,
+        meaning: appLang === "tr" ? k.tr : ((k.x && k.x[appLang]) || k.tr)
+      });
+    });
+    everydayBankWords().forEach(function (w) {
+      if (!PIC_EMOJI[w[1]] || seen[w[0]]) return;
+      seen[w[0]] = 1;
+      deck.push({ emoji: PIC_EMOJI[w[1]], word: w[0], meaning: meaningText(w[1]), trMeaning: w[1] });
+    });
+    return deck;
+  }
+  function picProgressData() {
+    var all = lsGetJSON(LS_PIC, {});
+    if (!all[langCode]) all[langCode] = { known: 0, unknown: 0, sessions: 0, seen: {} };
+    return all;
+  }
+  function renderPicCards() {
+    setText("picTitle", t("picTitle"));
+    setText("picSub", t("picSub"));
+    setText("picStartBtn", t("picStart"));
+    setText("picListenBtn", t("listen"));
+    setText("picKnowBtn", t("picKnow"));
+    setText("picDontKnowBtn", t("picDontKnow"));
+    setText("picSwipe", t("picSwipe"));
+    var card = document.getElementById("picCard");
+    var doneEl = document.getElementById("picDone");
+    if (!picState) { card.hidden = true; return; }
+    if (picState.done) {
+      card.hidden = true;
+      doneEl.hidden = false;
+      doneEl.textContent = t("picDone", { known: picState.known, n: picState.deck.length });
+      return;
+    }
+    doneEl.hidden = true;
+    card.hidden = false;
+    var item = picState.deck[picState.index];
+    document.getElementById("picEmoji").textContent = item.emoji;
+    document.getElementById("picWord").textContent = item.word;
+    document.getElementById("picMeaning").textContent = item.meaning || "";
+    document.getElementById("picProgress").textContent = t("picProgress", {
+      i: picState.index + 1, n: picState.deck.length, known: picState.known
+    });
+  }
+  function gradePicCard(known) {
+    if (!picState || picState.done) return;
+    var item = picState.deck[picState.index];
+    var all = picProgressData();
+    var prog = all[langCode];
+    prog.seen[item.word] = known ? 1 : 0;
+    if (known) { prog.known++; picState.known++; }
+    else {
+      prog.unknown++;
+      /* Bilmiyorum: yanlışlarım/tekrar listesine + kelime listesine işlenir */
+      if (!addMistake(item.meaning || item.word, item.word, t("picTitle"), langCode)) {
+        addMistake(t("picDontKnow"), item.word, t("picTitle"), langCode);
+      }
+      addSavedWord({
+        word: item.word, lang: langCode,
+        meaning: item.trMeaning || item.meaning || "", pron: "", example: ""
+      });
+      statsAddHard(item.word);
+    }
+    lsSetJSON(LS_PIC, all);
+    picState.index++;
+    if (picState.index >= picState.deck.length) {
+      picState.done = true;
+      all = picProgressData();
+      all[langCode].sessions++;
+      lsSetJSON(LS_PIC, all);
+      markActivity();
+      stopPracticeTimer();
+    }
+    renderPicCards();
+  }
+  document.getElementById("picStartBtn").addEventListener("click", function () {
+    var deck = picDeck();
+    var prog = picProgressData()[langCode];
+    /* Her oturumda destenin sıradaki 10 kartı; ilerleme saklanır */
+    var offset = deck.length ? (prog.sessions * 10) % deck.length : 0;
+    var session = deck.slice(offset).concat(deck.slice(0, offset)).slice(0, 10);
+    picState = { deck: session, index: 0, known: 0, done: !session.length };
+    statsAddSession();
+    startPracticeTimer();
+    document.getElementById("picDone").hidden = true;
+    renderPicCards();
+    if (session.length) speakWord(session[0].word, langCode);
+    document.getElementById("picCard")
+      .scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.getElementById("picListenBtn").addEventListener("click", function () {
+    if (picState && !picState.done) {
+      speakWord(picState.deck[picState.index].word, langCode);
+    }
+  });
+  document.getElementById("picKnowBtn").addEventListener("click", function () { gradePicCard(true); });
+  document.getElementById("picDontKnowBtn").addEventListener("click", function () { gradePicCard(false); });
+  /* Kaydırma: sağa biliyorum, sola bilmiyorum (düğmeler de çalışır) */
+  var picSwipeX = null;
+  var picCardEl = document.getElementById("picCard");
+  picCardEl.addEventListener("pointerdown", function (e) { picSwipeX = e.clientX; });
+  picCardEl.addEventListener("pointerup", function (e) {
+    if (picSwipeX == null) return;
+    var dx = e.clientX - picSwipeX;
+    picSwipeX = null;
+    if (dx > 50) gradePicCard(true);
+    else if (dx < -50) gradePicCard(false);
+  });
+  picCardEl.addEventListener("pointercancel", function () { picSwipeX = null; });
+
+  /* ----- konuşma geçmişi: öğretmen konuşmaları yazıyla saklanır ----- */
+  var convSessionId = null;
+  function convHistoryItems() {
+    var list = lsGetJSON(LS_CONV, []);
+    return Array.isArray(list) ? list : [];
+  }
+  function recordConvLines(meText, poncikText) {
+    var list = convHistoryItems();
+    var session = null;
+    if (convSessionId) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === convSessionId) { session = list[i]; break; }
+      }
+    }
+    if (!session) {
+      convSessionId = convSessionId || ("c" + Date.now());
+      session = { id: convSessionId, t: Date.now(), lang: langCode, lines: [] };
+      list.unshift(session);
+    }
+    if (meText) session.lines.push({ who: "me", text: String(meText).slice(0, 1000) });
+    if (poncikText) {
+      session.lines.push({ who: "poncik", text: String(poncikText).slice(0, 1000) });
+    }
+    if (session.lines.length > 200) session.lines = session.lines.slice(-200);
+    if (list.length > 50) list = list.slice(0, 50);
+    lsSetJSON(LS_CONV, list);
+    renderConvHistory();
+  }
+  function renderConvHistory() {
+    setText("convHistoryTitle", t("convHistoryTitle"));
+    setText("convHistorySub", t("convHistorySub"));
+    setText("clearConvHistoryBtn", t("clearHistory"));
+    var box = document.getElementById("convHistoryList");
+    var actions = document.getElementById("convHistoryActions");
+    if (!box) return;
+    var list = convHistoryItems();
+    box.innerHTML = "";
+    actions.hidden = !list.length;
+    if (!list.length) {
+      var p = document.createElement("p");
+      p.className = "empty-note";
+      p.textContent = t("convHistoryEmpty");
+      box.appendChild(p);
+      return;
+    }
+    list.forEach(function (session, i) {
+      var item = document.createElement("div");
+      item.className = "conv-item";
+      var head = document.createElement("div");
+      head.className = "conv-head";
+      var meta = document.createElement("div");
+      meta.className = "conv-meta";
+      var when = new Date(session.t);
+      meta.textContent = when.toLocaleDateString(appLocale()) + " " +
+        when.toLocaleTimeString(appLocale(), { hour: "2-digit", minute: "2-digit" }) +
+        " · " + langName(session.lang) + " · " +
+        t("convLines", { n: session.lines.length });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "mini-btn danger";
+      del.textContent = t("delete");
+      del.setAttribute("aria-label", t("delete") + " · " + meta.textContent);
+      del.addEventListener("click", function () {
+        var cur = convHistoryItems();
+        cur.splice(i, 1);
+        lsSetJSON(LS_CONV, cur);
+        renderConvHistory();
+      });
+      head.appendChild(meta);
+      head.appendChild(del);
+      item.appendChild(head);
+      var linesBox = document.createElement("div");
+      linesBox.className = "conv-lines";
+      session.lines.forEach(function (l) {
+        var p = document.createElement("p");
+        var who = document.createElement("strong");
+        who.textContent = l.who === "me"
+          ? t("whoMe")
+          : gemVoiceDisplayName(selectedGemVoice()) + ": ";
+        p.appendChild(who);
+        p.appendChild(document.createTextNode(l.text));
+        linesBox.appendChild(p);
+      });
+      item.appendChild(linesBox);
+      box.appendChild(item);
+    });
+  }
+  document.getElementById("clearConvHistoryBtn").addEventListener("click", function () {
+    lsDel(LS_CONV);
+    convSessionId = null;
+    renderConvHistory();
+  });
+
+  /* ----- seviye testi: A1–C2, 12 soru (seviye başına 2) ----- */
+  var levelTestState = null;
+  var levelTestSeq = 0;
+  function levelFallbackQuestions() {
+    /* Hazır sorular: gündelik kelimeler uzunluğa göre 6 basamağa bölünür */
+    var bank = everydayBankWords().slice().sort(function (a, b) {
+      return a[0].length - b[0].length;
+    });
+    var questions = [];
+    var used = [];
+    LEVELS.forEach(function (level, li) {
+      for (var n = 0; n < 2; n++) {
+        var tier = bank.filter(function (w, wi) {
+          return Math.floor(wi / Math.max(1, bank.length / 6)) === li &&
+            used.indexOf(w[0]) < 0;
+        });
+        var target = shuffleArr(tier.length ? tier : bank)[0];
+        if (!target) continue;
+        used.push(target[0]);
+        var distractors = [];
+        var seenM = {};
+        seenM[meaningText(target[1])] = true;
+        shuffleArr(bank).forEach(function (w) {
+          if (distractors.length >= 3) return;
+          var m = meaningText(w[1]);
+          if (w[0] === target[0] || seenM[m]) return;
+          seenM[m] = true;
+          distractors.push(w[1]);
+        });
+        var optionMeanings = shuffleArr([target[1]].concat(distractors));
+        questions.push({
+          level: level, stimulus: target[0],
+          question: t("fbWordQ", { word: target[0] }),
+          options: optionMeanings.map(meaningText),
+          correct: optionMeanings.indexOf(target[1]),
+          fbWord: target[0], fbOptionMeanings: optionMeanings
+        });
+      }
+    });
+    return questions;
+  }
+  function estimateLevel(results) {
+    /* En yüksek basamak: o seviyede en az 1 doğru ve alt basamaklar geçilmiş.
+       A1'de bile doğru yoksa sonuç A1 (başlangıç) olur. */
+    var level = "A1";
+    for (var i = 0; i < LEVELS.length; i++) {
+      var atLevel = results.filter(function (r) { return r.level === LEVELS[i]; });
+      var correct = atLevel.filter(function (r) { return r.right; }).length;
+      if (correct >= 1) level = LEVELS[i];
+      else break;
+    }
+    return level;
+  }
+  function renderLevelTest() {
+    setText("levelTestTitle", t("levelTestTitle"));
+    setText("levelTestSub", t("levelTestSub"));
+    setText("levelTestNextBtn", t("listeningNext"));
+    var saved = lsGetJSON(LS_LEVEL, null);
+    var savedEl = document.getElementById("levelTestSaved");
+    if (saved && saved.level) {
+      savedEl.hidden = false;
+      savedEl.textContent = t("levelTestSaved", {
+        level: saved.level, lang: langName(saved.lang || langCode),
+        date: new Date(saved.t).toLocaleDateString(appLocale())
+      });
+    } else {
+      savedEl.hidden = true;
+      savedEl.textContent = "";
+    }
+    document.getElementById("levelTestStartBtn").textContent =
+      saved && saved.level ? t("levelTestAgain") : t("levelTestStart");
+    var notice = document.getElementById("levelTestNotice");
+    var qEl = document.getElementById("levelTestQuestion");
+    var stimEl = document.getElementById("levelTestStimulus");
+    var optEl = document.getElementById("levelTestOptions");
+    var actions = document.getElementById("levelTestActions");
+    var fbEl = document.getElementById("levelTestFeedback");
+    var resultEl = document.getElementById("levelTestResult");
+    if (!levelTestState) {
+      notice.hidden = true; qEl.hidden = true; stimEl.hidden = true;
+      optEl.innerHTML = ""; actions.hidden = true; fbEl.hidden = true;
+      resultEl.hidden = true;
+      return;
+    }
+    if (levelTestState.error) {
+      notice.hidden = false;
+      notice.textContent = geminiFallbackText(levelTestState.error);
+    } else notice.hidden = true;
+    if (levelTestState.loading) {
+      qEl.hidden = false;
+      qEl.textContent = t("levelTestLoading");
+      stimEl.hidden = true; optEl.innerHTML = "";
+      actions.hidden = true; fbEl.hidden = true; resultEl.hidden = true;
+      return;
+    }
+    if (levelTestState.done) {
+      qEl.hidden = true; stimEl.hidden = true; optEl.innerHTML = "";
+      actions.hidden = true; fbEl.hidden = true;
+      resultEl.hidden = false;
+      resultEl.textContent = t("levelTestResult", {
+        level: levelTestState.level,
+        correct: levelTestState.correctCount,
+        total: levelTestState.questions.length
+      });
+      return;
+    }
+    resultEl.hidden = true;
+    var q = levelTestState.questions[levelTestState.index];
+    if (q.fbWord && q.fbOptionMeanings) {
+      q.question = t("fbWordQ", { word: q.fbWord });
+      q.options = q.fbOptionMeanings.map(meaningText);
+    }
+    qEl.hidden = false;
+    qEl.textContent = t("examQuestionOf", {
+      i: levelTestState.index + 1, n: levelTestState.questions.length
+    }) + " · " + q.level + " — " + q.question;
+    var showStim = q.stimulus && q.question.indexOf(q.stimulus) < 0;
+    stimEl.hidden = !showStim;
+    stimEl.textContent = showStim ? q.stimulus : "";
+    var answered = levelTestState.results[levelTestState.index] != null;
+    optEl.innerHTML = "";
+    q.options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = opt;
+      if (answered) {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add("correct");
+        else if (i === levelTestState.selected) b.classList.add("wrong");
+      }
+      b.addEventListener("click", function () { answerLevelTest(i); });
+      optEl.appendChild(b);
+    });
+    actions.hidden = !answered;
+    fbEl.hidden = !answered;
+    fbEl.textContent = answered
+      ? (levelTestState.results[levelTestState.index]
+        ? t("listeningCorrect")
+        : t("listeningWrong", { answer: q.options[q.correct] }))
+      : "";
+  }
+  function answerLevelTest(i) {
+    if (!levelTestState || levelTestState.done || levelTestState.loading) return;
+    if (levelTestState.results[levelTestState.index] != null) return;
+    var q = levelTestState.questions[levelTestState.index];
+    var right = i === q.correct;
+    levelTestState.selected = i;
+    levelTestState.results[levelTestState.index] = right;
+    if (!right) {
+      addMistake(q.options[i], q.options[q.correct], q.stimulus || q.question, langCode);
+      statsAddHard(q.options[q.correct]);
+    }
+    renderLevelTest();
+  }
+  document.getElementById("levelTestNextBtn").addEventListener("click", function () {
+    if (!levelTestState || levelTestState.done) return;
+    if (levelTestState.index + 1 >= levelTestState.questions.length) {
+      var results = levelTestState.questions.map(function (q, i) {
+        return { level: q.level, right: !!levelTestState.results[i] };
+      });
+      levelTestState.correctCount = results.filter(function (r) { return r.right; }).length;
+      levelTestState.level = estimateLevel(results);
+      levelTestState.done = true;
+      var saved = lsGetJSON(LS_LEVEL, { count: 0 });
+      lsSetJSON(LS_LEVEL, {
+        level: levelTestState.level, correct: levelTestState.correctCount,
+        total: levelTestState.questions.length, lang: langCode,
+        t: Date.now(), count: (saved.count || 0) + 1
+      });
+      markActivity();
+      stopPracticeTimer();
+      renderLevelTest();
+      return;
+    }
+    levelTestState.index++;
+    levelTestState.selected = null;
+    renderLevelTest();
+  });
+  document.getElementById("levelTestStartBtn").addEventListener("click", function () {
+    statsAddSession();
+    startPracticeTimer();
+    var seq = ++levelTestSeq;
+    levelTestState = {
+      questions: [], index: 0, results: [], selected: null,
+      loading: true, done: false, error: null, level: "", correctCount: 0
+    };
+    renderLevelTest();
+    var prompt =
+      "Create a placement test for a learner of " + currentLang().en +
+      " whose interface language is " + appLangEnName() +
+      ". Exactly 12 multiple-choice questions: 2 at each CEFR level A1, A2, B1, B2, C1, C2, in that order. " +
+      "Everyday topics only (home, shopping, health, travel, school, municipality, phone, restaurant); no profession or electrician content. " +
+      "Each question: \\\"level\\\" is its CEFR level; \\\"stimulus\\\" is a short sentence or message in " +
+      currentLang().en + " at that level; \\\"question\\\" asks about it in " + appLangEnName() +
+      "; \\\"options\\\" are 4 short options in " + appLangEnName() +
+      " (only one correct); \\\"correct\\\" is the index (0-3) of the right option, vary its position. " +
+      "Return only this JSON: {\\\"questions\\\":[{\\\"level\\\":\\\"A1\\\",\\\"stimulus\\\":\\\"...\\\",\\\"question\\\":\\\"...\\\",\\\"options\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"],\\\"correct\\\":0}]}";
+    geminiGenerate([{ text: prompt }], true).then(function (res) {
+      if (seq !== levelTestSeq || !levelTestState) return;
+      var questions = null;
+      var error = res && res.error ? res.error : null;
+      if (res && res.text) {
+        var parsed = parseGeminiJson(res.text);
+        if (parsed && Array.isArray(parsed.questions)) {
+          var valid = parsed.questions.map(function (q) {
+            var out = validExamQuestion(q);
+            if (!out || out.type !== "choice") return null;
+            out.level = LEVELS.indexOf(q.level) >= 0 ? q.level : "";
+            return out.level ? out : null;
+          }).filter(Boolean);
+          var perLevel = LEVELS.every(function (lv) {
+            return valid.filter(function (q) { return q.level === lv; }).length >= 2;
+          });
+          if (perLevel) {
+            questions = [];
+            LEVELS.forEach(function (lv) {
+              questions = questions.concat(
+                valid.filter(function (q) { return q.level === lv; }).slice(0, 2));
+            });
+          }
+        }
+        if (!questions && !error) error = { kind: "generic", status: 0, message: "" };
+      }
+      levelTestState.loading = false;
+      if (questions) {
+        levelTestState.questions = questions;
+        levelTestState.error = null;
+      } else {
+        levelTestState.questions = levelFallbackQuestions();
+        levelTestState.error = error || { kind: "generic", status: 0, message: "" };
+      }
+      levelTestState.results = levelTestState.questions.map(function () { return null; });
+      renderLevelTest();
+      document.getElementById("levelTestQuestion")
+        .scrollIntoView({ behavior: "smooth", block: "center" });
+    });
   });
 
   /* Çocuk modu */
