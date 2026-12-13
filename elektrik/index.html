@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="1.8.0">
+<meta name="version" content="1.8.1">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -661,8 +661,39 @@ function deviceWidth(d) { return d.kind === "blank" ? 1 : poleModules(d.poles); 
 function rowUsedModules(row) {
   return row.devices.reduce(function (sum, d) { return sum + deviceWidth(d); }, 0);
 }
+/* Last used device spec: "+ Sigorta ekle" repeats the last selected/edited
+   kind, amp, poles and curve (e.g. 20A stays 20A) until the user changes it.
+   Persisted so it also survives reopening the app. */
+var LS_LAST_DEVICE = "elektrik-plani-last-device-v1";
+var lastDeviceSpec = null;
+try {
+  var _ld = JSON.parse(localStorage.getItem(LS_LAST_DEVICE) || "null");
+  if (_ld && _ld.kind && _ld.kind !== "blank") lastDeviceSpec = _ld;
+} catch (e) { lastDeviceSpec = null; }
+function rememberDevice(d) {
+  if (!d || d.kind === "blank") return;
+  lastDeviceSpec = {
+    kind: d.kind, amp: String(d.amp || "16"), poles: d.poles || "1P",
+    curve: d.curve || "C", rcdMa: d.rcdMa || "30", spdType: d.spdType || ""
+  };
+  try { localStorage.setItem(LS_LAST_DEVICE, JSON.stringify(lastDeviceSpec)); } catch (e) { /* ignore */ }
+}
 function newPanelDevice(kind) {
   kind = kind || "breaker";
+  if (kind !== "blank" && lastDeviceSpec && PANEL_KINDS.some(function (k) { return k.id === lastDeviceSpec.kind; })) {
+    var sp = lastDeviceSpec;
+    return {
+      id: uid(), kind: sp.kind, name: "", roomRef: "", roomName: "",
+      amp: ampsForKind(sp.kind).indexOf(String(sp.amp)) >= 0 ? String(sp.amp)
+        : (sp.kind === "main" || sp.kind === "rcd" ? "40" : "16"),
+      poles: PANEL_POLES.indexOf(sp.poles) >= 0 ? sp.poles
+        : (sp.kind === "breaker" || sp.kind === "rcbo" ? "1P" : "2P"),
+      curve: PANEL_CURVES.indexOf(sp.curve) >= 0 ? sp.curve : "C",
+      rcdMa: RCD_MA.indexOf(String(sp.rcdMa)) >= 0 ? String(sp.rcdMa)
+        : (sp.kind === "rcd" ? "300" : "30"),
+      spdType: sp.kind === "spd" ? (sp.spdType || "2") : "", circuitId: ""
+    };
+  }
   return {
     id: uid(), kind: kind, name: "", roomRef: "", roomName: "",
     amp: kind === "main" || kind === "rcd" ? "40" : "16",
@@ -3699,6 +3730,7 @@ function addBoxDevice(rowId, kind) {
     row.devices.push(d);
   });
   selDeviceId = d.id;
+  rememberDevice(d);
   renderBox();
 }
 function openBoxAt(floorId, itemId) {
@@ -5299,6 +5331,8 @@ function applyBind(bind, value, isNum, el) {
         });
       }
     });
+    var _de = selDeviceEntry();
+    if (_de) rememberDevice(_de.device);
     renderBox();
     return;
   }
@@ -5873,7 +5907,7 @@ document.addEventListener("click", function (e) {
     if (bf2) openBoxAt(bf2, arg);
   }
   else if (act === "box-close") { openBox = null; selDeviceId = ""; renderAll(); }
-  else if (act === "device-select") { selDeviceId = arg; renderBox(); }
+  else if (act === "device-select") { selDeviceId = arg; var _se = selDeviceEntry(); if (_se) rememberDevice(_se.device); renderBox(); }
   else if (act === "device-add") addBoxDevice(arg, "breaker");
   else if (act === "device-add-blank") addBoxDevice("", "blank");
   else if (act === "row-add") {
@@ -5902,6 +5936,7 @@ document.addEventListener("click", function (e) {
         });
       });
       selDeviceId = copyDev.id;
+      rememberDevice(copyDev);
       renderBox();
     }
   }
