@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="version" content="1.6.0">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -123,6 +124,10 @@ h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#93a5b
 .symBtn:hover{border-color:rgba(245,166,35,.65)}
 .symBtn.active{background:rgba(245,166,35,.18);border-color:#f5a623}
 .symBtn span{font-size:11px;font-weight:600;line-height:1.25}
+.symWrap{position:relative}
+.symWrap .symBtn{width:100%;height:100%}
+.favBtn{position:absolute;top:1px;right:1px;border:0;background:transparent;color:rgba(147,165,191,.6);font-size:15px;padding:5px;line-height:1}
+.favBtn.on{color:#f5a623}
 .warnBox{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.45);border-radius:14px;padding:13px;margin-bottom:16px}
 .warnBox h3{margin:0 0 7px;color:#fcd34d;font-size:15px}
 .warnBox ul{margin:0;padding-left:18px;color:#fef3c7;font-size:14px}
@@ -228,7 +233,7 @@ tr: {
     "\u00C7iz sekmesinde Oda \u00E7iz ile tuvalde s\u00FCr\u00FCkleyerek oda olu\u015Fturun; \u00F6l\u00E7\u00FCleri metre olarak d\u00FCzenleyin. Kap\u0131, pencere ve merdiven ekleyin.",
     "Sembol sekmesinden priz, anahtar, lamba, LED vb. se\u00E7ip plana dokunarak yerle\u015Ftirin. S\u00FCr\u00FCkleyerek ta\u015F\u0131y\u0131n, d\u00F6nd\u00FCr\u00FCn, \u00E7o\u011Falt\u0131n.",
     "Her sembole etiket, y\u00FCkseklik, marka, g\u00FC\u00E7 ve devre (A, B, C\u2026) atay\u0131n; kodlar A1, A2 diye otomatik verilir.",
-    "Devre sekmesinde sigorta amperi, ka\u00E7ak ak\u0131m (30/300 mA) ve kablo (\u00F6rn. XVB 3G2,5) girin; uyar\u0131lar\u0131 kontrol edin.",
+    "Devre sekmesinde sigorta amperi (2\u2013125 A, 20 A dahil), ka\u00E7ak ak\u0131m (30/100/300/500 mA) ve kablo (\u00F6rn. XVB 3G2,5) girin; uyar\u0131lar\u0131 kontrol edin.",
     "\u015Eema tek hat \u015Femas\u0131n\u0131, Liste malzeme listesini g\u00F6sterir. PDF sekmesinden kapak + kat planlar\u0131 + \u015Fema + listeler i\u00E7eren PDF indirebilirsiniz.",
     "Duvar arac\u0131yla kal\u0131nl\u0131kl\u0131 duvar \u00E7izin; kap\u0131/pencere duvara yap\u0131\u015F\u0131r, a\u00E7\u0131l\u0131\u015F y\u00F6n\u00FC ve mente\u015Fe de\u011Fi\u015Ftirilebilir. Kablo yolu arac\u0131yla pano-buvat-priz hatt\u0131n\u0131 \u00E7izin, metre otomatik hesaplan\u0131r. \u00D6l\u00E7\u00FC arac\u0131yla \u00F6l\u00E7\u00FC \u00E7izgisi ekleyin.",
     "Anahtar\u0131 se\u00E7ip kontrol etti\u011Fi lambalar\u0131 i\u015Faretleyin (vavien: iki anahtar ayn\u0131 lamba). Devrede y\u00FCk W/A, kesit ve voltaj d\u00FC\u015F\u00FCm\u00FC hesaplan\u0131r; pano yerle\u015Fimi, pano etiketi, teklif (i\u015F\u00E7ilik+KDV), DXF ve AREI kontrol listesi de vard\u0131r.",
@@ -287,7 +292,7 @@ nl: {
     "Teken kamers door te slepen in het tabblad Tekenen; pas de maten in meter aan. Voeg deuren, vensters en trappen toe.",
     "Kies in Symbolen een contactdoos, schakelaar, lamp, LED enz. en tik op het plan om te plaatsen. Sleep om te verplaatsen, draai en dupliceer.",
     "Geef elk symbool een label, hoogte, merk, vermogen en kring (A, B, C\u2026); codes A1, A2 worden automatisch toegekend.",
-    "Vul in Kringen de automaat, differentieel (30/300 mA) en kabel (bv. XVB 3G2,5) in en controleer de waarschuwingen.",
+    "Vul in Kringen de automaat (2\u2013125 A, incl. 20 A), differentieel (30/100/300/500 mA) en kabel (bv. XVB 3G2,5) in en controleer de waarschuwingen.",
     "Schema toont het eendraadschema, Lijst de materiaallijst. Via PDF downloadt u een PDF met cover, plannen per verdieping, schema en lijsten.",
     "Teken muren met dikte; deur/venster klikt op de muur, draairichting en scharnier zijn instelbaar. Teken de kabelroute bord-aftakdoos-contactdoos, meters worden automatisch berekend. Voeg maatlijnen toe met het maatgereedschap.",
     "Selecteer een schakelaar en vink de lampen aan die hij bedient (wissel: twee schakelaars, zelfde lamp). Belasting W/A, sectie en spanningsval worden berekend; er zijn ook bordindeling, bordlabel, offerte (arbeid+btw), DXF en een AREI-controlelijst.",
@@ -371,6 +376,9 @@ function translateDefaultNames(p, toLang) {
 }
 function uid() { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
 function clone(v) { return JSON.parse(JSON.stringify(v)); }
+function safeImg(v) {
+  return typeof v === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : "";
+}
 function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -427,7 +435,45 @@ function panelKind(id) {
   return PANEL_KINDS[0];
 }
 function panelKindName(id) { var k = panelKind(id); return lang === "tr" ? k.tr : k.nl; }
-function deviceWidth(d) { return d.kind === "blank" ? 1 : Math.min(4, Math.max(1, parseInt(d.poles, 10) || 1)); }
+/* Full standard rating ranges: MCB/circuit 2-125A (20A incl.), RCD and
+   main-switch currents, poles incl. 1P+N / 3P+N, residual 30-500 mA. */
+var BREAKER_AMPS = ["2", "4", "6", "10", "13", "16", "20", "25", "32", "40", "50", "63", "80", "100", "125"];
+var RCD_AMPS = ["25", "40", "63", "80", "100"];
+var MAIN_AMPS = ["25", "32", "40", "50", "63", "80", "100", "125"];
+var PANEL_POLES = ["1P", "1P+N", "2P", "3P", "3P+N", "4P"];
+var PANEL_CURVES = ["B", "C", "D"];
+var RCD_MA = ["30", "100", "300", "500"];
+var CIRCUIT_RCDS = ["30mA", "100mA", "300mA", "500mA", "-"];
+var SPD_TYPES = ["1", "1+2", "2", "3"];
+function ampsForKind(kind) {
+  if (kind === "rcd") return RCD_AMPS;
+  if (kind === "main") return MAIN_AMPS;
+  return BREAKER_AMPS;
+}
+function withCurrent(values, current) {
+  if (!current || values.indexOf(String(current)) >= 0) return values;
+  return values.concat([String(current)]);
+}
+function poleModules(poles) {
+  var map = { "1P": 1, "1P+N": 2, "2P": 2, "3P": 3, "3P+N": 4, "4P": 4 };
+  return map[poles] || Math.min(4, Math.max(1, parseInt(poles, 10) || 1));
+}
+function requiredSection(amp, hasSocket) {
+  if (amp <= 16) return hasSocket ? 2.5 : 1.5;
+  if (amp <= 20) return 2.5;
+  if (amp <= 25) return 4;
+  if (amp <= 32) return 6;
+  if (amp <= 40) return 10;
+  if (amp <= 63) return 16;
+  if (amp <= 80) return 25;
+  if (amp <= 100) return 35;
+  return 50;
+}
+function fmtSection(sec) { return String(sec).replace(".", ","); }
+function cableForAmp(amp) {
+  return "XVB 3G" + fmtSection(requiredSection(parseFloat(amp) || 16, true));
+}
+function deviceWidth(d) { return d.kind === "blank" ? 1 : poleModules(d.poles); }
 function rowUsedModules(row) {
   return row.devices.reduce(function (sum, d) { return sum + deviceWidth(d); }, 0);
 }
@@ -437,7 +483,8 @@ function newPanelDevice(kind) {
     id: uid(), kind: kind, name: "", roomRef: "", roomName: "",
     amp: kind === "main" || kind === "rcd" ? "40" : "16",
     poles: kind === "breaker" || kind === "rcbo" ? "1P" : "2P",
-    curve: "C", rcdMa: kind === "rcd" ? "300" : "30", circuitId: ""
+    curve: "C", rcdMa: kind === "rcd" ? "300" : "30",
+    spdType: kind === "spd" ? "2" : "", circuitId: ""
   };
 }
 function defaultPanel() {
@@ -468,7 +515,7 @@ function deviceSpec(d) {
   if (d.kind === "rcd") return "\u0394" + (d.rcdMa || "30") + "mA " + d.amp + "A " + d.poles;
   if (d.kind === "rcbo") return d.curve + d.amp + " \u0394" + (d.rcdMa || "30") + "mA " + d.poles;
   if (d.kind === "main") return d.amp + "A " + d.poles;
-  if (d.kind === "spd") return "SPD " + d.poles;
+  if (d.kind === "spd") return d.spdType ? "SPD T" + d.spdType + " " + d.poles : "SPD " + d.poles;
   return d.curve + d.amp + " " + d.poles;
 }
 function deviceForCircuit(p, circuitId) {
@@ -621,7 +668,7 @@ function exampleProject() {
     function dev(kind, name, amp, poles, circuitIdx, rcdMa) {
       return {
         id: uid(), kind: kind, name: name, roomRef: "", roomName: "", amp: amp, poles: poles,
-        curve: "C", rcdMa: rcdMa || "30",
+        curve: "C", rcdMa: rcdMa || "30", spdType: kind === "spd" ? "2" : "",
         circuitId: circuitIdx >= 0 ? p.circuits[circuitIdx].id : ""
       };
     }
@@ -847,6 +894,11 @@ function normalizeProject(p) {
     });
   }
   p.checklist = cleanChecklist;
+  p.signature = typeof p.signature === "string" &&
+    /^data:image\/(png|jpeg|jpg);base64,/.test(p.signature) && p.signature.length < 900000
+    ? p.signature : "";
+  p.signedAt = typeof p.signedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.signedAt)
+    ? p.signedAt : "";
   function cleanPhoto(v) {
     return typeof v === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(v) && v.length < 900000 ? v : "";
   }
@@ -874,7 +926,7 @@ function normalizeProject(p) {
   p.circuits = p.circuits.map(function (c) {
     var fresh = {
       id: uid(), code: str(c.code).slice(0, 3) || "A", amp: str(c.amp) || "16",
-      rcd: ["30mA", "300mA", "-"].indexOf(c.rcd) >= 0 ? c.rcd : "300mA",
+      rcd: CIRCUIT_RCDS.indexOf(c.rcd) >= 0 ? c.rcd : "300mA",
       cable: str(c.cable), phase: ["L1", "L2", "L3", "3F"].indexOf(c.phase) >= 0 ? c.phase : "L1",
       desc: str(c.desc), cableMeters: Math.max(0, num(c.cableMeters, 0)),
       photo: cleanPhoto(c.photo), rcdGroup: str(c.rcdGroup).slice(0, 60)
@@ -890,7 +942,13 @@ function normalizeProject(p) {
       bgDataUrl: typeof f.bgDataUrl === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(f.bgDataUrl) ? f.bgDataUrl : "",
       bgOpacity: clamp(num(f.bgOpacity, 0.5), 0.05, 1),
       bgScale: clamp(num(f.bgScale, 12), 2, 60),
-      bgX: num(f.bgX, 0), bgY: num(f.bgY, 0)
+      bgX: num(f.bgX, 0), bgY: num(f.bgY, 0),
+      bgLocked: !!f.bgLocked,
+      bgCalib: f.bgCalib && typeof f.bgCalib === "object"
+        ? { x1: num(f.bgCalib.x1, 0), y1: num(f.bgCalib.y1, 0),
+            x2: num(f.bgCalib.x2, 0), y2: num(f.bgCalib.y2, 0),
+            meters: Math.max(0, num(f.bgCalib.meters, 0)) }
+        : null
     };
     if (f.id) floorIdMap[f.id] = floor.id;
     (Array.isArray(f.rooms) ? f.rooms : []).forEach(function (r) {
@@ -930,10 +988,11 @@ function normalizeProject(p) {
                   name: str(d.name).slice(0, 120),
                   roomRef: "", _oldRoomRef: str(d.roomRef).slice(0, 160),
                   roomName: str(d.roomName).slice(0, 120),
-                  amp: ["6", "10", "16", "20", "25", "32", "40", "63"].indexOf(String(d.amp)) >= 0 ? String(d.amp) : "16",
-                  poles: ["1P", "2P", "3P", "4P"].indexOf(d.poles) >= 0 ? d.poles : "1P",
-                  curve: ["B", "C", "D"].indexOf(d.curve) >= 0 ? d.curve : "C",
-                  rcdMa: ["30", "300"].indexOf(String(d.rcdMa)) >= 0 ? String(d.rcdMa) : "30",
+                  amp: BREAKER_AMPS.indexOf(String(d.amp)) >= 0 ? String(d.amp) : "16",
+                  poles: PANEL_POLES.indexOf(d.poles) >= 0 ? d.poles : "1P",
+                  curve: PANEL_CURVES.indexOf(d.curve) >= 0 ? d.curve : "C",
+                  rcdMa: RCD_MA.indexOf(String(d.rcdMa)) >= 0 ? String(d.rcdMa) : "30",
+                  spdType: SPD_TYPES.indexOf(String(d.spdType)) >= 0 ? String(d.spdType) : "",
                   circuitId: circuitIdMap[d.circuitId] || ""
                 };
               })
@@ -1020,7 +1079,41 @@ var undoStack = [], redoStack = [], clipboard = null, roomPreview = null;
 var wallThickness = 0.15, wallPreview = null, cableDraft = [], dimDraft = null;
 var multiMode = false, multiIds = [];
 var openBox = null, selDeviceId = "", confirmRowDel = "", boxDragId = "";
+var newCircuitAmp = "16";
 var noticeTimer = null;
+var calibPts = [], calibMeters = "", sigRedraw = false;
+/* Deleted projects wait in a local trash bin; JSON backup reminder after
+   14 days; favorite symbols kept on this device. */
+var LS_TRASH = "elektrik-trash-v1";
+var LS_LAST_BACKUP = "elektrik-last-json-backup";
+var LS_FAV = "elektrik-fav-symbols";
+var trash = [];
+try { trash = JSON.parse(localStorage.getItem(LS_TRASH) || "[]") || []; } catch (e) { trash = []; }
+if (!Array.isArray(trash)) trash = [];
+function storeTrash() {
+  try { localStorage.setItem(LS_TRASH, JSON.stringify(trash.slice(0, 20))); } catch (e) { /* full */ }
+}
+function backupReminder() {
+  var raw = null;
+  try { raw = localStorage.getItem(LS_LAST_BACKUP); } catch (e) { /* ignore */ }
+  if (!raw) return { due: true, days: null };
+  var days = Math.floor((Date.now() - Number(raw)) / 86400000);
+  return { due: !(days >= 0) || days >= 14, days: days };
+}
+function markBackupDone() {
+  try { localStorage.setItem(LS_LAST_BACKUP, String(Date.now())); } catch (e) { /* ignore */ }
+}
+var favorites = [];
+try { favorites = JSON.parse(localStorage.getItem(LS_FAV) || "[]") || []; } catch (e) { favorites = []; }
+if (!Array.isArray(favorites)) favorites = [];
+favorites = favorites.filter(function (id) {
+  return SYMBOLS.some(function (sym) { return sym.id === id; });
+});
+function toggleFavorite(id) {
+  if (favorites.indexOf(id) >= 0) favorites = favorites.filter(function (x) { return x !== id; });
+  else favorites.push(id);
+  try { localStorage.setItem(LS_FAV, JSON.stringify(favorites)); } catch (e) { /* full */ }
+}
 
 function floor() {
   if (!project) return null;
@@ -1177,6 +1270,23 @@ function controlGroups(p) {
   });
   return groups;
 }
+function phaseBalance(p) {
+  var sums = { L1: 0, L2: 0, L3: 0 };
+  p.circuits.forEach(function (c) {
+    var watts = circuitLoad(p, c).watts;
+    if (watts <= 0) return;
+    if (c.phase === "3F") { sums.L1 += watts / 3; sums.L2 += watts / 3; sums.L3 += watts / 3; }
+    else if (c.phase === "L2" || c.phase === "L3") sums[c.phase] += watts;
+    else sums.L1 += watts;
+  });
+  var total = sums.L1 + sums.L2 + sums.L3;
+  var avg = total / 3;
+  var spread = Math.max(sums.L1, sums.L2, sums.L3) - Math.min(sums.L1, sums.L2, sums.L3);
+  var imbalancePct = avg > 0 ? (spread / avg) * 100 : 0;
+  var phasesUsed = [sums.L1, sums.L2, sums.L3].filter(function (w) { return w > 0; }).length;
+  return { L1: sums.L1, L2: sums.L2, L3: sums.L3, total: total,
+    imbalancePct: imbalancePct, imbalanced: phasesUsed >= 2 && imbalancePct > 30 };
+}
 function areiChecklist(p) {
   var tr = lang === "tr";
   var items = [];
@@ -1194,10 +1304,17 @@ function areiChecklist(p) {
     { id: "panel", ok: has("pano"), label: tr ? "Da\u011F\u0131t\u0131m panosu (verdeelbord) planda" : "Verdeelbord op het plan" },
     { id: "meter", ok: has("sayac"), label: tr ? "Saya\u00E7 (kWh-meter) planda" : "kWh-meter op het plan" },
     { id: "earth", ok: has("toprak") || has("toprak-ayirici"), label: tr ? "Topraklama / toprak ay\u0131r\u0131c\u0131 var" : "Aarding / aardingsonderbreker aanwezig" },
-    { id: "rcd300", ok: p.circuits.some(function (c) { return c.rcd === "300mA"; }), label: tr ? "Ana ka\u00E7ak ak\u0131m \u2264300 mA tan\u0131ml\u0131" : "Hoofddifferentieel \u2264300 mA gedefinieerd" },
+    { id: "rcd300", ok: p.circuits.some(function (c) { return c.rcd === "300mA"; }) || allPanels(p).some(function (ref) { return ref.panel.rows.some(function (row) { return row.devices.some(function (d) { return (d.kind === "rcd" || d.kind === "rcbo") && d.rcdMa === "300"; }); }); }), label: tr ? "Ana ka\u00E7ak ak\u0131m 300 mA tan\u0131ml\u0131" : "Hoofddifferentieel 300 mA gedefinieerd" },
     { id: "rcd30", ok: p.circuits.some(function (c) { return c.rcd === "30mA"; }), label: tr ? "Ek 30 mA ka\u00E7ak ak\u0131m (priz/ayd\u0131nlatma/\u0131slak hacim)" : "Bijkomend differentieel 30 mA (contactdozen/verlichting/natte ruimte)" },
     { id: "points8", ok: p.circuits.every(function (c) { return circuitPoints(p, c.id) <= 8; }), label: tr ? "Devre ba\u015F\u0131na en fazla 8 ba\u011Flant\u0131 noktas\u0131" : "Maximaal 8 aansluitpunten per kring" },
+    { id: "wet30", ok: !warnings.some(function (w) { return /\u0131slak hacim|natte ruimte/.test(w); }), label: tr ? "Islak hacim devreleri 30 mA ka\u00E7ak ak\u0131mda" : "Kringen natte ruimten op differentieel 30 mA" },
     { id: "socketSection", ok: socketOk, label: tr ? "Priz devreleri en az 2,5 mm\u00B2" : "Contactdooskringen minstens 2,5 mm\u00B2" },
+    { id: "sectionAmp", ok: p.circuits.every(function (c) {
+        var section = parseSection(c.cable);
+        var hasSocket = items.some(function (i) { return i.circuitId === c.id && symById(i.symbol).cat === "priz"; });
+        return section === 0 || section >= requiredSection(parseFloat(c.amp) || 0, hasSocket);
+      }), label: tr ? "Kablo kesiti sigorta amperine uygun (20A\u21922,5 / 25A\u21924 / 32A\u21926 mm\u00B2)" : "Kabelsectie past bij automaat (20A\u21922,5 / 25A\u21924 / 32A\u21926 mm\u00B2)" },
+    { id: "phaseBalance", ok: !phaseBalance(p).imbalanced, label: tr ? "\u00DC\u00E7 faz y\u00FCk dengesi (L1/L2/L3)" : "Driefasen belastingsevenwicht (L1/L2/L3)" },
     { id: "load", ok: p.circuits.every(function (c) { return circuitLoad(p, c).utilization <= 1; }), label: tr ? "Devre y\u00FCk\u00FC sigorta amperini a\u015Fm\u0131yor" : "Kringbelasting overschrijdt automaat niet" },
     { id: "drop", ok: p.circuits.every(function (c) { return circuitLoad(p, c).dropPct <= 3; }), label: tr ? "Voltaj d\u00FC\u015F\u00FCm\u00FC \u2264 %3" : "Spanningsval \u2264 3%" },
     { id: "vavien", ok: !warnings.some(function (w) { return /vavien|kruis|wissel/i.test(w); }), label: tr ? "Vavien/ara vavien ba\u011Flant\u0131lar\u0131 tutarl\u0131" : "Wissel-/kruisschakelaars consistent verbonden" },
@@ -1215,6 +1332,202 @@ function areiChecklist(p) {
     auto.push({ id: m[0], label: tr ? m[1] : m[2], ok: !!(p.checklist && p.checklist[m[0]]), manual: true });
   });
   return auto;
+}
+/* ---------- Local QR code generator (byte mode, EC level M, V1\u2013V10) ----------
+ * No external service: encodes a short project summary for the panel label.
+ * Mask pattern is fixed (any mask is valid when the format bits match). */
+var QR_M_TABLE = [
+  { total: 26, ecPerBlock: 10, blocks: [[1, 16]] },
+  { total: 44, ecPerBlock: 16, blocks: [[1, 28]] },
+  { total: 70, ecPerBlock: 26, blocks: [[1, 44]] },
+  { total: 100, ecPerBlock: 18, blocks: [[2, 32]] },
+  { total: 134, ecPerBlock: 24, blocks: [[2, 43]] },
+  { total: 172, ecPerBlock: 16, blocks: [[4, 27]] },
+  { total: 196, ecPerBlock: 18, blocks: [[4, 31]] },
+  { total: 242, ecPerBlock: 22, blocks: [[2, 38], [2, 39]] },
+  { total: 292, ecPerBlock: 22, blocks: [[3, 36], [2, 37]] },
+  { total: 346, ecPerBlock: 26, blocks: [[4, 43], [1, 44]] },
+];
+var QR_ALIGN = [
+  [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+  [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+];
+var QR_REMAINDER = [0, 7, 7, 7, 7, 7, 0, 0, 0, 0];
+var QR_EXP = new Array(512).fill(0);
+var QR_LOG = new Array(256).fill(0);
+for (var i = 0, x = 1; i < 255; i++) {
+  QR_EXP[i] = x; QR_LOG[x] = i;
+  x <<= 1; if (x & 0x100) x ^= 0x11d;
+}
+for (var i = 255; i < 512; i++) QR_EXP[i] = QR_EXP[i - 255];
+function qrMul(a, b) { return a === 0 || b === 0 ? 0 : QR_EXP[QR_LOG[a] + QR_LOG[b]]; }
+function qrRsDivisor(degree) {
+  var result = new Array(degree).fill(0);
+  result[degree - 1] = 1;
+  var root = 1;
+  for (var i = 0; i < degree; i++) {
+    for (var j = 0; j < result.length; j++) {
+      result[j] = qrMul(result[j], root);
+      if (j + 1 < result.length) result[j] = result[j] ^ result[j + 1];
+    }
+    root = qrMul(root, 0x02);
+  }
+  return result;
+}
+function qrRsRemainder(data, divisor) {
+  var result = new Array(divisor.length).fill(0);
+  for (var di = 0; di < data.length; di++) { var b = data[di];
+    var factor = b ^ result.shift();
+    result.push(0);
+    divisor.forEach(function (coef, i) { result[i] = result[i] ^ qrMul(coef, factor); });
+  }
+  return result;
+}
+/** QR module matrix (true = dark) for the text, or null when too long. */
+function qrMatrix(text) {
+  var bytes = Array.from(new TextEncoder().encode(text));
+  var version = 0;
+  var dataCw = 0;
+  for (var v = 1; v <= 10; v++) {
+    var spec = QR_M_TABLE[v - 1];
+    dataCw = spec.blocks.reduce(function (n, bl) { return n + bl[0] * bl[1]; }, 0);
+    var headerBits = 4 + (v >= 10 ? 16 : 8);
+    if (headerBits + bytes.length * 8 <= dataCw * 8) { version = v; break; }
+  }
+  if (!version) return null;
+  var spec = QR_M_TABLE[version - 1];
+  var bits = [];
+  var push = function (value, len) {
+    for (var i = len - 1; i >= 0; i--) bits.push((value >>> i) & 1);
+  };
+  push(0b0100, 4);
+  push(bytes.length, version >= 10 ? 16 : 8);
+  bytes.forEach(function (b) { push(b, 8); });
+  push(0, Math.min(4, dataCw * 8 - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+  for (var pad = 0xec; bits.length < dataCw * 8; pad ^= 0xec ^ 0x11) push(pad, 8);
+  var data = [];
+  for (var i = 0; i < bits.length; i += 8) {
+    data.push(bits.slice(i, i + 8).reduce(function (n, bit) { return (n << 1) | bit; }, 0));
+  }
+  var divisor = qrRsDivisor(spec.ecPerBlock);
+  var blocks = [];
+  var offset = 0;
+  for (var gi = 0; gi < spec.blocks.length; gi++) { var count = spec.blocks[gi][0], len = spec.blocks[gi][1];
+    for (var i = 0; i < count; i++) {
+      var blockData = data.slice(offset, offset + len);
+      offset += len;
+      blocks.push({ data: blockData, ec: qrRsRemainder(blockData, divisor) });
+    }
+  }
+  var codewords = [];
+  var maxData = Math.max.apply(null, blocks.map(function (b) { return b.data.length; }));
+  for (var i = 0; i < maxData; i++) blocks.forEach(function (b) { if (i < b.data.length) codewords.push(b.data[i]); });
+  for (var i = 0; i < spec.ecPerBlock; i++) blocks.forEach(function (b) { codewords.push(b.ec[i]); });
+  var finalBits = [];
+  codewords.forEach(function (cw) { for (var i = 7; i >= 0; i--) finalBits.push((cw >>> i) & 1); });
+  for (var i = 0; i < QR_REMAINDER[version - 1]; i++) finalBits.push(0);
+
+  var size = version * 4 + 17;
+  var modules = [];
+  for (var my = 0; my < size; my++) modules.push(new Array(size).fill(null));
+  var set = function (x, y, dark) {
+    if (x >= 0 && x < size && y >= 0 && y < size) modules[y][x] = dark;
+  };
+  // Timing
+  for (var i = 0; i < size; i++) {
+    set(i, 6, i % 2 === 0);
+    set(6, i, i % 2 === 0);
+  }
+  // Finder patterns with separators
+  var finder = function (cx, cy) {
+    for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+      var dist = Math.max(Math.abs(dx), Math.abs(dy));
+      set(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+    }
+  };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  // Alignment patterns
+  var centers = QR_ALIGN[version - 1];
+  centers.forEach(function (cy) { centers.forEach(function (cx) {
+    var corner = (cx === centers[0] && cy === centers[0]) ||
+      (cx === centers[centers.length - 1] && cy === centers[0]) ||
+      (cx === centers[0] && cy === centers[centers.length - 1]);
+    if (corner && centers.length > 1) return;
+    for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+      set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+  }); });
+  // Reserve format information areas (filled after masking)
+  var reserveFormat = function () {
+    for (var i = 0; i <= 5; i++) set(8, i, false);
+    set(8, 7, false); set(8, 8, false); set(7, 8, false);
+    for (var i = 9; i < 15; i++) set(14 - i, 8, false);
+    for (var i = 0; i < 8; i++) set(size - 1 - i, 8, false);
+    for (var i = 8; i < 15; i++) set(8, size - 15 + i, false);
+    set(8, size - 8, true); // dark module
+  };
+  reserveFormat();
+  // Version information (V7+)
+  if (version >= 7) {
+    var rem = version;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+    var versionBits = (version << 12) | rem;
+    for (var i = 0; i < 18; i++) {
+      var bit = ((versionBits >>> i) & 1) !== 0;
+      set(size - 11 + (i % 3), Math.floor(i / 3), bit);
+      set(Math.floor(i / 3), size - 11 + (i % 3), bit);
+    }
+  }
+  // Data placement (zigzag), mask pattern 2: flip when column % 3 == 0
+  var bitIdx = 0;
+  for (var right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var vert = 0; vert < size; vert++) {
+      for (var j = 0; j < 2; j++) {
+        var x = right - j;
+        var upward = ((right + 1) & 2) === 0;
+        var y = upward ? size - 1 - vert : vert;
+        if (modules[y][x] === null) {
+          var dark = bitIdx < finalBits.length ? finalBits[bitIdx] === 1 : false;
+          bitIdx++;
+          if (x % 3 === 0) dark = !dark;
+          modules[y][x] = dark;
+        }
+      }
+    }
+  }
+  // Format information: EC level M = 00, mask = 2
+  var formatData = (0b00 << 3) | 2;
+  rem = formatData;
+  for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+  var formatBits = ((formatData << 10) | rem) ^ 0x5412;
+  var getBit = function (i) { return ((formatBits >>> i) & 1) !== 0; };
+  for (var i = 0; i <= 5; i++) set(8, i, getBit(i));
+  set(8, 7, getBit(6)); set(8, 8, getBit(7)); set(7, 8, getBit(8));
+  for (var i = 9; i < 15; i++) set(14 - i, 8, getBit(i));
+  for (var i = 0; i < 8; i++) set(size - 1 - i, 8, getBit(i));
+  for (var i = 8; i < 15; i++) set(8, size - 15 + i, getBit(i));
+  set(8, size - 8, true);
+  return modules.map(function (row) { return row.map(function (m) { return m === true; }); });
+}
+/** Short plain-text project summary embedded in the panel-label QR code. */
+function projectQrText(p) {
+  var tr = lang === "tr";
+  var devices = allPanels(p).reduce(function (n, ref) { return n + panelDeviceCount(ref.panel); }, 0);
+  var lines = [
+    (tr ? "Elektrik Plan\u0131" : "Elektrisch Plan") + ": " + p.name,
+    customerDisplayName(p) || p.client,
+    p.address,
+    (tr ? "Tarih" : "Datum") + ": " + p.date,
+    p.floors.length + " " + (tr ? "kat" : "verdiepingen") + ", " + p.circuits.length + " " + (tr ? "devre" : "kringen") + ", " + devices + " " + (tr ? "sigorta" : "automaten"),
+    p.circuits.map(function (c) { return c.code + ":" + c.amp + "A/" + c.rcd; }).join(" "),
+  ].filter(Boolean);
+  var text = lines.join("\n");
+  while (new TextEncoder().encode(text).length > 200 && text.length > 0) {
+    text = text.slice(0, -1);
+  }
+  return text;
 }
 function materialRows(p) {
   var map = {}, order = [];
@@ -1237,7 +1550,7 @@ function materialRows(p) {
           row.devices.forEach(function (d) {
             if (d.kind === "blank") return;
             add(panelKind(d.kind).symbol, 1,
-              "dev:" + d.kind + ":" + d.amp + ":" + d.poles + ":" + d.curve + ":" + (d.rcdMa || ""),
+              "dev:" + d.kind + ":" + d.amp + ":" + d.poles + ":" + d.curve + ":" + (d.rcdMa || "") + ":" + (d.spdType || ""),
               panelKindName(d.kind) + " " + deviceSpec(d));
           });
         });
@@ -1259,18 +1572,26 @@ function projectWarnings(p) {
       if (!it.circuitId && ["pano", "sayac", "toprak", "ana-salter"].indexOf(it.symbol) < 0) unassigned++;
     });
   });
+  var tr = lang === "tr";
   p.circuits.forEach(function (c) {
-    var pts = 0, wet = false;
+    var pts = 0, wet = false, wetRooms = [];
     p.floors.forEach(function (f) {
       f.items.forEach(function (it) {
         if (it.circuitId !== c.id) return;
         pts += it.qty;
         var r = roomOf(f, it);
-        if (r && roomTypeById(r.type).wet) wet = true;
+        if (r && roomTypeById(r.type).wet) {
+          wet = true;
+          if (wetRooms.indexOf(r.name) < 0) wetRooms.push(r.name);
+        }
       });
     });
-    if (pts > 8) out.push(c.code + ": " + pts + " " + t("points") + " \u2014 " + t("warnMany"));
-    if (wet && c.rcd !== "30mA") out.push(c.code + ": " + t("warnWet"));
+    if (pts > 8) out.push(tr
+      ? c.code + ": " + pts + " " + t("points") + " \u2014 " + t("warnMany") + ". \u00D6neri: devreyi ikiye b\u00F6l\u00FCn (yeni devre ekleyip noktalar\u0131n bir k\u0131sm\u0131n\u0131 ta\u015F\u0131y\u0131n)."
+      : c.code + ": " + pts + " " + t("points") + " \u2014 " + t("warnMany") + ". Advies: splits de kring in twee (voeg een kring toe en verplaats een deel van de punten).");
+    if (wet && c.rcd !== "30mA") out.push(tr
+      ? c.code + ": \u0131slak hacim (" + wetRooms.join(", ") + ") 30 mA ka\u00E7ak ak\u0131m ister, \u015Fu an " + (c.rcd === "-" ? "yok" : c.rcd) + ". \u00D6neri: devre ka\u00E7ak ak\u0131m\u0131n\u0131 30 mA yap\u0131n."
+      : c.code + ": natte ruimte (" + wetRooms.join(", ") + ") vraagt 30 mA differentieel, nu " + (c.rcd === "-" ? "geen" : c.rcd) + ". Advies: zet het differentieel van deze kring op 30 mA.");
     var load = circuitLoad(p, c);
     var breaker = parseFloat(c.amp) || 0;
     if (load.watts > 0 && breaker > 0 && load.amps > breaker) {
@@ -1287,11 +1608,14 @@ function projectWarnings(p) {
         ? c.code + ": voltaj d\u00FC\u015F\u00FCm\u00FC %" + load.dropPct.toFixed(1) + " (" + load.lengthM + " m, " + load.section + " mm\u00B2) \u2014 kesiti b\u00FCy\u00FCt\u00FCn"
         : c.code + ": spanningsval " + load.dropPct.toFixed(1) + "% (" + load.lengthM + " m, " + load.section + " mm\u00B2) \u2014 grotere sectie nodig");
     }
-    var maxAmp = maxAmpForSection(load.section);
-    if (maxAmp > 0 && breaker > maxAmp) {
-      out.push(lang === "tr"
-        ? c.code + ": " + breaker + " A sigorta " + load.section + " mm\u00B2 i\u00E7in b\u00FCy\u00FCk (en fazla " + maxAmp + " A)"
-        : c.code + ": automaat " + breaker + " A te groot voor " + load.section + " mm\u00B2 (max " + maxAmp + " A)");
+    var hasSocket = p.floors.some(function (f) {
+      return f.items.some(function (it) { return it.circuitId === c.id && symById(it.symbol).cat === "priz"; });
+    });
+    var reqSection = requiredSection(breaker, hasSocket);
+    if (load.section > 0 && breaker > 0 && load.section < reqSection) {
+      out.push(tr
+        ? c.code + ": " + breaker + " A sigorta i\u00E7in kablo kesiti yetersiz (" + fmtSection(load.section) + " mm\u00B2 < " + fmtSection(reqSection) + " mm\u00B2" + (hasSocket && breaker <= 16 ? ", priz devresi en az 2,5 mm\u00B2" : "") + "). \u00D6neri: kabloyu XVB 3G" + fmtSection(reqSection) + " yap\u0131n veya sigortay\u0131 k\u00FC\u00E7\u00FClt\u00FCn."
+        : c.code + ": kabelsectie te klein voor automaat " + breaker + " A (" + fmtSection(load.section) + " mm\u00B2 < " + fmtSection(reqSection) + " mm\u00B2" + (hasSocket && breaker <= 16 ? ", contactdooskring minstens 2,5 mm\u00B2" : "") + "). Advies: gebruik XVB 3G" + fmtSection(reqSection) + " of een kleinere automaat.");
     }
   });
   controlGroups(p).forEach(function (group) {
@@ -1331,8 +1655,26 @@ function projectWarnings(p) {
       });
     });
   });
+  if (p.circuits.length > 0) {
+    var has300Circuit = p.circuits.some(function (c) { return c.rcd === "300mA"; });
+    var has300Device = allPanels(p).some(function (ref) {
+      return ref.panel.rows.some(function (row) {
+        return row.devices.some(function (d) { return (d.kind === "rcd" || d.kind === "rcbo") && d.rcdMa === "300"; });
+      });
+    });
+    if (!has300Circuit && !has300Device) out.push(tr
+      ? "Ana ka\u00E7ak ak\u0131m 300 mA tan\u0131ml\u0131 de\u011Fil. \u00D6neri: kasaya 300 mA ka\u00E7ak ak\u0131m r\u00F6lesi ekleyin veya bir devrenin ka\u00E7ak ak\u0131m\u0131n\u0131 300 mA yap\u0131n."
+      : "Hoofddifferentieel 300 mA is niet gedefinieerd. Advies: voeg een differentieelschakelaar 300 mA toe aan de kast of zet het differentieel van een kring op 300 mA.");
+  }
   if (unassigned > 0) out.push(unassigned + " " + t("warnUnassigned"));
   if (!hasPanel) out.push(t("warnNoPanel"));
+  var balance = phaseBalance(p);
+  if (balance.imbalanced) {
+    var lightest = ["L1", "L2", "L3"].reduce(function (a, b) { return balance[b] < balance[a] ? b : a; });
+    out.push(tr
+      ? "\u00DC\u00E7 faz y\u00FCk dengesiz: L1 " + Math.round(balance.L1) + " W, L2 " + Math.round(balance.L2) + " W, L3 " + Math.round(balance.L3) + " W (dengesizlik %" + Math.round(balance.imbalancePct) + "). \u00D6neri: a\u011F\u0131r bir devreyi " + lightest + " faz\u0131na ta\u015F\u0131y\u0131n."
+      : "Driefasenbelasting onevenwichtig: L1 " + Math.round(balance.L1) + " W, L2 " + Math.round(balance.L2) + " W, L3 " + Math.round(balance.L3) + " W (onevenwicht " + Math.round(balance.imbalancePct) + "%). Advies: verplaats een zware kring naar fase " + lightest + ".");
+  }
   return out;
 }
 
@@ -1512,6 +1854,17 @@ function planSvg() {
   if (dimDraft) {
     out.push('<circle cx="' + SX(dimDraft.x) + '" cy="' + SY(dimDraft.y) + '" r="5" fill="#a5b4fc" stroke="#0b1220" stroke-width="1.5"/>');
   }
+  if (calibPts.length) {
+    if (calibPts.length === 2) {
+      out.push('<line x1="' + SX(calibPts[0].x) + '" y1="' + SY(calibPts[0].y) + '" x2="' + SX(calibPts[1].x) +
+        '" y2="' + SY(calibPts[1].y) + '" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="6 4"/>');
+    }
+    calibPts.forEach(function (pt, i) {
+      out.push('<circle cx="' + SX(pt.x) + '" cy="' + SY(pt.y) + '" r="11" fill="#f5a623" stroke="#1a1205" stroke-width="2"/>' +
+        '<text x="' + SX(pt.x) + '" y="' + (SY(pt.y) + 4) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1a1205">' +
+        (i + 1) + "</text>");
+    });
+  }
   f.items.forEach(function (sw) {
     if (SWITCH_SYMBOLS.indexOf(sw.symbol) < 0) return;
     (sw.controls || []).forEach(function (lampId) {
@@ -1618,6 +1971,13 @@ function canvasOverlayHtml() {
       (cableDraft.length > 1 ? " \u2022 " + cableRunLength({ points: cableDraft }).toFixed(1) + " m" : "") + "</span>" +
       '<button type="button" class="btn active" data-act="cable-finish"' + (cableDraft.length < 2 ? " disabled" : "") + "><b>" +
       esc(lang === "tr" ? "Bitir" : "Klaar") + "</b></button>" +
+      '<button type="button" class="cancelBtn" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
+  } else if (tool === "calib") {
+    out += '<div class="selBar"><span class="selName">' + esc(calibPts.length === 0
+      ? (lang === "tr" ? "Kalibrasyon: foto\u011Frafta birinci noktaya dokunun" : "Kalibratie: tik het eerste punt op de foto aan")
+      : calibPts.length === 1
+        ? (lang === "tr" ? "Kalibrasyon: ikinci noktaya dokunun" : "Kalibratie: tik het tweede punt aan")
+        : (lang === "tr" ? "\u0130ki nokta se\u00E7ildi \u2014 \u00C7iz sekmesinden aradaki metreyi girip uygulay\u0131n" : "Twee punten gekozen \u2014 voer de afstand in meters in via Tekenen en pas toe")) + "</span>" +
       '<button type="button" class="cancelBtn" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
   } else if (tool === "dim" || tool === "wall" || tool === "door" || tool === "window" || tool === "stairs" || tool === "room") {
     out += '<div class="selBar"><span class="selName">' + esc(tool === "dim"
@@ -1779,7 +2139,7 @@ function selectionPropsHtml() {
       }
     }
     out += '<div style="display:flex;gap:8px;align-items:center;margin-top:11px">' +
-      (obj.photo ? '<img src="' + esc(obj.photo) + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:9px;border:1px solid #24344d">' : "") +
+      (safeImg(obj.photo) ? '<img src="' + esc(safeImg(obj.photo)) + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:9px;border:1px solid #24344d">' : "") +
       '<label class="importLabel" style="margin-top:0;padding:9px 13px">\u{1f4f7} ' + esc(lang === "tr" ? "Foto\u011Fraf" : "Foto") +
       '<input type="file" accept="image/*" data-file="item-photo" aria-label="' + esc(lang === "tr" ? "Foto\u011Fraf ekle" : "Foto toevoegen") + '"></label>' +
       (obj.photo ? '<button type="button" class="btn danger" data-act="item-photo-remove" aria-label="' +
@@ -1904,11 +2264,40 @@ function drawPanelHtml() {
   out += '<label class="importLabel" style="margin-top:0">\u{1f5bc} ' + esc(t("bgUpload")) +
     '<input type="file" accept="image/*" data-file="bg" aria-label="' + esc(t("bgUpload")) + '"></label>';
   if (f.bgDataUrl) {
+    var trBg = lang === "tr";
     out += '<div style="margin-top:10px">' +
       field(t("bgOpacity") + ": " + Math.round(f.bgOpacity * 100) + "%",
         '<input type="range" min="0.1" max="1" step="0.05" data-bind="floor.bgOpacity" data-num="1" value="' + f.bgOpacity + '">') +
       field(t("bgScale"), numInput("floor.bgScale", f.bgScale, "0.5")) +
-      '<button type="button" class="btn danger" data-act="bg-remove">' + esc(t("bgRemove")) + "</button></div>";
+      '<div style="background:#0b1220;border:1px solid #24344d;border-radius:12px;padding:12px;margin-bottom:10px">' +
+      "<b>" + esc(trBg ? "\u00D6l\u00E7ek kalibrasyonu" : "Schaalkalibratie") + "</b>" +
+      '<p class="muted small" style="margin:4px 0 10px">' + esc(trBg
+        ? "Foto\u011Frafta bilinen iki noktaya dokunun (\u00F6rn. duvar\u0131n iki ucu), aradaki ger\u00E7ek metreyi girin; foto\u011Fraf \u00F6l\u00E7e\u011Fi otomatik ayarlan\u0131r."
+        : "Tik twee bekende punten op de foto aan (bv. uiteinden van een muur), voer de echte afstand in meters in; de fotoschaal wordt automatisch aangepast.") + "</p>" +
+      (f.bgCalib ? '<p class="small" style="color:#6ee7b7;font-weight:700;margin:0 0 10px">' + esc(trBg
+        ? "Kalibre edildi: iki nokta aras\u0131 " + f.bgCalib.meters + " m"
+        : "Gekalibreerd: afstand tussen punten " + f.bgCalib.meters + " m") + "</p>" : "") +
+      '<button type="button" class="btn' + (tool === "calib" ? " active" : "") + '" data-act="calib-start" style="width:100%;padding:12px"' +
+      (f.bgLocked ? " disabled" : "") + ">\u{1f4cf} " + esc(calibPts.length === 2
+        ? (trBg ? "\u0130ki nokta se\u00E7ildi \u2713 (yeniden se\u00E7mek i\u00E7in dokunun)" : "Twee punten gekozen \u2713 (tik om opnieuw te kiezen)")
+        : (trBg ? "Foto\u011Frafta iki nokta se\u00E7" : "Kies twee punten op de foto")) + "</button>" +
+      '<div style="display:flex;gap:8px;align-items:flex-end;margin-top:10px"><div style="flex:1">' +
+      field(trBg ? "\u0130ki nokta aras\u0131 (m)" : "Afstand tussen punten (m)",
+        '<input type="number" inputmode="decimal" step="0.1" min="0.1" data-bind="calibMeters" value="' + esc(calibMeters) +
+        '" aria-label="' + esc(trBg ? "\u0130ki nokta aras\u0131 metre" : "Afstand tussen punten in meters") +
+        '" placeholder="' + (trBg ? "\u00F6rn. 4,5" : "bv. 4,5") + '">') + "</div>" +
+      '<button type="button" class="btn active" data-act="calib-apply" style="padding:12px"' +
+      (calibPts.length !== 2 || f.bgLocked ? " disabled" : "") + ">" + esc(trBg ? "Uygula" : "Toepassen") + "</button></div></div>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+      '<button type="button" class="btn' + (f.bgLocked ? " active" : "") + '" data-act="bg-lock" aria-pressed="' + !!f.bgLocked + '">' +
+      (f.bgLocked ? "\u{1f512} " + esc(trBg ? "Foto\u011Fraf kilitli" : "Foto vergrendeld")
+                  : "\u{1f513} " + esc(trBg ? "Foto\u011Fraf\u0131 kilitle" : "Foto vergrendelen")) + "</button>" +
+      '<button type="button" class="btn danger" data-act="bg-remove"' + (f.bgLocked ? " disabled" : "") + ">" +
+      esc(t("bgRemove")) + "</button></div>" +
+      (f.bgLocked ? '<p class="muted small">' + esc(trBg
+        ? "Kilitliyken foto\u011Fraf \u00F6l\u00E7e\u011Fi de\u011Fi\u015Ftirilemez ve foto\u011Fraf silinemez; saydaml\u0131k ayarlanabilir."
+        : "Vergrendeld: fotoschaal kan niet wijzigen en foto kan niet verwijderd worden; transparantie blijft instelbaar.") + "</p>" : "") +
+      "</div>";
   }
   ensureCustomer(project);
   out += '<h3 class="sec">' + esc(t("projectInfo")) + "</h3>" +
@@ -1932,21 +2321,41 @@ function symbolsPanelHtml() {
   out += '<input id="symSearch" data-bind="search" value="' + esc(search) + '" placeholder="' + esc(t("searchSymbol")) +
     '" aria-label="' + esc(t("searchSymbol")) + '" style="margin-bottom:14px">';
   var q = search.trim().toLowerCase();
+  function matches(s) {
+    if (!q) return true;
+    return s.tr.toLowerCase().indexOf(q) >= 0 || s.nl.toLowerCase().indexOf(q) >= 0 || s.id.indexOf(q) >= 0;
+  }
+  function symTile(s) {
+    var fav = favorites.indexOf(s.id) >= 0;
+    return '<div class="symWrap"><button type="button" class="symBtn' +
+      (placing === s.id && tool === "place" ? " active" : "") +
+      '" data-act="place-symbol" data-arg="' + s.id + '" aria-label="' + esc(lang === "tr" ? s.tr : s.nl) + '">' +
+      glyphSvg(s.id, 34) + "<span>" + esc(lang === "tr" ? s.tr : s.nl) + "</span></button>" +
+      '<button type="button" class="favBtn' + (fav ? " on" : "") + '" data-act="toggle-favorite" data-arg="' + s.id +
+      '" aria-pressed="' + fav + '" aria-label="' + esc((lang === "tr" ? "Favori: " : "Favoriet: ") + (lang === "tr" ? s.tr : s.nl)) +
+      '" title="' + esc(lang === "tr" ? "Favorilere ekle/\u00E7\u0131kar" : "Favoriet aan/uit") + '">' + (fav ? "\u2605" : "\u2606") + "</button></div>";
+  }
+  var favSymbols = SYMBOLS.filter(function (s) { return favorites.indexOf(s.id) >= 0 && matches(s); });
+  if (favSymbols.length) {
+    out += '<h3 class="sec" style="color:#f5a623">\u2605 ' + esc(lang === "tr" ? "Favoriler" : "Favorieten") +
+      '</h3><div class="symGrid">';
+    favSymbols.forEach(function (s) { out += symTile(s); });
+    out += "</div>";
+  }
+  var anyShown = favSymbols.length > 0;
   CATEGORIES.forEach(function (cat) {
-    var items = SYMBOLS.filter(function (s) {
-      if (s.cat !== cat.id) return false;
-      if (!q) return true;
-      return s.tr.toLowerCase().indexOf(q) >= 0 || s.nl.toLowerCase().indexOf(q) >= 0 || s.id.indexOf(q) >= 0;
-    });
+    var items = SYMBOLS.filter(function (s) { return s.cat === cat.id && matches(s); });
     if (!items.length) return;
+    anyShown = true;
     out += '<h3 class="sec">' + esc(lang === "tr" ? cat.tr : cat.nl) + '</h3><div class="symGrid">';
-    items.forEach(function (s) {
-      out += '<button type="button" class="symBtn' + (placing === s.id && tool === "place" ? " active" : "") +
-        '" data-act="place-symbol" data-arg="' + s.id + '" aria-label="' + esc(lang === "tr" ? s.tr : s.nl) + '">' +
-        glyphSvg(s.id, 34) + "<span>" + esc(lang === "tr" ? s.tr : s.nl) + "</span></button>";
-    });
+    items.forEach(function (s) { out += symTile(s); });
     out += "</div>";
   });
+  if (!anyShown) {
+    out += '<p class="muted small">' + esc(lang === "tr"
+      ? "Araman\u0131za uygun sembol bulunamad\u0131."
+      : "Geen symbool gevonden voor uw zoekopdracht.") + "</p>";
+  }
   return out;
 }
 function warningsHtml() {
@@ -2002,9 +2411,40 @@ function panelLayoutHtml() {
     esc(lang === "tr" ? "Pano etiketi PDF (yazd\u0131r\u0131labilir)" : "Bordlabel PDF (afdrukbaar)") + "</button></div></section>";
   return out;
 }
+function phaseBalanceHtml() {
+  var balance = phaseBalance(project);
+  var tr = lang === "tr";
+  var out = '<section class="circuitCard"><div style="font-weight:800;margin-bottom:10px">' +
+    esc(tr ? "\u00DC\u00E7 faz y\u00FCk dengesi (L1 / L2 / L3)" : "Driefasen belastingsevenwicht (L1 / L2 / L3)") + "</div>";
+  if (balance.total <= 0) {
+    out += '<p class="muted small" style="margin:0">' + esc(tr
+      ? "Denge hesab\u0131 i\u00E7in sembollere g\u00FC\u00E7 (W) girin ve devre fazlar\u0131n\u0131 (L1/L2/L3) se\u00E7in."
+      : "Vul vermogen (W) in bij symbolen en kies de fasen (L1/L2/L3) van de kringen voor de evenwichtsberekening.") + "</p>";
+  } else {
+    var maxW = Math.max(balance.L1, balance.L2, balance.L3, 1);
+    ["L1", "L2", "L3"].forEach(function (ph) {
+      out += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px">' +
+        '<span style="width:32px;font-family:ui-monospace,monospace;font-weight:800">' + ph + "</span>" +
+        '<div style="flex:1;height:12px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden" role="progressbar" aria-label="' +
+        ph + " " + Math.round(balance[ph]) + ' W" aria-valuenow="' + Math.round(balance[ph]) +
+        '" aria-valuemin="0" aria-valuemax="' + Math.round(maxW) + '">' +
+        '<div style="height:100%;width:' + Math.min(100, (balance[ph] / maxW) * 100) + "%;background:" +
+        (balance.imbalanced ? "#fbbf24" : "#10b981") + '"></div></div>' +
+        '<span style="width:90px;text-align:right;font-family:ui-monospace,monospace">' +
+        Math.round(balance[ph]) + " W</span></div>";
+    });
+    out += '<p style="margin:4px 0 0;font-weight:700;color:' + (balance.imbalanced ? "#fcd34d" : "#6ee7b7") + '">' +
+      esc(balance.imbalanced
+        ? (tr ? "Dengesizlik %" + Math.round(balance.imbalancePct) + " \u2014 a\u011F\u0131r bir devreyi hafif faza ta\u015F\u0131y\u0131n."
+              : "Onevenwicht " + Math.round(balance.imbalancePct) + "% \u2014 verplaats een zware kring naar de lichtste fase.")
+        : (tr ? "Denge iyi (dengesizlik %" + Math.round(balance.imbalancePct) + ")."
+              : "Evenwicht goed (onevenwicht " + Math.round(balance.imbalancePct) + "%).")) + "</p>";
+  }
+  return out + "</section>";
+}
 function circuitsPanelHtml() {
   var codes = itemCodes(project);
-  var out = selectionPropsHtml() + panelLayoutHtml() + warningsHtml();
+  var out = selectionPropsHtml() + panelLayoutHtml() + warningsHtml() + phaseBalanceHtml();
   project.circuits.forEach(function (c, circuitIdx) {
     var items = [];
     project.floors.forEach(function (fl) {
@@ -2042,11 +2482,12 @@ function circuitsPanelHtml() {
         : "Vul vermogen (W) in bij symbolen voor de belastingsberekening.") + "</p>" : "") + "</div>";
     out += '<div class="grid2">' +
       field(t("code"), '<input data-bind="circuit.code:' + c.id + '" value="' + esc(c.code) + '" maxlength="3">') +
-      field(t("amp"), '<select data-bind="circuit.amp:' + c.id + '">' + selOpts(["6", "10", "16", "20", "25", "32", "40"], c.amp, " A") + "</select>") +
+      field(t("amp"), '<select data-bind="circuit.amp:' + c.id + '">' + selOpts(withCurrent(BREAKER_AMPS, c.amp), c.amp, " A") + "</select>") +
       field(t("rcd"), '<select data-bind="circuit.rcd:' + c.id + '">' +
-        '<option value="30mA"' + (c.rcd === "30mA" ? " selected" : "") + '>30 mA</option>' +
-        '<option value="300mA"' + (c.rcd === "300mA" ? " selected" : "") + '>300 mA</option>' +
-        '<option value="-"' + (c.rcd === "-" ? " selected" : "") + ">\u2014</option></select>") +
+        withCurrent(CIRCUIT_RCDS, c.rcd).map(function (r) {
+          return '<option value="' + r + '"' + (c.rcd === r ? " selected" : "") + ">" +
+            (r === "-" ? "\u2014" : r.replace("mA", " mA")) + "</option>";
+        }).join("") + "</select>") +
       field(t("phase"), '<select data-bind="circuit.phase:' + c.id + '">' + selOpts(["L1", "L2", "L3", "3F"], c.phase) + "</select>") +
       field(t("cable"), '<input data-bind="circuit.cable:' + c.id + '" value="' + esc(c.cable) + '" placeholder="XVB 3G2,5">') +
       field(t("cableEst") + " (m)", '<input type="number" inputmode="numeric" step="1" data-bind="circuit.cableMeters:' + c.id + '" data-num="1" value="' + cableEstimate(project, c) + '">') +
@@ -2056,7 +2497,7 @@ function circuitsPanelHtml() {
         '<input data-bind="circuit.rcdGroup:' + c.id + '" value="' + esc(c.rcdGroup || "") + '" placeholder="' +
         esc(lang === "tr" ? "\u00F6rn. 30mA banyo" : "bv. 30mA badkamer") + '">') + "</div>" +
       '<div style="display:flex;gap:8px;align-items:center;margin-top:4px">' +
-      (c.photo ? '<img src="' + esc(c.photo) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:9px;border:1px solid #24344d">' : "") +
+      (safeImg(c.photo) ? '<img src="' + esc(safeImg(c.photo)) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:9px;border:1px solid #24344d">' : "") +
       '<label class="importLabel" style="margin-top:0;padding:9px 13px">\u{1f4f7} ' + esc(lang === "tr" ? "Foto\u011Fraf + not" : "Foto + notitie") +
       '<input type="file" accept="image/*" data-file="circuit-photo" data-arg="' + c.id + '" aria-label="' +
       esc(lang === "tr" ? "Devre foto\u011Fraf\u0131 ekle" : "Foto van kring toevoegen") + '"></label>' +
@@ -2071,7 +2512,17 @@ function circuitsPanelHtml() {
     }
     out += "</section>";
   });
-  out += '<button type="button" class="btn" data-act="circuit-add" style="width:100%;padding:13px">+ ' + esc(t("addCircuit")) + "</button>";
+  var newAmpOpts = BREAKER_AMPS.map(function (a) {
+    return '<option value="' + a + '"' + (newCircuitAmp === a ? " selected" : "") + ">" + a + " A</option>";
+  }).join("");
+  out += '<div style="display:flex;gap:8px;align-items:flex-end;margin-top:4px">' +
+    '<div style="width:140px;flex-shrink:0">' +
+    field(lang === "tr" ? "Yeni devre amperi" : "Amp\u00E8re nieuwe kring",
+      '<select data-bind="newCircuitAmp" aria-label="' +
+      esc(lang === "tr" ? "Yeni devre amperi" : "Amp\u00E8re nieuwe kring") + '">' + newAmpOpts + "</select>") +
+    "</div>" +
+    '<button type="button" class="btn" data-act="circuit-add" style="flex:1;padding:13px">+ ' +
+    esc(t("addCircuit")) + " (" + esc(newCircuitAmp) + " A)</button></div>";
   return out;
 }
 function panelHtml() {
@@ -2153,6 +2604,78 @@ function schemaViewHtml() {
   out += '<p class="muted small" style="max-width:820px;line-height:1.55">' + esc(t("legendNote")) + "</p>" +
     '<p class="muted small">' + esc(t("disclaimer")) + "</p></div>";
   return out;
+}
+function signatureHtml(tr) {
+  var out = '<div style="background:#0b1220;border:1px solid #24344d;border-radius:12px;padding:12px;margin-top:14px">' +
+    "<b>\u270D " + esc(tr ? "M\u00FC\u015Fteri imzas\u0131 (teklif onay\u0131)" : "Handtekening klant (akkoord offerte)") + "</b>" +
+    '<p class="muted small" style="margin:4px 0 10px">' + esc(tr
+      ? "M\u00FC\u015Fteri parma\u011F\u0131yla veya fareyle imzalas\u0131n; imza teklif PDF'ine bas\u0131l\u0131r."
+      : "Laat de klant met vinger of muis tekenen; de handtekening komt op de offerte-PDF.") + "</p>";
+  var sigOk = project.signature &&
+    /^data:image\/(png|jpeg|jpg);base64,[A-Za-z0-9+/=]+$/.test(project.signature);
+  if (sigOk && !sigRedraw) {
+    out += '<img src="' + esc(project.signature) + '" alt="' + esc(tr ? "M\u00FC\u015Fteri imzas\u0131" : "Handtekening klant") +
+      '" style="display:block;width:100%;max-width:420px;height:150px;object-fit:contain;background:#fff;border-radius:10px">' +
+      '<p class="small" style="color:#6ee7b7;font-weight:700;margin:8px 0">' + esc(tr
+        ? "\u0130mza kay\u0131tl\u0131" + (project.signedAt ? " \u2022 " + fmtDateBE(project.signedAt) : "")
+        : "Handtekening opgeslagen" + (project.signedAt ? " \u2022 " + fmtDateBE(project.signedAt) : "")) + "</p>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+      '<button type="button" class="btn" data-act="sig-redraw">\u270D ' + esc(tr ? "Yeniden imzala" : "Opnieuw tekenen") + "</button>" +
+      '<button type="button" class="btn danger" data-act="sig-delete">\u{1f5d1} ' + esc(tr ? "\u0130mzay\u0131 sil" : "Handtekening verwijderen") + "</button></div>";
+  } else {
+    out += '<canvas id="sigCanvas" width="840" height="300" aria-label="' +
+      esc(tr ? "\u0130mza alan\u0131: parma\u011F\u0131n\u0131zla imzalay\u0131n" : "Handtekeningveld: teken met uw vinger") +
+      '" style="display:block;width:100%;height:150px;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair"></canvas>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' +
+      '<button type="button" class="btn" data-act="sig-clear">' + esc(tr ? "Temizle" : "Wissen") + "</button>" +
+      '<button type="button" class="btn active" data-act="sig-save" style="flex:1;padding:12px;font-weight:800">\u2713 ' +
+      esc(tr ? "\u0130mzay\u0131 kaydet" : "Handtekening opslaan") + "</button>" +
+      (sigRedraw ? '<button type="button" class="btn" data-act="sig-cancel">' + esc(tr ? "Vazge\u00E7" : "Annuleren") + "</button>" : "") +
+      "</div>";
+  }
+  return out + "</div>";
+}
+function initSignaturePad() {
+  var canvas = document.getElementById("sigCanvas");
+  if (!canvas || canvas.dataset.ready) return;
+  canvas.dataset.ready = "1";
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  var drawing = false, last = null;
+  function pos(e) {
+    var rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    drawing = true;
+    last = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(last.x + 0.1, last.y + 0.1);
+    ctx.stroke();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drawing || !last) return;
+    var p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    last = p;
+  });
+  function stop() { drawing = false; last = null; }
+  canvas.addEventListener("pointerup", stop);
+  canvas.addEventListener("pointercancel", stop);
 }
 function customerViewHtml() {
   var tr = lang === "tr";
@@ -2282,6 +2805,7 @@ function customerViewHtml() {
     ci(tr ? "Fatura numaras\u0131" : "Factuurnummer", "customer.invoiceNumber", c.invoiceNumber, ' placeholder="2026-001"') +
     ci(tr ? "Fatura tarihi" : "Factuurdatum", "customer.invoiceDate", c.invoiceDate, ' type="date"') +
     "</div>" +
+    signatureHtml(tr) +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">' +
     '<button type="button" class="btn active" data-act="export-quote" style="padding:14px;font-weight:800">\u2B07 ' + esc(tr ? "Teklif PDF indir" : "Offerte PDF") + "</button>" +
     '<button type="button" class="btn" data-act="export-invoice" style="padding:14px;font-weight:800">\u{1f9fe} ' + esc(tr ? "Fatura PDF indir" : "Factuur PDF") + "</button></div>" +
@@ -2316,9 +2840,9 @@ function customerViewHtml() {
       '<label class="btn" style="width:100%;padding:12px;cursor:pointer">\u{1f5bc} ' +
       esc(o.logo ? (tr ? "Logoyu de\u011Fi\u015Ftir" : "Logo wijzigen") : (tr ? "Logo y\u00FCkle" : "Logo uploaden")) +
       '<input type="file" accept="image/*" data-file="own-logo" aria-label="' + esc(tr ? "Firma logosu y\u00FCkle" : "Bedrijfslogo uploaden") + '" style="display:none"></label>');
-  if (o.logo) {
+  if (safeImg(o.logo)) {
     out += '<div style="display:flex;gap:10px;align-items:center;margin-top:8px">' +
-      '<img src="' + esc(o.logo) + '" alt="' + esc(tr ? "Firma logosu" : "Bedrijfslogo") + '" style="height:56px;max-width:170px;background:#fff;border-radius:10px;padding:4px;object-fit:contain">' +
+      '<img src="' + esc(safeImg(o.logo)) + '" alt="' + esc(tr ? "Firma logosu" : "Bedrijfslogo") + '" style="height:56px;max-width:170px;background:#fff;border-radius:10px;padding:4px;object-fit:contain">' +
       '<button type="button" class="btn danger" data-act="own-logo-remove">\u{1f5d1} ' + esc(tr ? "Logoyu kald\u0131r" : "Logo verwijderen") + "</button></div>";
   }
   out += "</section></div></div>";
@@ -2497,6 +3021,23 @@ function homeHtml() {
     '<input type="file" accept="application/json,.json" data-file="json" aria-label="' + esc(t("importJson")) + '"></label>';
   out += '<section class="card" style="margin-top:16px"><h3 style="margin-top:0">\u{1f4f1}\u{1f4bb} ' + esc(t("installTitle")) +
     '</h3><p class="muted" style="line-height:1.55;margin:0">' + esc(t("installBody")) + "</p></section>";
+  var backup = backupReminder();
+  if (projects.length && backup.due) {
+    out += '<section class="card" style="margin-top:16px;background:rgba(245,166,35,.1);border-color:rgba(245,166,35,.45)">' +
+      '<h3 style="margin-top:0">\u{1f5c2} ' + esc(lang === "tr" ? "JSON yede\u011Fi hat\u0131rlatmas\u0131" : "Herinnering JSON-back-up") + "</h3>" +
+      '<p class="muted" style="line-height:1.55;margin:0 0 12px">' + esc(backup.days === null
+        ? (lang === "tr"
+          ? "Hen\u00FCz JSON yede\u011Fi almad\u0131n\u0131z. Bir projeyi a\u00E7\u0131p PDF sekmesinden JSON yede\u011Fini indirin; yedek PC/telefon aras\u0131nda ta\u015F\u0131ma ve geri y\u00FCkleme i\u00E7in kullan\u0131l\u0131r."
+          : "U hebt nog geen JSON-back-up gemaakt. Open een project en download de JSON-back-up via het tabblad PDF; daarmee verplaatst en herstelt u projecten tussen PC en telefoon.")
+        : (lang === "tr"
+          ? "Son JSON yede\u011Finden " + backup.days + " g\u00FCn ge\u00E7ti. Bir projeyi a\u00E7\u0131p PDF sekmesinden g\u00FCncel JSON yede\u011Fini indirin."
+          : "Uw laatste JSON-back-up is " + backup.days + " dagen oud. Open een project en download een actuele JSON-back-up via het tabblad PDF.")) + "</p>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+      '<button type="button" class="btn active" data-act="backup-go">\u{1f5c2} ' +
+        esc(lang === "tr" ? "Yedek almaya git" : "Naar back-up") + "</button>" +
+      '<button type="button" class="btn" data-act="backup-snooze">' +
+        esc(lang === "tr" ? "14 g\u00FCn sonra hat\u0131rlat" : "Herinner over 14 dagen") + "</button></div></section>";
+  }
   out += '<h2 style="margin:28px 0 12px">' + esc(t("projects")) + "</h2>";
   if (!projects.length) {
     out += '<p class="card muted">' + esc(t("noProjects")) + "</p>";
@@ -2512,8 +3053,35 @@ function homeHtml() {
         '<button type="button" class="btn" data-act="open" data-arg="' + pr.id + '" style="flex:1">' + esc(t("open")) + "</button>" +
         '<button type="button" class="btn" data-act="duplicate-project" data-arg="' + pr.id + '" aria-label="' + esc(t("duplicate")) + '">\u29C9</button>' +
         (confirmDel === pr.id
-          ? '<button type="button" class="btn danger" data-act="delete-project" data-arg="' + pr.id + '">\u2713 ' + esc(t("del")) + "?</button>"
+          ? '<button type="button" class="btn danger" data-act="delete-project" data-arg="' + pr.id + '">\u2713 ' +
+            esc(lang === "tr" ? "\u00C7\u00F6pe ta\u015F\u0131?" : "Naar prullenbak?") + "</button>"
           : '<button type="button" class="btn danger" data-act="confirm-delete" data-arg="' + pr.id + '" aria-label="' + esc(t("del")) + '">\u{1f5d1}</button>') +
+        "</div></article>";
+    });
+    out += "</div>";
+  }
+  if (trash.length) {
+    out += '<h2 style="margin:28px 0 4px">\u{1f5d1} ' +
+      esc(lang === "tr" ? "\u00C7\u00F6p kutusu (silinen projeler)" : "Prullenbak (verwijderde projecten)") + "</h2>" +
+      '<p class="muted small" style="margin:0 0 12px">' + esc(lang === "tr"
+        ? "Silinen projeler burada saklan\u0131r; geri getirebilir veya kal\u0131c\u0131 olarak silebilirsiniz."
+        : "Verwijderde projecten blijven hier bewaard; herstel ze of verwijder ze definitief.") + "</p>" +
+      '<div class="projGrid">';
+    trash.forEach(function (entry) {
+      var whenDel = entry.deletedAt
+        ? new Date(entry.deletedAt).toLocaleString(lang === "tr" ? "tr-TR" : "nl-BE") : "";
+      out += '<article class="projCard" style="opacity:.85"><div class="name">' + esc(entry.name) + "</div>" +
+        (entry.client ? '<div class="muted small">' + esc(entry.client) + "</div>" : "") +
+        '<div class="muted" style="font-size:12px;margin-top:4px">' +
+        esc(lang === "tr" ? "Silindi" : "Verwijderd") + ": " + esc(whenDel) + "</div>" +
+        '<div style="display:flex;gap:8px;margin-top:13px">' +
+        '<button type="button" class="btn active" data-act="restore-project" data-arg="' + entry.id + '" style="flex:1">\u21A9 ' +
+        esc(lang === "tr" ? "Geri getir" : "Herstellen") + "</button>" +
+        (confirmDel === "trash:" + entry.id
+          ? '<button type="button" class="btn danger" data-act="purge-project" data-arg="' + entry.id + '">\u2713 ' +
+            esc(lang === "tr" ? "Kal\u0131c\u0131 sil?" : "Definitief?") + "</button>"
+          : '<button type="button" class="btn danger" data-act="confirm-delete" data-arg="trash:' + entry.id +
+            '" aria-label="' + esc(lang === "tr" ? "Kal\u0131c\u0131 sil" : "Definitief verwijderen") + '">\u{1f5d1}</button>') +
         "</div></article>";
     });
     out += "</div>";
@@ -2744,22 +3312,33 @@ function boxModalHtml() {
       field(tr ? "Tip" : "Type",
         '<select data-bind="device.kind" aria-label="' + esc(tr ? "Sigorta tipi" : "Type automaat") + '">' + kindOpts + "</select>");
     if (selDev.kind !== "blank") {
-      out += field(tr ? "Amper" : "Amp\u00E8re",
+      if (selDev.kind === "spd") {
+        var spdOpts = '<option value=""' + (!selDev.spdType ? " selected" : "") + ">" +
+          esc(tr ? "\u2014 Tip se\u00E7in \u2014" : "\u2014 Kies type \u2014") + "</option>" +
+          SPD_TYPES.map(function (tp) {
+            return '<option value="' + tp + '"' + (selDev.spdType === tp ? " selected" : "") + ">" +
+              (tr ? "Tip " : "Type ") + tp + "</option>";
+          }).join("");
+        out += field(tr ? "Parafudr tipi" : "Type overspanningsbeveiliging",
+          '<select data-bind="device.spdType" aria-label="' +
+          esc(tr ? "Parafudr tipi" : "Type overspanningsbeveiliging") + '">' + spdOpts + "</select>");
+      } else {
+        out += field(tr ? "Amper" : "Amp\u00E8re",
           '<select data-bind="device.amp" aria-label="' + esc(tr ? "Amper" : "Amp\u00E8re") + '">' +
-          selOpts2(["6", "10", "16", "20", "25", "32", "40", "63"], selDev.amp, " A") + "</select>") +
-        field(tr ? "Kutup (mod\u00FCl geni\u015Fli\u011Fi)" : "Polen (modulebreedte)",
+          selOpts2(withCurrent(ampsForKind(selDev.kind), selDev.amp), selDev.amp, " A") + "</select>");
+      }
+      out += field(tr ? "Kutup (mod\u00FCl geni\u015Fli\u011Fi)" : "Polen (modulebreedte)",
           '<select data-bind="device.poles" aria-label="' + esc(tr ? "Kutup" : "Polen") + '">' +
-          selOpts2(["1P", "2P", "3P", "4P"], selDev.poles) + "</select>");
+          selOpts2(withCurrent(PANEL_POLES, selDev.poles), selDev.poles) + "</select>");
       if (selDev.kind === "breaker" || selDev.kind === "rcbo") {
         out += field(tr ? "E\u011Fri" : "Curve",
           '<select data-bind="device.curve" aria-label="' + esc(tr ? "E\u011Fri" : "Curve") + '">' +
-          selOpts2(["B", "C", "D"], selDev.curve) + "</select>");
+          selOpts2(PANEL_CURVES, selDev.curve) + "</select>");
       }
       if (selDev.kind === "rcd" || selDev.kind === "rcbo") {
         out += field(tr ? "Ka\u00E7ak ak\u0131m" : "Differentieel",
           '<select data-bind="device.rcdMa" aria-label="' + esc(tr ? "Ka\u00E7ak ak\u0131m" : "Differentieel") + '">' +
-          '<option value="30"' + (selDev.rcdMa === "30" ? " selected" : "") + '>30 mA</option>' +
-          '<option value="300"' + (selDev.rcdMa === "300" ? " selected" : "") + ">300 mA</option></select>");
+          selOpts2(withCurrent(RCD_MA, selDev.rcdMa || "30"), selDev.rcdMa || "30", " mA") + "</select>");
       }
     }
     out += "</div>";
@@ -2873,13 +3452,14 @@ function renderAll() {
     canvasSize = { w: wrap.clientWidth || canvasSize.w, h: wrap.clientHeight || canvasSize.h };
     renderCanvas();
   }
+  initSignaturePad();
 }
 function openProject(p) {
   project = normalizeProject(clone(p));
   translateDefaultNames(project, lang);
   prepareProject(project);
   floorIdx = 0; sel = null; tab = "draw"; tool = "select"; placing = ""; panelOpen = false;
-  openBox = null; selDeviceId = "";
+  openBox = null; selDeviceId = ""; sigRedraw = false; calibPts = [];
   undoStack = []; redoStack = [];
   persist();
   renderAll();
@@ -3166,7 +3746,7 @@ function toWorld(clientX, clientY) {
   return { x: (px - view.ox) / view.scale, y: (py - view.oy) / view.scale, px: px, py: py };
 }
 function cancelTool() {
-  tool = "select"; placing = ""; cableDraft = []; dimDraft = null;
+  tool = "select"; placing = ""; cableDraft = []; dimDraft = null; calibPts = [];
   wallPreview = null; roomPreview = null; drag = null;
 }
 function onPointerDown(e) {
@@ -3253,6 +3833,12 @@ function onPointerDown(e) {
       tool = "select";
       renderCanvas(); renderPanel();
     }
+    return;
+  }
+  if (tool === "calib") {
+    var cpt = { x: Math.round(w.x * 100) / 100, y: Math.round(w.y * 100) / 100 };
+    calibPts = calibPts.length >= 2 ? [cpt] : calibPts.concat([cpt]);
+    renderCanvas();
     return;
   }
   if (tool === "room") {
@@ -3621,6 +4207,12 @@ function refreshTotals() {
   if (g) g.textContent = "\u20AC " + grand.toFixed(2);
 }
 function applyBind(bind, value, isNum, el) {
+  if (bind === "calibMeters") { calibMeters = String(value); return; }
+  if (bind === "newCircuitAmp") {
+    newCircuitAmp = BREAKER_AMPS.indexOf(String(value)) >= 0 ? String(value) : "16";
+    renderPanel();
+    return;
+  }
   if (bind === "search") {
     search = value;
     renderPanel();
@@ -3675,7 +4267,7 @@ function applyBind(bind, value, isNum, el) {
   }
   if (path.indexOf("floor.") === 0 && f) {
     var fk = path.slice(6);
-    if (fk === "bgScale") f.bgScale = clamp(num, 2, 60);
+    if (fk === "bgScale") { if (!f.bgLocked) f.bgScale = clamp(num, 2, 60); }
     else if (fk === "bgOpacity") f.bgOpacity = num;
     else f[fk] = value;
     persist();
@@ -3779,12 +4371,21 @@ function applyBind(bind, value, isNum, el) {
         p.circuits.forEach(function (c) {
           if (c.id !== value) return;
           if (d.kind === "breaker" || d.kind === "rcbo") d.amp = c.amp;
+          if (d.kind === "rcd" || d.kind === "rcbo") {
+            var ma = String(c.rcd).replace("mA", "");
+            if (RCD_MA.indexOf(ma) >= 0) d.rcdMa = ma;
+          }
           if (!d.name && c.desc) d.name = c.desc;
           else if (d.name) c.desc = d.name;
         });
       } else if (dk === "kind") {
         d.kind = value;
-        if (value === "rcd" && !d.rcdMa) d.rcdMa = "300";
+        if (value !== "spd" && value !== "blank" && ampsForKind(value).indexOf(d.amp) < 0) {
+          d.amp = value === "main" || value === "rcd" ? "40" : "16";
+        }
+        if ((value === "main" || value === "rcd" || value === "spd") && d.poles === "1P") d.poles = "2P";
+        if (value === "rcd" && RCD_MA.indexOf(d.rcdMa || "") < 0) d.rcdMa = "300";
+        if (value === "rcbo" && RCD_MA.indexOf(d.rcdMa || "") < 0) d.rcdMa = "30";
       } else {
         d[dk] = value;
       }
@@ -3793,7 +4394,7 @@ function applyBind(bind, value, isNum, el) {
           if (c.id !== d.circuitId) return;
           if ((dk === "amp" || dk === "kind") && (d.kind === "breaker" || d.kind === "rcbo")) c.amp = d.amp;
           if ((dk === "rcdMa" || dk === "kind") && (d.kind === "rcd" || d.kind === "rcbo")) {
-            c.rcd = d.rcdMa === "30" ? "30mA" : "300mA";
+            c.rcd = (d.rcdMa || "30") + "mA";
           }
         });
       }
@@ -3972,9 +4573,74 @@ document.addEventListener("click", function (e) {
   }
   else if (act === "confirm-delete") { confirmDel = arg; renderAll(); }
   else if (act === "delete-project") {
+    var delSrc = null;
+    projects.forEach(function (pr) { if (pr.id === arg) delSrc = pr; });
+    if (delSrc) {
+      trash = [{ id: delSrc.id, name: delSrc.name, client: delSrc.client || "",
+        deletedAt: new Date().toISOString(), data: JSON.stringify(delSrc) }]
+        .concat(trash.filter(function (e) { return e.id !== arg; }));
+      storeTrash();
+    }
     projects = projects.filter(function (pr) { return pr.id !== arg; });
     confirmDel = "";
     persist(); renderAll();
+    showNotice(lang === "tr"
+      ? "Proje \u00E7\u00F6p kutusuna ta\u015F\u0131nd\u0131 \u2014 geri getirebilirsiniz."
+      : "Project naar prullenbak verplaatst \u2014 u kunt het herstellen.");
+  }
+  else if (act === "restore-project") {
+    var entry = null;
+    trash.forEach(function (e) { if (e.id === arg) entry = e; });
+    if (entry) {
+      var restored = normalizeProject(JSON.parse(entry.data));
+      if (restored) {
+        restored.id = entry.id;
+        projects.unshift(restored);
+        trash = trash.filter(function (e) { return e.id !== arg; });
+        storeTrash();
+        persist(); renderAll();
+        showNotice(lang === "tr" ? "Proje geri getirildi \u2713" : "Project hersteld \u2713");
+      }
+    }
+  }
+  else if (act === "purge-project") {
+    trash = trash.filter(function (e) { return e.id !== arg; });
+    storeTrash();
+    confirmDel = "";
+    renderAll();
+  }
+  else if (act === "backup-snooze") { markBackupDone(); renderAll(); }
+  else if (act === "backup-go") {
+    if (projects.length) { openProject(projects[0]); tab = "export"; panelOpen = false; renderAll(); }
+  }
+  else if (act === "toggle-favorite") { toggleFavorite(arg); renderPanel(); }
+  else if (act === "sig-clear") {
+    var sigC = document.getElementById("sigCanvas");
+    if (sigC) {
+      var sigCtx = sigC.getContext("2d");
+      sigCtx.fillStyle = "#ffffff";
+      sigCtx.fillRect(0, 0, sigC.width, sigC.height);
+    }
+  }
+  else if (act === "sig-save") {
+    var sigCanvas = document.getElementById("sigCanvas");
+    if (sigCanvas) {
+      var url = sigCanvas.toDataURL("image/png");
+      update(function (p) {
+        p.signature = url;
+        p.signedAt = new Date().toISOString().slice(0, 10);
+      });
+      sigRedraw = false;
+      renderAll();
+      showNotice(lang === "tr" ? "\u2713 \u0130mza kaydedildi" : "\u2713 Handtekening opgeslagen");
+    }
+  }
+  else if (act === "sig-redraw") { sigRedraw = true; renderAll(); }
+  else if (act === "sig-cancel") { sigRedraw = false; renderAll(); }
+  else if (act === "sig-delete") {
+    update(function (p) { p.signature = ""; p.signedAt = ""; });
+    sigRedraw = false;
+    renderAll();
   }
   else if (act === "back") { project = null; sel = null; panelOpen = false; openBox = null; renderAll(); }
   else if (act === "undo") undo();
@@ -4124,8 +4790,58 @@ document.addEventListener("click", function (e) {
     if (obj && sel) { clipboard = { kind: sel.kind, data: clone(obj) }; showNotice(t("copied")); }
   }
   else if (act === "bg-remove") {
-    update(function (p) { p.floors[floorIdx].bgDataUrl = ""; });
+    if (floor() && floor().bgLocked) {
+      showNotice(lang === "tr" ? "Foto\u011Fraf kilitli \u2014 \u00F6nce kilidi a\u00E7\u0131n." : "Foto vergrendeld \u2014 ontgrendel eerst.");
+      return;
+    }
+    calibPts = [];
+    update(function (p) {
+      var fl = p.floors[floorIdx];
+      fl.bgDataUrl = ""; fl.bgLocked = false; fl.bgCalib = null;
+    });
     renderCanvas(); renderPanel();
+  }
+  else if (act === "bg-lock") {
+    update(function (p) { p.floors[floorIdx].bgLocked = !p.floors[floorIdx].bgLocked; });
+    renderPanel();
+    showNotice(floor().bgLocked
+      ? (lang === "tr" ? "\u{1f512} Foto\u011Fraf kilitlendi" : "\u{1f512} Foto vergrendeld")
+      : (lang === "tr" ? "\u{1f513} Foto\u011Fraf kilidi a\u00E7\u0131ld\u0131" : "\u{1f513} Foto ontgrendeld"));
+  }
+  else if (act === "calib-start") {
+    if (floor() && floor().bgLocked) return;
+    calibPts = [];
+    tool = "calib"; placing = ""; panelOpen = false;
+    renderAll();
+  }
+  else if (act === "calib-apply") {
+    var meters = parseFloat(String(calibMeters).replace(",", "."));
+    if (calibPts.length !== 2 || !(meters > 0)) {
+      showNotice(lang === "tr"
+        ? "\u00D6nce foto\u011Frafta iki nokta se\u00E7in ve aradaki metreyi girin."
+        : "Kies eerst twee punten op de foto en voer de afstand in meters in.");
+      return;
+    }
+    var dist = Math.hypot(calibPts[1].x - calibPts[0].x, calibPts[1].y - calibPts[0].y);
+    if (!(dist > 0.01)) return;
+    var p1 = calibPts[0], p2 = calibPts[1];
+    update(function (p) {
+      var fl = p.floors[floorIdx];
+      if (fl.bgLocked) return;
+      var factor = meters / dist;
+      var oldScale = fl.bgScale || 12;
+      fl.bgScale = Math.min(60, Math.max(2, oldScale * factor));
+      var applied = fl.bgScale / oldScale;
+      fl.bgX = p1.x - (p1.x - fl.bgX) * applied;
+      fl.bgY = p1.y - (p1.y - fl.bgY) * applied;
+      fl.bgCalib = { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, meters: meters };
+    });
+    calibPts = [];
+    tool = "select";
+    renderCanvas(); renderPanel();
+    showNotice(lang === "tr"
+      ? "\u2713 \u00D6l\u00E7ek kalibre edildi (" + meters + " m)"
+      : "\u2713 Schaal gekalibreerd (" + meters + " m)");
   }
   else if (act === "circuit-add") {
     update(function (p) {
@@ -4137,7 +4853,7 @@ document.addEventListener("click", function (e) {
         if (!used[cand]) { code = cand; break; }
         code = "A" + i;
       }
-      p.circuits.push({ id: uid(), code: code, amp: "16", rcd: "300mA", cable: "XVB 3G2,5", phase: "L1", desc: "", cableMeters: 0 });
+      p.circuits.push({ id: uid(), code: code, amp: newCircuitAmp, rcd: "300mA", cable: cableForAmp(newCircuitAmp), phase: "L1", desc: "", cableMeters: 0 });
     });
     renderPanel(); renderCanvas();
   }
@@ -4243,11 +4959,11 @@ document.addEventListener("click", function (e) {
         if (!usedCodes[code2]) break;
         if (ci2 === 25) code2 = "A" + project.circuits.length;
       }
-      var ampN = parseFloat(entry3.device.amp) || 16;
       var nc = {
-        id: uid(), code: code2, amp: entry3.device.amp,
-        rcd: entry3.device.rcdMa === "30" ? "30mA" : "300mA",
-        cable: ampN <= 16 ? "XVB 3G1,5" : ampN <= 20 ? "XVB 3G2,5" : ampN <= 32 ? "XVB 3G6" : "XVB 3G10",
+        id: uid(), code: code2, amp: entry3.device.amp || "16",
+        rcd: (entry3.device.kind === "rcd" || entry3.device.kind === "rcbo")
+          ? (entry3.device.rcdMa || "30") + "mA" : "300mA",
+        cable: cableForAmp(entry3.device.amp),
         phase: "L1", desc: entry3.device.name || "", cableMeters: 0
       };
       update(function (p) { p.circuits.push(nc); }, false);
@@ -4365,6 +5081,7 @@ function downloadBlob(blob, filename) {
 }
 function exportJson() {
   downloadBlob(new Blob([JSON.stringify(project, null, 2)], { type: "application/json" }), safeName(project.name) + ".json");
+  markBackupDone();
   showNotice("JSON \u2713");
 }
 function exportCsv() {
@@ -5036,35 +5753,79 @@ function exportDxf() {
   showNotice("DXF \u2713");
 }
 function simpleTextPdf(title, lines, filename, logoImg) {
-  var canvas = document.createElement("canvas");
-  canvas.width = 1240; canvas.height = 1754;
-  var ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#0b1220"; ctx.fillRect(0, 0, canvas.width, 84);
-  ctx.fillStyle = "#fbbf24";
-  ctx.font = "bold 40px system-ui, sans-serif";
-  ctx.fillText(title, 56, 56);
-  if (logoImg) {
-    try {
-      var logoW = 300, logoH = 110;
-      var logoScale = Math.min(logoW / logoImg.width, logoH / logoImg.height);
-      ctx.drawImage(logoImg, canvas.width - 56 - logoImg.width * logoScale, 100,
-        logoImg.width * logoScale, logoImg.height * logoScale);
-    } catch (e) { /* logo optional */ }
+  var pages = [], canvas = null, ctx = null, y = 150;
+  function newPage(first) {
+    canvas = document.createElement("canvas");
+    canvas.width = 1240; canvas.height = 1754;
+    ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0b1220"; ctx.fillRect(0, 0, canvas.width, 84);
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "bold 40px system-ui, sans-serif";
+    ctx.fillText(title, 56, 56);
+    if (first && logoImg) {
+      try {
+        var logoScale = Math.min(300 / logoImg.width, 110 / logoImg.height);
+        ctx.drawImage(logoImg, canvas.width - 56 - logoImg.width * logoScale, 100,
+          logoImg.width * logoScale, logoImg.height * logoScale);
+      } catch (e) { /* logo optional */ }
+    }
+    ctx.fillStyle = "#0f172a";
+    y = 150;
+    pages.push(canvas);
   }
-  ctx.fillStyle = "#0f172a";
-  var y = 150;
+  function ensure(h) { if (y + h > canvas.height - 130) newPage(false); }
+  newPage(true);
   lines.forEach(function (line) {
+    if (line.qr) {
+      var n = line.qr.length, size = 320, quiet = 4;
+      ensure(size + 90);
+      var cell = size / (n + quiet * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(56, y, size, size);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+      ctx.strokeRect(56, y, size, size);
+      ctx.fillStyle = "#000000";
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (line.qr[r][c]) {
+            ctx.fillRect(56 + (c + quiet) * cell, y + (r + quiet) * cell, cell + 0.5, cell + 0.5);
+          }
+        }
+      }
+      y += size + 12;
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "24px system-ui, sans-serif";
+      if (line.caption) y = wrapText(ctx, line.caption, 56, y, canvas.width - 112, 32);
+      y += line.gap || 10;
+      return;
+    }
+    if (line.img) {
+      var ih = line.h || 170;
+      ensure(ih + 20);
+      try {
+        var iw = Math.min(560, ih * (line.img.width / Math.max(1, line.img.height)));
+        ctx.drawImage(line.img, 56, y, iw, ih);
+      } catch (e) { /* image optional */ }
+      y += ih + (line.gap || 10);
+      return;
+    }
+    if (line.rule) {
+      ensure(46);
+      y += 30;
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(56, y); ctx.lineTo(616, y); ctx.stroke();
+      y += line.gap || 14;
+      return;
+    }
+    ensure((line.size || 27) + 10 + (line.gap || 8));
+    ctx.fillStyle = "#0f172a";
     ctx.font = (line.bold ? "bold " : "") + (line.size || 27) + "px system-ui, sans-serif";
     y = wrapText(ctx, line.text, 56, y, canvas.width - 112, (line.size || 27) + 10) + (line.gap || 8);
   });
   ctx.fillStyle = "#788291";
   ctx.font = "19px system-ui, sans-serif";
   wrapText(ctx, t("disclaimer"), 56, canvas.height - 70, canvas.width - 112, 25);
-  var dataUrl = canvas.toDataURL("image/jpeg", 0.9);
-  var binary = atob(dataUrl.split(",")[1]);
-  var imgBytes = new Uint8Array(binary.length);
-  for (var j = 0; j < binary.length; j++) imgBytes[j] = binary.charCodeAt(j);
   var encoder = new TextEncoder();
   var chunks = [], offsets = [], length = 0;
   function push(data) {
@@ -5073,28 +5834,38 @@ function simpleTextPdf(title, lines, filename, logoImg) {
     length += bytes.length;
   }
   function beginObj(n) { offsets[n] = length; push(n + " 0 obj\n"); }
+  var kids = pages.map(function (_, i) { return (3 + i * 3) + " 0 R"; }).join(" ");
   push("%PDF-1.4\n");
   beginObj(1); push("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-  beginObj(2); push("<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-  beginObj(3);
-  push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n");
-  var content = "q 595 0 0 842 0 0 cm /Im0 Do Q";
-  beginObj(4);
-  push("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream\nendobj\n");
-  beginObj(5);
-  push("<< /Type /XObject /Subtype /Image /Width " + canvas.width + " /Height " + canvas.height +
-    " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + imgBytes.length + " >>\nstream\n");
-  push(imgBytes);
-  push("\nendstream\nendobj\n");
+  beginObj(2); push("<< /Type /Pages /Kids [" + kids + "] /Count " + pages.length + " >>\nendobj\n");
+  pages.forEach(function (pageCanvas, i) {
+    var pageObj = 3 + i * 3, contentObj = 4 + i * 3, imageObj = 5 + i * 3;
+    var dataUrl = pageCanvas.toDataURL("image/jpeg", 0.9);
+    var binary = atob(dataUrl.split(",")[1]);
+    var imgBytes = new Uint8Array(binary.length);
+    for (var j = 0; j < binary.length; j++) imgBytes[j] = binary.charCodeAt(j);
+    beginObj(pageObj);
+    push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 " +
+      imageObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>\nendobj\n");
+    var content = "q 595 0 0 842 0 0 cm /Im0 Do Q";
+    beginObj(contentObj);
+    push("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream\nendobj\n");
+    beginObj(imageObj);
+    push("<< /Type /XObject /Subtype /Image /Width " + pageCanvas.width + " /Height " + pageCanvas.height +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + imgBytes.length + " >>\nstream\n");
+    push(imgBytes);
+    push("\nendstream\nendobj\n");
+  });
+  var totalObjs = 3 + pages.length * 3;
   var xrefPos = length;
-  var xref = "xref\n0 6\n0000000000 65535 f \n";
-  for (var n = 1; n < 6; n++) {
-    var off = String(offsets[n] || 0);
+  var xref = "xref\n0 " + totalObjs + "\n0000000000 65535 f \n";
+  for (var n2 = 1; n2 < totalObjs; n2++) {
+    var off = String(offsets[n2] || 0);
     while (off.length < 10) off = "0" + off;
     xref += off + " 00000 n \n";
   }
   push(xref);
-  push("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
+  push("trailer\n<< /Size " + totalObjs + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
   downloadBlob(new Blob(chunks, { type: "application/pdf" }), filename);
 }
 function exportQuoteInvoicePdf(kind) {
@@ -5192,16 +5963,34 @@ function exportQuoteInvoicePdf(kind) {
   var title = isInvoice ? (tr ? "Fatura" : "Factuur") : (tr ? "Teklif" : "Offerte");
   var filename = safeName(project.name) + (isInvoice ? (tr ? "-fatura.pdf" : "-factuur.pdf") : (tr ? "-teklif.pdf" : "-offerte.pdf"));
   var logo = project.ownCompany ? project.ownCompany.logo : "";
-  function finish(logoImg) {
+  var sigData = !isInvoice && project.signature &&
+    /^data:image\/(png|jpeg|jpg);base64,/.test(project.signature) ? project.signature : "";
+  function finish(logoImg, sigImg) {
+    if (!isInvoice) {
+      lines.push({ text: "", size: 14, gap: 18 });
+      lines.push({ text: tr ? "M\u00FC\u015Fteri onay\u0131 / imza" : "Akkoord klant / handtekening", size: 28, bold: true, gap: 10 });
+      if (sigImg) lines.push({ img: sigImg, h: 170, gap: 6 });
+      else lines.push({ rule: true, gap: 12 });
+      var signerName = customerDisplayName(project) || project.client || "";
+      if (signerName) lines.push({ text: signerName, size: 26, gap: 4 });
+      if (sigImg && project.signedAt) {
+        lines.push({ text: (tr ? "\u0130mza tarihi: " : "Datum handtekening: ") + fmtDateBE(project.signedAt), size: 26 });
+      } else {
+        lines.push({ text: tr ? "Tarih: ____ / ____ / ________" : "Datum: ____ / ____ / ________", size: 26 });
+      }
+    }
     simpleTextPdf(title, lines, filename, logoImg);
     showNotice(title + " PDF \u2713");
   }
-  if (logo && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(logo)) {
-    var img = new Image();
-    img.onload = function () { finish(img); };
-    img.onerror = function () { finish(null); };
-    img.src = logo;
-  } else finish(null);
+  function loadImg(src, cb) {
+    if (!src) { cb(null); return; }
+    var im = new Image();
+    im.onload = function () { cb(im); };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
+  loadImg(logo && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(logo) ? logo : "",
+    function (logoImg) { loadImg(sigData, function (sigImg) { finish(logoImg, sigImg); }); });
 }
 function exportQuotePdf() { exportQuoteInvoicePdf("quote"); }
 function exportInvoicePdf() { exportQuoteInvoicePdf("invoice"); }
@@ -5242,6 +6031,13 @@ function exportPanelLabelPdf() {
     });
     lines.push({ text: "", size: 18, gap: 16 });
   });
+  var qr = qrMatrix(projectQrText(project));
+  if (qr) {
+    lines.push({ text: "", size: 14, gap: 6 });
+    lines.push({ qr: qr, gap: 10, caption: lang === "tr"
+      ? "QR kodu telefonla okutun: proje ad\u0131, m\u00FC\u015Fteri ve devre \u00F6zeti g\u00F6r\u00FCn\u00FCr."
+      : "Scan de QR-code met de telefoon: projectnaam, klant en kringoverzicht verschijnen." });
+  }
   simpleTextPdf(lang === "tr" ? "Pano etiketi" : "Bordlabel", lines, safeName(project.name) + (lang === "tr" ? "-pano-etiketi.pdf" : "-bordlabel.pdf"));
   showNotice(lang === "tr" ? "Pano etiketi PDF \u2713" : "Bordlabel PDF \u2713");
 }
