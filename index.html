@@ -32,8 +32,29 @@
   .modes { flex: 1; display: flex; background: #eef3fb; border-radius: 999px; padding: 4px; }
   .modes button {
     flex: 1; border: 0; background: transparent; color: #44557a;
-    min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 600; padding: 8px 6px;
+    min-height: 44px; border-radius: 999px; font-size: 14.5px; font-weight: 600; padding: 8px 4px;
+    line-height: 1.15; overflow-wrap: anywhere;
   }
+  .lang-btn {
+    flex: none; min-height: 48px; border: 0; border-radius: 999px; background: #eef3fb; color: #2c3d63;
+    display: flex; align-items: center; gap: 6px; padding: 8px 13px;
+    font-size: 14.5px; font-weight: 700;
+  }
+  .lang-btn svg { width: 20px; height: 20px; flex: none; }
+  .learn-label {
+    margin-top: 18px; font-size: 13px; font-weight: 700; color: #71809f;
+    letter-spacing: .02em; text-align: center;
+  }
+  .app-lang-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .app-lang-list button {
+    display: flex; align-items: center; gap: 10px; text-align: start;
+    min-height: 52px; padding: 10px 16px; border-radius: 14px;
+    border: 1.5px solid #d5e0f2; background: #fbfdff; color: #2c3d63;
+    font-size: 16px; font-weight: 600;
+  }
+  .app-lang-list button .code { color: #8a97b3; font-size: 13px; font-weight: 700; }
+  .app-lang-list button .check { margin-inline-start: auto; color: #1f6fe5; font-weight: 800; }
+  .app-lang-list button[aria-pressed="true"] { background: #e3eeff; border-color: #1f6fe5; color: #1559bd; }
   .modes button[aria-pressed="true"] { background: #1f6fe5; color: #fff; box-shadow: 0 2px 8px rgba(31,111,229,.35); }
   .icon-btn {
     width: 48px; height: 48px; min-height: 48px; flex: none;
@@ -41,10 +62,11 @@
     display: grid; place-items: center;
   }
   .icon-btn svg { width: 24px; height: 24px; }
-  .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+  .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
   .langs button {
     border: 1.5px solid #d5e0f2; background: #fff; color: #2c3d63;
     min-height: 40px; padding: 8px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 550;
+    text-transform: capitalize;
   }
   .langs button[aria-pressed="true"] { background: #e3eeff; border-color: #1f6fe5; color: #1559bd; }
   .orb-wrap { position: relative; margin-top: 34px; width: 232px; height: 232px; display: grid; place-items: center; }
@@ -103,13 +125,13 @@
   .panel h3 { margin: 16px 0 8px; font-size: 14px; color: #44557a; }
   .panel h3:first-of-type { margin-top: 4px; }
   .streak {
-    margin-left: auto; background: #fff4e0; color: #9a6200; border: 1px solid #f3ddae;
+    margin-inline-start: auto; background: #fff4e0; color: #9a6200; border: 1px solid #f3ddae;
     font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
   }
   .scen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 380px) { .scen-grid { grid-template-columns: 1fr; } }
   .scen {
-    text-align: left; border: 1.5px solid #d5e0f2; background: #fbfdff; border-radius: 14px;
+    text-align: start; border: 1.5px solid #d5e0f2; background: #fbfdff; border-radius: 14px;
     padding: 12px 14px; min-height: 64px; color: #2c3d63;
   }
   .scen strong { display: block; font-size: 15px; margin-bottom: 3px; }
@@ -145,7 +167,7 @@
   #pronScore strong { color: #1559bd; }
   .help { width: 100%; margin-top: 18px; border: 1px solid #e8edf6; border-radius: 18px; padding: 16px; }
   .help h2 { margin: 0 0 8px; font-size: 16px; }
-  .help ol { margin: 0; padding-left: 20px; color: #44557a; font-size: 14.5px; line-height: 1.55; }
+  .help ol { margin: 0; padding-inline-start: 20px; color: #44557a; font-size: 14.5px; line-height: 1.55; }
   .backdrop {
     position: fixed; inset: 0; background: rgba(16,28,52,.45);
     display: grid; place-items: end center; z-index: 20;
@@ -188,7 +210,10 @@
   #wordPron { color: #71809f; font-size: 15px; margin-bottom: 10px; }
   #wordMeaning { font-size: 17px; font-weight: 650; color: #14213d; }
   #wordExample { font-size: 14.5px; }
-  body.bigtext .modes button { font-size: 17.5px; min-height: 52px; }
+  body.bigtext .modes button { font-size: 17px; min-height: 52px; }
+  body.bigtext .lang-btn { font-size: 17px; min-height: 54px; padding: 10px 16px; }
+  body.bigtext .learn-label { font-size: 15.5px; }
+  body.bigtext .app-lang-list button { font-size: 18.5px; min-height: 60px; }
   body.bigtext .langs button { font-size: 17px; min-height: 48px; padding: 10px 17px; }
   body.bigtext #orb { font-size: 19.5px; }
   body.bigtext #status { font-size: 19px; }
@@ -222,16 +247,21 @@
 <body>
 <main>
   <div class="topbar">
-    <div class="modes" role="group" aria-label="Mod seçimi">
+    <div class="modes" role="group" id="modesGroup" aria-label="Mod seçimi">
       <button type="button" id="modeTeacher" aria-pressed="true">Öğretmen</button>
       <button type="button" id="modeInterpreter" aria-pressed="false">Canlı Çevirmen</button>
     </div>
+    <button type="button" class="lang-btn" id="appLangBtn" aria-label="Uygulama dili" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+      <span id="appLangCode">TR</span>
+    </button>
     <button type="button" class="icon-btn" id="settingsBtn" aria-label="Ayarlar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
     </button>
   </div>
 
-  <div class="langs" id="langs" role="group" aria-label="Dil seçimi"></div>
+  <div class="learn-label" id="learnLabel">Öğrenilen dil</div>
+  <div class="langs" id="langs" role="group" aria-label="Öğrenilen dil"></div>
 
   <div class="orb-wrap" id="orbWrap">
     <div class="ring"></div>
@@ -254,11 +284,11 @@
   </section>
 
   <section class="panel" id="scenarioPanel">
-    <h2>Senaryolar</h2>
-    <p class="sub">Bir senaryoya dokun, seçili dilde hemen başlasın. Poncik karşı tarafı oynar, sen kendin olursun.</p>
-    <h3>İş hayatı</h3>
+    <h2 id="scenariosTitle">Senaryolar</h2>
+    <p class="sub" id="scenariosSub">Bir senaryoya dokun, seçili dilde hemen başlasın. Poncik karşı tarafı oynar, sen kendin olursun.</p>
+    <h3 id="workLifeTitle">İş hayatı</h3>
     <div class="scen-grid" id="scenWork"></div>
-    <h3>Günlük hayat</h3>
+    <h3 id="dailyLifeTitle">Günlük hayat</h3>
     <div class="scen-grid" id="scenDaily"></div>
     <div class="row">
       <button type="button" id="freeChatBtn" aria-pressed="true">Serbest sohbet</button>
@@ -268,20 +298,20 @@
   </section>
 
   <section class="panel" id="dailyPanel">
-    <h2>Günün kelimeleri <span class="streak" id="streakBadge">Seri: 0 gün</span></h2>
+    <h2><span id="dailyTitle">Günün kelimeleri</span> <span class="streak" id="streakBadge">Seri: 0 gün</span></h2>
     <p class="sub" id="dailySub">Her gün 5 yeni kelime. Dinle, öğrenince işaretle; serin büyüsün.</p>
     <div id="dailyWords"></div>
   </section>
 
   <section class="panel" id="savedPanel">
-    <h2>Kelime listem</h2>
-    <p class="sub">Konuşma yazısında kelimeye dokunup buraya ekleyebilirsin. Liste bu telefonda saklanır.</p>
+    <h2 id="savedTitle">Kelime listem</h2>
+    <p class="sub" id="savedSub">Konuşma yazısında kelimeye dokunup buraya ekleyebilirsin. Liste bu telefonda saklanır.</p>
     <div id="savedWords"></div>
   </section>
 
   <section class="panel" id="historyPanel">
-    <h2>Çevirmen geçmişi</h2>
-    <p class="sub">Canlı Çevirmen’de çevrilen cümleler burada saklanır.</p>
+    <h2 id="historyTitle">Çevirmen geçmişi</h2>
+    <p class="sub" id="historySub">Canlı Çevirmen’de çevrilen cümleler burada saklanır.</p>
     <div id="historyList"></div>
     <div class="row" id="historyActions" hidden>
       <button type="button" class="danger" id="clearHistoryBtn">Geçmişi sil</button>
@@ -289,8 +319,8 @@
   </section>
 
   <section class="help">
-    <h2>Ana ekrana ekle</h2>
-    <ol>
+    <h2 id="helpTitle">Ana ekrana ekle</h2>
+    <ol id="helpSteps">
       <li>Bu sayfayı <strong>Safari</strong>’de aç.</li>
       <li>Alttaki <strong>Paylaş</strong> düğmesine dokun.</li>
       <li><strong>Ana Ekrana Ekle</strong>’yi seç, adı <strong>Poncik Dil</strong> bırak.</li>
@@ -302,12 +332,23 @@
   </section>
 </main>
 
+<div class="backdrop" id="appLangBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="appLangTitle">
+    <h2 id="appLangTitle">Uygulama dili</h2>
+    <p id="appLangSub">Menüler ve düğmeler bu dilde görünür. Öğrenilen dil değişmez.</p>
+    <div class="app-lang-list" id="appLangList"></div>
+    <div class="actions">
+      <button type="button" id="closeAppLangBtn">Kapat</button>
+    </div>
+  </div>
+</div>
+
 <div class="backdrop" id="settingsBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <h2 id="settingsTitle">Ayarlar</h2>
-    <p>Konuşma, Google AI Studio’dan aldığın kendi Gemini API anahtarınla çalışır.
+    <p id="settingsDesc">Konuşma, Google AI Studio’dan aldığın kendi Gemini API anahtarınla çalışır.
        Anahtar yalnızca bu cihazda saklanır; sayfanın içine yazılmaz.</p>
-    <label for="apiKeyInput">Gemini API anahtarı</label>
+    <label for="apiKeyInput" id="apiKeyLabel">Gemini API anahtarı</label>
     <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" />
     <p id="keyState"></p>
     <div class="actions">
@@ -317,8 +358,8 @@
     </div>
     <div class="setting-row">
       <div class="grow">
-        <strong>Büyük yazı modu</strong>
-        <span>Yazılar ve düğmeler büyür, dokunması kolaylaşır.</span>
+        <strong id="bigTextTitle">Büyük yazı modu</strong>
+        <span id="bigTextDesc">Yazılar ve düğmeler büyür, dokunması kolaylaşır.</span>
       </div>
       <button type="button" class="switch" id="bigTextBtn" aria-pressed="false">Kapalı</button>
     </div>
@@ -353,8 +394,1102 @@
     { code: "ar", tr: "Arapça", en: "Arabic", tts: "ar-SA" },
     { code: "ru", tr: "Rusça", en: "Russian", tts: "ru-RU" },
     { code: "pl", tr: "Lehçe", en: "Polish", tts: "pl-PL" },
-    { code: "pt", tr: "Portekizce", en: "Portuguese", tts: "pt-PT" }
+    { code: "pt", tr: "Portekizce", en: "Portuguese", tts: "pt-PT" },
+    { code: "bg", tr: "Bulgarca", en: "Bulgarian", tts: "bg-BG" },
+    { code: "sr", tr: "Sırpça", en: "Serbian", tts: "sr-RS" },
+    { code: "ro", tr: "Romence", en: "Romanian", tts: "ro-RO" },
+    { code: "fa", tr: "Dari (Farsça)", en: "Dari (Afghan Persian)", tts: "fa-AF" },
+    { code: "ps", tr: "Peştuca", en: "Pashto", tts: "ps-AF" }
   ];
+
+  /* ---------- uygulama dili (arayüz) ----------
+     Uygulama dili ile öğrenilen dil ayrıdır: uygulama dili yalnızca
+     menüleri/düğmeleri çevirir, öğrenilen dil seçimini değiştirmez.
+     Her satır sırasıyla: tr, nl, en, de, fr, es, it, ar, bg, sr, pl, pt, ru, ro
+     (ar sonrası çeviriler aşağıdaki I18N_MORE bloğundan eklenir) */
+  var APP_LANGS = [
+    { code: "tr", name: "Türkçe", short: "TR", locale: "tr-TR" },
+    { code: "nl", name: "Nederlands", short: "NL", locale: "nl-BE" },
+    { code: "en", name: "English", short: "EN", locale: "en-GB" },
+    { code: "de", name: "Deutsch", short: "DE", locale: "de-DE" },
+    { code: "fr", name: "Français", short: "FR", locale: "fr-FR" },
+    { code: "es", name: "Español", short: "ES", locale: "es-ES" },
+    { code: "it", name: "Italiano", short: "IT", locale: "it-IT" },
+    { code: "ar", name: "العربية", short: "AR", locale: "ar" },
+    { code: "bg", name: "Български", short: "BG", locale: "bg-BG" },
+    { code: "sr", name: "Srpski", short: "SR", locale: "sr-RS" },
+    { code: "pl", name: "Polski", short: "PL", locale: "pl-PL" },
+    { code: "pt", name: "Português", short: "PT", locale: "pt-PT" },
+    { code: "ru", name: "Русский", short: "RU", locale: "ru-RU" },
+    { code: "ro", name: "Română", short: "RO", locale: "ro-RO" },
+    { code: "fa", name: "دری", short: "FA", locale: "fa-AF" },
+    { code: "ps", name: "پښتو", short: "PS", locale: "ps-AF" }
+  ];
+
+  var I18N = {
+    modeGroup: ["Mod seçimi", "Modus kiezen", "Choose mode", "Modus wählen", "Choisir le mode", "Elegir modo", "Scegli modalità"],
+    teacher: ["Öğretmen", "Leraar", "Teacher", "Lehrer", "Professeur", "Profesor", "Insegnante"],
+    interpreter: ["Canlı Çevirmen", "Live vertaler", "Live interpreter", "Live-Dolmetscher", "Interprète en direct", "Traductor en vivo", "Traduttore dal vivo"],
+    settings: ["Ayarlar", "Instellingen", "Settings", "Einstellungen", "Réglages", "Ajustes", "Impostazioni"],
+    appLang: ["Uygulama dili", "App-taal", "App language", "App-Sprache", "Langue de l’application", "Idioma de la aplicación", "Lingua dell’app"],
+    appLangSub: ["Menüler ve düğmeler bu dilde görünür. Öğrenilen dil değişmez.",
+      "Menu’s en knoppen verschijnen in deze taal. De taal die je leert verandert niet.",
+      "Menus and buttons appear in this language. The language you are learning does not change.",
+      "Menüs und Schaltflächen erscheinen in dieser Sprache. Die Lernsprache ändert sich nicht.",
+      "Les menus et boutons s’affichent dans cette langue. La langue apprise ne change pas.",
+      "Los menús y botones se muestran en este idioma. El idioma que aprendes no cambia.",
+      "Menu e pulsanti appaiono in questa lingua. La lingua che stai imparando non cambia."],
+    learnLang: ["Öğrenilen dil", "Taal die je leert", "Language you are learning", "Lernsprache", "Langue apprise", "Idioma que aprendes", "Lingua da imparare"],
+    orbStart: ["Başlamak için dokun", "Tik om te beginnen", "Tap to start", "Tippen zum Starten", "Touchez pour commencer", "Toca para empezar", "Tocca per iniziare"],
+    orbConnecting: ["Bağlanıyor…", "Verbinden…", "Connecting…", "Verbinden…", "Connexion…", "Conectando…", "Connessione…"],
+    orbLive: ["Bitirmek için dokun", "Tik om te stoppen", "Tap to finish", "Tippen zum Beenden", "Touchez pour terminer", "Toca para terminar", "Tocca per terminare"],
+    orbError: ["Tekrar denemek için dokun", "Tik om opnieuw te proberen", "Tap to try again", "Tippen für neuen Versuch", "Touchez pour réessayer", "Toca para intentarlo de nuevo", "Tocca per riprovare"],
+    orbStartAria: ["Konuşmayı başlat", "Gesprek starten", "Start conversation", "Gespräch starten", "Démarrer la conversation", "Iniciar conversación", "Avvia conversazione"],
+    orbCancelAria: ["Bağlantıyı iptal et", "Verbinding annuleren", "Cancel connection", "Verbindung abbrechen", "Annuler la connexion", "Cancelar conexión", "Annulla connessione"],
+    orbEndAria: ["Konuşmayı bitir", "Gesprek beëindigen", "End conversation", "Gespräch beenden", "Terminer la conversation", "Terminar conversación", "Termina conversazione"],
+    orbRetryAria: ["Tekrar dene", "Opnieuw proberen", "Try again", "Erneut versuchen", "Réessayer", "Intentar de nuevo", "Riprova"],
+    ready: ["Hazır", "Klaar", "Ready", "Bereit", "Prêt", "Listo", "Pronto"],
+    connectingStatus: ["Bağlanıyorum…", "Ik maak verbinding…", "Connecting…", "Ich verbinde…", "Je me connecte…", "Conectando…", "Mi sto connettendo…"],
+    listening: ["Dinliyorum…", "Ik luister…", "I’m listening…", "Ich höre zu…", "Je vous écoute…", "Te escucho…", "Ti ascolto…"],
+    listeningInterpreter: ["Dinliyorum… konuşmaya başlayın", "Ik luister… begin maar te praten", "I’m listening… start speaking", "Ich höre zu… sprechen Sie los", "Je vous écoute… commencez à parler", "Te escucho… empieza a hablar", "Ti ascolto… inizia a parlare"],
+    errorGeneric: ["Bir sorun oldu.", "Er is iets misgegaan.", "Something went wrong.", "Etwas ist schiefgelaufen.", "Un problème est survenu.", "Algo salió mal.", "Qualcosa è andato storto."],
+    teacherHint: ["{lang} pratik yap; anlamadığın yerde Türkçe sorabilirsin.",
+      "Oefen {lang}; als je iets niet begrijpt, kun je het in het Turks vragen.",
+      "Practise {lang}; if you don’t understand, you can ask in Turkish.",
+      "Übe {lang}; wenn du etwas nicht verstehst, kannst du auf Türkisch fragen.",
+      "Entraînez-vous en {lang} ; si vous ne comprenez pas, demandez en turc.",
+      "Practica {lang}; si no entiendes algo, puedes preguntar en turco.",
+      "Esercitati in {lang}; se non capisci, puoi chiedere in turco."],
+    interpreterHint: ["Türkçe konuş, {lang} çevirisini duy; karşı taraf konuşunca Türkçesini duyarsın.",
+      "Spreek Turks en hoor de vertaling in het {lang}; als de ander spreekt, hoor je het in het Turks.",
+      "Speak Turkish and hear the {lang} translation; when the other person speaks, you hear it in Turkish.",
+      "Sprich Türkisch und höre die Übersetzung auf {lang}; wenn die andere Person spricht, hörst du es auf Türkisch.",
+      "Parlez turc et écoutez la traduction en {lang} ; quand l’autre personne parle, vous l’entendez en turc.",
+      "Habla en turco y escucha la traducción al {lang}; cuando la otra persona hable, lo escucharás en turco.",
+      "Parla in turco e ascolta la traduzione in {lang}; quando l’altra persona parla, la senti in turco."],
+    pronHint: ["Telaffuz pratiği: cümleyi dinle, tekrar et, puanını duy.",
+      "Uitspraakoefening: luister naar de zin, herhaal hem en hoor je score.",
+      "Pronunciation practice: listen to the sentence, repeat it and hear your score.",
+      "Ausspracheübung: Höre den Satz, wiederhole ihn und höre deine Punktzahl.",
+      "Exercice de prononciation : écoutez la phrase, répétez-la et entendez votre note.",
+      "Práctica de pronunciación: escucha la frase, repítela y escucha tu puntuación.",
+      "Esercizio di pronuncia: ascolta la frase, ripetila e ascolta il tuo punteggio."],
+    scenarioHint: ["{title} senaryosu — {lang}. Küreye dokunarak başla.",
+      "Scenario {title} — {lang}. Tik op de bol om te beginnen.",
+      "{title} scenario — {lang}. Tap the orb to start.",
+      "Szenario {title} — {lang}. Tippe auf die Kugel, um zu starten.",
+      "Scénario {title} — {lang}. Touchez la sphère pour commencer.",
+      "Escenario {title} — {lang}. Toca la esfera para empezar.",
+      "Scenario {title} — {lang}. Tocca la sfera per iniziare."],
+    mute: ["Sessize al", "Dempen", "Mute", "Stummschalten", "Couper le micro", "Silenciar", "Silenzia"],
+    unmute: ["Sesi aç", "Geluid aan", "Unmute", "Ton an", "Réactiver le micro", "Activar sonido", "Riattiva audio"],
+    mutedStatus: ["Sessizde — seni duymuyorum", "Gedempt — ik hoor je niet", "Muted — I can’t hear you", "Stumm — ich höre dich nicht", "Micro coupé — je ne vous entends pas", "Silenciado — no te escucho", "Silenziato — non ti sento"],
+    slowRepeat: ["Yavaş tekrarla", "Herhaal langzaam", "Repeat slowly", "Langsam wiederholen", "Répéter lentement", "Repetir despacio", "Ripeti lentamente"],
+    slowRepeating: ["Yavaş tekrarlıyor…", "Ik herhaal het langzaam…", "Repeating slowly…", "Ich wiederhole langsam…", "Je répète lentement…", "Repitiendo despacio…", "Ripeto lentamente…"],
+    pronPractice: ["Telaffuz pratiği", "Uitspraakoefening", "Pronunciation practice", "Ausspracheübung", "Prononciation", "Pronunciación", "Pronuncia"],
+    end: ["Bitir", "Stoppen", "End", "Beenden", "Terminer", "Terminar", "Termina"],
+    transcriptAria: ["Konuşma yazısı", "Gesprekstekst", "Conversation transcript", "Gesprächsprotokoll", "Transcription de la conversation", "Transcripción de la conversación", "Trascrizione della conversazione"],
+    transcriptEmpty: ["Konuştukların burada yazı olarak da görünür. Bilmediğin kelimeye dokun, anlamı çıksın.",
+      "Wat jullie zeggen verschijnt hier ook als tekst. Tik op een woord dat je niet kent om de betekenis te zien.",
+      "What you say also appears here as text. Tap a word you don’t know to see its meaning.",
+      "Was ihr sagt, erscheint hier auch als Text. Tippe auf ein unbekanntes Wort, um seine Bedeutung zu sehen.",
+      "Ce que vous dites apparaît aussi ici en texte. Touchez un mot inconnu pour voir sa signification.",
+      "Lo que digáis también aparecerá aquí como texto. Toca una palabra que no conozcas para ver su significado.",
+      "Ciò che dite appare anche qui come testo. Tocca una parola che non conosci per vederne il significato."],
+    whoMe: ["Sen: ", "Jij: ", "You: ", "Du: ", "Vous : ", "Tú: ", "Tu: "],
+    whoTranslation: ["Çeviri: ", "Vertaling: ", "Translation: ", "Übersetzung: ", "Traduction : ", "Traducción: ", "Traduzione: "],
+    wordMeaningAria: ["{word} kelimesinin anlamı", "Betekenis van {word}", "Meaning of {word}", "Bedeutung von {word}", "Signification de {word}", "Significado de {word}", "Significato di {word}"],
+    scenarios: ["Senaryolar", "Scenario’s", "Scenarios", "Szenarien", "Scénarios", "Escenarios", "Scenari"],
+    scenariosSub: ["Bir senaryoya dokun, seçili dilde hemen başlasın. Poncik karşı tarafı oynar, sen kendin olursun.",
+      "Tik op een scenario en het begint meteen in de gekozen taal. Poncik speelt de andere persoon, jij blijft jezelf.",
+      "Tap a scenario and it starts right away in the selected language. Poncik plays the other person; you stay yourself.",
+      "Tippe auf ein Szenario, es startet sofort in der gewählten Sprache. Poncik spielt die andere Person, du bleibst du selbst.",
+      "Touchez un scénario, il commence aussitôt dans la langue choisie. Poncik joue l’autre personne, vous restez vous-même.",
+      "Toca un escenario y empezará enseguida en el idioma elegido. Poncik interpreta a la otra persona y tú eres tú mismo.",
+      "Tocca uno scenario e inizierà subito nella lingua scelta. Poncik interpreta l’altra persona, tu resti te stesso."],
+    workLife: ["İş hayatı", "Werkleven", "Work life", "Berufsleben", "Vie professionnelle", "Vida laboral", "Vita lavorativa"],
+    dailyLife: ["Günlük hayat", "Dagelijks leven", "Daily life", "Alltag", "Vie quotidienne", "Vida diaria", "Vita quotidiana"],
+    freeChat: ["Serbest sohbet", "Vrij gesprek", "Free conversation", "Freies Gespräch", "Conversation libre", "Conversación libre", "Conversazione libera"],
+    pronScored: ["Telaffuz pratiği (puanlı)", "Uitspraakoefening (met score)", "Pronunciation practice (scored)", "Ausspracheübung (mit Punktzahl)", "Prononciation (notée)", "Pronunciación (con puntuación)", "Pronuncia (con punteggio)"],
+    pronScore: ["Son telaffuz puanın: {last}/10 · toplam {count} tekrar, en iyi {best}/10",
+      "Je laatste uitspraakscore: {last}/10 · {count} herhalingen in totaal, beste {best}/10",
+      "Your latest pronunciation score: {last}/10 · {count} repetitions in total, best {best}/10",
+      "Deine letzte Aussprachepunktzahl: {last}/10 · insgesamt {count} Wiederholungen, beste {best}/10",
+      "Votre dernière note de prononciation : {last}/10 · {count} répétitions au total, meilleure {best}/10",
+      "Tu última puntuación de pronunciación: {last}/10 · {count} repeticiones en total, mejor {best}/10",
+      "Il tuo ultimo punteggio di pronuncia: {last}/10 · {count} ripetizioni in totale, migliore {best}/10"],
+    dailyWords: ["Günün kelimeleri", "Woorden van de dag", "Words of the day", "Wörter des Tages", "Mots du jour", "Palabras del día", "Parole del giorno"],
+    streak: ["Seri: {n} gün", "Reeks: {n} dagen", "Streak: {n} days", "Serie: {n} Tage", "Série : {n} jours", "Racha: {n} días", "Serie: {n} giorni"],
+    streakOne: ["Seri: 1 gün", "Reeks: 1 dag", "Streak: 1 day", "Serie: 1 Tag", "Série : 1 jour", "Racha: 1 día", "Serie: 1 giorno"],
+    dailySub: ["Bugünün 5 {lang} kelimesi. Dinle, öğrenince işaretle; serin büyüsün.",
+      "Vandaag 5 woorden in het {lang}. Luister, markeer wat je kent en laat je reeks groeien.",
+      "Today’s 5 {lang} words. Listen, mark them when you know them, and grow your streak.",
+      "Die 5 {lang}-Wörter von heute. Höre zu, markiere Gelerntes und verlängere deine Serie.",
+      "Les 5 mots en {lang} du jour. Écoutez, cochez ceux que vous connaissez et faites grandir votre série.",
+      "Las 5 palabras en {lang} de hoy. Escucha, marca las que aprendas y haz crecer tu racha.",
+      "Le 5 parole in {lang} di oggi. Ascolta, segna quelle che impari e fai crescere la tua serie."],
+    pronLabel: ["Okunuşu: {pron}", "Uitspraak: {pron}", "Pronounced: {pron}", "Aussprache: {pron}", "Prononciation : {pron}", "Pronunciación: {pron}", "Pronuncia: {pron}"],
+    listen: ["Dinle", "Luisteren", "Listen", "Anhören", "Écouter", "Escuchar", "Ascolta"],
+    learned: ["Öğrendim", "Ik ken het", "I know it", "Gelernt", "Je le sais", "Ya la sé", "La so"],
+    learnedDone: ["Öğrendim ✓", "Ik ken het ✓", "I know it ✓", "Gelernt ✓", "Je le sais ✓", "Ya la sé ✓", "La so ✓"],
+    addToList: ["Listeme ekle", "Toevoegen", "Add to my list", "Zu meiner Liste", "Ajouter à ma liste", "Añadir a mi lista", "Aggiungi alla lista"],
+    added: ["Eklendi ✓", "Toegevoegd ✓", "Added ✓", "Hinzugefügt ✓", "Ajouté ✓", "Añadida ✓", "Aggiunta ✓"],
+    savedWords: ["Kelime listem", "Mijn woordenlijst", "My word list", "Meine Wortliste", "Ma liste de mots", "Mi lista de palabras", "La mia lista di parole"],
+    savedSub: ["Konuşma yazısında kelimeye dokunup buraya ekleyebilirsin. Liste bu telefonda saklanır.",
+      "Tik op een woord in de gesprekstekst om het hier toe te voegen. De lijst wordt op deze telefoon bewaard.",
+      "Tap a word in the conversation text to add it here. The list is stored on this phone.",
+      "Tippe auf ein Wort im Gesprächsprotokoll, um es hier hinzuzufügen. Die Liste wird auf diesem Telefon gespeichert.",
+      "Touchez un mot dans la transcription pour l’ajouter ici. La liste est conservée sur ce téléphone.",
+      "Toca una palabra en la transcripción para añadirla aquí. La lista se guarda en este teléfono.",
+      "Tocca una parola nella trascrizione per aggiungerla qui. La lista è salvata su questo telefono."],
+    savedEmpty: ["Henüz kelime yok. Konuşma yazısında bir kelimeye dokunup ekleyebilirsin.",
+      "Nog geen woorden. Tik op een woord in de gesprekstekst om het toe te voegen.",
+      "No words yet. Tap a word in the conversation text to add it.",
+      "Noch keine Wörter. Tippe auf ein Wort im Gesprächsprotokoll, um es hinzuzufügen.",
+      "Aucun mot pour le moment. Touchez un mot dans la transcription pour l’ajouter.",
+      "Aún no hay palabras. Toca una palabra en la transcripción para añadirla.",
+      "Nessuna parola ancora. Tocca una parola nella trascrizione per aggiungerla."],
+    delete: ["Sil", "Verwijderen", "Delete", "Löschen", "Supprimer", "Eliminar", "Elimina"],
+    deleteWordAria: ["{word} kelimesini sil", "Verwijder {word}", "Delete {word}", "{word} löschen", "Supprimer {word}", "Eliminar {word}", "Elimina {word}"],
+    history: ["Çevirmen geçmişi", "Vertaalgeschiedenis", "Interpreter history", "Dolmetscher-Verlauf", "Historique de l’interprète", "Historial del traductor", "Cronologia del traduttore"],
+    historySub: ["Canlı Çevirmen’de çevrilen cümleler burada saklanır.",
+      "Zinnen die met de live vertaler zijn vertaald, worden hier bewaard.",
+      "Sentences translated with the live interpreter are stored here.",
+      "Mit dem Live-Dolmetscher übersetzte Sätze werden hier gespeichert.",
+      "Les phrases traduites avec l’interprète en direct sont conservées ici.",
+      "Las frases traducidas con el traductor en vivo se guardan aquí.",
+      "Le frasi tradotte con il traduttore dal vivo sono salvate qui."],
+    historyEmpty: ["Henüz çeviri yok. Canlı Çevirmen’i kullanınca cümleler burada birikir.",
+      "Nog geen vertalingen. Als je de live vertaler gebruikt, verschijnen de zinnen hier.",
+      "No translations yet. When you use the live interpreter, sentences will collect here.",
+      "Noch keine Übersetzungen. Wenn du den Live-Dolmetscher nutzt, sammeln sich die Sätze hier.",
+      "Aucune traduction pour le moment. Quand vous utiliserez l’interprète en direct, les phrases s’accumuleront ici.",
+      "Aún no hay traducciones. Cuando uses el traductor en vivo, las frases se guardarán aquí.",
+      "Nessuna traduzione ancora. Quando userai il traduttore dal vivo, le frasi si raccoglieranno qui."],
+    clearHistory: ["Geçmişi sil", "Geschiedenis wissen", "Clear history", "Verlauf löschen", "Effacer l’historique", "Borrar historial", "Cancella cronologia"],
+    deleteTranslationAria: ["Bu çeviriyi sil", "Verwijder deze vertaling", "Delete this translation", "Diese Übersetzung löschen", "Supprimer cette traduction", "Eliminar esta traducción", "Elimina questa traduzione"],
+    helpTitle: ["Ana ekrana ekle", "Voeg toe aan beginscherm", "Add to Home Screen", "Zum Home-Bildschirm hinzufügen", "Ajouter à l’écran d’accueil", "Añadir a la pantalla de inicio", "Aggiungi alla schermata Home"],
+    download: ["HTML dosyası olarak indir", "Download als HTML-bestand", "Download as HTML file", "Als HTML-Datei herunterladen", "Télécharger en fichier HTML", "Descargar como archivo HTML", "Scarica come file HTML"],
+    settingsDesc: ["Konuşma, Google AI Studio’dan aldığın kendi Gemini API anahtarınla çalışır. Anahtar yalnızca bu cihazda saklanır; sayfanın içine yazılmaz.",
+      "Het gesprek werkt met je eigen Gemini API-sleutel van Google AI Studio. De sleutel wordt alleen op dit apparaat bewaard en staat niet in de pagina.",
+      "Conversation works with your own Gemini API key from Google AI Studio. The key is stored only on this device; it is not written into the page.",
+      "Das Gespräch läuft mit deinem eigenen Gemini-API-Schlüssel aus Google AI Studio. Der Schlüssel wird nur auf diesem Gerät gespeichert und steht nicht in der Seite.",
+      "La conversation fonctionne avec votre propre clé API Gemini de Google AI Studio. La clé est conservée uniquement sur cet appareil ; elle n’est pas écrite dans la page.",
+      "La conversación funciona con tu propia clave API de Gemini de Google AI Studio. La clave se guarda solo en este dispositivo; no está escrita en la página.",
+      "La conversazione funziona con la tua chiave API Gemini di Google AI Studio. La chiave è salvata solo su questo dispositivo; non è scritta nella pagina."],
+    apiKeyLabel: ["Gemini API anahtarı", "Gemini API-sleutel", "Gemini API key", "Gemini-API-Schlüssel", "Clé API Gemini", "Clave API de Gemini", "Chiave API Gemini"],
+    keySavedState: ["Bu cihazda kayıtlı bir anahtar var. Değiştirmek için yenisini yazıp Kaydet’e bas.",
+      "Er is een sleutel op dit apparaat bewaard. Typ een nieuwe en tik op Opslaan om hem te wijzigen.",
+      "A key is stored on this device. Type a new one and tap Save to change it.",
+      "Auf diesem Gerät ist ein Schlüssel gespeichert. Gib einen neuen ein und tippe auf Speichern, um ihn zu ändern.",
+      "Une clé est enregistrée sur cet appareil. Saisissez-en une nouvelle et touchez Enregistrer pour la changer.",
+      "Hay una clave guardada en este dispositivo. Escribe una nueva y toca Guardar para cambiarla.",
+      "Su questo dispositivo è salvata una chiave. Scrivine una nuova e tocca Salva per cambiarla."],
+    keyNoneState: ["Henüz anahtar kayıtlı değil.", "Er is nog geen sleutel bewaard.", "No key stored yet.", "Noch kein Schlüssel gespeichert.", "Aucune clé enregistrée pour le moment.", "Aún no hay ninguna clave guardada.", "Nessuna chiave salvata ancora."],
+    save: ["Kaydet", "Opslaan", "Save", "Speichern", "Enregistrer", "Guardar", "Salva"],
+    deleteKey: ["Anahtarı sil", "Sleutel verwijderen", "Delete key", "Schlüssel löschen", "Supprimer la clé", "Eliminar clave", "Elimina chiave"],
+    close: ["Kapat", "Sluiten", "Close", "Schließen", "Fermer", "Cerrar", "Chiudi"],
+    bigText: ["Büyük yazı modu", "Grote tekst", "Large text mode", "Große Schrift", "Mode grands caractères", "Modo de texto grande", "Modalità testo grande"],
+    bigTextDesc: ["Yazılar ve düğmeler büyür, dokunması kolaylaşır.",
+      "Tekst en knoppen worden groter en makkelijker aan te tikken.",
+      "Text and buttons become larger and easier to tap.",
+      "Texte und Schaltflächen werden größer und leichter zu tippen.",
+      "Les textes et boutons deviennent plus grands et plus faciles à toucher.",
+      "Los textos y botones se hacen más grandes y fáciles de tocar.",
+      "Testi e pulsanti diventano più grandi e facili da toccare."],
+    on: ["Açık", "Aan", "On", "An", "Activé", "Activado", "Attivo"],
+    off: ["Kapalı", "Uit", "Off", "Aus", "Désactivé", "Desactivado", "Disattivo"],
+    keyPasteFirst: ["Önce anahtarı yapıştır, sonra Kaydet’e bas.",
+      "Plak eerst de sleutel en tik dan op Opslaan.",
+      "Paste the key first, then tap Save.",
+      "Füge zuerst den Schlüssel ein und tippe dann auf Speichern.",
+      "Collez d’abord la clé, puis touchez Enregistrer.",
+      "Pega primero la clave y luego toca Guardar.",
+      "Incolla prima la chiave, poi tocca Salva."],
+    keySaved: ["Anahtar kaydedildi", "Sleutel opgeslagen", "Key saved", "Schlüssel gespeichert", "Clé enregistrée", "Clave guardada", "Chiave salvata"],
+    wordDefault: ["Kelime", "Woord", "Word", "Wort", "Mot", "Palabra", "Parola"],
+    wordLoading: ["Anlamı getiriliyor…", "Betekenis ophalen…", "Fetching meaning…", "Bedeutung wird geladen…", "Recherche de la signification…", "Buscando el significado…", "Recupero del significato…"],
+    wordAdd: ["Kelime listeme ekle", "Aan mijn woordenlijst toevoegen", "Add to my word list", "Zu meiner Wortliste hinzufügen", "Ajouter à ma liste de mots", "Añadir a mi lista de palabras", "Aggiungi alla mia lista di parole"],
+    wordAlready: ["Zaten listende ✓", "Staat al in je lijst ✓", "Already in your list ✓", "Schon in deiner Liste ✓", "Déjà dans votre liste ✓", "Ya está en tu lista ✓", "Già nella tua lista ✓"],
+    wordNoKey: ["Anlamı görmek için Ayarlar’dan Gemini anahtarını ekle. Kelimeyi yine de listene ekleyebilirsin.",
+      "Voeg je Gemini-sleutel toe in Instellingen om de betekenis te zien. Je kunt het woord toch aan je lijst toevoegen.",
+      "Add your Gemini key in Settings to see the meaning. You can still add the word to your list.",
+      "Füge deinen Gemini-Schlüssel in den Einstellungen hinzu, um die Bedeutung zu sehen. Du kannst das Wort trotzdem zu deiner Liste hinzufügen.",
+      "Ajoutez votre clé Gemini dans les Réglages pour voir la signification. Vous pouvez quand même ajouter le mot à votre liste.",
+      "Añade tu clave de Gemini en Ajustes para ver el significado. Aun así puedes añadir la palabra a tu lista.",
+      "Aggiungi la tua chiave Gemini nelle Impostazioni per vedere il significato. Puoi comunque aggiungere la parola alla tua lista."],
+    wordFetchFail: ["Anlam getirilemedi. İnterneti ve anahtarı kontrol edip tekrar dene.",
+      "De betekenis kon niet worden opgehaald. Controleer je internet en sleutel en probeer opnieuw.",
+      "The meaning could not be fetched. Check your internet and key and try again.",
+      "Die Bedeutung konnte nicht geladen werden. Prüfe Internet und Schlüssel und versuche es erneut.",
+      "La signification n’a pas pu être récupérée. Vérifiez votre connexion et votre clé, puis réessayez.",
+      "No se pudo obtener el significado. Comprueba tu conexión y tu clave e inténtalo de nuevo.",
+      "Impossibile recuperare il significato. Controlla connessione e chiave e riprova."],
+    speaking: ["Poncik konuşuyor…", "Poncik praat…", "Poncik is speaking…", "Poncik spricht…", "Poncik parle…", "Poncik está hablando…", "Poncik sta parlando…"],
+    translating: ["Çeviriyorum…", "Ik vertaal…", "Translating…", "Ich übersetze…", "Je traduis…", "Traduciendo…", "Sto traducendo…"],
+    micDenied: ["Mikrofon izni verilmedi. İzin verip küreye tekrar dokun.",
+      "Geen microfoontoestemming. Geef toestemming en tik opnieuw op de bol.",
+      "Microphone permission was not given. Allow it and tap the orb again.",
+      "Mikrofonberechtigung wurde nicht erteilt. Erlaube sie und tippe erneut auf die Kugel.",
+      "L’autorisation du microphone n’a pas été accordée. Autorisez-la et touchez à nouveau la sphère.",
+      "No se concedió permiso para el micrófono. Permítelo y toca de nuevo la esfera.",
+      "Permesso per il microfono non concesso. Consentilo e tocca di nuovo la sfera."],
+    micNotFound: ["Mikrofon bulunamadı. Kulaklık bağlıysa çıkarıp tekrar dene.",
+      "Geen microfoon gevonden. Als er een koptelefoon is aangesloten, haal die eruit en probeer opnieuw.",
+      "No microphone found. If headphones are plugged in, unplug them and try again.",
+      "Kein Mikrofon gefunden. Wenn Kopfhörer angeschlossen sind, ziehe sie ab und versuche es erneut.",
+      "Aucun microphone trouvé. Si un casque est branché, débranchez-le et réessayez.",
+      "No se encontró micrófono. Si hay auriculares conectados, desconéctalos e inténtalo de nuevo.",
+      "Nessun microfono trovato. Se le cuffie sono collegate, scollegale e riprova."],
+    micFailed: ["Mikrofon açılamadı. Küreye dokunarak tekrar dene.",
+      "De microfoon kon niet worden geopend. Tik op de bol om opnieuw te proberen.",
+      "The microphone could not be opened. Tap the orb to try again.",
+      "Das Mikrofon konnte nicht geöffnet werden. Tippe auf die Kugel, um es erneut zu versuchen.",
+      "Le microphone n’a pas pu être ouvert. Touchez la sphère pour réessayer.",
+      "No se pudo abrir el micrófono. Toca la esfera para intentarlo de nuevo.",
+      "Impossibile aprire il microfono. Tocca la sfera per riprovare."],
+    connFailed: ["Bağlantı açılamadı. İnternetini kontrol edip tekrar dene.",
+      "De verbinding kon niet worden geopend. Controleer je internet en probeer opnieuw.",
+      "The connection could not be opened. Check your internet and try again.",
+      "Die Verbindung konnte nicht geöffnet werden. Prüfe dein Internet und versuche es erneut.",
+      "La connexion n’a pas pu être ouverte. Vérifiez votre connexion et réessayez.",
+      "No se pudo abrir la conexión. Comprueba tu conexión e inténtalo de nuevo.",
+      "Impossibile aprire la connessione. Controlla la connessione e riprova."],
+    connFailedKey: ["Bağlantı açılamadı. API anahtarını (Ayarlar) ve internetini kontrol et.",
+      "De verbinding kon niet worden geopend. Controleer je API-sleutel (Instellingen) en je internet.",
+      "The connection could not be opened. Check your API key (Settings) and your internet.",
+      "Die Verbindung konnte nicht geöffnet werden. Prüfe deinen API-Schlüssel (Einstellungen) und dein Internet.",
+      "La connexion n’a pas pu être ouverte. Vérifiez votre clé API (Réglages) et votre connexion.",
+      "No se pudo abrir la conexión. Comprueba tu clave API (Ajustes) y tu conexión.",
+      "Impossibile aprire la connessione. Controlla la chiave API (Impostazioni) e la connessione."],
+    connDropped: ["Bağlantı koptu. Küreye dokunarak yeniden bağlan.",
+      "De verbinding is verbroken. Tik op de bol om opnieuw te verbinden.",
+      "The connection dropped. Tap the orb to reconnect.",
+      "Die Verbindung wurde unterbrochen. Tippe auf die Kugel, um dich neu zu verbinden.",
+      "La connexion a été interrompue. Touchez la sphère pour vous reconnecter.",
+      "Se cortó la conexión. Toca la esfera para volver a conectarte.",
+      "La connessione è caduta. Tocca la sfera per riconnetterti."],
+    reconnecting: ["Yeniden bağlanıyorum…", "Opnieuw verbinden…", "Reconnecting…", "Ich verbinde neu…", "Je me reconnecte…", "Volviendo a conectar…", "Mi riconnetto…"],
+    noKeyStart: ["Başlamak için küreye dokun; önce API anahtarın sorulur",
+      "Tik op de bol om te beginnen; eerst wordt je API-sleutel gevraagd",
+      "Tap the orb to start; your API key will be asked first",
+      "Tippe auf die Kugel, um zu starten; zuerst wirst du nach deinem API-Schlüssel gefragt",
+      "Touchez la sphère pour commencer ; votre clé API vous sera d’abord demandée",
+      "Toca la esfera para empezar; primero se te pedirá tu clave API",
+      "Tocca la sfera per iniziare; prima ti verrà chiesta la chiave API"]
+  };
+
+  /* Öğrenilen dil adları, uygulama diline göre (sıra: tr, nl, en, de, fr, es, it) */
+  var LANG_NAMES = {
+    tr: ["Türkçe", "Turks", "Turkish", "Türkisch", "turc", "turco", "turco"],
+    nl: ["Flemenkçe", "Nederlands", "Dutch", "Niederländisch", "néerlandais", "neerlandés", "olandese"],
+    en: ["İngilizce", "Engels", "English", "Englisch", "anglais", "inglés", "inglese"],
+    de: ["Almanca", "Duits", "German", "Deutsch", "allemand", "alemán", "tedesco"],
+    fr: ["Fransızca", "Frans", "French", "Französisch", "français", "francés", "francese"],
+    es: ["İspanyolca", "Spaans", "Spanish", "Spanisch", "espagnol", "español", "spagnolo"],
+    it: ["İtalyanca", "Italiaans", "Italian", "Italienisch", "italien", "italiano", "italiano"],
+    ar: ["Arapça", "Arabisch", "Arabic", "Arabisch", "arabe", "árabe", "arabo"],
+    ru: ["Rusça", "Russisch", "Russian", "Russisch", "russe", "ruso", "russo"],
+    pl: ["Lehçe", "Pools", "Polish", "Polnisch", "polonais", "polaco", "polacco"],
+    pt: ["Portekizce", "Portugees", "Portuguese", "Portugiesisch", "portugais", "portugués", "portoghese"]
+  };
+
+  /* Ana ekrana ekleme adımları, uygulama diline göre */
+  var HELP_STEPS = {
+    tr: ["Bu sayfayı <strong>Safari</strong>’de aç.", "Alttaki <strong>Paylaş</strong> düğmesine dokun.",
+      "<strong>Ana Ekrana Ekle</strong>’yi seç, adı <strong>Poncik Dil</strong> bırak.",
+      "Artık simgeye dokununca program doğrudan açılır."],
+    nl: ["Open deze pagina in <strong>Safari</strong>.", "Tik onderaan op <strong>Deel</strong>.",
+      "Kies <strong>Zet op beginscherm</strong> en laat de naam <strong>Poncik Dil</strong> staan.",
+      "Tik daarna op het pictogram om het programma direct te openen."],
+    en: ["Open this page in <strong>Safari</strong>.", "Tap <strong>Share</strong> at the bottom.",
+      "Choose <strong>Add to Home Screen</strong> and keep the name <strong>Poncik Dil</strong>.",
+      "Then tap the icon to open the program directly."],
+    de: ["Öffne diese Seite in <strong>Safari</strong>.", "Tippe unten auf <strong>Teilen</strong>.",
+      "Wähle <strong>Zum Home-Bildschirm</strong> und lasse den Namen <strong>Poncik Dil</strong> stehen.",
+      "Tippe dann auf das Symbol, um das Programm direkt zu öffnen."],
+    fr: ["Ouvrez cette page dans <strong>Safari</strong>.", "Touchez <strong>Partager</strong> en bas.",
+      "Choisissez <strong>Sur l’écran d’accueil</strong> et gardez le nom <strong>Poncik Dil</strong>.",
+      "Touchez ensuite l’icône pour ouvrir directement le programme."],
+    es: ["Abre esta página en <strong>Safari</strong>.", "Toca <strong>Compartir</strong> en la parte inferior.",
+      "Elige <strong>Añadir a pantalla de inicio</strong> y deja el nombre <strong>Poncik Dil</strong>.",
+      "Después toca el icono para abrir el programa directamente."],
+    it: ["Apri questa pagina in <strong>Safari</strong>.", "Tocca <strong>Condividi</strong> in basso.",
+      "Scegli <strong>Aggiungi alla schermata Home</strong> e lascia il nome <strong>Poncik Dil</strong>.",
+      "Poi tocca l’icona per aprire direttamente il programma."]
+  };
+
+  /* Senaryo kartları (başlık, açıklama) uygulama diline göre; Türkçe kart metni SCENARIOS içinde */
+  var SCEN_I18N = {
+    musteri: { nl: ["Met een klant praten", "Klant die werk aan huis wil"],
+      en: ["Talking with a customer", "A customer who wants work done at home"],
+      de: ["Mit einem Kunden sprechen", "Kunde, der Arbeit zu Hause möchte"],
+      fr: ["Parler avec un client", "Un client qui veut des travaux chez lui"],
+      es: ["Hablar con un cliente", "Un cliente que quiere un trabajo en casa"],
+      it: ["Parlare con un cliente", "Un cliente che vuole un lavoro a casa"] },
+    teklif: { nl: ["Offerte / prijs geven", "Prijs, btw, onderhandelen"],
+      en: ["Giving a quote / price", "Price, VAT, negotiating"],
+      de: ["Angebot / Preis nennen", "Preis, MwSt., Verhandeln"],
+      fr: ["Devis / donner un prix", "Prix, TVA, négociation"],
+      es: ["Presupuesto / dar un precio", "Precio, IVA, negociación"],
+      it: ["Preventivo / dare un prezzo", "Prezzo, IVA, trattativa"] },
+    ariza: { nl: ["Storing en oplossing", "Zekering springt, geen stroom"],
+      en: ["Fault and solution", "Fuse keeps tripping, no power"],
+      de: ["Störung und Lösung", "Sicherung fliegt raus, kein Strom"],
+      fr: ["Panne et solution", "Le fusible saute, pas d’électricité"],
+      es: ["Avería y solución", "Salta el fusible, no hay luz"],
+      it: ["Guasto e soluzione", "Scatta il fusibile, niente corrente"] },
+    randevu: { nl: ["Afspraak maken", "Dag, uur, adres, vertraging"],
+      en: ["Making an appointment", "Day, time, address, delay"],
+      de: ["Termin vereinbaren", "Tag, Uhrzeit, Adresse, Verspätung"],
+      fr: ["Prendre rendez-vous", "Jour, heure, adresse, retard"],
+      es: ["Concertar una cita", "Día, hora, dirección, retraso"],
+      it: ["Fissare un appuntamento", "Giorno, ora, indirizzo, ritardo"] },
+    belediye: { nl: ["Gemeente", "Inschrijving, document, afspraak"],
+      en: ["Municipality", "Registration, documents, appointment"],
+      de: ["Gemeinde", "Anmeldung, Dokumente, Termin"],
+      fr: ["Mairie", "Inscription, documents, rendez-vous"],
+      es: ["Ayuntamiento", "Registro, documentos, cita"],
+      it: ["Comune", "Registrazione, documenti, appuntamento"] },
+    doktor: { nl: ["Dokter", "Klachten uitleggen, afspraak"],
+      en: ["Doctor", "Describing symptoms, appointment"],
+      de: ["Arzt", "Beschwerden schildern, Termin"],
+      fr: ["Médecin", "Décrire les symptômes, rendez-vous"],
+      es: ["Médico", "Explicar síntomas, cita"],
+      it: ["Medico", "Descrivere i sintomi, appuntamento"] },
+    okul: { nl: ["School", "Oudergesprek met de leerkracht"],
+      en: ["School", "Parent meeting with the teacher"],
+      de: ["Schule", "Elterngespräch mit dem Lehrer"],
+      fr: ["École", "Réunion parents-enseignant"],
+      es: ["Escuela", "Reunión de padres con el profesor"],
+      it: ["Scuola", "Colloquio genitori-insegnante"] },
+    market: { nl: ["Winkel", "Producten vragen, betalen"],
+      en: ["Shop", "Asking for products, paying"],
+      de: ["Geschäft", "Nach Produkten fragen, bezahlen"],
+      fr: ["Magasin", "Demander des produits, payer"],
+      es: ["Tienda", "Preguntar por productos, pagar"],
+      it: ["Negozio", "Chiedere prodotti, pagare"] },
+    telefon: { nl: ["Telefoongesprek", "Jezelf voorstellen, bericht achterlaten"],
+      en: ["Phone call", "Introducing yourself, leaving a message"],
+      de: ["Telefongespräch", "Sich vorstellen, Nachricht hinterlassen"],
+      fr: ["Appel téléphonique", "Se présenter, laisser un message"],
+      es: ["Llamada telefónica", "Presentarse, dejar un mensaje"],
+      it: ["Telefonata", "Presentarsi, lasciare un messaggio"] }
+  };
+
+  /* Kelime bankasındaki Türkçe anlamların çevirisi (sıra: nl, en, de, fr, es, it) */
+  var MEANING_I18N = {
+    "elektrikçi": ["elektricien", "electrician", "Elektriker", "électricien", "electricista", "elettricista"],
+    "priz": ["stopcontact", "socket", "Steckdose", "prise", "enchufe", "presa"],
+    "anahtar": ["schakelaar", "switch", "Schalter", "interrupteur", "interruptor", "interruttore"],
+    "anahtar (düğme)": ["schakelaar", "switch", "Schalter", "interrupteur", "interruptor", "interruttore"],
+    "sigorta": ["zekering", "fuse", "Sicherung", "fusible", "fusible", "fusibile"],
+    "sigorta kutusu / pano": ["zekeringkast", "fuse box", "Sicherungskasten", "tableau électrique", "cuadro eléctrico", "quadro elettrico"],
+    "kablo": ["kabel", "cable", "Kabel", "câble", "cable", "cavo"],
+    "tel / kablo": ["draad", "wire", "Draht", "fil", "cable", "filo"],
+    "gerilim": ["spanning", "voltage", "Spannung", "tension", "tensión", "tensione"],
+    "gerilim (voltaj)": ["spanning", "voltage", "Spannung", "tension", "tensión", "tensione"],
+    "akım / elektrik": ["stroom", "current / electricity", "Strom", "courant", "corriente", "corrente"],
+    "arıza": ["storing", "fault", "Störung", "panne", "avería", "guasto"],
+    "kısa devre": ["kortsluiting", "short circuit", "Kurzschluss", "court-circuit", "cortocircuito", "cortocircuito"],
+    "kaçak akım rölesi": ["aardlekschakelaar", "residual-current device", "Fehlerstrom-Schutzschalter", "interrupteur différentiel", "interruptor diferencial", "interruttore differenziale"],
+    "aydınlatma": ["verlichting", "lighting", "Beleuchtung", "éclairage", "iluminación", "illuminazione"],
+    "lamba": ["lamp", "lamp", "Lampe", "lampe", "lámpara", "lampada"],
+    "teklif (fiyat teklifi)": ["offerte", "quote", "Angebot", "devis", "presupuesto", "preventivo"],
+    "fiyat teklifi": ["offerte", "quote", "Angebot", "devis", "presupuesto", "preventivo"],
+    "teklif": ["offerte", "quote", "Angebot", "devis", "presupuesto", "preventivo"],
+    "fatura": ["factuur", "invoice", "Rechnung", "facture", "factura", "fattura"],
+    "KDV": ["btw", "VAT", "MwSt.", "TVA", "IVA", "IVA"],
+    "müşteri": ["klant", "customer", "Kunde", "client", "cliente", "cliente"],
+    "randevu": ["afspraak", "appointment", "Termin", "rendez-vous", "cita", "appuntamento"],
+    "randevu / görüşme": ["afspraak", "appointment", "Termin", "rendez-vous", "cita", "appuntamento"],
+    "malzeme": ["materiaal", "materials", "Material", "matériel", "material", "materiale"],
+    "işçilik (çalışma saatleri)": ["werkuren", "labour (working hours)", "Arbeitsstunden", "main-d’œuvre (heures)", "mano de obra (horas)", "manodopera (ore)"],
+    "güvenli": ["veilig", "safe", "sicher", "sûr", "seguro", "sicuro"],
+    "güvenlik": ["veiligheid", "safety", "Sicherheit", "sécurité", "seguridad", "sicurezza"],
+    "bozuk": ["kapot", "broken", "kaputt", "cassé", "roto", "rotto"],
+    "tamir etmek": ["herstellen", "repair", "reparieren", "réparer", "reparar", "riparare"],
+    "tamir": ["herstelling", "repair", "Reparatur", "réparation", "reparación", "riparazione"],
+    "kurmak / döşemek": ["installeren", "install", "installieren", "installer", "instalar", "installare"],
+    "kurmak": ["installeren", "install", "installieren", "installer", "instalar", "installare"],
+    "bağlamak": ["aansluiten", "connect", "anschließen", "brancher", "conectar", "collegare"],
+    "ölçmek": ["meten", "measure", "messen", "mesurer", "medir", "misurare"],
+    "belediye": ["gemeente", "municipality", "Gemeinde", "mairie", "ayuntamiento", "comune"],
+    "aile doktoru": ["huisarts", "family doctor", "Hausarzt", "médecin de famille", "médico de familia", "medico di famiglia"],
+    "okul": ["school", "school", "Schule", "école", "escuela", "scuola"],
+    "market / mağaza": ["winkel", "shop", "Geschäft", "magasin", "tienda", "negozio"],
+    "fiyat": ["prijs", "price", "Preis", "prix", "precio", "prezzo"],
+    "ödemek": ["betalen", "pay", "bezahlen", "payer", "pagar", "pagare"],
+    "hesap / fatura": ["rekening", "bill / invoice", "Rechnung", "facture", "cuenta / factura", "conto / fattura"],
+    "yarın": ["morgen", "tomorrow", "morgen", "demain", "mañana", "domani"],
+    "bugün": ["vandaag", "today", "heute", "aujourd’hui", "hoy", "oggi"],
+    "hafta": ["week", "week", "Woche", "semaine", "semana", "settimana"],
+    "adres": ["adres", "address", "Adresse", "adresse", "dirección", "indirizzo"],
+    "telefon numarası": ["telefoonnummer", "phone number", "Telefonnummer", "numéro de téléphone", "número de teléfono", "numero di telefono"],
+    "teşekkürler": ["bedankt", "thanks", "danke", "merci", "gracias", "grazie"],
+    "buyurun / lütfen": ["alstublieft", "please", "bitte", "s’il vous plaît", "por favor", "per favore"],
+    "lütfen": ["alstublieft", "please", "bitte", "s’il vous plaît", "por favor", "per favore"],
+    "anlamak": ["begrijpen", "understand", "verstehen", "comprendre", "entender", "capire"],
+    "yavaş": ["langzaam", "slowly", "langsam", "lentement", "despacio", "lentamente"],
+    "yavaşça": ["langzaam", "slowly", "langsam", "lentement", "despacio", "lentamente"],
+    "tekrarlamak": ["herhalen", "repeat", "wiederholen", "répéter", "repetir", "ripetere"],
+    "soru": ["vraag", "question", "Frage", "question", "pregunta", "domanda"],
+    "cevap": ["antwoord", "answer", "Antwort", "réponse", "respuesta", "risposta"],
+    "çalışmak": ["werken", "work", "arbeiten", "travailler", "trabajar", "lavorare"],
+    "ev": ["huis", "house", "Haus", "maison", "casa", "casa"],
+    "mutfak": ["keuken", "kitchen", "Küche", "cuisine", "cocina", "cucina"],
+    "banyo": ["badkamer", "bathroom", "Bad", "salle de bain", "baño", "bagno"],
+    "yatak odası": ["slaapkamer", "bedroom", "Schlafzimmer", "chambre", "dormitorio", "camera da letto"],
+    "oturma odası": ["woonkamer", "living room", "Wohnzimmer", "salon", "salón", "soggiorno"],
+    "bahçe": ["tuin", "garden", "Garten", "jardin", "jardín", "giardino"],
+    "kapı": ["deur", "door", "Tür", "porte", "puerta", "porta"],
+    "pencere": ["raam", "window", "Fenster", "fenêtre", "ventana", "finestra"],
+    "duvar": ["muur", "wall", "Wand", "mur", "pared", "muro"],
+    "tavan": ["plafond", "ceiling", "Decke", "plafond", "techo", "soffitto"],
+    "zemin / döşeme": ["vloer", "floor", "Boden", "sol", "suelo", "pavimento"],
+    "merdiven": ["trap", "stairs", "Treppe", "escalier", "escalera", "scala"]
+  };
+
+  /* Ek uygulama dilleri: ar, bg, sr, pl, pt, ru, ro, fa, ps (I18N satırlarına eklenir) */
+  var I18N_MORE = {
+    ar: {
+      modeGroup: "اختيار الوضع", teacher: "المعلم", interpreter: "المترجم الفوري", settings: "الإعدادات",
+      appLang: "لغة التطبيق", appLangSub: "تظهر القوائم والأزرار بهذه اللغة. لغة التعلم لا تتغير.",
+      learnLang: "اللغة التي تتعلمها", orbStart: "اضغط للبدء", orbConnecting: "جارٍ الاتصال…",
+      orbLive: "اضغط للإنهاء", orbError: "اضغط للمحاولة مرة أخرى", orbStartAria: "بدء المحادثة",
+      orbCancelAria: "إلغاء الاتصال", orbEndAria: "إنهاء المحادثة", orbRetryAria: "حاول مرة أخرى",
+      ready: "جاهز", connectingStatus: "جارٍ الاتصال…", listening: "أستمع…",
+      listeningInterpreter: "أستمع… ابدأ التحدث", errorGeneric: "حدث خطأ ما.",
+      teacherHint: "تدرّب على {lang}؛ إذا لم تفهم شيئًا يمكنك السؤال بالتركية.",
+      interpreterHint: "تحدث بالتركية واسمع الترجمة إلى {lang}؛ وعندما يتحدث الطرف الآخر تسمعها بالتركية.",
+      pronHint: "تدريب النطق: استمع إلى الجملة وكررها واسمع نتيجتك.",
+      scenarioHint: "سيناريو {title} — {lang}. اضغط على الكرة للبدء.",
+      mute: "كتم الصوت", unmute: "تشغيل الصوت", mutedStatus: "مكتوم — لا أسمعك",
+      slowRepeat: "كرر ببطء", slowRepeating: "أكرر ببطء…", pronPractice: "تدريب النطق", end: "إنهاء",
+      transcriptAria: "نص المحادثة",
+      transcriptEmpty: "يظهر ما تقولانه هنا كنص أيضًا. اضغط على كلمة لا تعرفها لترى معناها.",
+      whoMe: "أنت: ", whoTranslation: "الترجمة: ", wordMeaningAria: "معنى {word}",
+      scenarios: "السيناريوهات",
+      scenariosSub: "اضغط على سيناريو ليبدأ فورًا باللغة المختارة. يلعب بونجيك دور الطرف الآخر، وأنت تبقى نفسك.",
+      workLife: "الحياة العملية", dailyLife: "الحياة اليومية", freeChat: "محادثة حرة",
+      pronScored: "تدريب النطق (مع نتيجة)",
+      pronScore: "آخر نتيجة نطق: {last}/10 · {count} تكرارًا في المجموع، الأفضل {best}/10",
+      dailyWords: "كلمات اليوم", streak: "سلسلة: {n} يوم", streakOne: "سلسلة: يوم واحد",
+      dailySub: "كلمات اليوم الخمس بـ{lang}. استمع، وعلّم ما تعلمته، وكبّر سلسلتك.",
+      pronLabel: "النطق: {pron}", listen: "استمع", learned: "أعرفها", learnedDone: "أعرفها ✓",
+      addToList: "أضف إلى قائمتي", added: "أُضيفت ✓", savedWords: "قائمة كلماتي",
+      savedSub: "اضغط على كلمة في نص المحادثة لإضافتها هنا. تُحفظ القائمة على هذا الهاتف.",
+      savedEmpty: "لا كلمات بعد. اضغط على كلمة في نص المحادثة لإضافتها.",
+      delete: "حذف", deleteWordAria: "حذف {word}", history: "سجل المترجم",
+      historySub: "تُحفظ هنا الجمل المترجمة بالمترجم الفوري.",
+      historyEmpty: "لا ترجمات بعد. عند استخدام المترجم الفوري ستتجمع الجمل هنا.",
+      clearHistory: "مسح السجل", deleteTranslationAria: "حذف هذه الترجمة",
+      helpTitle: "إضافة إلى الشاشة الرئيسية", download: "تنزيل كملف HTML",
+      settingsDesc: "تعمل المحادثة بمفتاح Gemini API الخاص بك من Google AI Studio. يُحفظ المفتاح على هذا الجهاز فقط ولا يُكتب في الصفحة.",
+      apiKeyLabel: "مفتاح Gemini API",
+      keySavedState: "يوجد مفتاح محفوظ على هذا الجهاز. اكتب مفتاحًا جديدًا واضغط حفظ لتغييره.",
+      keyNoneState: "لا يوجد مفتاح محفوظ بعد.", save: "حفظ", deleteKey: "حذف المفتاح", close: "إغلاق",
+      bigText: "وضع النص الكبير", bigTextDesc: "تكبر النصوص والأزرار ويصبح الضغط عليها أسهل.",
+      on: "مفعّل", off: "معطّل", keyPasteFirst: "الصق المفتاح أولًا ثم اضغط حفظ.", keySaved: "حُفظ المفتاح",
+      wordDefault: "كلمة", wordLoading: "جارٍ جلب المعنى…", wordAdd: "أضف إلى قائمة كلماتي",
+      wordAlready: "موجودة في قائمتك ✓",
+      wordNoKey: "أضف مفتاح Gemini في الإعدادات لرؤية المعنى. يمكنك مع ذلك إضافة الكلمة إلى قائمتك.",
+      wordFetchFail: "تعذّر جلب المعنى. تحقق من الإنترنت والمفتاح وحاول مرة أخرى.",
+      speaking: "بونجيك يتحدث…", translating: "أترجم…",
+      micDenied: "لم يُمنح إذن الميكروفون. اسمح به واضغط على الكرة مرة أخرى.",
+      micNotFound: "لم يتم العثور على ميكروفون. إذا كانت السماعات موصولة فافصلها وحاول مرة أخرى.",
+      micFailed: "تعذّر فتح الميكروفون. اضغط على الكرة للمحاولة مرة أخرى.",
+      connFailed: "تعذّر فتح الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+      connFailedKey: "تعذّر فتح الاتصال. تحقق من مفتاح API (الإعدادات) والإنترنت.",
+      connDropped: "انقطع الاتصال. اضغط على الكرة لإعادة الاتصال.",
+      reconnecting: "إعادة الاتصال…", noKeyStart: "اضغط على الكرة للبدء؛ سيُطلب مفتاح API أولًا"
+    },
+    bg: {
+      modeGroup: "Избор на режим", teacher: "Учител", interpreter: "Превод на живо", settings: "Настройки",
+      appLang: "Език на приложението",
+      appLangSub: "Менютата и бутоните се показват на този език. Езикът, който учиш, не се променя.",
+      learnLang: "Език, който учиш", orbStart: "Докосни, за да започнеш", orbConnecting: "Свързване…",
+      orbLive: "Докосни, за да приключиш", orbError: "Докосни, за да опиташ отново",
+      orbStartAria: "Започни разговор", orbCancelAria: "Отмени връзката", orbEndAria: "Приключи разговора",
+      orbRetryAria: "Опитай отново", ready: "Готово", connectingStatus: "Свързвам се…", listening: "Слушам…",
+      listeningInterpreter: "Слушам… започни да говориш", errorGeneric: "Нещо се обърка.",
+      teacherHint: "Упражнявай {lang}; ако не разбираш нещо, можеш да питаш на турски.",
+      interpreterHint: "Говори на турски и чуй превода на {lang}; когато другият говори, го чуваш на турски.",
+      pronHint: "Упражнение за произношение: чуй изречението, повтори го и чуй оценката си.",
+      scenarioHint: "Сценарий {title} — {lang}. Докосни сферата, за да започнеш.",
+      mute: "Заглуши", unmute: "Включи звука", mutedStatus: "Заглушено — не те чувам",
+      slowRepeat: "Повтори бавно", slowRepeating: "Повтарям бавно…", pronPractice: "Произношение", end: "Край",
+      transcriptAria: "Текст на разговора",
+      transcriptEmpty: "Това, което казвате, се показва тук и като текст. Докосни непозната дума, за да видиш значението ѝ.",
+      whoMe: "Ти: ", whoTranslation: "Превод: ", wordMeaningAria: "Значение на {word}",
+      scenarios: "Сценарии",
+      scenariosSub: "Докосни сценарий и той започва веднага на избрания език. Poncik играе другия човек, ти оставаш себе си.",
+      workLife: "Работен живот", dailyLife: "Ежедневие", freeChat: "Свободен разговор",
+      pronScored: "Произношение (с оценка)",
+      pronScore: "Последна оценка за произношение: {last}/10 · общо {count} повторения, най-добра {best}/10",
+      dailyWords: "Думи на деня", streak: "Серия: {n} дни", streakOne: "Серия: 1 ден",
+      dailySub: "Днешните 5 думи на {lang}. Слушай, отбелязвай научените и увеличавай серията си.",
+      pronLabel: "Произношение: {pron}", listen: "Чуй", learned: "Знам я", learnedDone: "Знам я ✓",
+      addToList: "Добави в списъка ми", added: "Добавено ✓", savedWords: "Моят списък с думи",
+      savedSub: "Докосни дума в текста на разговора, за да я добавиш тук. Списъкът се пази на този телефон.",
+      savedEmpty: "Все още няма думи. Докосни дума в текста на разговора, за да я добавиш.",
+      delete: "Изтрий", deleteWordAria: "Изтрий {word}", history: "История на превода",
+      historySub: "Изреченията, преведени с превода на живо, се пазят тук.",
+      historyEmpty: "Все още няма преводи. Когато използваш превода на живо, изреченията ще се събират тук.",
+      clearHistory: "Изтрий историята", deleteTranslationAria: "Изтрий този превод",
+      helpTitle: "Добави към началния екран", download: "Изтегли като HTML файл",
+      settingsDesc: "Разговорът работи с твоя собствен Gemini API ключ от Google AI Studio. Ключът се пази само на това устройство и не е записан в страницата.",
+      apiKeyLabel: "Gemini API ключ",
+      keySavedState: "На това устройство има запазен ключ. Напиши нов и докосни Запази, за да го смениш.",
+      keyNoneState: "Все още няма запазен ключ.", save: "Запази", deleteKey: "Изтрий ключа", close: "Затвори",
+      bigText: "Голям текст", bigTextDesc: "Текстовете и бутоните стават по-големи и по-лесни за докосване.",
+      on: "Включено", off: "Изключено", keyPasteFirst: "Първо постави ключа, после докосни Запази.",
+      keySaved: "Ключът е запазен", wordDefault: "Дума", wordLoading: "Зареждане на значението…",
+      wordAdd: "Добави в списъка ми с думи", wordAlready: "Вече е в списъка ти ✓",
+      wordNoKey: "Добави Gemini ключа си в Настройки, за да видиш значението. Все пак можеш да добавиш думата в списъка си.",
+      wordFetchFail: "Значението не можа да се зареди. Провери интернета и ключа и опитай отново.",
+      speaking: "Poncik говори…", translating: "Превеждам…",
+      micDenied: "Не е дадено разрешение за микрофона. Разреши го и докосни сферата отново.",
+      micNotFound: "Не е намерен микрофон. Ако са включени слушалки, извади ги и опитай отново.",
+      micFailed: "Микрофонът не можа да се отвори. Докосни сферата, за да опиташ отново.",
+      connFailed: "Връзката не можа да се отвори. Провери интернета си и опитай отново.",
+      connFailedKey: "Връзката не можа да се отвори. Провери API ключа си (Настройки) и интернета.",
+      connDropped: "Връзката прекъсна. Докосни сферата, за да се свържеш отново.",
+      reconnecting: "Свързвам се отново…",
+      noKeyStart: "Докосни сферата, за да започнеш; първо ще ти бъде поискан API ключът"
+    },
+    sr: {
+      modeGroup: "Izbor režima", teacher: "Učitelj", interpreter: "Prevod uživo", settings: "Podešavanja",
+      appLang: "Jezik aplikacije",
+      appLangSub: "Meniji i dugmad se prikazuju na ovom jeziku. Jezik koji učiš se ne menja.",
+      learnLang: "Jezik koji učiš", orbStart: "Dodirni da počneš", orbConnecting: "Povezivanje…",
+      orbLive: "Dodirni da završiš", orbError: "Dodirni da pokušaš ponovo",
+      orbStartAria: "Započni razgovor", orbCancelAria: "Otkaži vezu", orbEndAria: "Završi razgovor",
+      orbRetryAria: "Pokušaj ponovo", ready: "Spremno", connectingStatus: "Povezujem se…", listening: "Slušam…",
+      listeningInterpreter: "Slušam… počni da govoriš", errorGeneric: "Nešto nije u redu.",
+      teacherHint: "Vežbaj {lang}; ako nešto ne razumeš, možeš da pitaš na turskom.",
+      interpreterHint: "Govori turski i čuj prevod na {lang}; kada druga osoba govori, čuješ na turskom.",
+      pronHint: "Vežba izgovora: čuj rečenicu, ponovi je i čuj svoju ocenu.",
+      scenarioHint: "Scenario {title} — {lang}. Dodirni kuglu da počneš.",
+      mute: "Utišaj", unmute: "Uključi zvuk", mutedStatus: "Utišano — ne čujem te",
+      slowRepeat: "Ponovi polako", slowRepeating: "Ponavljam polako…", pronPractice: "Izgovor", end: "Završi",
+      transcriptAria: "Tekst razgovora",
+      transcriptEmpty: "Ono što kažete prikazuje se ovde i kao tekst. Dodirni nepoznatu reč da vidiš njeno značenje.",
+      whoMe: "Ti: ", whoTranslation: "Prevod: ", wordMeaningAria: "Značenje reči {word}",
+      scenarios: "Scenariji",
+      scenariosSub: "Dodirni scenario i odmah počinje na izabranom jeziku. Poncik glumi drugu osobu, ti ostaješ ti.",
+      workLife: "Poslovni život", dailyLife: "Svakodnevni život", freeChat: "Slobodan razgovor",
+      pronScored: "Izgovor (sa ocenom)",
+      pronScore: "Poslednja ocena izgovora: {last}/10 · ukupno {count} ponavljanja, najbolja {best}/10",
+      dailyWords: "Reči dana", streak: "Niz: {n} dana", streakOne: "Niz: 1 dan",
+      dailySub: "Današnjih 5 reči na jeziku {lang}. Slušaj, označi naučene i produži svoj niz.",
+      pronLabel: "Izgovor: {pron}", listen: "Slušaj", learned: "Znam je", learnedDone: "Znam je ✓",
+      addToList: "Dodaj na moju listu", added: "Dodato ✓", savedWords: "Moja lista reči",
+      savedSub: "Dodirni reč u tekstu razgovora da je dodaš ovde. Lista se čuva na ovom telefonu.",
+      savedEmpty: "Još nema reči. Dodirni reč u tekstu razgovora da je dodaš.",
+      delete: "Obriši", deleteWordAria: "Obriši {word}", history: "Istorija prevoda",
+      historySub: "Rečenice prevedene prevodom uživo čuvaju se ovde.",
+      historyEmpty: "Još nema prevoda. Kada koristiš prevod uživo, rečenice će se ovde skupljati.",
+      clearHistory: "Obriši istoriju", deleteTranslationAria: "Obriši ovaj prevod",
+      helpTitle: "Dodaj na početni ekran", download: "Preuzmi kao HTML fajl",
+      settingsDesc: "Razgovor radi sa tvojim Gemini API ključem iz Google AI Studio. Ključ se čuva samo na ovom uređaju i nije zapisan u stranici.",
+      apiKeyLabel: "Gemini API ključ",
+      keySavedState: "Na ovom uređaju postoji sačuvan ključ. Upiši novi i dodirni Sačuvaj da ga promeniš.",
+      keyNoneState: "Još nema sačuvanog ključa.", save: "Sačuvaj", deleteKey: "Obriši ključ", close: "Zatvori",
+      bigText: "Veliki tekst", bigTextDesc: "Tekstovi i dugmad postaju veći i lakši za dodir.",
+      on: "Uključeno", off: "Isključeno", keyPasteFirst: "Prvo nalepi ključ, pa dodirni Sačuvaj.",
+      keySaved: "Ključ je sačuvan", wordDefault: "Reč", wordLoading: "Učitavanje značenja…",
+      wordAdd: "Dodaj na moju listu reči", wordAlready: "Već je na tvojoj listi ✓",
+      wordNoKey: "Dodaj svoj Gemini ključ u Podešavanjima da vidiš značenje. Ipak možeš da dodaš reč na listu.",
+      wordFetchFail: "Značenje nije moglo da se učita. Proveri internet i ključ i pokušaj ponovo.",
+      speaking: "Poncik govori…", translating: "Prevodim…",
+      micDenied: "Dozvola za mikrofon nije data. Dozvoli je i ponovo dodirni kuglu.",
+      micNotFound: "Mikrofon nije pronađen. Ako su slušalice uključene, isključi ih i pokušaj ponovo.",
+      micFailed: "Mikrofon nije mogao da se otvori. Dodirni kuglu da pokušaš ponovo.",
+      connFailed: "Veza nije mogla da se otvori. Proveri internet i pokušaj ponovo.",
+      connFailedKey: "Veza nije mogla da se otvori. Proveri API ključ (Podešavanja) i internet.",
+      connDropped: "Veza je prekinuta. Dodirni kuglu da se ponovo povežeš.",
+      reconnecting: "Ponovo se povezujem…",
+      noKeyStart: "Dodirni kuglu da počneš; prvo će ti biti zatražen API ključ"
+    },
+    pl: {
+      modeGroup: "Wybór trybu", teacher: "Nauczyciel", interpreter: "Tłumacz na żywo", settings: "Ustawienia",
+      appLang: "Język aplikacji",
+      appLangSub: "Menu i przyciski pokazują się w tym języku. Język, którego się uczysz, nie zmienia się.",
+      learnLang: "Język, którego się uczysz", orbStart: "Dotknij, aby zacząć", orbConnecting: "Łączenie…",
+      orbLive: "Dotknij, aby zakończyć", orbError: "Dotknij, aby spróbować ponownie",
+      orbStartAria: "Rozpocznij rozmowę", orbCancelAria: "Anuluj połączenie", orbEndAria: "Zakończ rozmowę",
+      orbRetryAria: "Spróbuj ponownie", ready: "Gotowe", connectingStatus: "Łączę…", listening: "Słucham…",
+      listeningInterpreter: "Słucham… zacznij mówić", errorGeneric: "Coś poszło nie tak.",
+      teacherHint: "Ćwicz {lang}; jeśli czegoś nie rozumiesz, możesz zapytać po turecku.",
+      interpreterHint: "Mów po turecku i usłysz tłumaczenie na {lang}; gdy druga osoba mówi, usłyszysz po turecku.",
+      pronHint: "Ćwiczenie wymowy: posłuchaj zdania, powtórz je i usłysz swoją ocenę.",
+      scenarioHint: "Scenariusz {title} — {lang}. Dotknij kuli, aby zacząć.",
+      mute: "Wycisz", unmute: "Włącz dźwięk", mutedStatus: "Wyciszono — nie słyszę cię",
+      slowRepeat: "Powtórz powoli", slowRepeating: "Powtarzam powoli…", pronPractice: "Wymowa", end: "Zakończ",
+      transcriptAria: "Zapis rozmowy",
+      transcriptEmpty: "To, co mówicie, pojawia się tu także jako tekst. Dotknij nieznanego słowa, aby zobaczyć jego znaczenie.",
+      whoMe: "Ty: ", whoTranslation: "Tłumaczenie: ", wordMeaningAria: "Znaczenie słowa {word}",
+      scenarios: "Scenariusze",
+      scenariosSub: "Dotknij scenariusza, a zacznie się od razu w wybranym języku. Poncik gra drugą osobę, ty pozostajesz sobą.",
+      workLife: "Życie zawodowe", dailyLife: "Życie codzienne", freeChat: "Swobodna rozmowa",
+      pronScored: "Wymowa (z oceną)",
+      pronScore: "Ostatnia ocena wymowy: {last}/10 · łącznie {count} powtórzeń, najlepsza {best}/10",
+      dailyWords: "Słowa dnia", streak: "Seria: {n} dni", streakOne: "Seria: 1 dzień",
+      dailySub: "Dzisiejsze 5 słów w języku {lang}. Słuchaj, zaznaczaj nauczone i wydłużaj serię.",
+      pronLabel: "Wymowa: {pron}", listen: "Słuchaj", learned: "Umiem je", learnedDone: "Umiem je ✓",
+      addToList: "Dodaj do mojej listy", added: "Dodano ✓", savedWords: "Moja lista słów",
+      savedSub: "Dotknij słowa w zapisie rozmowy, aby dodać je tutaj. Lista jest zapisana w tym telefonie.",
+      savedEmpty: "Nie ma jeszcze słów. Dotknij słowa w zapisie rozmowy, aby je dodać.",
+      delete: "Usuń", deleteWordAria: "Usuń {word}", history: "Historia tłumacza",
+      historySub: "Zdania przetłumaczone przez tłumacza na żywo są zapisywane tutaj.",
+      historyEmpty: "Nie ma jeszcze tłumaczeń. Gdy użyjesz tłumacza na żywo, zdania będą zbierać się tutaj.",
+      clearHistory: "Usuń historię", deleteTranslationAria: "Usuń to tłumaczenie",
+      helpTitle: "Dodaj do ekranu głównego", download: "Pobierz jako plik HTML",
+      settingsDesc: "Rozmowa działa z twoim własnym kluczem API Gemini z Google AI Studio. Klucz jest zapisany tylko na tym urządzeniu i nie jest wpisany w stronę.",
+      apiKeyLabel: "Klucz API Gemini",
+      keySavedState: "Na tym urządzeniu jest zapisany klucz. Wpisz nowy i dotknij Zapisz, aby go zmienić.",
+      keyNoneState: "Nie ma jeszcze zapisanego klucza.", save: "Zapisz", deleteKey: "Usuń klucz", close: "Zamknij",
+      bigText: "Tryb dużego tekstu", bigTextDesc: "Teksty i przyciski stają się większe i łatwiejsze do dotknięcia.",
+      on: "Włączone", off: "Wyłączone", keyPasteFirst: "Najpierw wklej klucz, potem dotknij Zapisz.",
+      keySaved: "Klucz zapisany", wordDefault: "Słowo", wordLoading: "Pobieranie znaczenia…",
+      wordAdd: "Dodaj do mojej listy słów", wordAlready: "Już jest na twojej liście ✓",
+      wordNoKey: "Dodaj klucz Gemini w Ustawieniach, aby zobaczyć znaczenie. Nadal możesz dodać słowo do listy.",
+      wordFetchFail: "Nie udało się pobrać znaczenia. Sprawdź internet i klucz i spróbuj ponownie.",
+      speaking: "Poncik mówi…", translating: "Tłumaczę…",
+      micDenied: "Nie udzielono pozwolenia na mikrofon. Zezwól i ponownie dotknij kuli.",
+      micNotFound: "Nie znaleziono mikrofonu. Jeśli słuchawki są podłączone, odłącz je i spróbuj ponownie.",
+      micFailed: "Nie udało się otworzyć mikrofonu. Dotknij kuli, aby spróbować ponownie.",
+      connFailed: "Nie udało się otworzyć połączenia. Sprawdź internet i spróbuj ponownie.",
+      connFailedKey: "Nie udało się otworzyć połączenia. Sprawdź klucz API (Ustawienia) i internet.",
+      connDropped: "Połączenie zostało przerwane. Dotknij kuli, aby połączyć się ponownie.",
+      reconnecting: "Łączę ponownie…",
+      noKeyStart: "Dotknij kuli, aby zacząć; najpierw zostaniesz poproszony o klucz API"
+    }
+  };
+
+  I18N_MORE.pt = {
+      modeGroup: "Escolher modo", teacher: "Professor", interpreter: "Tradutor ao vivo", settings: "Definições",
+      appLang: "Idioma da aplicação",
+      appLangSub: "Os menus e botões aparecem neste idioma. O idioma que está a aprender não muda.",
+      learnLang: "Idioma que está a aprender", orbStart: "Toque para começar", orbConnecting: "A ligar…",
+      orbLive: "Toque para terminar", orbError: "Toque para tentar outra vez",
+      orbStartAria: "Iniciar conversa", orbCancelAria: "Cancelar ligação", orbEndAria: "Terminar conversa",
+      orbRetryAria: "Tentar outra vez", ready: "Pronto", connectingStatus: "A ligar…", listening: "Estou a ouvir…",
+      listeningInterpreter: "Estou a ouvir… comece a falar", errorGeneric: "Algo correu mal.",
+      teacherHint: "Pratique {lang}; se não entender algo, pode perguntar em turco.",
+      interpreterHint: "Fale turco e ouça a tradução em {lang}; quando a outra pessoa falar, ouve em turco.",
+      pronHint: "Exercício de pronúncia: ouça a frase, repita-a e ouça a sua pontuação.",
+      scenarioHint: "Cenário {title} — {lang}. Toque na esfera para começar.",
+      mute: "Silenciar", unmute: "Ativar som", mutedStatus: "Silenciado — não o ouço",
+      slowRepeat: "Repetir devagar", slowRepeating: "A repetir devagar…", pronPractice: "Pronúncia", end: "Terminar",
+      transcriptAria: "Transcrição da conversa",
+      transcriptEmpty: "O que disserem também aparece aqui em texto. Toque numa palavra que não conhece para ver o significado.",
+      whoMe: "Você: ", whoTranslation: "Tradução: ", wordMeaningAria: "Significado de {word}",
+      scenarios: "Cenários",
+      scenariosSub: "Toque num cenário e ele começa logo no idioma escolhido. O Poncik faz de outra pessoa; você continua a ser você.",
+      workLife: "Vida profissional", dailyLife: "Vida quotidiana", freeChat: "Conversa livre",
+      pronScored: "Pronúncia (com pontuação)",
+      pronScore: "Última pontuação de pronúncia: {last}/10 · {count} repetições no total, melhor {best}/10",
+      dailyWords: "Palavras do dia", streak: "Sequência: {n} dias", streakOne: "Sequência: 1 dia",
+      dailySub: "As 5 palavras de hoje em {lang}. Ouça, marque as que aprender e faça crescer a sua sequência.",
+      pronLabel: "Pronúncia: {pron}", listen: "Ouvir", learned: "Já sei", learnedDone: "Já sei ✓",
+      addToList: "Adicionar à minha lista", added: "Adicionada ✓", savedWords: "A minha lista de palavras",
+      savedSub: "Toque numa palavra na transcrição para a adicionar aqui. A lista fica guardada neste telefone.",
+      savedEmpty: "Ainda não há palavras. Toque numa palavra na transcrição para a adicionar.",
+      delete: "Eliminar", deleteWordAria: "Eliminar {word}", history: "Histórico do tradutor",
+      historySub: "As frases traduzidas com o tradutor ao vivo ficam guardadas aqui.",
+      historyEmpty: "Ainda não há traduções. Quando usar o tradutor ao vivo, as frases vão acumular-se aqui.",
+      clearHistory: "Apagar histórico", deleteTranslationAria: "Eliminar esta tradução",
+      helpTitle: "Adicionar ao ecrã principal", download: "Transferir como ficheiro HTML",
+      settingsDesc: "A conversa funciona com a sua própria chave API Gemini do Google AI Studio. A chave fica guardada apenas neste dispositivo; não está escrita na página.",
+      apiKeyLabel: "Chave API Gemini",
+      keySavedState: "Há uma chave guardada neste dispositivo. Escreva uma nova e toque em Guardar para a alterar.",
+      keyNoneState: "Ainda não há nenhuma chave guardada.", save: "Guardar", deleteKey: "Eliminar chave", close: "Fechar",
+      bigText: "Modo de texto grande", bigTextDesc: "Os textos e botões ficam maiores e mais fáceis de tocar.",
+      on: "Ligado", off: "Desligado", keyPasteFirst: "Cole primeiro a chave e depois toque em Guardar.",
+      keySaved: "Chave guardada", wordDefault: "Palavra", wordLoading: "A obter o significado…",
+      wordAdd: "Adicionar à minha lista de palavras", wordAlready: "Já está na sua lista ✓",
+      wordNoKey: "Adicione a sua chave Gemini nas Definições para ver o significado. Mesmo assim pode adicionar a palavra à lista.",
+      wordFetchFail: "Não foi possível obter o significado. Verifique a internet e a chave e tente outra vez.",
+      speaking: "O Poncik está a falar…", translating: "A traduzir…",
+      micDenied: "Não foi dada permissão para o microfone. Autorize e toque outra vez na esfera.",
+      micNotFound: "Não foi encontrado nenhum microfone. Se os auscultadores estiverem ligados, desligue-os e tente outra vez.",
+      micFailed: "Não foi possível abrir o microfone. Toque na esfera para tentar outra vez.",
+      connFailed: "Não foi possível abrir a ligação. Verifique a internet e tente outra vez.",
+      connFailedKey: "Não foi possível abrir a ligação. Verifique a chave API (Definições) e a internet.",
+      connDropped: "A ligação caiu. Toque na esfera para voltar a ligar.",
+      reconnecting: "A voltar a ligar…",
+      noKeyStart: "Toque na esfera para começar; primeiro será pedida a sua chave API"
+    };
+  I18N_MORE.ru = {
+      modeGroup: "Выбор режима", teacher: "Учитель", interpreter: "Живой переводчик", settings: "Настройки",
+      appLang: "Язык приложения",
+      appLangSub: "Меню и кнопки показываются на этом языке. Изучаемый язык не меняется.",
+      learnLang: "Изучаемый язык", orbStart: "Нажмите, чтобы начать", orbConnecting: "Подключение…",
+      orbLive: "Нажмите, чтобы завершить", orbError: "Нажмите, чтобы попробовать снова",
+      orbStartAria: "Начать разговор", orbCancelAria: "Отменить подключение", orbEndAria: "Завершить разговор",
+      orbRetryAria: "Попробовать снова", ready: "Готово", connectingStatus: "Подключаюсь…", listening: "Слушаю…",
+      listeningInterpreter: "Слушаю… начинайте говорить", errorGeneric: "Что-то пошло не так.",
+      teacherHint: "Тренируйте {lang}; если что-то непонятно, можно спросить по-турецки.",
+      interpreterHint: "Говорите по-турецки и слушайте перевод на {lang}; когда говорит другой человек, вы услышите по-турецки.",
+      pronHint: "Упражнение на произношение: послушайте предложение, повторите его и услышьте свою оценку.",
+      scenarioHint: "Сценарий {title} — {lang}. Нажмите на сферу, чтобы начать.",
+      mute: "Выключить звук", unmute: "Включить звук", mutedStatus: "Без звука — я вас не слышу",
+      slowRepeat: "Повторить медленно", slowRepeating: "Повторяю медленно…", pronPractice: "Произношение", end: "Завершить",
+      transcriptAria: "Текст разговора",
+      transcriptEmpty: "То, что вы говорите, появляется здесь и в виде текста. Нажмите на незнакомое слово, чтобы увидеть его значение.",
+      whoMe: "Вы: ", whoTranslation: "Перевод: ", wordMeaningAria: "Значение слова {word}",
+      scenarios: "Сценарии",
+      scenariosSub: "Нажмите на сценарий, и он сразу начнётся на выбранном языке. Poncik играет другого человека, вы остаётесь собой.",
+      workLife: "Рабочая жизнь", dailyLife: "Повседневная жизнь", freeChat: "Свободный разговор",
+      pronScored: "Произношение (с оценкой)",
+      pronScore: "Последняя оценка произношения: {last}/10 · всего {count} повторений, лучшая {best}/10",
+      dailyWords: "Слова дня", streak: "Серия: {n} дней", streakOne: "Серия: 1 день",
+      dailySub: "Сегодняшние 5 слов на языке {lang}. Слушайте, отмечайте выученные и увеличивайте серию.",
+      pronLabel: "Произношение: {pron}", listen: "Слушать", learned: "Я знаю", learnedDone: "Я знаю ✓",
+      addToList: "Добавить в мой список", added: "Добавлено ✓", savedWords: "Мой список слов",
+      savedSub: "Нажмите на слово в тексте разговора, чтобы добавить его сюда. Список хранится на этом телефоне.",
+      savedEmpty: "Слов пока нет. Нажмите на слово в тексте разговора, чтобы добавить его.",
+      delete: "Удалить", deleteWordAria: "Удалить {word}", history: "История переводчика",
+      historySub: "Предложения, переведённые живым переводчиком, хранятся здесь.",
+      historyEmpty: "Переводов пока нет. Когда вы будете пользоваться живым переводчиком, предложения будут собираться здесь.",
+      clearHistory: "Удалить историю", deleteTranslationAria: "Удалить этот перевод",
+      helpTitle: "Добавить на главный экран", download: "Скачать как HTML-файл",
+      settingsDesc: "Разговор работает с вашим собственным ключом Gemini API из Google AI Studio. Ключ хранится только на этом устройстве и не записан в страницу.",
+      apiKeyLabel: "Ключ Gemini API",
+      keySavedState: "На этом устройстве есть сохранённый ключ. Введите новый и нажмите «Сохранить», чтобы изменить его.",
+      keyNoneState: "Сохранённого ключа пока нет.", save: "Сохранить", deleteKey: "Удалить ключ", close: "Закрыть",
+      bigText: "Режим крупного текста", bigTextDesc: "Тексты и кнопки становятся больше, по ним легче нажимать.",
+      on: "Включено", off: "Выключено", keyPasteFirst: "Сначала вставьте ключ, затем нажмите «Сохранить».",
+      keySaved: "Ключ сохранён", wordDefault: "Слово", wordLoading: "Загрузка значения…",
+      wordAdd: "Добавить в мой список слов", wordAlready: "Уже в вашем списке ✓",
+      wordNoKey: "Добавьте ключ Gemini в Настройках, чтобы увидеть значение. Слово всё равно можно добавить в список.",
+      wordFetchFail: "Не удалось загрузить значение. Проверьте интернет и ключ и попробуйте снова.",
+      speaking: "Poncik говорит…", translating: "Перевожу…",
+      micDenied: "Разрешение на микрофон не дано. Разрешите и снова нажмите на сферу.",
+      micNotFound: "Микрофон не найден. Если подключены наушники, отключите их и попробуйте снова.",
+      micFailed: "Не удалось открыть микрофон. Нажмите на сферу, чтобы попробовать снова.",
+      connFailed: "Не удалось открыть соединение. Проверьте интернет и попробуйте снова.",
+      connFailedKey: "Не удалось открыть соединение. Проверьте ключ API (Настройки) и интернет.",
+      connDropped: "Соединение прервалось. Нажмите на сферу, чтобы подключиться снова.",
+      reconnecting: "Подключаюсь снова…",
+      noKeyStart: "Нажмите на сферу, чтобы начать; сначала будет запрошен ключ API"
+    };
+  I18N_MORE.ro = {
+      modeGroup: "Alegerea modului", teacher: "Profesor", interpreter: "Traducător live", settings: "Setări",
+      appLang: "Limba aplicației",
+      appLangSub: "Meniurile și butoanele apar în această limbă. Limba pe care o înveți nu se schimbă.",
+      learnLang: "Limba pe care o înveți", orbStart: "Atinge pentru a începe", orbConnecting: "Se conectează…",
+      orbLive: "Atinge pentru a termina", orbError: "Atinge pentru a încerca din nou",
+      orbStartAria: "Începe conversația", orbCancelAria: "Anulează conexiunea", orbEndAria: "Termină conversația",
+      orbRetryAria: "Încearcă din nou", ready: "Gata", connectingStatus: "Mă conectez…", listening: "Ascult…",
+      listeningInterpreter: "Ascult… începe să vorbești", errorGeneric: "Ceva nu a mers bine.",
+      teacherHint: "Exersează {lang}; dacă nu înțelegi ceva, poți întreba în turcă.",
+      interpreterHint: "Vorbește în turcă și ascultă traducerea în {lang}; când vorbește cealaltă persoană, o auzi în turcă.",
+      pronHint: "Exercițiu de pronunție: ascultă propoziția, repet-o și află-ți punctajul.",
+      scenarioHint: "Scenariul {title} — {lang}. Atinge sfera pentru a începe.",
+      mute: "Dezactivează sunetul", unmute: "Activează sunetul", mutedStatus: "Sunet dezactivat — nu te aud",
+      slowRepeat: "Repetă încet", slowRepeating: "Repet încet…", pronPractice: "Pronunție", end: "Termină",
+      transcriptAria: "Textul conversației",
+      transcriptEmpty: "Ce spuneți apare aici și ca text. Atinge un cuvânt necunoscut ca să-i vezi sensul.",
+      whoMe: "Tu: ", whoTranslation: "Traducere: ", wordMeaningAria: "Sensul cuvântului {word}",
+      scenarios: "Scenarii",
+      scenariosSub: "Atinge un scenariu și începe imediat în limba aleasă. Poncik joacă rolul celeilalte persoane, tu rămâi tu însuți.",
+      workLife: "Viața profesională", dailyLife: "Viața de zi cu zi", freeChat: "Conversație liberă",
+      pronScored: "Pronunție (cu punctaj)",
+      pronScore: "Ultimul punctaj de pronunție: {last}/10 · {count} repetări în total, cel mai bun {best}/10",
+      dailyWords: "Cuvintele zilei", streak: "Serie: {n} zile", streakOne: "Serie: 1 zi",
+      dailySub: "Cele 5 cuvinte de azi în {lang}. Ascultă, marchează-le pe cele învățate și mărește-ți seria.",
+      pronLabel: "Pronunție: {pron}", listen: "Ascultă", learned: "Îl știu", learnedDone: "Îl știu ✓",
+      addToList: "Adaugă în lista mea", added: "Adăugat ✓", savedWords: "Lista mea de cuvinte",
+      savedSub: "Atinge un cuvânt din textul conversației ca să-l adaugi aici. Lista este salvată pe acest telefon.",
+      savedEmpty: "Încă nu sunt cuvinte. Atinge un cuvânt din textul conversației ca să-l adaugi.",
+      delete: "Șterge", deleteWordAria: "Șterge {word}", history: "Istoricul traducătorului",
+      historySub: "Propozițiile traduse cu traducătorul live sunt salvate aici.",
+      historyEmpty: "Încă nu sunt traduceri. Când folosești traducătorul live, propozițiile se vor aduna aici.",
+      clearHistory: "Șterge istoricul", deleteTranslationAria: "Șterge această traducere",
+      helpTitle: "Adaugă pe ecranul principal", download: "Descarcă ca fișier HTML",
+      settingsDesc: "Conversația funcționează cu propria ta cheie API Gemini din Google AI Studio. Cheia este salvată doar pe acest dispozitiv; nu este scrisă în pagină.",
+      apiKeyLabel: "Cheie API Gemini",
+      keySavedState: "Există o cheie salvată pe acest dispozitiv. Scrie una nouă și atinge Salvează ca s-o schimbi.",
+      keyNoneState: "Încă nu există o cheie salvată.", save: "Salvează", deleteKey: "Șterge cheia", close: "Închide",
+      bigText: "Mod text mare", bigTextDesc: "Textele și butoanele devin mai mari și mai ușor de atins.",
+      on: "Activat", off: "Dezactivat", keyPasteFirst: "Mai întâi lipește cheia, apoi atinge Salvează.",
+      keySaved: "Cheia a fost salvată", wordDefault: "Cuvânt", wordLoading: "Se încarcă sensul…",
+      wordAdd: "Adaugă în lista mea de cuvinte", wordAlready: "Este deja în lista ta ✓",
+      wordNoKey: "Adaugă cheia Gemini în Setări ca să vezi sensul. Poți totuși adăuga cuvântul în listă.",
+      wordFetchFail: "Sensul nu a putut fi încărcat. Verifică internetul și cheia și încearcă din nou.",
+      speaking: "Poncik vorbește…", translating: "Traduc…",
+      micDenied: "Permisiunea pentru microfon nu a fost acordată. Permite-o și atinge din nou sfera.",
+      micNotFound: "Nu s-a găsit niciun microfon. Dacă sunt conectate căști, deconectează-le și încearcă din nou.",
+      micFailed: "Microfonul nu a putut fi deschis. Atinge sfera pentru a încerca din nou.",
+      connFailed: "Conexiunea nu a putut fi deschisă. Verifică internetul și încearcă din nou.",
+      connFailedKey: "Conexiunea nu a putut fi deschisă. Verifică cheia API (Setări) și internetul.",
+      connDropped: "Conexiunea s-a întrerupt. Atinge sfera pentru a te reconecta.",
+      reconnecting: "Mă reconectez…",
+      noKeyStart: "Atinge sfera pentru a începe; mai întâi ți se va cere cheia API"
+    };
+  I18N_MORE.fa = {
+      modeGroup: "انتخاب حالت", teacher: "آموزگار", interpreter: "مترجم زنده", settings: "تنظیمات",
+      appLang: "زبان برنامه",
+      appLangSub: "منوها و دکمه‌ها به این زبان دیده می‌شوند. زبانی که یاد می‌گیرید تغییر نمی‌کند.",
+      learnLang: "زبانی که یاد می‌گیرید", orbStart: "برای شروع لمس کنید", orbConnecting: "در حال اتصال…",
+      orbLive: "برای پایان لمس کنید", orbError: "برای تلاش دوباره لمس کنید",
+      orbStartAria: "شروع گفتگو", orbCancelAria: "لغو اتصال", orbEndAria: "پایان گفتگو",
+      orbRetryAria: "دوباره تلاش کنید", ready: "آماده", connectingStatus: "در حال وصل شدن…", listening: "گوش می‌دهم…",
+      listeningInterpreter: "گوش می‌دهم… شروع به صحبت کنید", errorGeneric: "مشکلی پیش آمد.",
+      teacherHint: "{lang} تمرین کنید؛ اگر چیزی را نفهمیدید می‌توانید به ترکی بپرسید.",
+      interpreterHint: "ترکی صحبت کنید و ترجمهٔ {lang} را بشنوید؛ وقتی طرف مقابل صحبت می‌کند، ترکی آن را می‌شنوید.",
+      pronHint: "تمرین تلفظ: جمله را بشنوید، تکرار کنید و نمره‌تان را بشنوید.",
+      scenarioHint: "سناریوی {title} — {lang}. برای شروع گوی را لمس کنید.",
+      mute: "بی‌صدا کردن", unmute: "روشن کردن صدا", mutedStatus: "بی‌صدا — صدای شما را نمی‌شنوم",
+      slowRepeat: "آهسته تکرار کن", slowRepeating: "آهسته تکرار می‌کنم…", pronPractice: "تمرین تلفظ", end: "پایان",
+      transcriptAria: "متن گفتگو",
+      transcriptEmpty: "آنچه می‌گویید اینجا به صورت متن هم دیده می‌شود. روی کلمه‌ای که نمی‌دانید لمس کنید تا معنایش را ببینید.",
+      whoMe: "شما: ", whoTranslation: "ترجمه: ", wordMeaningAria: "معنای {word}",
+      scenarios: "سناریوها",
+      scenariosSub: "روی یک سناریو لمس کنید تا فوراً به زبان انتخاب‌شده شروع شود. پونجیک نقش طرف مقابل را بازی می‌کند، شما خودتان هستید.",
+      workLife: "زندگی کاری", dailyLife: "زندگی روزمره", freeChat: "گفتگوی آزاد",
+      pronScored: "تمرین تلفظ (با نمره)",
+      pronScore: "آخرین نمرهٔ تلفظ شما: {last}/10 · مجموعاً {count} تکرار، بهترین {best}/10",
+      dailyWords: "کلمات امروز", streak: "پیاپی: {n} روز", streakOne: "پیاپی: ۱ روز",
+      dailySub: "۵ کلمهٔ امروز به {lang}. گوش دهید، یادگرفته‌ها را علامت بزنید و روزهای پیاپی‌تان را بیشتر کنید.",
+      pronLabel: "تلفظ: {pron}", listen: "گوش دادن", learned: "یاد گرفتم", learnedDone: "یاد گرفتم ✓",
+      addToList: "به فهرستم اضافه کن", added: "اضافه شد ✓", savedWords: "فهرست کلمات من",
+      savedSub: "روی کلمه‌ای در متن گفتگو لمس کنید تا اینجا اضافه شود. فهرست در این تلفن ذخیره می‌شود.",
+      savedEmpty: "هنوز کلمه‌ای نیست. روی کلمه‌ای در متن گفتگو لمس کنید تا اضافه شود.",
+      delete: "حذف", deleteWordAria: "حذف {word}", history: "تاریخچهٔ مترجم",
+      historySub: "جمله‌هایی که با مترجم زنده ترجمه شده‌اند اینجا ذخیره می‌شوند.",
+      historyEmpty: "هنوز ترجمه‌ای نیست. وقتی از مترجم زنده استفاده کنید جمله‌ها اینجا جمع می‌شوند.",
+      clearHistory: "حذف تاریخچه", deleteTranslationAria: "حذف این ترجمه",
+      helpTitle: "افزودن به صفحهٔ اصلی", download: "دانلود به صورت فایل HTML",
+      settingsDesc: "گفتگو با کلید Gemini API خودتان از Google AI Studio کار می‌کند. کلید فقط در این دستگاه ذخیره می‌شود و در صفحه نوشته نشده است.",
+      apiKeyLabel: "کلید Gemini API",
+      keySavedState: "در این دستگاه کلیدی ذخیره شده است. برای تغییر، کلید تازه را بنویسید و ذخیره را لمس کنید.",
+      keyNoneState: "هنوز کلیدی ذخیره نشده است.", save: "ذخیره", deleteKey: "حذف کلید", close: "بستن",
+      bigText: "حالت متن بزرگ", bigTextDesc: "متن‌ها و دکمه‌ها بزرگ‌تر می‌شوند و لمس آن‌ها آسان‌تر می‌شود.",
+      on: "روشن", off: "خاموش", keyPasteFirst: "اول کلید را بچسبانید، بعد ذخیره را لمس کنید.",
+      keySaved: "کلید ذخیره شد", wordDefault: "کلمه", wordLoading: "در حال آوردن معنا…",
+      wordAdd: "به فهرست کلماتم اضافه کن", wordAlready: "در فهرست شما هست ✓",
+      wordNoKey: "برای دیدن معنا کلید Gemini را در تنظیمات اضافه کنید. باز هم می‌توانید کلمه را به فهرست اضافه کنید.",
+      wordFetchFail: "معنا آورده نشد. اینترنت و کلید را بررسی کنید و دوباره تلاش کنید.",
+      speaking: "پونجیک صحبت می‌کند…", translating: "ترجمه می‌کنم…",
+      micDenied: "اجازهٔ میکروفون داده نشد. اجازه دهید و گوی را دوباره لمس کنید.",
+      micNotFound: "میکروفونی پیدا نشد. اگر هدفون وصل است آن را جدا کنید و دوباره تلاش کنید.",
+      micFailed: "میکروفون باز نشد. برای تلاش دوباره گوی را لمس کنید.",
+      connFailed: "اتصال باز نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.",
+      connFailedKey: "اتصال باز نشد. کلید API (تنظیمات) و اینترنت را بررسی کنید.",
+      connDropped: "اتصال قطع شد. برای وصل شدن دوباره گوی را لمس کنید.",
+      reconnecting: "در حال وصل شدن دوباره…",
+      noKeyStart: "برای شروع گوی را لمس کنید؛ اول کلید API پرسیده می‌شود"
+    };
+  I18N_MORE.ps = {
+      modeGroup: "د حالت ټاکنه", teacher: "ښوونکی", interpreter: "ژوندی ژباړونکی", settings: "تنظیمات",
+      appLang: "د اپلیکیشن ژبه",
+      appLangSub: "مینوګانې او تڼۍ په دې ژبه ښکاري. هغه ژبه چې زده کوئ نه بدلېږي.",
+      learnLang: "هغه ژبه چې زده کوئ", orbStart: "د پیل لپاره لمس کړئ", orbConnecting: "نښلول کېږي…",
+      orbLive: "د پای لپاره لمس کړئ", orbError: "د بیا هڅې لپاره لمس کړئ",
+      orbStartAria: "خبرې پیل کړئ", orbCancelAria: "نښلونه لغوه کړئ", orbEndAria: "خبرې پای ته ورسوئ",
+      orbRetryAria: "بیا هڅه وکړئ", ready: "چمتو", connectingStatus: "نښلول کېږم…", listening: "غوږ نیسم…",
+      listeningInterpreter: "غوږ نیسم… خبرې پیل کړئ", errorGeneric: "یوه ستونزه رامنځته شوه.",
+      teacherHint: "{lang} تمرین وکړئ؛ که په څه پوه نه شوئ په ترکي پوښتنه کولای شئ.",
+      interpreterHint: "ترکي خبرې وکړئ او د {lang} ژباړه واورئ؛ کله چې بل کس خبرې کوي، ترکي یې اورئ.",
+      pronHint: "د تلفظ تمرین: جمله واورئ، تکرار یې کړئ او خپلې نمرې واورئ.",
+      scenarioHint: "سناریو {title} — {lang}. د پیل لپاره ګوی لمس کړئ.",
+      mute: "غږ بندول", unmute: "غږ پرانیستل", mutedStatus: "غږ بند دی — ستاسو غږ نه اورم",
+      slowRepeat: "ورو تکرار کړه", slowRepeating: "ورو تکراروم…", pronPractice: "د تلفظ تمرین", end: "پای",
+      transcriptAria: "د خبرو متن",
+      transcriptEmpty: "هغه څه چې وایئ دلته د متن په توګه هم ښکاري. په هغه کلمه لمس وکړئ چې نه پوهېږئ ترڅو مانا یې ووینئ.",
+      whoMe: "تاسو: ", whoTranslation: "ژباړه: ", wordMeaningAria: "د {word} مانا",
+      scenarios: "سناریوګانې",
+      scenariosSub: "په یوه سناریو لمس وکړئ، سمدلاسه به په ټاکل شوې ژبه پیل شي. پونجیک د بل کس رول لوبوي، تاسو خپل ځان یاست.",
+      workLife: "کاري ژوند", dailyLife: "ورځنی ژوند", freeChat: "ازادې خبرې",
+      pronScored: "د تلفظ تمرین (له نمرو سره)",
+      pronScore: "ستاسو وروستۍ د تلفظ نمره: {last}/10 · ټول {count} تکرارونه، غوره {best}/10",
+      dailyWords: "د نن ورځې کلمې", streak: "پرله پسې: {n} ورځې", streakOne: "پرله پسې: ۱ ورځ",
+      dailySub: "د نن ورځې ۵ کلمې په {lang}. واورئ، زده کړې په نښه کړئ او خپلې پرله پسې ورځې زیاتې کړئ.",
+      pronLabel: "تلفظ: {pron}", listen: "اورېدل", learned: "زده مې کړه", learnedDone: "زده مې کړه ✓",
+      addToList: "زما لېست ته اضافه کړه", added: "اضافه شوه ✓", savedWords: "زما د کلمو لېست",
+      savedSub: "د خبرو په متن کې په یوه کلمه لمس وکړئ ترڅو دلته اضافه شي. لېست په دې ټیلیفون کې ساتل کېږي.",
+      savedEmpty: "لا کلمې نشته. د خبرو په متن کې په یوه کلمه لمس وکړئ ترڅو اضافه شي.",
+      delete: "ړنګول", deleteWordAria: "{word} ړنګول", history: "د ژباړونکي تاریخچه",
+      historySub: "هغه جملې چې په ژوندي ژباړونکي ژباړل شوې دلته ساتل کېږي.",
+      historyEmpty: "لا ژباړې نشته. کله چې ژوندی ژباړونکی وکاروئ جملې به دلته راټولې شي.",
+      clearHistory: "تاریخچه ړنګول", deleteTranslationAria: "دا ژباړه ړنګول",
+      helpTitle: "اصلي سکرین ته اضافه کول", download: "د HTML فایل په توګه ډاونلوډ",
+      settingsDesc: "خبرې ستاسو د خپل Gemini API کیلي سره له Google AI Studio کار کوي. کیلي یوازې په دې وسیله کې ساتل کېږي او په پاڼه کې نه ده لیکل شوې.",
+      apiKeyLabel: "د Gemini API کیلي",
+      keySavedState: "په دې وسیله کې یوه کیلي ساتل شوې ده. د بدلولو لپاره نوې کیلي ولیکئ او ساتل لمس کړئ.",
+      keyNoneState: "لا کیلي نه ده ساتل شوې.", save: "ساتل", deleteKey: "کیلي ړنګول", close: "تړل",
+      bigText: "د لوی متن حالت", bigTextDesc: "متنونه او تڼۍ لویېږي او لمس یې اسانېږي.",
+      on: "چالان", off: "بند", keyPasteFirst: "لومړی کیلي ولګوئ، بیا ساتل لمس کړئ.",
+      keySaved: "کیلي وساتل شوه", wordDefault: "کلمه", wordLoading: "مانا راوړل کېږي…",
+      wordAdd: "زما د کلمو لېست ته اضافه کړه", wordAlready: "ستاسو په لېست کې شته ✓",
+      wordNoKey: "د مانا لیدلو لپاره په تنظیماتو کې د Gemini کیلي اضافه کړئ. بیا هم کلمه لېست ته اضافه کولای شئ.",
+      wordFetchFail: "مانا رانه وړل شوه. انټرنیټ او کیلي وګورئ او بیا هڅه وکړئ.",
+      speaking: "پونجیک خبرې کوي…", translating: "ژباړم…",
+      micDenied: "د مایکروفون اجازه ورنه کړل شوه. اجازه ورکړئ او ګوی بیا لمس کړئ.",
+      micNotFound: "مایکروفون ونه موندل شو. که غوږۍ نښلول شوې وي جلا یې کړئ او بیا هڅه وکړئ.",
+      micFailed: "مایکروفون پرانیستل نه شو. د بیا هڅې لپاره ګوی لمس کړئ.",
+      connFailed: "نښلونه پرانیستل نه شوه. انټرنیټ وګورئ او بیا هڅه وکړئ.",
+      connFailedKey: "نښلونه پرانیستل نه شوه. د API کیلي (تنظیمات) او انټرنیټ وګورئ.",
+      connDropped: "نښلونه پرې شوه. د بیا نښلولو لپاره ګوی لمس کړئ.",
+      reconnecting: "بیا نښلول کېږم…",
+      noKeyStart: "د پیل لپاره ګوی لمس کړئ؛ لومړی به د API کیلي وپوښتل شي"
+    };
+
+  /* Ek dilleri ana tablolara işle (sıra: ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var EXTRA_APP_LANGS = ["ar", "bg", "sr", "pl", "pt", "ru", "ro", "fa", "ps"];
+  EXTRA_APP_LANGS.forEach(function (code) {
+    Object.keys(I18N).forEach(function (key) {
+      I18N[key].push(I18N_MORE[code][key] || I18N[key][0]);
+    });
+  });
+
+  LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
+  LANG_NAMES.sr = ["Sırpça", "Servisch", "Serbian", "Serbisch", "serbe", "serbio", "serbo"];
+  LANG_NAMES.ro = ["Romence", "Roemeens", "Romanian", "Rumänisch", "roumain", "rumano", "rumeno"];
+  LANG_NAMES.fa = ["Dari (Farsça)", "Dari", "Dari", "Dari", "dari", "darí", "dari"];
+  LANG_NAMES.ps = ["Peştuca", "Pasjtoe", "Pashto", "Paschtu", "pachto", "pastún", "pashtu"];
+  var LANG_NAMES_MORE = {
+    ar: { tr: "التركية", nl: "الهولندية", en: "الإنجليزية", de: "الألمانية", fr: "الفرنسية", es: "الإسبانية", it: "الإيطالية", ar: "العربية", bg: "البلغارية", sr: "الصربية", pl: "البولندية", pt: "البرتغالية", ru: "الروسية", ro: "الرومانية", fa: "الدارية", ps: "البشتوية" },
+    bg: { tr: "турски", nl: "нидерландски", en: "английски", de: "немски", fr: "френски", es: "испански", it: "италиански", ar: "арабски", bg: "български", sr: "сръбски", pl: "полски", pt: "португалски", ru: "руски", ro: "румънски", fa: "дари", ps: "пащу" },
+    sr: { tr: "turski", nl: "holandski", en: "engleski", de: "nemački", fr: "francuski", es: "španski", it: "italijanski", ar: "arapski", bg: "bugarski", sr: "srpski", pl: "poljski", pt: "portugalski", ru: "ruski", ro: "rumunski", fa: "dari", ps: "paštunski" },
+    pl: { tr: "turecki", nl: "niderlandzki", en: "angielski", de: "niemiecki", fr: "francuski", es: "hiszpański", it: "włoski", ar: "arabski", bg: "bułgarski", sr: "serbski", pl: "polski", pt: "portugalski", ru: "rosyjski", ro: "rumuński", fa: "dari", ps: "paszto" },
+    pt: { tr: "turco", nl: "neerlandês", en: "inglês", de: "alemão", fr: "francês", es: "espanhol", it: "italiano", ar: "árabe", bg: "búlgaro", sr: "sérvio", pl: "polaco", pt: "português", ru: "russo", ro: "romeno", fa: "dari", ps: "pachto" },
+    ru: { tr: "турецкий", nl: "нидерландский", en: "английский", de: "немецкий", fr: "французский", es: "испанский", it: "итальянский", ar: "арабский", bg: "болгарский", sr: "сербский", pl: "польский", pt: "португальский", ru: "русский", ro: "румынский", fa: "дари", ps: "пушту" },
+    ro: { tr: "turcă", nl: "olandeză", en: "engleză", de: "germană", fr: "franceză", es: "spaniolă", it: "italiană", ar: "arabă", bg: "bulgară", sr: "sârbă", pl: "poloneză", pt: "portugheză", ru: "rusă", ro: "română", fa: "dari", ps: "paștună" },
+    fa: { tr: "ترکی", nl: "هلندی", en: "انگلیسی", de: "آلمانی", fr: "فرانسوی", es: "اسپانیایی", it: "ایتالیایی", ar: "عربی", bg: "بلغاری", sr: "صربی", pl: "لهستانی", pt: "پرتغالی", ru: "روسی", ro: "رومانیایی", fa: "دری", ps: "پشتو" },
+    ps: { tr: "ترکي", nl: "هالنډي", en: "انګلیسي", de: "جرمني", fr: "فرانسوي", es: "هسپانوي", it: "ایټالوي", ar: "عربي", bg: "بلغاریایي", sr: "سربي", pl: "پولنډي", pt: "پرتګالي", ru: "روسي", ro: "رومانیایي", fa: "دري", ps: "پښتو" }
+  };
+  EXTRA_APP_LANGS.forEach(function (code) {
+    Object.keys(LANG_NAMES).forEach(function (langCodeKey) {
+      LANG_NAMES[langCodeKey].push(LANG_NAMES_MORE[code][langCodeKey] || LANG_NAMES[langCodeKey][0]);
+    });
+  });
+
+  var SCEN_I18N_MORE = {
+    musteri: { ar: ["التحدث مع عميل", "عميل يريد عملًا في منزله"], bg: ["Разговор с клиент", "Клиент, който иска работа у дома"], sr: ["Razgovor sa mušterijom", "Mušterija koja želi posao kod kuće"], pl: ["Rozmowa z klientem", "Klient, który chce pracę w domu"], pt: ["Falar com um cliente", "Um cliente que quer um trabalho em casa"], ru: ["Разговор с клиентом", "Клиент, которому нужна работа дома"], ro: ["Discuție cu un client", "Un client care vrea o lucrare acasă"], fa: ["صحبت با مشتری", "مشتری که در خانه کار می‌خواهد"], ps: ["له پیرودونکي سره خبرې", "پیرودونکی چې په کور کې کار غواړي"] },
+    teklif: { ar: ["تقديم عرض / سعر", "السعر، ضريبة القيمة المضافة، التفاوض"], bg: ["Оферта / цена", "Цена, ДДС, преговори"], sr: ["Ponuda / cena", "Cena, PDV, pregovaranje"], pl: ["Oferta / cena", "Cena, VAT, negocjacje"], pt: ["Orçamento / preço", "Preço, IVA, negociação"], ru: ["Смета / цена", "Цена, НДС, переговоры"], ro: ["Ofertă / preț", "Preț, TVA, negociere"], fa: ["پیشنهاد قیمت", "قیمت، مالیات، چانه‌زنی"], ps: ["وړاندیز / بیه", "بیه، مالیه، خبرې اترې"] },
+    ariza: { ar: ["العطل والحل", "القاطع يفصل، لا كهرباء"], bg: ["Повреда и решение", "Предпазителят изключва, няма ток"], sr: ["Kvar i rešenje", "Osigurač iskače, nema struje"], pl: ["Awaria i rozwiązanie", "Bezpiecznik wyskakuje, nie ma prądu"], pt: ["Avaria e solução", "O disjuntor dispara, sem eletricidade"], ru: ["Неисправность и решение", "Автомат выбивает, нет электричества"], ro: ["Defecțiune și soluție", "Siguranța sare, nu e curent"], fa: ["خرابی و راه حل", "فیوز می‌پرد، برق نیست"], ps: ["خرابي او حل", "فیوز غورځي، برېښنا نشته"] },
+    randevu: { ar: ["تحديد موعد", "اليوم، الساعة، العنوان، التأخير"], bg: ["Уговаряне на среща", "Ден, час, адрес, закъснение"], sr: ["Zakazivanje", "Dan, vreme, adresa, kašnjenje"], pl: ["Umawianie spotkania", "Dzień, godzina, adres, spóźnienie"], pt: ["Marcar uma reunião", "Dia, hora, endereço, atraso"], ru: ["Назначение встречи", "День, время, адрес, опоздание"], ro: ["Stabilirea unei întâlniri", "Zi, oră, adresă, întârziere"], fa: ["تعیین قرار", "روز، ساعت، آدرس، تأخیر"], ps: ["وخت ټاکل", "ورځ، ساعت، پته، ځنډ"] },
+    belediye: { ar: ["البلدية", "التسجيل، الوثائق، موعد"], bg: ["Община", "Регистрация, документи, среща"], sr: ["Opština", "Prijava, dokumenti, termin"], pl: ["Urząd gminy", "Rejestracja, dokumenty, spotkanie"], pt: ["Câmara municipal", "Registo, documentos, marcação"], ru: ["Муниципалитет", "Регистрация, документы, приём"], ro: ["Primărie", "Înregistrare, documente, programare"], fa: ["شهرداری", "ثبت، اسناد، قرار"], ps: ["ښاروالي", "ثبت، اسناد، وخت"] },
+    doktor: { ar: ["الطبيب", "شرح الأعراض، موعد"], bg: ["Лекар", "Описание на оплаквания, среща"], sr: ["Lekar", "Opis tegoba, termin"], pl: ["Lekarz", "Opis objawów, wizyta"], pt: ["Médico", "Descrever sintomas, marcação"], ru: ["Врач", "Описание симптомов, приём"], ro: ["Medic", "Descrierea simptomelor, programare"], fa: ["داکتر", "شرح علائم، قرار"], ps: ["ډاکټر", "نښې بیانول، وخت"] },
+    okul: { ar: ["المدرسة", "اجتماع أولياء الأمور مع المعلم"], bg: ["Училище", "Родителска среща с учителя"], sr: ["Škola", "Roditeljski sastanak sa učiteljem"], pl: ["Szkoła", "Spotkanie rodziców z nauczycielem"], pt: ["Escola", "Reunião de pais com o professor"], ru: ["Школа", "Родительское собрание с учителем"], ro: ["Școală", "Ședință cu părinții și profesorul"], fa: ["مکتب", "جلسهٔ والدین با معلم"], ps: ["ښوونځی", "له ښوونکي سره د والدینو غونډه"] },
+    market: { ar: ["المتجر", "السؤال عن المنتجات، الدفع"], bg: ["Магазин", "Питане за продукти, плащане"], sr: ["Prodavnica", "Pitanje za proizvode, plaćanje"], pl: ["Sklep", "Pytanie o produkty, płatność"], pt: ["Loja", "Perguntar por produtos, pagar"], ru: ["Магазин", "Вопрос о товарах, оплата"], ro: ["Magazin", "Întrebări despre produse, plată"], fa: ["فروشگاه", "پرسیدن محصولات، پرداخت"], ps: ["هټۍ", "د توکو پوښتنه، تادیه"] },
+    telefon: { ar: ["مكالمة هاتفية", "التعريف بالنفس، ترك رسالة"], bg: ["Телефонен разговор", "Представяне, оставяне на съобщение"], sr: ["Telefonski razgovor", "Predstavljanje, ostavljanje poruke"], pl: ["Rozmowa telefoniczna", "Przedstawianie się, zostawianie wiadomości"], pt: ["Chamada telefónica", "Apresentar-se, deixar mensagem"], ru: ["Телефонный разговор", "Представиться, оставить сообщение"], ro: ["Convorbire telefonică", "Prezentare, lăsarea unui mesaj"], fa: ["تماس تلفنی", "معرفی خود، پیام گذاشتن"], ps: ["ټیلیفوني خبرې", "ځان معرفي کول، پیغام پرېښودل"] }
+  };
+  Object.keys(SCEN_I18N_MORE).forEach(function (id) {
+    EXTRA_APP_LANGS.forEach(function (code) {
+      SCEN_I18N[id][code] = SCEN_I18N_MORE[id][code];
+    });
+  });
+
+  /* Kelime anlamları ek dillerde (sıra: ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var MEANING_I18N_MORE = {
+    "elektrikçi": ["كهربائي", "електротехник", "električar", "elektryk", "eletricista", "электрик", "electrician", "برق‌کار", "برېښناکار"],
+    "priz": ["مقبس", "контакт", "utičnica", "gniazdko", "tomada", "розетка", "priză", "پریز", "ساکټ"],
+    "anahtar": ["مفتاح", "ключ", "prekidač", "włącznik", "interruptor", "выключатель", "întrerupător", "کلید", "سویچ"],
+    "anahtar (düğme)": ["مفتاح", "ключ", "prekidač", "włącznik", "interruptor", "выключатель", "întrerupător", "کلید", "سویچ"],
+    "sigorta": ["قاطع", "предпазител", "osigurač", "bezpiecznik", "fusível", "предохранитель", "siguranță", "فیوز", "فیوز"],
+    "sigorta kutusu / pano": ["صندوق القواطع", "табло с предпазители", "kutija osigurača", "skrzynka bezpieczników", "quadro elétrico", "щиток", "tablou electric", "جعبه فیوز", "د فیوز بکس"],
+    "kablo": ["كابل", "кабел", "kabl", "kabel", "cabo", "кабель", "cablu", "کیبل", "کیبل"],
+    "tel / kablo": ["سلك", "проводник", "žica", "przewód", "fio", "провод", "fir", "سیم", "تار"],
+    "gerilim": ["جهد", "напрежение", "napon", "napięcie", "tensão", "напряжение", "tensiune", "ولتاژ", "ولټاژ"],
+    "gerilim (voltaj)": ["جهد", "напрежение", "napon", "napięcie", "tensão", "напряжение", "tensiune", "ولتاژ", "ولټاژ"],
+    "akım / elektrik": ["تيار", "ток", "struja", "prąd", "corrente", "ток", "curent", "جریان", "جریان"],
+    "arıza": ["عطل", "повреда", "kvar", "awaria", "avaria", "неисправность", "defecțiune", "خرابی", "خرابي"],
+    "kısa devre": ["قصر كهربائي", "късо съединение", "kratak spoj", "zwarcie", "curto-circuito", "короткое замыкание", "scurtcircuit", "اتصال کوتاه", "لنډ سرکټ"],
+    "kaçak akım rölesi": ["قاطع التسرب الأرضي", "дефектнотокова защита", "zaštitni prekidač", "wyłącznik różnicowoprądowy", "disjuntor diferencial", "УЗО", "întrerupător diferențial", "محافظ جان", "د ځمکې لیک ساتونکی"],
+    "aydınlatma": ["إضاءة", "осветление", "osvetljenje", "oświetlenie", "iluminação", "освещение", "iluminat", "روشنایی", "رڼا"],
+    "lamba": ["مصباح", "лампа", "lampa", "lampa", "lâmpada", "лампа", "lampă", "چراغ", "څراغ"],
+    "teklif (fiyat teklifi)": ["عرض سعر", "оферта", "ponuda", "oferta", "orçamento", "смета", "ofertă", "پیشنهاد قیمت", "د بیې وړاندیز"],
+    "fiyat teklifi": ["عرض سعر", "оферта", "ponuda", "oferta", "orçamento", "смета", "ofertă", "پیشنهاد قیمت", "د بیې وړاندیز"],
+    "teklif": ["عرض سعر", "оферта", "ponuda", "oferta", "orçamento", "смета", "ofertă", "پیشنهاد قیمت", "د بیې وړاندیز"],
+    "fatura": ["فاتورة", "фактура", "račun", "faktura", "fatura", "счёт", "factură", "صورتحساب", "بل"],
+    "KDV": ["ضريبة القيمة المضافة", "ДДС", "PDV", "VAT", "IVA", "НДС", "TVA", "مالیات بر ارزش افزوده", "ارزښت اضافه مالیه"],
+    "müşteri": ["عميل", "клиент", "mušterija", "klient", "cliente", "клиент", "client", "مشتری", "پیرودونکی"],
+    "randevu": ["موعد", "среща", "termin", "spotkanie", "marcação", "встреча", "programare", "قرار", "وخت"],
+    "randevu / görüşme": ["موعد", "среща", "termin", "spotkanie", "marcação", "встреча", "programare", "قرار", "وخت"],
+    "malzeme": ["مواد", "материал", "materijal", "materiał", "material", "материал", "material", "مواد", "توکي"],
+    "işçilik (çalışma saatleri)": ["أجور العمل (ساعات)", "работни часове", "radni sati", "robocizna (godziny)", "mão de obra (horas)", "работа (часы)", "manoperă (ore)", "دستمزد (ساعات)", "کاري ساعتونه"],
+    "güvenli": ["آمن", "безопасен", "bezbedan", "bezpieczny", "seguro", "безопасный", "sigur", "امن", "خوندي"],
+    "güvenlik": ["سلامة", "безопасност", "bezbednost", "bezpieczeństwo", "segurança", "безопасность", "siguranță", "امنیت", "خوندیتوب"],
+    "bozuk": ["معطّل", "счупен", "pokvaren", "zepsuty", "avariado", "сломанный", "stricat", "خراب", "خراب"],
+    "tamir etmek": ["إصلاح", "ремонтирам", "popraviti", "naprawiać", "reparar", "ремонтировать", "a repara", "تعمیر کردن", "جوړول"],
+    "tamir": ["إصلاح", "ремонт", "popravka", "naprawa", "reparação", "ремонт", "reparație", "تعمیر", "ترمیم"],
+    "kurmak / döşemek": ["تركيب", "инсталирам", "instalirati", "instalować", "instalar", "устанавливать", "a instala", "نصب کردن", "نصبول"],
+    "kurmak": ["تركيب", "инсталирам", "instalirati", "instalować", "instalar", "устанавливать", "a instala", "نصب کردن", "نصبول"],
+    "bağlamak": ["توصيل", "свързвам", "povezati", "podłączać", "ligar", "подключать", "a conecta", "وصل کردن", "نښلول"],
+    "ölçmek": ["قياس", "меря", "meriti", "mierzyć", "medir", "измерять", "a măsura", "اندازه گرفتن", "اندازه کول"],
+    "belediye": ["بلدية", "община", "opština", "gmina", "câmara municipal", "муниципалитет", "primărie", "شهرداری", "ښاروالي"],
+    "aile doktoru": ["طبيب العائلة", "личен лекар", "lekar opšte prakse", "lekarz rodzinny", "médico de família", "семейный врач", "medic de familie", "داکتر خانواده", "کورنی ډاکټر"],
+    "okul": ["مدرسة", "училище", "škola", "szkoła", "escola", "школа", "școală", "مکتب", "ښوونځی"],
+    "market / mağaza": ["متجر", "магазин", "prodavnica", "sklep", "loja", "магазин", "magazin", "فروشگاه", "هټۍ"],
+    "fiyat": ["سعر", "цена", "cena", "cena", "preço", "цена", "preț", "قیمت", "بیه"],
+    "ödemek": ["دفع", "плащам", "platiti", "płacić", "pagar", "платить", "a plăti", "پرداخت کردن", "تادیه کول"],
+    "hesap / fatura": ["حساب / فاتورة", "сметка / фактура", "račun", "rachunek / faktura", "conta / fatura", "счёт", "notă / factură", "حساب / صورتحساب", "حساب / بل"],
+    "yarın": ["غدًا", "утре", "sutra", "jutro", "amanhã", "завтра", "mâine", "فردا", "سبا"],
+    "bugün": ["اليوم", "днес", "danas", "dzisiaj", "hoje", "сегодня", "astăzi", "امروز", "نن"],
+    "hafta": ["أسبوع", "седмица", "nedelja", "tydzień", "semana", "неделя", "săptămână", "هفته", "اونۍ"],
+    "adres": ["عنوان", "адрес", "adresa", "adres", "endereço", "адрес", "adresă", "آدرس", "پته"],
+    "telefon numarası": ["رقم الهاتف", "телефонен номер", "broj telefona", "numer telefonu", "número de telefone", "номер телефона", "număr de telefon", "شماره تلفن", "د ټیلیفون شمېره"],
+    "teşekkürler": ["شكرًا", "благодаря", "hvala", "dziękuję", "obrigado", "спасибо", "mulțumesc", "تشکر", "مننه"],
+    "buyurun / lütfen": ["من فضلك", "моля", "molim", "proszę", "por favor", "пожалуйста", "vă rog", "لطفاً", "مهرباني وکړئ"],
+    "lütfen": ["من فضلك", "моля", "molim", "proszę", "por favor", "пожалуйста", "vă rog", "لطفاً", "مهرباني وکړئ"],
+    "anlamak": ["فهم", "разбирам", "razumeti", "rozumieć", "entender", "понимать", "a înțelege", "فهمیدن", "پوهېدل"],
+    "yavaş": ["ببطء", "бавно", "polako", "powoli", "devagar", "медленно", "încet", "آهسته", "ورو"],
+    "yavaşça": ["ببطء", "бавно", "polako", "powoli", "devagar", "медленно", "încet", "آهسته", "ورو"],
+    "tekrarlamak": ["تكرار", "повтарям", "ponoviti", "powtarzać", "repetir", "повторять", "a repeta", "تکرار کردن", "تکرارول"],
+    "soru": ["سؤال", "въпрос", "pitanje", "pytanie", "pergunta", "вопрос", "întrebare", "سوال", "پوښتنه"],
+    "cevap": ["جواب", "отговор", "odgovor", "odpowiedź", "resposta", "ответ", "răspuns", "جواب", "ځواب"],
+    "çalışmak": ["عمل", "работя", "raditi", "pracować", "trabalhar", "работать", "a lucra", "کار کردن", "کار کول"],
+    "ev": ["بيت", "къща", "kuća", "dom", "casa", "дом", "casă", "خانه", "کور"],
+    "mutfak": ["مطبخ", "кухня", "kuhinja", "kuchnia", "cozinha", "кухня", "bucătărie", "آشپزخانه", "پخلنځی"],
+    "banyo": ["حمام", "баня", "kupatilo", "łazienka", "casa de banho", "ванная", "baie", "حمام", "تشناب"],
+    "yatak odası": ["غرفة نوم", "спалня", "spavaća soba", "sypialnia", "quarto", "спальня", "dormitor", "اتاق خواب", "د خوب خونه"],
+    "oturma odası": ["غرفة معيشة", "всекидневна", "dnevna soba", "salon", "sala de estar", "гостиная", "living", "نشیمن", "د ناستې خونه"],
+    "bahçe": ["حديقة", "градина", "bašta", "ogród", "jardim", "сад", "grădină", "باغ", "باغ"],
+    "kapı": ["باب", "врата", "vrata", "drzwi", "porta", "дверь", "ușă", "دروازه", "دروازه"],
+    "pencere": ["نافذة", "прозорец", "prozor", "okno", "janela", "окно", "fereastră", "کلکین", "کړکۍ"],
+    "duvar": ["جدار", "стена", "zid", "ściana", "parede", "стена", "perete", "دیوار", "دېوال"],
+    "tavan": ["سقف", "таван", "plafon", "sufit", "teto", "потолок", "tavan", "سقف", "چت"],
+    "zemin / döşeme": ["أرضية", "под", "pod", "podłoga", "chão", "пол", "podea", "کف", "ځمکه / فرش"],
+    "merdiven": ["درج", "стълби", "stepenice", "schody", "escadas", "лестница", "scări", "زینه", "زینه"]
+  };
+  Object.keys(MEANING_I18N).forEach(function (key) {
+    var more = MEANING_I18N_MORE[key];
+    if (more) MEANING_I18N[key] = MEANING_I18N[key].concat(more);
+  });
+
+  HELP_STEPS.ar = ["افتح هذه الصفحة في <strong>Safari</strong>.", "اضغط <strong>مشاركة</strong> في الأسفل.",
+    "اختر <strong>إضافة إلى الشاشة الرئيسية</strong> واترك الاسم <strong>Poncik Dil</strong>.",
+    "ثم اضغط الأيقونة لفتح البرنامج مباشرة."];
+  HELP_STEPS.bg = ["Отвори тази страница в <strong>Safari</strong>.", "Докосни <strong>Споделяне</strong> отдолу.",
+    "Избери <strong>Добави към началния екран</strong> и остави името <strong>Poncik Dil</strong>.",
+    "После докосни иконата, за да отвориш програмата директно."];
+  HELP_STEPS.sr = ["Otvori ovu stranicu u <strong>Safari</strong>.", "Dodirni <strong>Podeli</strong> dole.",
+    "Izaberi <strong>Dodaj na početni ekran</strong> i ostavi ime <strong>Poncik Dil</strong>.",
+    "Zatim dodirni ikonu da direktno otvoriš program."];
+  HELP_STEPS.pl = ["Otwórz tę stronę w <strong>Safari</strong>.", "Dotknij <strong>Udostępnij</strong> na dole.",
+    "Wybierz <strong>Dodaj do ekranu początkowego</strong> i zostaw nazwę <strong>Poncik Dil</strong>.",
+    "Potem dotknij ikony, aby otworzyć program bezpośrednio."];
+  HELP_STEPS.pt = ["Abra esta página no <strong>Safari</strong>.", "Toque em <strong>Partilhar</strong> em baixo.",
+    "Escolha <strong>Adicionar ao ecrã principal</strong> e deixe o nome <strong>Poncik Dil</strong>.",
+    "Depois toque no ícone para abrir o programa diretamente."];
+  HELP_STEPS.ru = ["Откройте эту страницу в <strong>Safari</strong>.", "Нажмите <strong>«Поделиться»</strong> внизу.",
+    "Выберите <strong>«На экран Домой»</strong> и оставьте название <strong>Poncik Dil</strong>.",
+    "Затем нажмите значок, чтобы открыть программу напрямую."];
+  HELP_STEPS.ro = ["Deschide această pagină în <strong>Safari</strong>.", "Atinge <strong>Partajează</strong> în partea de jos.",
+    "Alege <strong>Adaugă pe ecranul principal</strong> și lasă numele <strong>Poncik Dil</strong>.",
+    "Apoi atinge pictograma pentru a deschide programul direct."];
+  HELP_STEPS.fa = ["این صفحه را در <strong>Safari</strong> باز کنید.", "در پایین <strong>اشتراک‌گذاری</strong> را لمس کنید.",
+    "<strong>افزودن به صفحهٔ اصلی</strong> را انتخاب کنید و نام <strong>Poncik Dil</strong> را بگذارید.",
+    "بعد نماد را لمس کنید تا برنامه مستقیم باز شود."];
+  HELP_STEPS.ps = ["دا پاڼه په <strong>Safari</strong> کې پرانیزئ.", "لاندې <strong>شریکول</strong> لمس کړئ.",
+    "<strong>اصلي سکرین ته اضافه کول</strong> وټاکئ او نوم <strong>Poncik Dil</strong> پرېږدئ.",
+    "بیا نښه لمس کړئ ترڅو پروګرام مستقیم پرانیستل شي."];
 
   /* Senaryolar: Poncik karşı tarafı oynar */
   var SCENARIOS = [
@@ -543,6 +1678,75 @@
       ["obrigado","teşekkürler","obrigadu"],["por favor","lütfen","por favor"],["devagar","yavaşça","devagar"],
       ["a casa","ev","a kaza"],["a cozinha","mutfak","a kozinya"],["a casa de banho","banyo","a kaza de banyu"],
       ["a porta","kapı","a porta"]
+    ],
+    bg: [
+      ["електротехник","elektrikçi","elektrotehnik"],["контакт","priz","kontakt"],
+      ["ключ","anahtar","klyuç"],["предпазител","sigorta","predpazitel"],
+      ["кабел","kablo","kabel"],["напрежение","gerilim","naprejenie"],
+      ["повреда","arıza","povreda"],["оферта","fiyat teklifi","oferta"],
+      ["фактура","fatura","faktura"],["клиент","müşteri","klient"],
+      ["среща","randevu / görüşme","sreşta"],["безопасен","güvenli","bezopasen"],
+      ["счупен","bozuk","sçupen"],["ремонт","tamir","remont"],
+      ["цена","fiyat","tsena"],["плащам","ödemek","plaştam"],
+      ["утре","yarın","utre"],["днес","bugün","dnes"],["адрес","adres","adres"],
+      ["благодаря","teşekkürler","blagodarya"],["моля","lütfen","molya"],
+      ["бавно","yavaşça","bavno"],["къща","ev","kışta"],["кухня","mutfak","kuhnya"],
+      ["баня","banyo","banya"],["врата","kapı","vrata"],["прозорец","pencere","prozorets"],
+      ["стена","duvar","stena"]
+    ],
+    sr: [
+      ["električar","elektrikçi","elektriçar"],["utičnica","priz","utiçnitsa"],
+      ["prekidač","anahtar","prekidaç"],["osigurač","sigorta","osiguraç"],
+      ["kabl","kablo","kabl"],["napon","gerilim","napon"],
+      ["kvar","arıza","kvar"],["ponuda","fiyat teklifi","ponuda"],
+      ["račun","fatura","raçun"],["mušterija","müşteri","muşteriya"],
+      ["sastanak","randevu / görüşme","sastanak"],["bezbedan","güvenli","bezbedan"],
+      ["pokvaren","bozuk","pokvaren"],["popravka","tamir","popravka"],
+      ["cena","fiyat","tsena"],["platiti","ödemek","platiti"],
+      ["sutra","yarın","sutra"],["danas","bugün","danas"],["adresa","adres","adresa"],
+      ["hvala","teşekkürler","hvala"],["molim","lütfen","molim"],
+      ["polako","yavaşça","polako"],["kuća","ev","kuça"],["kuhinja","mutfak","kuhinya"],
+      ["kupatilo","banyo","kupatilo"],["vrata","kapı","vrata"],["prozor","pencere","prozor"],
+      ["zid","duvar","zid"]
+    ],
+    ro: [
+      ["electrician","elektrikçi","elektriçian"],["priză","priz","prizı"],
+      ["întrerupător","anahtar","ıntrerupıtor"],["siguranță","sigorta","siguranțı"],
+      ["cablu","kablo","kablu"],["tensiune","gerilim","tensiune"],
+      ["defecțiune","arıza","defektsiune"],["ofertă","fiyat teklifi","ofertı"],
+      ["factură","fatura","fakturi"],["client","müşteri","kliyent"],
+      ["programare","randevu","programare"],["sigur","güvenli","sigur"],
+      ["stricat","bozuk","strikat"],["reparație","tamir","reparatsie"],
+      ["preț","fiyat","prets"],["a plăti","ödemek","a pılati"],
+      ["mâine","yarın","mıine"],["astăzi","bugün","astızi"],["adresă","adres","adresı"],
+      ["mulțumesc","teşekkürler","multsumesk"],["vă rog","lütfen","vı rog"],
+      ["încet","yavaşça","ınçet"],["casă","ev","kası"],["bucătărie","mutfak","bukıtırie"],
+      ["baie","banyo","baye"],["ușă","kapı","uşı"],["fereastră","pencere","feryastrı"],
+      ["perete","duvar","perete"]
+    ],
+    fa: [
+      ["برق‌کار","elektrikçi","bark-kar"],["پریز","priz","piriz"],["کلید","anahtar","kilid"],
+      ["فیوز","sigorta","fyuz"],["کیبل","kablo","kibil"],["ولتاژ","gerilim","voltaj"],
+      ["خرابی","arıza","harabi"],["پیشنهاد قیمت","fiyat teklifi","pişnihad-e kıymet"],
+      ["صورتحساب","fatura","surat-hisab"],["مشتری","müşteri","muşteri"],["قرار","randevu","karar"],
+      ["امن","güvenli","emin"],["خراب","bozuk","harab"],["تعمیر","tamir","tamir"],
+      ["قیمت","fiyat","kıymet"],["پرداخت","ödemek","perdaht"],["فردا","yarın","ferda"],
+      ["امروز","bugün","imruz"],["آدرس","adres","adres"],["تشکر","teşekkürler","teşekkür"],
+      ["لطفاً","lütfen","lütfen"],["آهسته","yavaşça","ahiste"],["خانه","ev","hane"],
+      ["آشپزخانه","mutfak","aşpezhane"],["حمام","banyo","hamam"],["دروازه","kapı","dervaze"],
+      ["کلکین","pencere","kilkin"],["دیوار","duvar","divar"]
+    ],
+    ps: [
+      ["برېښناکار","elektrikçi","breşnakar"],["ساکټ","priz","sakıt"],["سویچ","anahtar","sviç"],
+      ["فیوز","sigorta","fyuz"],["کیبل","kablo","kibil"],["ولټاژ","gerilim","voltaj"],
+      ["خرابي","arıza","harabi"],["د بیې وړاندیز","fiyat teklifi","de beyi vrandiz"],
+      ["بل","fatura","bil"],["پیرودونکی","müşteri","pirudunkay"],["وخت","randevu","vaht"],
+      ["خوندي","güvenli","hvandi"],["خراب","bozuk","harab"],["ترمیم","tamir","termim"],
+      ["بیه","fiyat","baya"],["تادیه","ödemek","tadiya"],["سبا","yarın","saba"],
+      ["نن","bugün","nan"],["پته","adres","pata"],["مننه","teşekkürler","manana"],
+      ["مهرباني وکړئ","lütfen","mehrubani vukray"],["ورو","yavaşça","vuro"],["کور","ev","kor"],
+      ["پخلنځی","mutfak","pahlanzay"],["تشناب","banyo","teşnab"],["دروازه","kapı","dervaza"],
+      ["کړکۍ","pencere","kırkay"],["دېوال","duvar","deval"]
     ]
   };
 
@@ -555,6 +1759,7 @@
   var LS_LEARNED = "poncik-dil-learned";
   var LS_BIGTEXT = "poncik-dil-bigtext";
   var LS_PRON = "poncik-dil-pron-score";
+  var LS_APP_LANG = "poncik-dil-app-lang";
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -568,6 +1773,41 @@
   var mode = lsGet(LS_MODE) === "interpreter" ? "interpreter" : "teacher";
   var langCode = lsGet(LS_LANG);
   if (!LANGUAGES.some(function (l) { return l.code === langCode; })) langCode = "nl";
+  /* Uygulama dili: öğrenilen dilden (langCode) tamamen ayrı saklanır */
+  var appLang = lsGet(LS_APP_LANG);
+  if (!APP_LANGS.some(function (l) { return l.code === appLang; })) appLang = "tr";
+
+  function appLangIndex() {
+    for (var i = 0; i < APP_LANGS.length; i++) if (APP_LANGS[i].code === appLang) return i;
+    return 0;
+  }
+  function appLocale() { return APP_LANGS[appLangIndex()].locale; }
+  function t(key, params) {
+    var row = I18N[key];
+    var s = row ? (row[appLangIndex()] || row[0]) : key;
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        s = s.split("{" + k + "}").join(String(params[k]));
+      });
+    }
+    return s;
+  }
+  /* Bir dilin adı, uygulama dilinde (örn. arayüz Flemenkçe ise "Turks") */
+  function langName(code) {
+    var row = LANG_NAMES[code];
+    return row ? (row[appLangIndex()] || row[0]) : code;
+  }
+  function scenText(sc) {
+    if (appLang === "tr") return [sc.title, sc.desc];
+    var row = SCEN_I18N[sc.id];
+    return (row && row[appLang]) || [sc.title, sc.desc];
+  }
+  /* Kelime bankasındaki Türkçe anlamı uygulama diline çevirir */
+  function meaningText(trMeaning) {
+    if (appLang === "tr" || !trMeaning) return trMeaning || "";
+    var row = MEANING_I18N[trMeaning];
+    return row ? row[appLangIndex() - 1] : trMeaning;
+  }
   var activeScenario = null; // SCENARIOS öğesi veya {id:"telaffuz"} veya null (serbest)
 
   function currentLang() {
@@ -596,6 +1836,7 @@
   var phase = "idle"; // idle | connecting | live | error
   var muted = false;
   var lastPoncikText = "";
+  var slowStatusUntil = 0;
 
   function renderMode() {
     modeTeacherBtn.setAttribute("aria-pressed", mode === "teacher" ? "true" : "false");
@@ -604,13 +1845,13 @@
     slowBtn.style.display = teacher ? "" : "none";
     pronBtn.style.display = teacher ? "" : "none";
     if (!teacher) {
-      hintEl.textContent = "Türkçe konuş, " + currentLang().tr + " çevirisini duy; karşı taraf konuşunca Türkçesini duyarsın.";
+      hintEl.textContent = t("interpreterHint", { lang: langName(langCode) });
     } else if (activeScenario && activeScenario.id === "telaffuz") {
-      hintEl.textContent = "Telaffuz pratiği: cümleyi dinle, tekrar et, puanını duy.";
+      hintEl.textContent = t("pronHint");
     } else if (activeScenario) {
-      hintEl.textContent = activeScenario.title + " senaryosu — " + currentLang().tr + ". Küreye dokunarak başla.";
+      hintEl.textContent = t("scenarioHint", { title: scenText(activeScenario)[0], lang: langName(langCode) });
     } else {
-      hintEl.textContent = currentLang().tr + " pratik yap; anlamadığın yerde Türkçe sorabilirsin.";
+      hintEl.textContent = t("teacherHint", { lang: langName(langCode) });
     }
   }
 
@@ -619,7 +1860,7 @@
     LANGUAGES.forEach(function (l) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = l.tr;
+      b.textContent = langName(l.code);
       b.setAttribute("aria-pressed", l.code === langCode ? "true" : "false");
       b.addEventListener("click", function () {
         if (l.code === langCode) return;
@@ -640,32 +1881,35 @@
     orbWrap.classList.toggle("connecting", p === "connecting");
     controls.hidden = !(p === "live" || p === "connecting");
     if (p === "idle") {
-      orb.textContent = "Başlamak için dokun";
-      orb.setAttribute("aria-label", "Konuşmayı başlat");
-      statusEl.textContent = statusText || "Hazır";
+      orb.textContent = t("orbStart");
+      orb.setAttribute("aria-label", t("orbStartAria"));
+      statusEl.textContent = statusText || t("ready");
     } else if (p === "connecting") {
-      orb.textContent = "Bağlanıyor…";
-      orb.setAttribute("aria-label", "Bağlantıyı iptal et");
-      statusEl.textContent = statusText || "Bağlanıyorum…";
+      orb.textContent = t("orbConnecting");
+      orb.setAttribute("aria-label", t("orbCancelAria"));
+      statusEl.textContent = statusText || t("connectingStatus");
     } else if (p === "live") {
-      orb.textContent = "Bitirmek için dokun";
-      orb.setAttribute("aria-label", "Konuşmayı bitir");
-      statusEl.textContent = statusText || "Dinliyorum…";
+      orb.textContent = t("orbLive");
+      orb.setAttribute("aria-label", t("orbEndAria"));
+      statusEl.textContent = statusText || t("listening");
     } else {
-      orb.textContent = "Tekrar denemek için dokun";
-      orb.setAttribute("aria-label", "Tekrar dene");
-      statusEl.textContent = statusText || "Bir sorun oldu.";
+      orb.textContent = t("orbError");
+      orb.setAttribute("aria-label", t("orbRetryAria"));
+      statusEl.textContent = statusText || t("errorGeneric");
     }
   }
 
+  function updateMuteUI() {
+    muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+    muteBtn.textContent = muted ? t("unmute") : t("mute");
+  }
   function setMuted(v) {
     muted = v;
-    muteBtn.setAttribute("aria-pressed", v ? "true" : "false");
-    muteBtn.textContent = v ? "Sesi aç" : "Sessize al";
+    updateMuteUI();
     if (v && ws && ws.readyState === WebSocket.OPEN) {
       ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
     }
-    if (phase === "live") statusEl.textContent = v ? "Sessizde — seni duymuyorum" : "Dinliyorum…";
+    if (phase === "live") statusEl.textContent = v ? t("mutedStatus") : t("listening");
   }
 
   /* ---------- seri (streak) ---------- */
@@ -682,7 +1926,9 @@
     return 0;
   }
   function renderStreak() {
-    document.getElementById("streakBadge").textContent = "Seri: " + displayStreak() + " gün";
+    var n = displayStreak();
+    document.getElementById("streakBadge").textContent =
+      n === 1 ? t("streakOne") : t("streak", { n: n });
   }
   function markActivity() {
     var s = streakData();
@@ -726,7 +1972,7 @@
   function renderDailyWords() {
     var box = document.getElementById("dailyWords");
     document.getElementById("dailySub").textContent =
-      "Bugünün 5 " + currentLang().tr + " kelimesi. Dinle, öğrenince işaretle; serin büyüsün.";
+      t("dailySub", { lang: langName(langCode) });
     var learned = lsGetJSON(LS_LEARNED, {});
     box.innerHTML = "";
     dailyWords().forEach(function (w) {
@@ -736,16 +1982,21 @@
       var main = document.createElement("div");
       main.className = "dw-main";
       var dw = document.createElement("div"); dw.className = "dw-word"; dw.textContent = w[0];
-      var dm = document.createElement("div"); dm.className = "dw-mean"; dm.textContent = w[1];
-      var dp = document.createElement("div"); dp.className = "dw-pron"; dp.textContent = "Okunuşu: " + w[2];
-      main.appendChild(dw); main.appendChild(dm); main.appendChild(dp);
+      var dm = document.createElement("div"); dm.className = "dw-mean"; dm.textContent = meaningText(w[1]);
+      main.appendChild(dw); main.appendChild(dm);
+      /* Okunuş Türkçe harflerle yazıldığı için yalnızca Türkçe arayüzde gösterilir */
+      if (appLang === "tr") {
+        var dp = document.createElement("div"); dp.className = "dw-pron";
+        dp.textContent = t("pronLabel", { pron: w[2] });
+        main.appendChild(dp);
+      }
       var listen = document.createElement("button");
-      listen.type = "button"; listen.className = "mini-btn"; listen.textContent = "Dinle";
+      listen.type = "button"; listen.className = "mini-btn"; listen.textContent = t("listen");
       listen.addEventListener("click", function () { speakWord(w[0].replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode); });
       var learn = document.createElement("button");
       learn.type = "button"; learn.className = "mini-btn";
       var isLearned = !!learned[key];
-      learn.textContent = isLearned ? "Öğrendim ✓" : "Öğrendim";
+      learn.textContent = isLearned ? t("learnedDone") : t("learned");
       learn.setAttribute("aria-pressed", isLearned ? "true" : "false");
       learn.addEventListener("click", function () {
         var map = lsGetJSON(LS_LEARNED, {});
@@ -754,11 +2005,11 @@
         renderDailyWords();
       });
       var add = document.createElement("button");
-      add.type = "button"; add.className = "mini-btn"; add.textContent = "Listeme ekle";
+      add.type = "button"; add.className = "mini-btn"; add.textContent = t("addToList");
       add.addEventListener("click", function () {
         addSavedWord({ word: w[0], lang: langCode, meaning: w[1], pron: w[2], example: "" });
-        add.textContent = "Eklendi ✓";
-        setTimeout(function () { add.textContent = "Listeme ekle"; }, 1600);
+        add.textContent = t("added");
+        setTimeout(function () { add.textContent = t("addToList"); }, 1600);
       });
       row.appendChild(main); row.appendChild(listen); row.appendChild(learn); row.appendChild(add);
       box.appendChild(row);
@@ -787,7 +2038,7 @@
     if (!list.length) {
       var p = document.createElement("p");
       p.className = "empty-note";
-      p.textContent = "Henüz kelime yok. Konuşma yazısında bir kelimeye dokunup ekleyebilirsin.";
+      p.textContent = t("savedEmpty");
       box.appendChild(p);
       return;
     }
@@ -798,21 +2049,21 @@
       main.className = "dw-main";
       var dw = document.createElement("div"); dw.className = "dw-word";
       var l = langByCode(entry.lang);
-      dw.textContent = entry.word + (l ? "  ·  " + l.tr : "");
+      dw.textContent = entry.word + (l ? "  ·  " + langName(entry.lang) : "");
       var dm = document.createElement("div"); dm.className = "dw-mean";
-      dm.textContent = entry.meaning || "";
+      dm.textContent = meaningText(entry.meaning || "");
       main.appendChild(dw); main.appendChild(dm);
-      if (entry.pron) {
+      if (entry.pron && appLang === "tr") {
         var dp = document.createElement("div"); dp.className = "dw-pron";
-        dp.textContent = "Okunuşu: " + entry.pron;
+        dp.textContent = t("pronLabel", { pron: entry.pron });
         main.appendChild(dp);
       }
       var listen = document.createElement("button");
-      listen.type = "button"; listen.className = "mini-btn"; listen.textContent = "Dinle";
+      listen.type = "button"; listen.className = "mini-btn"; listen.textContent = t("listen");
       listen.addEventListener("click", function () { speakWord(entry.word, entry.lang); });
       var del = document.createElement("button");
-      del.type = "button"; del.className = "mini-btn danger"; del.textContent = "Sil";
-      del.setAttribute("aria-label", entry.word + " kelimesini sil");
+      del.type = "button"; del.className = "mini-btn danger"; del.textContent = t("delete");
+      del.setAttribute("aria-label", t("deleteWordAria", { word: entry.word }));
       del.addEventListener("click", function () {
         var cur = savedWords();
         cur.splice(i, 1);
@@ -843,7 +2094,7 @@
     if (!list.length) {
       var p = document.createElement("p");
       p.className = "empty-note";
-      p.textContent = "Henüz çeviri yok. Canlı Çevirmen’i kullanınca cümleler burada birikir.";
+      p.textContent = t("historyEmpty");
       box.appendChild(p);
       return;
     }
@@ -864,13 +2115,13 @@
       time.className = "hist-time";
       var l = langByCode(item.lang);
       var when = new Date(item.t);
-      time.textContent = when.toLocaleDateString("tr-TR") + " " +
-        when.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) +
-        (l ? " · " + l.tr : "");
+      time.textContent = when.toLocaleDateString(appLocale()) + " " +
+        when.toLocaleTimeString(appLocale(), { hour: "2-digit", minute: "2-digit" }) +
+        (l ? " · " + langName(item.lang) : "");
       main.appendChild(time);
       var del = document.createElement("button");
-      del.type = "button"; del.className = "mini-btn danger"; del.textContent = "Sil";
-      del.setAttribute("aria-label", "Bu çeviriyi sil");
+      del.type = "button"; del.className = "mini-btn danger"; del.textContent = t("delete");
+      del.setAttribute("aria-label", t("deleteTranslationAria"));
       del.addEventListener("click", function () {
         var cur = historyItems();
         cur.splice(i, 1);
@@ -892,12 +2143,7 @@
     var data = lsGetJSON(LS_PRON, null);
     if (!data || !data.count) { el.hidden = true; el.textContent = ""; return; }
     el.hidden = false;
-    el.innerHTML = "";
-    el.appendChild(document.createTextNode("Son telaffuz puanın: "));
-    var strong = document.createElement("strong");
-    strong.textContent = data.last + "/10";
-    el.appendChild(strong);
-    el.appendChild(document.createTextNode(" · toplam " + data.count + " tekrar, en iyi " + data.best + "/10"));
+    el.textContent = t("pronScore", { last: data.last, count: data.count, best: data.best });
   }
   function recordPronScore(score) {
     var data = lsGetJSON(LS_PRON, { last: 0, best: 0, count: 0 });
@@ -920,7 +2166,7 @@
       var e = document.createElement("p");
       e.className = "empty";
       e.id = "transcriptEmpty";
-      e.textContent = "Konuştukların burada yazı olarak da görünür. Bilmediğin kelimeye dokun, anlamı çıksın.";
+      e.textContent = t("transcriptEmpty");
       transcriptEl.appendChild(e);
       return;
     }
@@ -933,7 +2179,7 @@
     p.className = "line " + who + (partial ? " partial" : "");
     var s = document.createElement("span");
     s.className = "who";
-    s.textContent = (who === "me" ? "Sen: " : (mode === "interpreter" ? "Çeviri: " : "Poncik: "));
+    s.textContent = (who === "me" ? t("whoMe") : (mode === "interpreter" ? t("whoTranslation") : "Poncik: "));
     p.appendChild(s);
     if (partial) {
       p.appendChild(document.createTextNode(text));
@@ -954,7 +2200,7 @@
       b.type = "button";
       b.className = "word";
       b.textContent = clean;
-      b.setAttribute("aria-label", clean + " kelimesinin anlamı");
+      b.setAttribute("aria-label", t("wordMeaningAria", { word: clean }));
       b.addEventListener("click", function () { openWord(clean); });
       p.appendChild(b);
       if (tail) p.appendChild(document.createTextNode(tail));
@@ -999,10 +2245,10 @@
     var seq = ++wordRequestSeq;
     currentWordEntry = { word: word, lang: langCode, meaning: "", pron: "", example: "" };
     wordTitle.textContent = word;
-    wordPron.textContent = currentLang().tr;
-    wordMeaning.textContent = "Anlamı getiriliyor…";
+    wordPron.textContent = langName(langCode);
+    wordMeaning.textContent = t("wordLoading");
     wordExample.textContent = "";
-    wordAddBtn.textContent = "Kelime listeme ekle";
+    wordAddBtn.textContent = t("wordAdd");
     wordBackdrop.hidden = false;
 
     // Önce kayıtlı listede / günün kelimelerinde var mı bak (anahtarsız da çalışır)
@@ -1026,7 +2272,7 @@
 
     var key = (lsGet(LS_KEY) || "").trim();
     if (!key) {
-      wordMeaning.textContent = "Anlamı görmek için Ayarlar’dan Gemini anahtarını ekle. Kelimeyi yine de listene ekleyebilirsin.";
+      wordMeaning.textContent = t("wordNoKey");
       return;
     }
     fetchWordMeaning(word, key).then(function (entry) {
@@ -1035,29 +2281,35 @@
         currentWordEntry = entry;
         showWordEntry();
       } else {
-        wordMeaning.textContent = "Anlam getirilemedi. İnterneti ve anahtarı kontrol edip tekrar dene.";
+        wordMeaning.textContent = t("wordFetchFail");
       }
     });
   }
   function showWordEntry() {
     wordTitle.textContent = currentWordEntry.word;
-    wordPron.textContent = currentLang().tr + (currentWordEntry.pron ? " · Okunuşu: " + currentWordEntry.pron : "");
-    wordMeaning.textContent = currentWordEntry.meaning || "";
+    var showPron = currentWordEntry.pron && (appLang === "tr" || currentWordEntry.pronInAppLang);
+    wordPron.textContent = langName(currentWordEntry.lang) +
+      (showPron ? " · " + t("pronLabel", { pron: currentWordEntry.pron }) : "");
+    wordMeaning.textContent = meaningText(currentWordEntry.meaning || "");
     wordExample.textContent = currentWordEntry.example || "";
   }
   function fetchWordMeaning(word, key) {
+    var appLangEn = { tr: "Turkish", nl: "Dutch", en: "English", de: "German", fr: "French",
+      es: "Spanish", it: "Italian", ar: "Arabic", bg: "Bulgarian", sr: "Serbian",
+      pl: "Polish", pt: "Portuguese", ru: "Russian", ro: "Romanian", fa: "Dari", ps: "Pashto" }[appLang] || "Turkish";
     var prompt =
-      "Sen bir sözlüksün. \"" + word + "\" kelimesi " + currentLang().en + " dilinde. " +
-      "Türkçe karşılığını ver. Sadece şu JSON'u döndür, başka hiçbir şey yazma: " +
-      "{\"anlam\":\"kısa Türkçe anlam\",\"okunus\":\"Türkçe harflerle yaklaşık okunuş\",\"ornek\":\"" +
-      currentLang().en + " kısa örnek cümle\",\"ornekTr\":\"örneğin Türkçe çevirisi\"}";
+      "You are a dictionary. The word \"" + word + "\" is in " + currentLang().en + ". " +
+      "Give its meaning in " + appLangEn + ". Return only this JSON, nothing else: " +
+      "{\"anlam\":\"short meaning in " + appLangEn + "\",\"okunus\":\"approximate pronunciation written with " +
+      appLangEn + " letters\",\"ornek\":\"short example sentence in " + currentLang().en +
+      "\",\"ornekTr\":\"translation of the example into " + appLangEn + "\"}";
     var models = ["gemini-2.5-flash", "gemini-2.0-flash"];
     function attempt(i) {
       if (i >= models.length) return Promise.resolve(null);
       return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + models[i] +
-        ":generateContent?key=" + encodeURIComponent(key), {
+        ":generateContent", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
@@ -1078,6 +2330,7 @@
           word: word, lang: langCode,
           meaning: String(parsed.anlam),
           pron: parsed.okunus ? String(parsed.okunus) : "",
+          pronInAppLang: true,
           example: parsed.ornek ? (String(parsed.ornek) + (parsed.ornekTr ? " — " + String(parsed.ornekTr) : "")) : ""
         };
       }).catch(function () { return attempt(i + 1); });
@@ -1087,7 +2340,7 @@
   wordAddBtn.addEventListener("click", function () {
     if (!currentWordEntry) return;
     var added = addSavedWord(currentWordEntry);
-    wordAddBtn.textContent = added ? "Eklendi ✓" : "Zaten listende ✓";
+    wordAddBtn.textContent = added ? t("added") : t("wordAlready");
   });
   document.getElementById("wordListenBtn").addEventListener("click", function () {
     if (currentWordEntry) speakWord(currentWordEntry.word, currentWordEntry.lang);
@@ -1112,9 +2365,9 @@
       b.className = "scen";
       b.setAttribute("aria-pressed", activeScenario && activeScenario.id === sc.id ? "true" : "false");
       var strong = document.createElement("strong");
-      strong.textContent = sc.title;
+      strong.textContent = scenText(sc)[0];
       var span = document.createElement("span");
-      span.textContent = sc.desc;
+      span.textContent = scenText(sc)[1];
       b.appendChild(strong);
       b.appendChild(span);
       b.addEventListener("click", function () { startScenario(sc); });
@@ -1194,7 +2447,7 @@
     var sent = sendTextInstruction("[Yavaş tekrar] Son söylediğin cümleyi çok yavaş, kelime kelime tekrarla" +
       (lastPoncikText ? " (son cümlen: \"" + lastPoncikText + "\")" : "") +
       ", sonra Türkçe anlamını tek cümleyle söyle ve kaldığımız yerden devam et.");
-    if (sent) statusEl.textContent = "Yavaş tekrarlıyor…";
+    if (sent) { slowStatusUntil = performance.now() + 4000; statusEl.textContent = t("slowRepeating"); }
   });
 
   /* ---------- sistem talimatları ---------- */
@@ -1309,8 +2562,8 @@
       level = Math.max(target, level * 0.82);
       orb.style.transform = phase === "live" ? "scale(" + (1 + level * 0.07).toFixed(3) + ")" : "";
       if (phase === "live" && !muted) {
-        var s = speaking ? (mode === "interpreter" ? "Çeviriyorum…" : "Poncik konuşuyor…") : "Dinliyorum…";
-        if (statusEl.textContent !== s && statusEl.textContent.indexOf("Yavaş") !== 0) statusEl.textContent = s;
+        var s = speaking ? (mode === "interpreter" ? t("translating") : t("speaking")) : t("listening");
+        if (statusEl.textContent !== s && performance.now() > slowStatusUntil) statusEl.textContent = s;
       }
     }
     levelRaf = requestAnimationFrame(tick);
@@ -1498,11 +2751,11 @@
     }).catch(function (err) {
       var name = err && err.name;
       if (name === "NotAllowedError" || name === "SecurityError") {
-        setPhase("error", "Mikrofon izni verilmedi. İzin verip küreye tekrar dokun.");
+        setPhase("error", t("micDenied"));
       } else if (name === "NotFoundError") {
-        setPhase("error", "Mikrofon bulunamadı. Kulaklık bağlıysa çıkarıp tekrar dene.");
+        setPhase("error", t("micNotFound"));
       } else {
-        setPhase("error", "Mikrofon açılamadı. Küreye dokunarak tekrar dene.");
+        setPhase("error", t("micFailed"));
       }
     });
   }
@@ -1513,7 +2766,7 @@
     try {
       socket = new WebSocket(url);
     } catch (e) {
-      setPhase("error", "Bağlantı açılamadı. İnternetini kontrol edip tekrar dene.");
+      setPhase("error", t("connFailed"));
       return;
     }
     ws = socket;
@@ -1531,7 +2784,7 @@
           setupDone = true;
           connected = true;
           markActivity();
-          setPhase("live", mode === "interpreter" ? "Dinliyorum… konuşmaya başlayın" : "Dinliyorum…");
+          setPhase("live", mode === "interpreter" ? t("listeningInterpreter") : t("listening"));
           if (mode === "teacher") {
             var greeting = activeScenario
               ? scenarioKickoffText(activeScenario)
@@ -1578,10 +2831,10 @@
       if (intentionalClose) return;
       stopPlayback();
       if (!setupDone) {
-        setPhase("error", "Bağlantı açılamadı. API anahtarını (Ayarlar) ve internetini kontrol et.");
+        setPhase("error", t("connFailedKey"));
       } else {
         flushPartials();
-        setPhase("error", "Bağlantı koptu. Küreye dokunarak yeniden bağlan.");
+        setPhase("error", t("connDropped"));
       }
     };
   }
@@ -1598,11 +2851,11 @@
     }
     flushPartials();
     setMuted(false);
-    setPhase("idle", statusText || "Hazır");
+    setPhase("idle", statusText || t("ready"));
   }
 
   function restart() {
-    end("Yeniden bağlanıyorum…");
+    end(t("reconnecting"));
     start();
   }
 
@@ -1642,7 +2895,7 @@
   function applyBigText(on) {
     document.body.classList.toggle("bigtext", on);
     bigTextBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    bigTextBtn.textContent = on ? "Açık" : "Kapalı";
+    bigTextBtn.textContent = on ? t("on") : t("off");
     lsSet(LS_BIGTEXT, on ? "1" : "0");
   }
   bigTextBtn.addEventListener("click", function () {
@@ -1650,9 +2903,7 @@
   });
 
   function refreshKeyState() {
-    keyState.textContent = lsGet(LS_KEY)
-      ? "Bu cihazda kayıtlı bir anahtar var. Değiştirmek için yenisini yazıp Kaydet'e bas."
-      : "Henüz anahtar kayıtlı değil.";
+    keyState.textContent = lsGet(LS_KEY) ? t("keySavedState") : t("keyNoneState");
   }
   function openSettings(thenStart) {
     startAfterSave = !!thenStart;
@@ -1672,14 +2923,14 @@
   document.getElementById("saveKeyBtn").addEventListener("click", function () {
     var v = apiKeyInput.value.trim();
     if (!v) {
-      keyState.textContent = "Önce anahtarı yapıştır, sonra Kaydet'e bas.";
+      keyState.textContent = t("keyPasteFirst");
       return;
     }
     lsSet(LS_KEY, v);
     var go = startAfterSave;
     closeSettings();
     if (go) start();
-    else setPhase(phase === "error" ? "idle" : phase, "Anahtar kaydedildi");
+    else setPhase(phase === "error" ? "idle" : phase, t("keySaved"));
   });
   document.getElementById("deleteKeyBtn").addEventListener("click", function () {
     lsDel(LS_KEY);
@@ -1698,7 +2949,10 @@
       var el = clone.querySelector(sel);
       if (el) el.innerHTML = html;
     }
-    reset("#transcript", '<p class="empty" id="transcriptEmpty">Konuştukların burada yazı olarak da görünür. Bilmediğin kelimeye dokun, anlamı çıksın.</p>');
+    reset("#transcript", '<p class="empty" id="transcriptEmpty"></p>');
+    var te = clone.querySelector("#transcriptEmpty");
+    if (te) te.textContent = t("transcriptEmpty");
+    reset("#appLangList", "");
     reset("#savedWords", "");
     reset("#historyList", "");
     reset("#dailyWords", "");
@@ -1706,21 +2960,21 @@
     reset("#scenDaily", "");
     reset("#langs", "");
     var st = clone.querySelector("#status");
-    if (st) st.textContent = "Hazır";
+    if (st) st.textContent = t("ready");
     var o = clone.querySelector("#orb");
-    if (o) { o.textContent = "Başlamak için dokun"; o.removeAttribute("style"); }
+    if (o) { o.textContent = t("orbStart"); o.removeAttribute("style"); }
     var ow = clone.querySelector("#orbWrap");
     if (ow) ow.className = "orb-wrap";
     var c = clone.querySelector("#controls");
     if (c) c.setAttribute("hidden", "");
-    ["#settingsBackdrop", "#wordBackdrop", "#historyActions", "#pronScore"].forEach(function (sel) {
+    ["#settingsBackdrop", "#wordBackdrop", "#appLangBackdrop", "#historyActions", "#pronScore"].forEach(function (sel) {
       var el = clone.querySelector(sel);
       if (el) el.setAttribute("hidden", "");
     });
     var inp = clone.querySelector("#apiKeyInput");
     if (inp) inp.removeAttribute("value");
     var badge = clone.querySelector("#streakBadge");
-    if (badge) badge.textContent = "Seri: 0 gün";
+    if (badge) badge.textContent = t("streak", { n: 0 });
     var body = clone.querySelector("body");
     if (body) body.removeAttribute("class");
     var html = "<!doctype html>\n" + clone.outerHTML;
@@ -1735,18 +2989,133 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   });
 
+  /* ---------- uygulama dili ---------- */
+  var appLangBackdrop = document.getElementById("appLangBackdrop");
+
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function renderAppLangList() {
+    var list = document.getElementById("appLangList");
+    list.innerHTML = "";
+    APP_LANGS.forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", l.code === appLang ? "true" : "false");
+      var name = document.createElement("span");
+      name.textContent = l.name;
+      var code = document.createElement("span");
+      code.className = "code";
+      code.textContent = l.short;
+      b.appendChild(name);
+      b.appendChild(code);
+      if (l.code === appLang) {
+        var check = document.createElement("span");
+        check.className = "check";
+        check.textContent = "✓";
+        b.appendChild(check);
+      }
+      b.addEventListener("click", function () {
+        /* Yalnızca uygulama dili değişir; öğrenilen dil (langCode) aynı kalır */
+        appLang = l.code;
+        lsSet(LS_APP_LANG, appLang);
+        appLangBackdrop.hidden = true;
+        applyI18n();
+      });
+      list.appendChild(b);
+    });
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = appLang;
+    document.documentElement.dir = (appLang === "ar" || appLang === "fa" || appLang === "ps") ? "rtl" : "ltr";
+    setText("appLangCode", APP_LANGS[appLangIndex()].short);
+    document.getElementById("appLangBtn").setAttribute("aria-label", t("appLang"));
+    document.getElementById("modesGroup").setAttribute("aria-label", t("modeGroup"));
+    modeTeacherBtn.textContent = t("teacher");
+    modeInterpreterBtn.textContent = t("interpreter");
+    document.getElementById("settingsBtn").setAttribute("aria-label", t("settings"));
+    setText("learnLabel", t("learnLang"));
+    langsEl.setAttribute("aria-label", t("learnLang"));
+    updateMuteUI();
+    slowBtn.textContent = t("slowRepeat");
+    pronBtn.textContent = t("pronPractice");
+    setText("endBtn", t("end"));
+    transcriptEl.setAttribute("aria-label", t("transcriptAria"));
+    setText("scenariosTitle", t("scenarios"));
+    setText("scenariosSub", t("scenariosSub"));
+    setText("workLifeTitle", t("workLife"));
+    setText("dailyLifeTitle", t("dailyLife"));
+    setText("freeChatBtn", t("freeChat"));
+    setText("pronStartBtn", t("pronScored"));
+    setText("dailyTitle", t("dailyWords"));
+    setText("savedTitle", t("savedWords"));
+    setText("savedSub", t("savedSub"));
+    setText("historyTitle", t("history"));
+    setText("historySub", t("historySub"));
+    setText("clearHistoryBtn", t("clearHistory"));
+    setText("helpTitle", t("helpTitle"));
+    var steps = document.getElementById("helpSteps");
+    steps.innerHTML = "";
+    (HELP_STEPS[appLang] || HELP_STEPS.tr).forEach(function (html) {
+      var li = document.createElement("li");
+      li.innerHTML = html;
+      steps.appendChild(li);
+    });
+    setText("downloadBtn", t("download"));
+    setText("appLangTitle", t("appLang"));
+    setText("appLangSub", t("appLangSub"));
+    setText("closeAppLangBtn", t("close"));
+    setText("settingsTitle", t("settings"));
+    setText("settingsDesc", t("settingsDesc"));
+    setText("apiKeyLabel", t("apiKeyLabel"));
+    setText("saveKeyBtn", t("save"));
+    setText("deleteKeyBtn", t("deleteKey"));
+    setText("closeSettingsBtn", t("close"));
+    setText("bigTextTitle", t("bigText"));
+    setText("bigTextDesc", t("bigTextDesc"));
+    bigTextBtn.textContent = document.body.classList.contains("bigtext") ? t("on") : t("off");
+    refreshKeyState();
+    if (wordBackdrop.hidden) {
+      wordTitle.textContent = t("wordDefault");
+      wordPron.textContent = "";
+      wordMeaning.textContent = t("wordLoading");
+      wordExample.textContent = "";
+    }
+    wordAddBtn.textContent = t("wordAdd");
+    setText("wordListenBtn", t("listen"));
+    setText("wordCloseBtn", t("close"));
+    renderAppLangList();
+    renderLangs();
+    renderMode();
+    renderScenarios();
+    renderDailyWords();
+    renderSavedWords();
+    renderHistory();
+    renderStreak();
+    renderPronScore();
+    renderTranscript();
+    if (phase === "idle") setPhase("idle", lsGet(LS_KEY) ? t("ready") : t("noKeyStart"));
+    else if (phase === "live" && muted) { setPhase("live", t("mutedStatus")); }
+    else setPhase(phase);
+  }
+
+  document.getElementById("appLangBtn").addEventListener("click", function () {
+    renderAppLangList();
+    appLangBackdrop.hidden = false;
+  });
+  document.getElementById("closeAppLangBtn").addEventListener("click", function () {
+    appLangBackdrop.hidden = true;
+  });
+  appLangBackdrop.addEventListener("click", function (e) {
+    if (e.target === appLangBackdrop) appLangBackdrop.hidden = true;
+  });
+
   /* ---------- başlangıç ---------- */
   applyBigText(lsGet(LS_BIGTEXT) === "1");
-  renderLangs();
-  renderMode();
-  renderScenarios();
-  renderDailyWords();
-  renderSavedWords();
-  renderHistory();
-  renderStreak();
-  renderPronScore();
-  setPhase("idle", lsGet(LS_KEY) ? "Hazır" : "Başlamak için küreye dokun; önce API anahtarın sorulur");
-  renderTranscript();
+  applyI18n();
 })();
 </script>
 </body>
