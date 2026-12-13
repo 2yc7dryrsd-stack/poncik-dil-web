@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="icon" href="data:," />
 <title>Poncik Dil</title>
+<meta name="version" content="1.4.0" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -242,6 +243,29 @@
   body.bigtext #wordMeaning { font-size: 20px; }
   body.bigtext .streak { font-size: 15px; }
   body.bigtext #pronScore { font-size: 16px; }
+
+  /* v1.4.0 ikinci paket */
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .tool-card{border:1.5px solid #d5e0f2;border-radius:16px;padding:14px;background:#fbfdff;text-align:start}
+  .tool-card h3{margin:0 0 6px;font-size:16px}.tool-card p{margin:0 0 10px;color:#5b6b8c;font-size:13.5px;line-height:1.45}
+  .tool-card button,.tool-wide button{min-height:46px;border-radius:999px;border:1.5px solid #c9d8f2;background:#eef3fb;color:#24406f;font-weight:700;padding:8px 14px;margin:3px 2px}
+  .tool-card button[aria-pressed="true"],.tool-wide button[aria-pressed="true"]{background:#1f6fe5;color:#fff;border-color:#1f6fe5}
+  .tool-wide{width:100%;border:1.5px solid #d5e0f2;border-radius:16px;padding:14px;background:#fbfdff;margin-top:10px;text-align:start}
+  .tool-wide h3{margin:0 0 6px}.tool-wide p{color:#5b6b8c;line-height:1.5}
+  #photoPreview{max-width:100%;border-radius:12px;margin-top:10px}
+  #photoResult,#examBox,#listenBox,#cardBox{white-space:pre-wrap;line-height:1.55;margin-top:10px}
+  .opt{display:block;width:100%;text-align:start;margin:6px 0!important}
+  .flash{font-size:28px;font-weight:800;text-align:center;padding:22px 8px}
+  #reminderBanner{position:fixed;inset-inline:16px;top:max(env(safe-area-inset-top,0px),12px);z-index:50;background:#14213d;color:#fff;border-radius:16px;padding:16px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  #carExit{display:none}
+  body.carmode{background:#0b1220;color:#fff}
+  body.carmode main{max-width:none;min-height:92dvh;justify-content:center}
+  body.carmode .topbar,body.carmode .learn-label,body.carmode .langs,body.carmode .transcript,body.carmode .panel,body.carmode .help{display:none!important}
+  body.carmode #orb{width:min(82vw,430px)!important;height:min(82vw,430px)!important;font-size:30px!important}
+  body.carmode #status{font-size:28px;color:#fff} body.carmode #hint{font-size:19px;color:#cbd8f2}
+  body.carmode .controls button{min-height:72px;font-size:20px;padding:14px 26px}
+  body.carmode #carExit{display:block;position:fixed;inset-inline-end:16px;top:max(env(safe-area-inset-top,0px),14px);z-index:60;min-height:60px;border-radius:999px;border:0;background:#fff;color:#14213d;font-weight:800;padding:10px 20px}
+  @media(max-width:520px){.tool-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -318,6 +342,40 @@
     </div>
   </section>
 
+
+  <section class="panel" id="toolsPanel">
+    <h2 data-t2="tools">Yeni araçlar</h2>
+    <p class="sub" data-t2="toolsSub">Fotoğraf, sınav, test, kartlar ve araba modu.</p>
+    <div class="tool-grid">
+      <div class="tool-card"><h3 data-t2="camera">Kamera çevirisi</h3><p data-t2="cameraSub">Tabela, menü veya faturayı çek; çevirisi ve kısa açıklaması gelsin.</p>
+        <button type="button" id="camBtn" data-t2="takePhoto">Fotoğraf çek / yükle</button></div>
+      <div class="tool-card"><h3 data-t2="letter">Mektup okuma</h3><p data-t2="letterSub">Resmi mektubu çek; sade özet, yapılacak iş, son tarih ve tutar çıksın.</p>
+        <button type="button" id="letterBtn" data-t2="readLetter">Mektubu oku</button></div>
+      <div class="tool-card"><h3 data-t2="exam">Sınav modu</h3><p data-t2="examSub">A2/B1 uyum sınavı tarzı dinleme ve konuşma, puanlı.</p>
+        <label><span data-t2="level">Seviye</span> <select id="examLevel"><option>A2</option><option selected>B1</option></select></label>
+        <button type="button" id="examBtn" data-t2="startExam">Sınava başla</button></div>
+      <div class="tool-card"><h3 data-t2="listening">Dinleme testi</h3><p data-t2="listeningSub">Kısa cümleyi dinle, doğru cevabı seç.</p>
+        <button type="button" id="listenBtn" data-t2="startListening">Teste başla</button></div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+    <img id="photoPreview" alt="" hidden>
+    <div id="photoResult" role="status"></div>
+    <div id="examBox"></div>
+    <div id="listenBox"></div>
+    <div class="tool-wide"><h3 data-t2="cards">Kelime kartları</h3><p data-t2="cardsSub">Kaydedilen kelimeler aralıklı tekrar kuyruğunda gelir.</p><div id="cardBox"></div></div>
+    <div class="tool-wide"><h3 data-t2="speed">Konuşma hızı</h3><p data-t2="speedSub">Öğretmenin konuşma hızı. Yeni konuşmada geçerli olur.</p>
+      <button type="button" class="speed-btn" data-speed="slow" data-t2="slow">Yavaş</button>
+      <button type="button" class="speed-btn" data-speed="normal" data-t2="normal">Normal</button>
+      <button type="button" class="speed-btn" data-speed="fast" data-t2="fast">Hızlı</button></div>
+    <div class="tool-wide"><h3 data-t2="reminder">Günlük hatırlatma</h3><p data-t2="reminderSub">Her gün bu saatte pratik hatırlatması. Uygulama açıkken çalışır; izin verilirse bildirim gönderilir.</p>
+      <input type="time" id="reminderTime" value="19:00">
+      <button type="button" id="reminderBtn" data-t2="saveReminder">Hatırlatmayı kaydet</button>
+      <p id="reminderState"></p></div>
+    <div class="tool-wide"><h3 data-t2="car">Araba modu</h3><p data-t2="carSub">Kocaman küre, sade ekran, eller serbest konuşma.</p>
+      <button type="button" id="carBtn" data-t2="carOn">Araba modunu aç</button></div>
+  </section>
+  <button type="button" id="carExit" data-t2="carExit">Araba modundan çık</button>
+  <div id="reminderBanner" hidden></div>
   <section class="help">
     <h2 id="helpTitle">Ana ekrana ekle</h2>
     <ol id="helpSteps">
@@ -2463,7 +2521,14 @@
         "If someone starts speaking while you are translating, stop immediately and listen to them."
       ].join("\n");
     }
+    var speedPref = lsGet("poncik-dil-speed") || "normal";
+    var speedLine = speedPref === "slow"
+      ? "KONUŞMA HIZI: Çok yavaş ve net konuş; kısa cümleler kur, kelimeler arasında küçük duraklamalar bırak."
+      : speedPref === "fast"
+      ? "KONUŞMA HIZI: Doğal ama hızlı, akıcı konuş; yine de anlaşılır ol."
+      : "KONUŞMA HIZI: Normal, doğal hızda ve net konuş.";
     var base = [
+      speedLine,
       "Sen Poncik'sin: Fahrettin'in sıcak, neşeli ve doğal konuşan dil öğretmeni arkadaşısın. Gerçek bir insan gibi akıcı konuşursun; robot gibi okumazsın.",
       "Fahrettin Türkçe konuşur, Belçika'da yaşar ve elektrikçidir. Bugünkü pratik dili: " + lang.tr + " (" + lang.en + "). Dili Fahrettin seçti; tekrar dil sorma.",
       "Her cevabın kısa olsun: 1-2 cümle. Uzun anlatma; sohbet et ve her seferinde ona kolay bir soru sorarak konuşmayı sürdür. Açıklama gerektiğinde Türkçe, tek cümleyle ve kısaca açıkla, sonra " + lang.tr + " devam et.",
@@ -3117,6 +3182,234 @@
   applyBigText(lsGet(LS_BIGTEXT) === "1");
   applyI18n();
 })();
+</script>
+<script>
+(function(){
+"use strict";
+var ORDER=["tr","nl","en","de","fr","es","it","ar","bg","sr","pl","pt","ru","ro","fa","ps"];
+var T={
+tools:["Yeni araçlar","Nieuwe hulpmiddelen","New tools","Neue Werkzeuge","Nouveaux outils","Herramientas nuevas","Nuovi strumenti","أدوات جديدة","Нови инструменти","Novi alati","Nowe narzędzia","Ferramentas novas","Новые инструменты","Instrumente noi","ابزارهای جدید","نوي وسایل"],
+toolsSub:["Fotoğraf, sınav, test, kartlar ve araba modu.","Foto, examen, test, kaarten en automodus.","Photo, exam, test, cards and car mode.","Foto, Prüfung, Test, Karten und Automodus.","Photo, examen, test, cartes et mode voiture.","Foto, examen, prueba, tarjetas y modo coche.","Foto, esame, test, carte e modalità auto.","صورة وامتحان واختبار وبطاقات ووضع السيارة.","Снимка, изпит, тест, карти и автомобилен режим.","Fotografija, ispit, test, kartice i režim za auto.","Zdjęcie, egzamin, test, fiszki i tryb samochodowy.","Foto, exame, teste, cartões e modo carro.","Фото, экзамен, тест, карточки и автомобильный режим.","Foto, examen, test, carduri și mod auto.","عکس، امتحان، تست، کارت‌ها و حالت موتر.","انځور، ازموینه، ټېسټ، کارتونه او د موټر حالت"],
+camera:["Kamera çevirisi","Camera vertalen","Camera translation","Kamera-Übersetzung","Traduction par caméra","Traducción con cámara","Traduzione con fotocamera","ترجمة بالكاميرا","Превод с камера","Prevod kamerom","Tłumaczenie aparatem","Tradução com câmara","Перевод камерой","Traducere cu camera","ترجمه با کمره","په کمرې ژباړه"],
+cameraSub:["Tabela, menü veya faturayı çek; çevirisi ve kısa açıklaması gelsin.","Fotografeer een bord, menu of factuur; krijg vertaling en korte uitleg.","Photograph a sign, menu or bill; get translation and a short explanation.","Fotografiere ein Schild, Menü oder eine Rechnung; Übersetzung und kurze Erklärung.","Photographiez un panneau, menu ou facture ; traduction et courte explication.","Fotografía un letrero, menú o factura; traducción y explicación breve.","Fotografa un cartello, menu o fattura; traduzione e breve spiegazione.","صوّر لافتة أو قائمة أو فاتورة؛ احصل على ترجمة وشرح قصير.","Снимай табела, меню или фактура; получи превод и кратко обяснение.","Fotografiši tablu, meni ili račun; dobij prevod i kratko objašnjenje.","Zrób zdjęcie szyldu, menu lub rachunku; tłumaczenie i krótkie wyjaśnienie.","Fotografe uma placa, menu ou fatura; tradução e explicação curta.","Сфотографируй вывеску, меню или счёт; перевод и короткое объяснение.","Fotografiază un panou, meniu sau factură; traducere și explicație scurtă.","تابلو، مینو یا بل را عکس بگیرید؛ ترجمه و توضیح کوتاه بگیرید.","تابلو، مینو یا بل انځور کړئ؛ ژباړه او لنډه تشریح ترلاسه کړئ."],
+takePhoto:["Fotoğraf çek / yükle","Foto maken / uploaden","Take / upload photo","Foto machen / hochladen","Prendre / envoyer une photo","Hacer / subir foto","Scatta / carica foto","التقط / ارفع صورة","Снимай / качи снимка","Fotografiši / otpremi","Zrób / wgraj zdjęcie","Tirar / enviar foto","Сделать / загрузить фото","Fă / încarcă foto","عکس بگیر / بارگذاری کن","انځور واخلئ / پورته کړئ"],
+letter:["Mektup okuma","Brief lezen","Read a letter","Brief lesen","Lire une lettre","Leer una carta","Leggi una lettera","قراءة رسالة","Четене на писмо","Čitanje pisma","Czytanie listu","Ler uma carta","Чтение письма","Citirea unei scrisori","خواندن نامه","لیک لوستل"],
+letterSub:["Resmi mektubu çek; sade özet, yapılacak iş, son tarih ve tutar çıksın.","Fotografeer een officiële brief; eenvoudige samenvatting, actie, deadline en bedrag.","Photograph an official letter; plain summary, action, deadline and amount.","Fotografiere einen offiziellen Brief; einfache Zusammenfassung, Aufgabe, Frist und Betrag.","Photographiez une lettre officielle ; résumé simple, action, date limite et montant.","Fotografía una carta oficial; resumen sencillo, acción, fecha límite e importe.","Fotografa una lettera ufficiale; riassunto semplice, azione, scadenza e importo.","صوّر رسالة رسمية؛ ملخص بسيط وإجراء وموعد نهائي ومبلغ.","Снимай официално писмо; просто резюме, действие, срок и сума.","Fotografiši zvanično pismo; jednostavan sažetak, radnja, rok i iznos.","Zrób zdjęcie urzędowego pisma; proste podsumowanie, działanie, termin i kwota.","Fotografe uma carta oficial; resumo simples, ação, prazo e valor.","Сфотографируй официальное письмо; простое резюме, действие, срок и сумма.","Fotografiază o scrisoare oficială; rezumat simplu, acțiune, termen și sumă.","نامه رسمی را عکس بگیرید؛ خلاصه ساده، کار لازم، مهلت و مبلغ.","رسمي لیک انځور کړئ؛ ساده لنډیز، کار، وروستۍ نېټه او اندازه."],
+readLetter:["Mektubu oku","Brief lezen","Read letter","Brief lesen","Lire la lettre","Leer carta","Leggi lettera","اقرأ الرسالة","Прочети писмото","Pročitaj pismo","Czytaj list","Ler carta","Читать письмо","Citește scrisoarea","نامه را بخوان","لیک ولولئ"],
+exam:["Sınav modu","Examenmodus","Exam mode","Prüfungsmodus","Mode examen","Modo examen","Modalità esame","وضع الامتحان","Изпитен режим","Režim ispita","Tryb egzaminu","Modo exame","Режим экзамена","Mod examen","حالت امتحان","د ازموینې حالت"],
+examSub:["A2/B1 uyum sınavı tarzı dinleme ve konuşma, puanlı.","A2/B1 inburgeringsexamen: luisteren en spreken, met score.","A2/B1 integration-exam style listening and speaking, scored.","A2/B1 Integrationsprüfung: Hören und Sprechen, mit Punkten.","Examen d’intégration A2/B1 : écoute et expression, noté.","Examen de integración A2/B1: escucha y habla, con nota.","Esame di integrazione A2/B1: ascolto e parlato, con punteggio.","امتحان اندماج A2/B1: استماع وتحدث مع نقاط.","Интеграционен изпит A2/B1: слушане и говорене с точки.","Ispit integracije A2/B1: slušanje i govor, sa bodovima.","Egzamin integracyjny A2/B1: słuchanie i mówienie, z punktami.","Exame de integração A2/B1: ouvir e falar, com pontuação.","Интеграционный экзамен A2/B1: аудирование и говорение, с баллами.","Examen de integrare A2/B1: ascultare și vorbire, cu punctaj.","امتحان ادغام A2/B1: شنیدن و صحبت کردن با نمره.","د A2/B1 ادغام ازموینه: اورېدل او خبرې له نومرو سره."],
+startExam:["Sınava başla","Examen starten","Start exam","Prüfung starten","Commencer l’examen","Empezar examen","Inizia esame","ابدأ الامتحان","Започни изпита","Počni ispit","Rozpocznij egzamin","Começar exame","Начать экзамен","Începe examenul","امتحان را شروع کن","ازموینه پیل کړئ"],
+listening:["Dinleme testi","Luistertest","Listening test","Hörtest","Test d’écoute","Prueba de escucha","Test di ascolto","اختبار الاستماع","Тест за слушане","Test slušanja","Test słuchania","Teste de audição","Тест на аудирование","Test de ascultare","تست شنیدن","د اورېدلو ټېسټ"],
+listeningSub:["Kısa cümleyi dinle, doğru cevabı seç.","Luister naar de korte zin, kies het juiste antwoord.","Listen to the short sentence, choose the correct answer.","Höre den kurzen Satz, wähle die richtige Antwort.","Écoutez la phrase courte, choisissez la bonne réponse.","Escucha la frase corta, elige la respuesta correcta.","Ascolta la frase breve, scegli la risposta giusta.","استمع إلى الجملة القصيرة واختر الإجابة الصحيحة.","Слушай краткото изречение, избери верния отговор.","Slušaj kratku rečenicu, izaberi tačan odgovor.","Posłuchaj krótkiego zdania, wybierz poprawną odpowiedź.","Ouça a frase curta, escolha a resposta certa.","Послушай короткое предложение, выбери правильный ответ.","Ascultă propoziția scurtă, alege răspunsul corect.","جمله کوتاه را بشنوید، پاسخ درست را انتخاب کنید.","لنډه جمله واورئ، سم ځواب وټاکئ."],
+startListening:["Teste başla","Test starten","Start test","Test starten","Commencer le test","Empezar prueba","Inizia test","ابدأ الاختبار","Започни теста","Počni test","Rozpocznij test","Começar teste","Начать тест","Începe testul","تست را شروع کن","ټېسټ پیل کړئ"],
+cards:["Kelime kartları","Woordkaarten","Word cards","Wortkarten","Cartes de mots","Tarjetas de palabras","Carte parola","بطاقات الكلمات","Карти с думи","Kartice reči","Fiszki","Cartões de palavras","Карточки слов","Carduri cu cuvinte","کارت‌های کلمه","د کلمو کارتونه"],
+cardsSub:["Kaydedilen kelimeler aralıklı tekrar kuyruğunda gelir.","Opgeslagen woorden komen in herhalingsrij.","Saved words come in a spaced-repetition queue.","Gespeicherte Wörter kommen in die Wiederholung.","Les mots enregistrés arrivent en révision espacée.","Las palabras guardadas vienen en repaso espaciado.","Le parole salvate arrivano in ripetizione spaziata.","الكلمات المحفوظة تأتي في قائمة مراجعة متباعدة.","Запазените думи идват за повторение.","Sačuvane reči dolaze za ponavljanje.","Zapisane słowa wracają do powtórek.","Palavras guardadas vêm para revisão espaçada.","Сохранённые слова приходят на повторение.","Cuvintele salvate vin la repetare.","کلمه‌های ذخیره‌شده برای تکرار می‌آیند.","ساتل شوي کلمې د تکرار لپاره راځي."],
+speed:["Konuşma hızı","Spreeksnelheid","Speaking speed","Sprechgeschwindigkeit","Vitesse de parole","Velocidad al hablar","Velocità del parlato","سرعة الكلام","Скорост на говорене","Brzina govora","Szybkość mówienia","Velocidade da fala","Скорость речи","Viteza vorbirii","سرعت صحبت","د خبرو سرعت"],
+speedSub:["Öğretmenin konuşma hızı. Yeni konuşmada geçerli olur.","Spreeksnelheid van de leraar. Geldt bij nieuw gesprek.","Teacher speaking speed. Applies to a new conversation.","Sprechgeschwindigkeit des Lehrers. Gilt für neues Gespräch.","Vitesse du professeur. S’applique à une nouvelle conversation.","Velocidad del profesor. Vale para una conversación nueva.","Velocità dell’insegnante. Vale per una nuova conversazione.","سرعة المعلم. تسري على محادثة جديدة.","Скорост на учителя. Важи за нов разговор.","Brzina nastavnika. Važi za novi razgovor.","Szybkość nauczyciela. Działa w nowej rozmowie.","Velocidade do professor. Vale para nova conversa.","Скорость учителя. Действует в новом разговоре.","Viteza profesorului. Se aplică unei conversații noi.","سرعت معلم. در گفتگوی جدید اعمال می‌شود.","د ښوونکي سرعت. په نوې خبرې کې پلي کېږي."],
+slow:["Yavaş","Langzaam","Slow","Langsam","Lent","Lento","Lento","بطيء","Бавно","Sporo","Wolno","Lento","Медленно","Încet","آهسته","ورو"],
+normal:["Normal","Normaal","Normal","Normal","Normal","Normal","Normale","عادي","Нормално","Normalno","Normalnie","Normal","Обычно","Normal","عادی","عادي"],
+fast:["Hızlı","Snel","Fast","Schnell","Rapide","Rápido","Veloce","سريع","Бързо","Brzo","Szybko","Rápido","Быстро","Rapid","سریع","چټک"],
+reminder:["Günlük hatırlatma","Dagelijkse herinnering","Daily reminder","Tägliche Erinnerung","Rappel quotidien","Recordatorio diario","Promemoria giornaliero","تذكير يومي","Ежедневно напомняне","Dnevni podsetnik","Codzienne przypomnienie","Lembrete diário","Ежедневное напоминание","Memento zilnic","یادآوری روزانه","ورځنی یادونه"],
+reminderSub:["Her gün bu saatte pratik hatırlatması. Uygulama açıkken çalışır; izin verilirse bildirim gönderilir.","Elke dag oefenherinnering. Werkt als app open is; melding als toegestaan.","Daily practice reminder. Works while app is open; notification if allowed.","Tägliche Übungserinnerung. Funktioniert bei offener App; Benachrichtigung wenn erlaubt.","Rappel quotidien. Fonctionne app ouverte ; notification si autorisée.","Recordatorio diario. Funciona con la app abierta; notificación si se permite.","Promemoria giornaliero. Funziona ad app aperta; notifica se consentita.","تذكير يومي. يعمل والتطبيق مفتوح؛ إشعار إذا سُمح.","Ежедневно напомняне. Работи при отворено приложение; известие ако е разрешено.","Dnevni podsetnik. Radi dok je aplikacija otvorena; obaveštenje ako je dozvoljeno.","Codzienne przypomnienie. Działa przy otwartej aplikacji; powiadomienie jeśli dozwolone.","Lembrete diário. Funciona com app aberta; notificação se permitida.","Ежедневное напоминание. Работает при открытом приложении; уведомление если разрешено.","Memento zilnic. Funcționează cu aplicația deschisă; notificare dacă e permisă.","یادآوری روزانه. وقتی برنامه باز است کار می‌کند؛ اگر اجازه باشد اعلان می‌آید.","ورځنی یادونه. کله چې اپ خلاص وي کار کوي؛ که اجازه وي خبرتیا راځي."],
+saveReminder:["Hatırlatmayı kaydet","Herinnering opslaan","Save reminder","Erinnerung speichern","Enregistrer le rappel","Guardar recordatorio","Salva promemoria","احفظ التذكير","Запази напомнянето","Sačuvaj podsetnik","Zapisz przypomnienie","Guardar lembrete","Сохранить напоминание","Salvează mementoul","یادآوری را ذخیره کن","یادونه وساتئ"],
+car:["Araba modu","Automodus","Car mode","Automodus","Mode voiture","Modo coche","Modalità auto","وضع السيارة","Автомобилен режим","Režim za auto","Tryb samochodowy","Modo carro","Автомобильный режим","Mod auto","حالت موتر","د موټر حالت"],
+carSub:["Kocaman küre, sade ekran, eller serbest konuşma.","Grote bol, eenvoudig scherm, handsfree praten.","Huge orb, simple screen, hands-free talking.","Große Kugel, einfacher Bildschirm, freihändig sprechen.","Grande sphère, écran simple, mains libres.","Esfera grande, pantalla simple, manos libres.","Sfera grande, schermo semplice, mani libere.","كرة كبيرة وشاشة بسيطة وتحدث دون يدين.","Голяма сфера, прост екран, разговор без ръце.","Velika kugla, jednostavan ekran, razgovor bez ruku.","Duża kula, prosty ekran, rozmowa bez rąk.","Esfera grande, ecrã simples, mãos livres.","Большой шар, простой экран, разговор без рук.","Sferă mare, ecran simplu, vorbire hands-free.","گوی بزرگ، صفحه ساده، صحبت بدون دست.","لویه کوره، ساده پرده، له لاسونو پرته خبرې."],
+carOn:["Araba modunu aç","Automodus aan","Turn on car mode","Automodus an","Activer mode voiture","Activar modo coche","Attiva modalità auto","فعّل وضع السيارة","Включи автомобилен режим","Uključi režim za auto","Włącz tryb samochodowy","Ligar modo carro","Включить автомобильный режим","Activează modul auto","حالت موتر را روشن کن","د موټر حالت چالان کړئ"],
+carExit:["Araba modundan çık","Automodus uit","Exit car mode","Automodus aus","Quitter mode voiture","Salir modo coche","Esci modalità auto","اخرج من وضع السيارة","Изход от автомобилен режим","Izađi iz režima za auto","Wyjdź z trybu auta","Sair modo carro","Выйти из автомобильного режима","Ieși din modul auto","از حالت موتر بیرون شو","د موټر حالت څخه ووځئ"],
+level:["Seviye","Niveau","Level","Niveau","Niveau","Nivel","Livello","المستوى","Ниво","Nivo","Poziom","Nível","Уровень","Nivel","سطح","کچه"],
+analyzing:["Fotoğraf okunuyor…","Foto wordt gelezen…","Reading photo…","Foto wird gelesen…","Lecture de la photo…","Leyendo foto…","Lettura foto…","جارٍ قراءة الصورة…","Четене на снимката…","Čitanje fotografije…","Czytanie zdjęcia…","A ler foto…","Чтение фото…","Citirea fotografiei…","عکس خوانده می‌شود…","انځور لوستل کېږي…"],
+noKey:["Önce Ayarlar’dan Gemini anahtarını kaydet.","Sla eerst je Gemini-sleutel op in Instellingen.","First save your Gemini key in Settings.","Speichere zuerst deinen Gemini-Schlüssel in den Einstellungen.","Enregistrez d’abord votre clé Gemini dans Réglages.","Primero guarda tu clave Gemini en Ajustes.","Prima salva la chiave Gemini in Impostazioni.","احفظ مفتاح Gemini أولًا في الإعدادات.","Първо запази Gemini ключа в Настройки.","Prvo sačuvaj Gemini ključ u Podešavanjima.","Najpierw zapisz klucz Gemini w Ustawieniach.","Primeiro guarde a chave Gemini em Definições.","Сначала сохрани ключ Gemini в Настройках.","Mai întâi salvează cheia Gemini în Setări.","اول کلید Gemini را در تنظیمات ذخیره کنید.","لومړی د Gemini کیلي په تنظیماتو کې وساتئ."],
+photoFail:["Fotoğraf okunamadı. Daha net çekip tekrar dene.","Foto kon niet gelezen worden. Probeer scherper.","Photo could not be read. Try a clearer one.","Foto konnte nicht gelesen werden. Schärfer versuchen.","Photo illisible. Essayez plus net.","No se pudo leer la foto. Prueba más clara.","Foto non leggibile. Prova più nitida.","تعذر قراءة الصورة. جرّب أوضح.","Снимката не можа да се прочете. Опитай по-ясно.","Fotografija nije pročitana. Pokušaj jasnije.","Nie udało się odczytać zdjęcia. Spróbuj wyraźniej.","Não foi possível ler a foto. Tente mais nítida.","Фото не удалось прочитать. Попробуй чётче.","Fotografia nu a putut fi citită. Încearcă mai clar.","عکس خوانده نشد. واضح‌تر امتحان کنید.","انځور ونه لوستل شو. روښانه یې وازمویئ."],
+listenAgain:["Tekrar dinle","Opnieuw luisteren","Listen again","Nochmal hören","Réécouter","Escuchar otra vez","Ascolta ancora","استمع مجددًا","Слушай отново","Slušaj ponovo","Posłuchaj ponownie","Ouvir outra vez","Послушать снова","Ascultă din nou","دوباره بشنو","بیا واورئ"],
+question:["Soru","Vraag","Question","Frage","Question","Pregunta","Domanda","سؤال","Въпрос","Pitanje","Pytanie","Pergunta","Вопрос","Întrebare","سوال","پوښتنه"],
+score:["Puanın","Je score","Your score","Deine Punktzahl","Ton score","Tu nota","Il tuo punteggio","نتيجتك","Твоят резултат","Tvoj rezultat","Twój wynik","A tua pontuação","Твой результат","Scorul tău","نمره تو","ستا نومرې"],
+correct:["Doğru ✓","Juist ✓","Correct ✓","Richtig ✓","Correct ✓","Correcto ✓","Corretto ✓","صحيح ✓","Вярно ✓","Tačno ✓","Dobrze ✓","Certo ✓","Верно ✓","Corect ✓","درست ✓","سم ✓"],
+wrong:["Yanlış","Fout","Wrong","Falsch","Faux","Incorrecto","Sbagliato","خطأ","Грешно","Netačno","Źle","Errado","Неверно","Greșit","نادرست","غلط"],
+next:["Sonraki","Volgende","Next","Weiter","Suivant","Siguiente","Avanti","التالي","Следващ","Sledeće","Następne","Seguinte","Далее","Următorul","بعدی","بل"],
+speakAnswer:["Cevabını söyle","Spreek je antwoord","Speak your answer","Sprich deine Antwort","Dis ta réponse","Di tu respuesta","Di la risposta","قل إجابتك","Кажи отговора","Reci odgovor","Powiedz odpowiedź","Diz a resposta","Скажи ответ","Spune răspunsul","پاسخت را بگو","ځواب ووایه"],
+typeAnswer:["Cevabını yaz","Typ je antwoord","Type your answer","Schreibe deine Antwort","Écris ta réponse","Escribe tu respuesta","Scrivi la risposta","اكتب إجابتك","Напиши отговора","Napiši odgovor","Wpisz odpowiedź","Escreve a resposta","Напиши ответ","Scrie răspunsul","پاسخت را بنویس","ځواب ولیکه"],
+check:["Kontrol et","Controleren","Check","Prüfen","Vérifier","Comprobar","Controlla","تحقق","Провери","Proveri","Sprawdź","Verificar","Проверить","Verifică","بررسی کن","وګورئ"],
+showMeaning:["Anlamını göster","Betekenis tonen","Show meaning","Bedeutung zeigen","Montrer le sens","Mostrar significado","Mostra significato","أظهر المعنى","Покажи значението","Prikaži značenje","Pokaż znaczenie","Mostrar significado","Показать значение","Arată sensul","معنی را نشان بده","معنا وښیه"],
+know:["Biliyorum","Ik weet het","I know it","Ich weiß es","Je sais","Lo sé","Lo so","أعرفه","Знам я","Znam","Wiem","Sei","Знаю","Știu","می‌دانم","پوهېږم"],
+dontKnow:["Bilmiyorum","Ik weet het niet","I don’t know","Ich weiß es nicht","Je ne sais pas","No lo sé","Non lo so","لا أعرفه","Не я знам","Ne znam","Nie wiem","Não sei","Не знаю","Nu știu","نمی‌دانم","نه پوهېږم"],
+noCards:["Tekrar kartı yok. Kelime listene kelime ekle.","Geen kaarten. Voeg woorden toe aan je lijst.","No cards due. Add words to your list.","Keine Karten fällig. Füge Wörter hinzu.","Aucune carte. Ajoutez des mots.","Sin tarjetas. Añade palabras.","Nessuna carta. Aggiungi parole.","لا بطاقات. أضف كلمات.","Няма карти. Добави думи.","Nema kartica. Dodaj reči.","Brak fiszek. Dodaj słowa.","Sem cartões. Adiciona palavras.","Нет карточек. Добавь слова.","Niciun card. Adaugă cuvinte.","کارتی نیست. کلمه اضافه کنید.","کارت نشته. کلمې اضافه کړئ."],
+dueCards:["Tekrar kartı","Kaarten te herhalen","Cards due","Karten fällig","Cartes à réviser","Tarjetas pendientes","Carte da ripetere","بطاقات للمراجعة","Карти за повторение","Kartice za ponavljanje","Fiszki do powtórki","Cartões pendentes","Карточек к повторению","Carduri de repetat","کارت برای تکرار","د تکرار کارتونه"],
+reminderSaved:["Hatırlatma kaydedildi: ","Herinnering opgeslagen: ","Reminder saved: ","Erinnerung gespeichert: ","Rappel enregistré : ","Recordatorio guardado: ","Promemoria salvato: ","تم حفظ التذكير: ","Напомнянето е запазено: ","Podsetnik sačuvan: ","Przypomnienie zapisane: ","Lembrete guardado: ","Напоминание сохранено: ","Memento salvat: ","یادآوری ذخیره شد: ","یادونه وساتل شوه: "],
+reminderMsg:["Pratik zamanı! 5 dakika Poncik Dil.","Oefentijd! 5 minuten Poncik Dil.","Practice time! 5 minutes of Poncik Dil.","Übungszeit! 5 Minuten Poncik Dil.","C’est l’heure de pratiquer ! 5 minutes.","¡Hora de practicar! 5 minutos.","Tempo di pratica! 5 minuti.","وقت التدريب! 5 دقائق.","Време за упражнение! 5 минути.","Vreme za vežbu! 5 minuta.","Czas na ćwiczenia! 5 minut.","Hora de praticar! 5 minutos.","Время практики! 5 минут.","Timp de practică! 5 minute.","وقت تمرین است! ۵ دقیقه.","د تمرین وخت دی! ۵ دقیقې."],
+loading:["Hazırlanıyor…","Bezig…","Preparing…","Wird vorbereitet…","Préparation…","Preparando…","Preparazione…","جارٍ التحضير…","Подготовка…","Priprema…","Przygotowywanie…","A preparar…","Подготовка…","Se pregătește…","آماده می‌شود…","چمتو کېږي…"]
+};
+function appLang(){var v=null;try{v=localStorage.getItem("poncik-dil-app-lang")}catch(e){}return ORDER.indexOf(v)>=0?v:"tr"}
+function t(k){var row=T[k];return row?row[ORDER.indexOf(appLang())]||row[0]:k}
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setLs(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function langCode(){return ls("poncik-dil-lang")||"nl"}
+var TTS={nl:"nl-BE",en:"en-GB",de:"de-DE",fr:"fr-FR",es:"es-ES",it:"it-IT",ar:"ar-SA",ru:"ru-RU",pl:"pl-PL",pt:"pt-PT",bg:"bg-BG",sr:"sr-RS",ro:"ro-RO",fa:"fa-AF",ps:"ps-AF"};
+var LANGEN={nl:"Flemish Dutch",en:"English",de:"German",fr:"French",es:"Spanish",it:"Italian",ar:"Arabic",ru:"Russian",pl:"Polish",pt:"Portuguese",bg:"Bulgarian",sr:"Serbian",ro:"Romanian",fa:"Dari",ps:"Pashto"};
+var APPEN={tr:"Turkish",nl:"Dutch",en:"English",de:"German",fr:"French",es:"Spanish",it:"Italian",ar:"Arabic",bg:"Bulgarian",sr:"Serbian",pl:"Polish",pt:"Portuguese",ru:"Russian",ro:"Romanian",fa:"Dari",ps:"Pashto"};
+function applyT(){document.querySelectorAll("[data-t2]").forEach(function(el){el.textContent=t(el.getAttribute("data-t2"))});renderCards();markSpeed()}
+new MutationObserver(function(){applyT()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
+
+/* Gemini helper: key only from localStorage, never embedded */
+function gemini(parts,json){
+ var key=(ls("poncik-dil-api-key")||"").trim();
+ if(!key)return Promise.reject(new Error("nokey"));
+ var models=["gemini-2.5-flash","gemini-2.0-flash"];
+ function attempt(i){
+  if(i>=models.length)return Promise.reject(new Error("fail"));
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{
+   method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+   body:JSON.stringify({contents:[{parts:parts}],generationConfig:json?{temperature:0.4,responseMimeType:"application/json"}:{temperature:0.3}})
+  }).then(function(r){if(!r.ok)return attempt(i+1);return r.json()})
+   .then(function(d){try{return d.candidates[0].content.parts.map(function(p){return p.text||""}).join("")}catch(e){return attempt(i+1)}})
+   .catch(function(e){if(e&&e.message==="nokey")throw e;return attempt(i+1)});
+ }
+ return attempt(0);
+}
+function speak(text){
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=TTS[langCode()]||"nl-BE";
+ u.rate=ls("poncik-dil-speed")==="slow"?0.65:ls("poncik-dil-speed")==="fast"?1.15:0.9;speechSynthesis.speak(u)}catch(e){}
+}
+
+/* 1-2 camera / letter */
+var photoMode="camera",photoInput=document.getElementById("photoInput"),photoResult=document.getElementById("photoResult"),preview=document.getElementById("photoPreview");
+document.getElementById("camBtn").onclick=function(){photoMode="camera";photoInput.click()};
+document.getElementById("letterBtn").onclick=function(){photoMode="letter";photoInput.click()};
+photoInput.onchange=function(){
+ var f=photoInput.files&&photoInput.files[0];if(!f)return;
+ var img=new Image();var url=URL.createObjectURL(f);
+ img.onload=function(){
+  var scale=Math.min(1,1600/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  var data=c.toDataURL("image/jpeg",0.85);preview.src=data;preview.hidden=false;
+  photoResult.textContent=t("analyzing");
+  var out=APPEN[appLang()]||"Turkish";
+  var prompt=photoMode==="letter"
+   ?"Read this official letter photo. Answer ONLY in simple "+out+", with short headings: 1) What it says (plain summary), 2) What you must do, 3) Deadline and amount (write 'none seen' if absent), 4) Who sent it. Keep it very simple. Do not invent dates or amounts."
+   :"Read all text in this photo (sign, menu, bill or similar). Answer ONLY in "+out+": first the full translation, then a short explanation of what it means / what to do. Keep names, prices and dates exact.";
+  gemini([{text:prompt},{inline_data:{mime_type:"image/jpeg",data:data.split(",")[1]}}],false)
+   .then(function(txt){photoResult.textContent=txt})
+   .catch(function(e){photoResult.textContent=e.message==="nokey"?t("noKey"):t("photoFail")});
+  URL.revokeObjectURL(url);
+ };
+ img.src=url;photoInput.value="";
+};
+
+/* 3 exam + 5 listening */
+function quiz(boxId,count,exam){
+ var box=document.getElementById(boxId);box.textContent=t("loading");
+ var lvl=exam?document.getElementById("examLevel").value:"A2";
+ var prompt="Create a "+lvl+" integration-exam style test in "+(LANGEN[langCode()]||"Dutch")+". Return ONLY JSON: {\"listening\":[{\"sentence\":\"short spoken sentence\",\"question\":\"question in "+(APPEN[appLang()]||"Turkish")+"\",\"options\":[\"a\",\"b\",\"c\"],\"answer\":0}],\"speaking\":[\"speaking task in "+(APPEN[appLang()]||"Turkish")+"\"]}. Listening items: "+count+". Speaking tasks: "+(exam?2:0)+". Options in "+(LANGEN[langCode()]||"Dutch")+".";
+ gemini([{text:prompt}],true).then(function(txt){
+  var data=JSON.parse(txt.replace(/```json|```/g,"").trim());
+  runQuiz(box,data,exam);
+ }).catch(function(e){box.textContent=e.message==="nokey"?t("noKey"):t("photoFail")});
+}
+function runQuiz(box,data,exam){
+ var items=data.listening||[],i=0,score=0,total=items.length+(exam?(data.speaking||[]).length:0);
+ function showListening(){
+  if(i>=items.length){if(exam&&data.speaking&&data.speaking.length)showSpeaking(0);else finish();return}
+  var q=items[i];box.innerHTML="";
+  var h=document.createElement("p");h.textContent=t("question")+" "+(i+1)+"/"+total+" — "+(q.question||"");box.appendChild(h);
+  var lb=document.createElement("button");lb.textContent="🔊 "+t("listenAgain");lb.onclick=function(){speak(q.sentence)};box.appendChild(lb);
+  speak(q.sentence);
+  (q.options||[]).forEach(function(opt,idx){
+   var b=document.createElement("button");b.className="opt";b.textContent=opt;
+   b.onclick=function(){var ok=idx===q.answer;if(ok)score++;h.textContent=(ok?t("correct"):t("wrong")+" — "+q.options[q.answer]);box.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    var n=document.createElement("button");n.textContent=t("next");n.onclick=function(){i++;showListening()};box.appendChild(n)};
+   box.appendChild(b);
+  });
+ }
+ function showSpeaking(j){
+  if(j>=(data.speaking||[]).length){finish();return}
+  box.innerHTML="";var h=document.createElement("p");h.textContent=t("question")+" "+(items.length+j+1)+"/"+total+" — "+data.speaking[j];box.appendChild(h);
+  var inp=document.createElement("input");inp.placeholder=t("typeAnswer");inp.style.width="100%";inp.style.minHeight="48px";box.appendChild(inp);
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){var mb=document.createElement("button");mb.textContent="🎤 "+t("speakAnswer");
+   mb.onclick=function(){var r=new SR();r.lang=TTS[langCode()]||"nl-BE";r.onresult=function(e){inp.value=e.results[0][0].transcript};r.start()};box.appendChild(mb)}
+  var cb=document.createElement("button");cb.textContent=t("check");box.appendChild(cb);
+  cb.onclick=function(){cb.disabled=true;
+   gemini([{text:"Grade this "+(LANGEN[langCode()]||"Dutch")+" exam speaking answer from 0 to 1 (1=good, 0.5=understandable with errors, 0=wrong/empty). Task: "+data.speaking[j]+" Answer: "+inp.value+" Return ONLY JSON {\"score\":0.5,\"feedback\":\"short feedback in "+(APPEN[appLang()]||"Turkish")+"\"}"}],true)
+   .then(function(txt){var d=JSON.parse(txt.replace(/```json|```/g,"").trim());score+=Math.max(0,Math.min(1,Number(d.score)||0));
+     var p=document.createElement("p");p.textContent=d.feedback||"";box.appendChild(p);
+     var n=document.createElement("button");n.textContent=t("next");n.onclick=function(){showSpeaking(j+1)};box.appendChild(n)})
+   .catch(function(){var n=document.createElement("button");n.textContent=t("next");n.onclick=function(){showSpeaking(j+1)};box.appendChild(n)});
+  };
+ }
+ function finish(){box.innerHTML="";var p=document.createElement("p");p.style.fontSize="20px";p.style.fontWeight="800";
+  p.textContent=t("score")+": "+score+" / "+total;box.appendChild(p)}
+ showListening();
+}
+document.getElementById("examBtn").onclick=function(){quiz("examBox",5,true)};
+document.getElementById("listenBtn").onclick=function(){quiz("listenBox",5,false)};
+
+/* 6 flashcards SRS */
+function srs(){try{return JSON.parse(ls("poncik-dil-srs")||"{}")}catch(e){return{}}}
+function renderCards(){
+ var box=document.getElementById("cardBox");if(!box)return;
+ var words=[];try{words=JSON.parse(ls("poncik-dil-saved-words")||"[]")}catch(e){}
+ var map=srs(),now=Date.now();
+ var due=words.filter(function(w){var e=map[w.word+"|"+w.lang];return !e||e.due<=now});
+ box.innerHTML="";
+ var head=document.createElement("p");head.textContent=t("dueCards")+": "+due.length;box.appendChild(head);
+ if(!due.length){var p=document.createElement("p");p.textContent=t("noCards");box.appendChild(p);return}
+ var w=due[0];
+ var card=document.createElement("div");card.className="flash";card.textContent=w.word;box.appendChild(card);
+ var listen=document.createElement("button");listen.textContent="🔊 "+t("listenAgain");
+ listen.onclick=function(){var old=langCode();try{localStorage.setItem("poncik-dil-lang",w.lang)}catch(e){}speak(w.word);try{localStorage.setItem("poncik-dil-lang",old)}catch(e){}};
+ box.appendChild(listen);
+ var show=document.createElement("button");show.textContent=t("showMeaning");box.appendChild(show);
+ show.onclick=function(){
+  var m=document.createElement("p");m.style.textAlign="center";m.style.fontSize="19px";m.textContent=w.meaning||"";box.appendChild(m);show.remove();
+  [[t("dontKnow"),0],[t("know"),1]].forEach(function(pair){
+   var b=document.createElement("button");b.textContent=pair[0];
+   b.onclick=function(){var map2=srs(),k=w.word+"|"+w.lang,e=map2[k]||{interval:0};
+    e.interval=pair[1]?Math.min(30,(e.interval||0)*2+1):0;
+    e.due=Date.now()+(pair[1]?e.interval*86400000:600000);
+    map2[k]=e;setLs("poncik-dil-srs",JSON.stringify(map2));renderCards()};
+   box.appendChild(b);
+  });
+ };
+}
+
+/* 4 speed */
+function markSpeed(){var cur=ls("poncik-dil-speed")||"normal";
+ document.querySelectorAll(".speed-btn").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.speed===cur?"true":"false")})}
+document.querySelectorAll(".speed-btn").forEach(function(b){b.onclick=function(){setLs("poncik-dil-speed",b.dataset.speed);markSpeed()}});
+
+/* 7 reminder */
+var remTime=document.getElementById("reminderTime"),remState=document.getElementById("reminderState");
+if(ls("poncik-dil-reminder")){remTime.value=ls("poncik-dil-reminder");remState.textContent=t("reminderSaved")+remTime.value}
+document.getElementById("reminderBtn").onclick=function(){
+ setLs("poncik-dil-reminder",remTime.value);remState.textContent=t("reminderSaved")+remTime.value;
+ if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(function(){});
+};
+setInterval(function(){
+ var target=ls("poncik-dil-reminder");if(!target)return;
+ var now=new Date(),hhmm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+ var today=now.toISOString().slice(0,10);
+ if(hhmm===target&&ls("poncik-dil-reminded")!==today){
+  setLs("poncik-dil-reminded",today);
+  if(window.Notification&&Notification.permission==="granted"){try{new Notification("Poncik Dil",{body:t("reminderMsg")})}catch(e){showBanner()}}
+  else showBanner();
+ }
+},30000);
+function showBanner(){var b=document.getElementById("reminderBanner");b.textContent=t("reminderMsg");b.hidden=false;
+ b.onclick=function(){b.hidden=true};setTimeout(function(){b.hidden=true},20000)}
+
+/* 8 car mode */
+var wakeLock=null;
+document.getElementById("carBtn").onclick=function(){
+ document.body.classList.add("carmode");window.scrollTo(0,0);
+ if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wakeLock=w}).catch(function(){});
+};
+document.getElementById("carExit").onclick=function(){
+ document.body.classList.remove("carmode");
+ if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null}
+};
+applyT();
+})();
+
 </script>
 </body>
 </html>
