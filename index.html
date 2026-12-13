@@ -266,10 +266,29 @@
     border-radius: 999px; font-size: 14.5px; font-weight: 650; padding: 8px 4px; line-height: 1.15;
   }
   .seg button[aria-pressed="true"] { background: #1f6fe5; color: #fff; }
+  #phraseCatSeg { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #phraseCatSeg::-webkit-scrollbar { display: none; }
+  #phraseCatSeg button { flex: 0 0 auto; white-space: nowrap; padding: 8px 14px; }
   .setting-block { margin-top: 18px; border-top: 1px solid #eef2f9; padding-top: 16px; }
   .setting-block strong { display: block; font-size: 15.5px; }
   .setting-block .desc { display: block; font-size: 13.5px; color: #71809f; margin: 2px 0 10px; line-height: 1.45; }
   .setting-block input[type="time"] { width: auto; min-height: 48px; font-size: 17px; }
+  .setting-block select.voice-select {
+    width: 100%; min-height: 50px; border: 1.5px solid #cfdcf2; border-radius: 12px;
+    padding: 10px 12px; font: inherit; font-size: 16px; color: #14213d; background: #fff;
+  }
+  .voice-note { font-size: 13.5px; color: #9a6200; margin: 8px 0 0; line-height: 1.45; }
+  .voice-note[hidden] { display: none; }
+  .voice-toast {
+    position: fixed; left: 16px; right: 16px; z-index: 60;
+    bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+    max-width: 520px; margin: 0 auto; background: #7a1f16; color: #fff;
+    border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 600;
+    line-height: 1.5; box-shadow: 0 14px 36px rgba(60,10,5,.35); text-align: center;
+  }
+  .voice-toast[hidden] { display: none; }
+  body.bigtext .setting-block select.voice-select { font-size: 17.5px; min-height: 56px; }
+  body.bigtext .voice-toast { font-size: 17px; }
   .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
   .quiz-options button {
     text-align: start; min-height: 52px; padding: 12px 16px; border-radius: 14px;
@@ -587,8 +606,15 @@
     <h2 id="phrasesTitle">Hazır cümleler</h2>
     <p class="sub" id="phrasesSub">Cümleye dokun, seçili dilde sesli söylensin. Yıldızla favorilerine ekle.</p>
     <div class="seg" role="group" id="phraseCatSeg">
-      <button type="button" id="phraseCatWork" aria-pressed="true">İş hayatı</button>
-      <button type="button" id="phraseCatDaily" aria-pressed="false">Günlük hayat</button>
+      <button type="button" id="phraseCatGreet" aria-pressed="true">Selamlaşma</button>
+      <button type="button" id="phraseCatHome" aria-pressed="false">Ev</button>
+      <button type="button" id="phraseCatShopping" aria-pressed="false">Alışveriş</button>
+      <button type="button" id="phraseCatHealth" aria-pressed="false">Sağlık</button>
+      <button type="button" id="phraseCatTravel" aria-pressed="false">Yol ve ulaşım</button>
+      <button type="button" id="phraseCatSchool" aria-pressed="false">Okul</button>
+      <button type="button" id="phraseCatOfficial" aria-pressed="false">Belediye ve resmi işler</button>
+      <button type="button" id="phraseCatPhone" aria-pressed="false">Telefon</button>
+      <button type="button" id="phraseCatRestaurant" aria-pressed="false">Restoran</button>
       <button type="button" id="phraseCatFav" aria-pressed="false">Favorilerim</button>
     </div>
     <div id="phraseList"></div>
@@ -661,7 +687,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Poncik Dil v1.5.0</p>
+    <p class="version-line" id="versionLine">Poncik Dil v1.5.1</p>
   </section>
 </main>
 
@@ -706,6 +732,22 @@
       </div>
     </div>
     <div class="setting-block">
+      <strong id="gemVoiceTitle">Öğretmen / çevirmen sesi</strong>
+      <span class="desc" id="gemVoiceDesc">Canlı konuşmada Poncik bu sesle konuşur. Değişiklik bir sonraki konuşmada geçerli olur.</span>
+      <label for="gemVoiceSelect" id="gemVoiceLabel">Öğretmen / çevirmen sesi</label>
+      <select class="voice-select" id="gemVoiceSelect"></select>
+    </div>
+    <div class="setting-block">
+      <strong id="ttsVoiceTitle">Hazır cümle / kelime sesi</strong>
+      <span class="desc" id="ttsVoiceDesc">Seçili dil için cihazındaki sesler.</span>
+      <label for="ttsVoiceSelect" id="ttsVoiceLabel">Hazır cümle / kelime sesi</label>
+      <select class="voice-select" id="ttsVoiceSelect"></select>
+      <p class="voice-note" id="ttsVoiceNote" hidden></p>
+      <div class="actions">
+        <button type="button" id="ttsVoicePreviewBtn">Sesi dinle</button>
+      </div>
+    </div>
+    <div class="setting-block">
       <strong id="reminderTitle">Günlük hatırlatma</strong>
       <span class="desc" id="reminderDesc">Seçtiğin saatte pratik hatırlatması gösterilir. Uygulama açıkken çalışır; izin verirsen bildirim de gösterir.</span>
       <div class="setting-row" style="border-top:0;margin-top:0;padding-top:0">
@@ -722,6 +764,8 @@
     </div>
   </div>
 </div>
+
+<div class="voice-toast" id="voiceToast" role="alert" hidden></div>
 
 <div id="carOverlay" hidden>
   <button type="button" id="carOrb" aria-label="Konuşmayı başlat">Başlamak için dokun</button>
@@ -1815,6 +1859,15 @@
     phrasesTitle: ["Hazır cümleler", "Kant-en-klare zinnen", "Ready-made phrases", "Fertige Sätze", "Phrases toutes faites", "Frases listas", "Frasi pronte", "جمل جاهزة", "Готови изречения", "Gotove rečenice", "Gotowe zdania", "Frases prontas", "Готовые фразы", "Fraze gata făcute", "جمله‌های آماده", "چمتو جملې"],
     phrasesSub: ["Cümleye dokun, seçili dilde sesli söylensin. Yıldızla favorilerine ekle.", "Tik op een zin om hem in de gekozen taal te horen. Tik op de ster voor favorieten.", "Tap a phrase to hear it in the selected language. Tap the star to add it to favourites.", "Tippe auf einen Satz, um ihn in der gewählten Sprache zu hören. Mit dem Stern zu Favoriten hinzufügen.", "Touchez une phrase pour l’entendre dans la langue choisie. Touchez l’étoile pour l’ajouter aux favoris.", "Toca una frase para escucharla en el idioma elegido. Toca la estrella para añadirla a favoritos.", "Tocca una frase per ascoltarla nella lingua scelta. Tocca la stella per aggiungerla ai preferiti.", "المس جملة لسماعها باللغة المختارة. المس النجمة لإضافتها إلى المفضلة.", "Докосни изречение, за да го чуеш на избрания език. Докосни звездата за любими.", "Dodirni rečenicu da je čuješ na izabranom jeziku. Dodirni zvezdicu za omiljene.", "Dotknij zdania, aby usłyszeć je w wybranym języku. Dotknij gwiazdki, aby dodać do ulubionych.", "Toque numa frase para a ouvir no idioma escolhido. Toque na estrela para a adicionar aos favoritos.", "Нажмите на фразу, чтобы услышать её на выбранном языке. Нажмите звезду, чтобы добавить в избранное.", "Atinge o frază ca să o auzi în limba aleasă. Atinge steaua ca să o adaugi la favorite.", "روی جمله بزنید تا به زبان انتخاب‌شده شنیده شود. برای افزودن به علاقه‌مندی‌ها روی ستاره بزنید.", "په جمله ټک وکړئ چې په ټاکلې ژبه یې واورئ. د خوښې لپاره په ستوري ټک وکړئ."],
     phraseFavs: ["Favorilerim", "Mijn favorieten", "My favourites", "Meine Favoriten", "Mes favoris", "Mis favoritos", "I miei preferiti", "المفضلة لدي", "Моите любими", "Moji omiljeni", "Moje ulubione", "Os meus favoritos", "Моё избранное", "Favoritele mele", "علاقه‌مندی‌های من", "زما خوښې"],
+    phraseCatGreet: ["Selamlaşma", "Begroeting", "Greetings", "Begrüßung", "Salutations", "Saludos", "Saluti", "التحية", "Поздрави", "Pozdravi", "Powitania", "Saudações", "Приветствия", "Saluturi", "سلام و احوال‌پرسی", "سلام او احوال پوښتنه"],
+    phraseCatHome: ["Ev", "Thuis", "Home", "Zuhause", "Maison", "Casa", "Casa", "المنزل", "Дом", "Kuća", "Dom", "Casa", "Дом", "Acasă", "خانه", "کور"],
+    phraseCatShopping: ["Alışveriş", "Winkelen", "Shopping", "Einkaufen", "Achats", "Compras", "Acquisti", "التسوق", "Пазаруване", "Kupovina", "Zakupy", "Compras", "Покупки", "Cumpărături", "خرید", "پېرود"],
+    phraseCatHealth: ["Sağlık", "Gezondheid", "Health", "Gesundheit", "Santé", "Salud", "Salute", "الصحة", "Здраве", "Zdravlje", "Zdrowie", "Saúde", "Здоровье", "Sănătate", "صحت", "روغتیا"],
+    phraseCatTravel: ["Yol ve ulaşım", "Reizen en vervoer", "Travel and transport", "Reisen und Verkehr", "Voyage et transport", "Viajes y transporte", "Viaggi e trasporti", "السفر والمواصلات", "Пътуване и транспорт", "Putovanje i prevoz", "Podróże i transport", "Viagens e transportes", "Поездки и транспорт", "Călătorii și transport", "سفر و ترانسپورت", "سفر او ترانسپورت"],
+    phraseCatSchool: ["Okul", "School", "School", "Schule", "École", "Escuela", "Scuola", "المدرسة", "Училище", "Škola", "Szkoła", "Escola", "Школа", "Școala", "مکتب", "ښوونځی"],
+    phraseCatOfficial: ["Belediye ve resmi işler", "Gemeente en officiële zaken", "Municipality and official matters", "Gemeinde und Behörden", "Mairie et démarches officielles", "Ayuntamiento y trámites oficiales", "Comune e pratiche ufficiali", "البلدية والمعاملات الرسمية", "Община и официални дела", "Opština i zvanični poslovi", "Gmina i sprawy urzędowe", "Câmara municipal e assuntos oficiais", "Мэрия и официальные дела", "Primărie și treburi oficiale", "شاروالی و کارهای رسمی", "ښاروالۍ او رسمي کارونه"],
+    phraseCatPhone: ["Telefon", "Telefoon", "Phone", "Telefon", "Téléphone", "Teléfono", "Telefono", "الهاتف", "Телефон", "Telefon", "Telefon", "Telefone", "Телефон", "Telefon", "تلیفون", "ټیلیفون"],
+    phraseCatRestaurant: ["Restoran", "Restaurant", "Restaurant", "Restaurant", "Restaurant", "Restaurante", "Ristorante", "المطعم", "Ресторант", "Restoran", "Restauracja", "Restaurante", "Ресторан", "Restaurant", "رستورانت", "رستورانت"],
     phraseFavAria: ["Favorilere ekle veya çıkar", "Toevoegen aan of verwijderen uit favorieten", "Add to or remove from favourites", "Zu Favoriten hinzufügen oder entfernen", "Ajouter aux favoris ou retirer", "Añadir a favoritos o quitar", "Aggiungi ai preferiti o rimuovi", "إضافة إلى المفضلة أو إزالتها", "Добави или премахни от любими", "Dodaj u omiljene ili ukloni", "Dodaj do ulubionych lub usuń", "Adicionar aos favoritos ou remover", "Добавить в избранное или убрать", "Adaugă la favorite sau elimină", "افزودن به علاقه‌مندی‌ها یا حذف", "خوښو ته اضافه کول یا لرې کول"],
     phrasesEmptyFav: ["Henüz favori cümlen yok. Bir cümlenin yıldızına dokun.", "Je hebt nog geen favoriete zinnen. Tik op de ster bij een zin.", "You have no favourite phrases yet. Tap the star on a phrase.", "Du hast noch keine Lieblingssätze. Tippe auf den Stern bei einem Satz.", "Vous n’avez pas encore de phrases favorites. Touchez l’étoile d’une phrase.", "Aún no tienes frases favoritas. Toca la estrella de una frase.", "Non hai ancora frasi preferite. Tocca la stella di una frase.", "ليس لديك جمل مفضلة بعد. المس نجمة جملة ما.", "Все още нямаш любими изречения. Докосни звездата на изречение.", "Još nemaš omiljene rečenice. Dodirni zvezdicu pored rečenice.", "Nie masz jeszcze ulubionych zdań. Dotknij gwiazdki przy zdaniu.", "Ainda não tem frases favoritas. Toque na estrela de uma frase.", "У вас пока нет избранных фраз. Нажмите звезду у фразы.", "Nu ai încă fraze favorite. Atinge steaua unei fraze.", "هنوز جملهٔ علاقه‌مندی ندارید. روی ستارهٔ یک جمله بزنید.", "لا تر اوسه خوښې جملې نلرئ. د یوې جملې په ستوري ټک وکړئ."],
     weeklyTitle: ["Haftalık ilerleme raporu", "Wekelijks voortgangsrapport", "Weekly progress report", "Wöchentlicher Fortschrittsbericht", "Rapport hebdomadaire de progrès", "Informe semanal de progreso", "Rapporto settimanale sui progressi", "تقرير التقدم الأسبوعي", "Седмичен отчет за напредъка", "Nedeljni izveštaj o napretku", "Tygodniowy raport postępów", "Relatório semanal de progresso", "Недельный отчёт о прогрессе", "Raport săptămânal de progres", "گزارش پیشرفت هفتگی", "اوونیز پرمختګ راپور"],
@@ -1848,6 +1901,28 @@
     kidsWordsTitle: ["Kelimeler", "Woorden", "Words", "Wörter", "Mots", "Palabras", "Parole", "الكلمات", "Думи", "Reči", "Słowa", "Palavras", "Слова", "Cuvinte", "واژه‌ها", "ټکي"]
   };
   Object.keys(I18N_V15).forEach(function (key) { I18N[key] = I18N_V15[key]; });
+
+  /* v1.5.1 ses düzeltmesi metinleri: her satır 16 uygulama dilinde
+     (tr, nl, en, de, fr, es, it, ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var I18N_V151 = {
+    gemVoiceTitle: ["Öğretmen / çevirmen sesi", "Stem van leraar / vertaler", "Teacher / interpreter voice", "Stimme von Lehrer / Dolmetscher", "Voix du professeur / interprète", "Voz del profesor / traductor", "Voce insegnante / traduttore", "صوت المعلم / المترجم", "Глас на учителя / преводача", "Glas učitelja / prevodioca", "Głos nauczyciela / tłumacza", "Voz do professor / tradutor", "Голос учителя / переводчика", "Vocea profesorului / traducătorului", "صدای آموزگار / مترجم", "د ښوونکي / ژباړونکي غږ"],
+    gemVoiceDesc: ["Canlı konuşmada Poncik bu sesle konuşur. Değişiklik bir sonraki konuşmada geçerli olur.", "In het live gesprek spreekt Poncik met deze stem. De wijziging geldt vanaf het volgende gesprek.", "In live conversation Poncik speaks with this voice. The change applies from the next conversation.", "Im Live-Gespräch spricht Poncik mit dieser Stimme. Die Änderung gilt ab dem nächsten Gespräch.", "En conversation en direct, Poncik parle avec cette voix. Le changement s’applique dès la prochaine conversation.", "En la conversación en vivo Poncik habla con esta voz. El cambio se aplica desde la siguiente conversación.", "Nella conversazione dal vivo Poncik parla con questa voce. La modifica vale dalla prossima conversazione.", "في المحادثة المباشرة يتحدث بونجيك بهذا الصوت. يسري التغيير من المحادثة التالية.", "В живия разговор Пончик говори с този глас. Промяната важи от следващия разговор.", "U razgovoru uživo Poncik govori ovim glasom. Promena važi od sledećeg razgovora.", "W rozmowie na żywo Poncik mówi tym głosem. Zmiana obowiązuje od następnej rozmowy.", "Na conversa ao vivo, o Poncik fala com esta voz. A alteração vale a partir da próxima conversa.", "В живом разговоре Пончик говорит этим голосом. Изменение действует со следующего разговора.", "În conversația live, Poncik vorbește cu această voce. Schimbarea se aplică de la următoarea conversație.", "در گفتگوی زنده پونجیک با این صدا صحبت می‌کند. تغییر از گفتگوی بعدی اعمال می‌شود.", "په ژوندۍ خبرو کې پونجیک په دې غږ خبرې کوي. بدلون له راتلونکې خبرې څخه پلي کېږي."],
+    ttsVoiceTitle: ["Hazır cümle / kelime sesi", "Stem voor zinnen / woorden", "Phrase / word voice", "Stimme für Sätze / Wörter", "Voix des phrases / mots", "Voz de frases / palabras", "Voce per frasi / parole", "صوت الجمل / الكلمات", "Глас за изречения / думи", "Glas za rečenice / reči", "Głos zdań / słów", "Voz de frases / palavras", "Голос для фраз / слов", "Vocea pentru fraze / cuvinte", "صدای جمله‌ها / واژه‌ها", "د جملو / ټکو غږ"],
+    ttsVoiceDesc: ["{lang} için cihazındaki sesler. Hazır cümleler, çocuk modu ve kelimeler bu sesle söylenir.", "Stemmen op je toestel voor {lang}. Kant-en-klare zinnen, kindermodus en woorden worden met deze stem gezegd.", "Voices on your device for {lang}. Ready-made phrases, kids mode and words are spoken with this voice.", "Stimmen auf deinem Gerät für {lang}. Fertige Sätze, Kindermodus und Wörter werden mit dieser Stimme gesprochen.", "Voix de votre appareil pour {lang}. Les phrases toutes faites, le mode enfant et les mots sont dits avec cette voix.", "Voces de tu dispositivo para {lang}. Las frases hechas, el modo infantil y las palabras se dicen con esta voz.", "Voci del tuo dispositivo per {lang}. Frasi pronte, modalità bambini e parole vengono dette con questa voce.", "أصوات جهازك لـ{lang}. تُقال الجمل الجاهزة ووضع الأطفال والكلمات بهذا الصوت.", "Гласове на устройството ти за {lang}. Готовите изречения, детският режим и думите се казват с този глас.", "Glasovi na tvom uređaju za {lang}. Gotove rečenice, dečji režim i reči izgovaraju se ovim glasom.", "Głosy na twoim urządzeniu dla {lang}. Gotowe zdania, tryb dziecięcy i słowa są mówione tym głosem.", "Vozes do seu dispositivo para {lang}. Frases prontas, modo criança e palavras são ditas com esta voz.", "Голоса на вашем устройстве для {lang}. Готовые фразы, детский режим и слова произносятся этим голосом.", "Vocile de pe dispozitivul tău pentru {lang}. Frazele gata făcute, modul copii și cuvintele sunt spuse cu această voce.", "صداهای دستگاه شما برای {lang}. جمله‌های آماده، حالت کودک و واژه‌ها با این صدا گفته می‌شوند.", "ستاسو په وسیله کې د {lang} غږونه. چمتو جملې، د ماشوم حالت او ټکي په دې غږ ویل کېږي."],
+    ttsVoiceDefault: ["Varsayılan cihaz sesi", "Standaardstem van toestel", "Default device voice", "Standardstimme des Geräts", "Voix par défaut de l’appareil", "Voz predeterminada del dispositivo", "Voce predefinita del dispositivo", "صوت الجهاز الافتراضي", "Глас на устройството по подразбиране", "Podrazumevani glas uređaja", "Domyślny głos urządzenia", "Voz predefinida do dispositivo", "Голос устройства по умолчанию", "Vocea implicită a dispozitivului", "صدای پیش‌فرض دستگاه", "د وسیلې ډیفالټ غږ"],
+    ttsVoiceNone: ["Cihaz sesi bulunamadı, varsayılan kullanılacak.", "Geen toestelstem gevonden, de standaard wordt gebruikt.", "No device voice found, the default will be used.", "Keine Gerätestimme gefunden, die Standardstimme wird verwendet.", "Aucune voix d’appareil trouvée, la voix par défaut sera utilisée.", "No se encontró voz del dispositivo, se usará la predeterminada.", "Nessuna voce del dispositivo trovata, verrà usata quella predefinita.", "لم يتم العثور على صوت للجهاز، سيُستخدم الافتراضي.", "Не е намерен глас на устройството, ще се използва този по подразбиране.", "Nije pronađen glas uređaja, koristiće se podrazumevani.", "Nie znaleziono głosu urządzenia, zostanie użyty domyślny.", "Nenhuma voz do dispositivo encontrada, será usada a predefinida.", "Голос устройства не найден, будет использован голос по умолчанию.", "Nu s-a găsit nicio voce a dispozitivului, se va folosi cea implicită.", "صدای دستگاه پیدا نشد، صدای پیش‌فرض استفاده می‌شود.", "د وسیلې غږ ونه موندل شو، ډیفالټ به وکارول شي."],
+    ttsVoicePreview: ["Sesi dinle", "Beluister de stem", "Listen to the voice", "Stimme anhören", "Écouter la voix", "Escuchar la voz", "Ascolta la voce", "استمع إلى الصوت", "Чуй гласа", "Poslušaj glas", "Posłuchaj głosu", "Ouvir a voz", "Прослушать голос", "Ascultă vocea", "گوش دادن به صدا", "غږ واورئ"],
+    voiceFemale: ["Kadın", "Vrouw", "Female", "Weiblich", "Femme", "Mujer", "Donna", "امرأة", "Женски", "Ženski", "Kobiecy", "Feminina", "Женский", "Feminin", "زن", "ښځینه"],
+    voiceMale: ["Erkek", "Man", "Male", "Männlich", "Homme", "Hombre", "Uomo", "رجل", "Мъжки", "Muški", "Męski", "Masculina", "Мужской", "Masculin", "مرد", "نارینه"],
+    ttsError: ["Ses çıkarılamadı. Telefonun sesini açıp tekrar dokun. ({reason})", "Het geluid kon niet worden afgespeeld. Zet het volume aan en tik opnieuw. ({reason})", "The sound could not be played. Turn the volume up and tap again. ({reason})", "Der Ton konnte nicht abgespielt werden. Lautstärke erhöhen und erneut tippen. ({reason})", "Le son n’a pas pu être lu. Montez le volume et touchez à nouveau. ({reason})", "No se pudo reproducir el sonido. Sube el volumen y toca de nuevo. ({reason})", "Impossibile riprodurre il suono. Alza il volume e tocca di nuovo. ({reason})", "تعذر تشغيل الصوت. ارفع الصوت والمس مجددًا. ({reason})", "Звукът не можа да се възпроизведе. Увеличи звука и докосни отново. ({reason})", "Zvuk nije mogao da se reprodukuje. Pojačaj zvuk i dodirni ponovo. ({reason})", "Nie udało się odtworzyć dźwięku. Zwiększ głośność i dotknij ponownie. ({reason})", "Não foi possível reproduzir o som. Aumente o volume e toque novamente. ({reason})", "Не удалось воспроизвести звук. Прибавьте громкость и нажмите ещё раз. ({reason})", "Sunetul nu a putut fi redat. Mărește volumul și atinge din nou. ({reason})", "صدا پخش نشد. صدای تلفن را زیاد کنید و دوباره بزنید. ({reason})", "غږ ونه غږېد. د ټیلیفون غږ لوړ کړئ او بیا ټک وکړئ. ({reason})"],
+    ttsUnsupported: ["Bu cihazda sesli okuma desteklenmiyor.", "Voorlezen wordt op dit toestel niet ondersteund.", "Text-to-speech is not supported on this device.", "Vorlesen wird auf diesem Gerät nicht unterstützt.", "La lecture vocale n’est pas prise en charge sur cet appareil.", "La lectura en voz alta no es compatible con este dispositivo.", "La lettura vocale non è supportata su questo dispositivo.", "القراءة الصوتية غير مدعومة على هذا الجهاز.", "Гласовото четене не се поддържа на това устройство.", "Čitanje naglas nije podržano na ovom uređaju.", "Czytanie na głos nie jest obsługiwane na tym urządzeniu.", "A leitura em voz alta não é suportada neste dispositivo.", "Озвучивание не поддерживается на этом устройстве.", "Citirea vocală nu este acceptată pe acest dispozitiv.", "خواندن با صدا در این دستگاه پشتیبانی نمی‌شود.", "په دې وسیله کې غږیز لوستل نه ملاتړ کېږي."],
+    orbNoKey: ["Gemini anahtarı yok. Açılan Ayarlar’dan anahtarını ekleyip Kaydet’e dokun.", "Geen Gemini-sleutel. Voeg je sleutel toe in de geopende Instellingen en tik op Opslaan.", "No Gemini key. Add your key in the Settings that opened and tap Save.", "Kein Gemini-Schlüssel. Füge deinen Schlüssel in den geöffneten Einstellungen hinzu und tippe auf Speichern.", "Pas de clé Gemini. Ajoutez votre clé dans les Réglages ouverts et touchez Enregistrer.", "Sin clave de Gemini. Añade tu clave en los Ajustes abiertos y toca Guardar.", "Nessuna chiave Gemini. Aggiungi la tua chiave nelle Impostazioni aperte e tocca Salva.", "لا يوجد مفتاح Gemini. أضف مفتاحك في الإعدادات المفتوحة والمس حفظ.", "Няма ключ за Gemini. Добави ключа си в отворените Настройки и докосни Запази.", "Nema Gemini ključa. Dodaj svoj ključ u otvorenim Podešavanjima i dodirni Sačuvaj.", "Brak klucza Gemini. Dodaj swój klucz w otwartych Ustawieniach i dotknij Zapisz.", "Sem chave Gemini. Adicione a sua chave nas Definições abertas e toque em Guardar.", "Нет ключа Gemini. Добавьте ключ в открывшихся Настройках и нажмите Сохранить.", "Fără cheie Gemini. Adaugă cheia în Setările deschise și atinge Salvează.", "کلید Gemini نیست. کلید را در تنظیمات بازشده اضافه کنید و ذخیره را بزنید.", "د Gemini کیلي نشته. کیلي په پرانیستل شویو تنظیماتو کې اضافه کړئ او ساتل ټک کړئ."],
+    micUnsupported: ["Bu tarayıcıda mikrofon kullanılamıyor. Sayfayı Safari’de açıp tekrar dene.", "De microfoon kan in deze browser niet worden gebruikt. Open de pagina in Safari en probeer opnieuw.", "The microphone cannot be used in this browser. Open the page in Safari and try again.", "Das Mikrofon kann in diesem Browser nicht verwendet werden. Öffne die Seite in Safari und versuche es erneut.", "Le microphone ne peut pas être utilisé dans ce navigateur. Ouvrez la page dans Safari et réessayez.", "El micrófono no se puede usar en este navegador. Abre la página en Safari e inténtalo de nuevo.", "Il microfono non può essere usato in questo browser. Apri la pagina in Safari e riprova.", "لا يمكن استخدام الميكروفون في هذا المتصفح. افتح الصفحة في Safari وحاول مجددًا.", "Микрофонът не може да се използва в този браузър. Отвори страницата в Safari и опитай отново.", "Mikrofon ne može da se koristi u ovom pregledaču. Otvori stranicu u Safariju i pokušaj ponovo.", "Mikrofonu nie można użyć w tej przeglądarce. Otwórz stronę w Safari i spróbuj ponownie.", "O microfone não pode ser usado neste navegador. Abra a página no Safari e tente novamente.", "Микрофон нельзя использовать в этом браузере. Откройте страницу в Safari и попробуйте ещё раз.", "Microfonul nu poate fi folosit în acest browser. Deschide pagina în Safari și încearcă din nou.", "میکروفون در این مرورگر قابل استفاده نیست. صفحه را در Safari باز کنید و دوباره تلاش کنید.", "په دې براوزر کې مایکروفون نه کارېږي. پاڼه په Safari کې پرانیزئ او بیا هڅه وکړئ."],
+    audioFailed: ["Ses başlatılamadı. Küreye tekrar dokun; olmazsa sayfayı kapatıp aç.", "Het geluid kon niet worden gestart. Tik opnieuw op de bol; lukt het niet, sluit en open de pagina opnieuw.", "Audio could not be started. Tap the orb again; if it still fails, close and reopen the page.", "Audio konnte nicht gestartet werden. Tippe erneut auf die Kugel; wenn es nicht geht, Seite schließen und neu öffnen.", "L’audio n’a pas pu démarrer. Touchez à nouveau la sphère ; sinon fermez et rouvrez la page.", "No se pudo iniciar el audio. Toca de nuevo la esfera; si no funciona, cierra y abre la página.", "Impossibile avviare l’audio. Tocca di nuovo la sfera; se non funziona, chiudi e riapri la pagina.", "تعذر بدء الصوت. المس الكرة مجددًا؛ وإذا لم يعمل أغلق الصفحة وافتحها.", "Звукът не можа да се стартира. Докосни отново кълбото; ако не стане, затвори и отвори страницата.", "Zvuk nije mogao da se pokrene. Dodirni ponovo kuglu; ako ne radi, zatvori i otvori stranicu.", "Nie udało się uruchomić dźwięku. Dotknij ponownie kuli; jeśli nie działa, zamknij i otwórz stronę.", "Não foi possível iniciar o áudio. Toque novamente na esfera; se não funcionar, feche e abra a página.", "Не удалось запустить звук. Нажмите на сферу ещё раз; если не поможет, закройте и откройте страницу.", "Audioul nu a putut fi pornit. Atinge din nou sfera; dacă nu merge, închide și deschide pagina.", "صدا شروع نشد. دوباره روی کره بزنید؛ اگر نشد صفحه را ببندید و باز کنید.", "غږ پیل نه شو. بیا په ګوی ټک وکړئ؛ که ونه شو پاڼه وتړئ او پرانیزئ."],
+    connTimeout: ["Bağlantı zaman aşımına uğradı. İnternetini kontrol edip küreye tekrar dokun.", "De verbinding is verlopen. Controleer je internet en tik opnieuw op de bol.", "The connection timed out. Check your internet and tap the orb again.", "Die Verbindung ist abgelaufen. Prüfe dein Internet und tippe erneut auf die Kugel.", "La connexion a expiré. Vérifiez votre connexion et touchez à nouveau la sphère.", "La conexión tardó demasiado. Comprueba tu conexión y toca de nuevo la esfera.", "La connessione è scaduta. Controlla la connessione e tocca di nuovo la sfera.", "انتهت مهلة الاتصال. تحقق من الإنترنت والمس الكرة مجددًا.", "Връзката изтече. Провери интернета си и докосни отново кълбото.", "Veza je istekla. Proveri internet i dodirni ponovo kuglu.", "Połączenie przekroczyło czas. Sprawdź internet i dotknij ponownie kuli.", "A ligação expirou. Verifique a internet e toque novamente na esfera.", "Время соединения истекло. Проверьте интернет и нажмите на сферу ещё раз.", "Conexiunea a expirat. Verifică internetul și atinge din nou sfera.", "اتصال زمان‌بر شد. اینترنت را بررسی کنید و دوباره روی کره بزنید.", "نښلونه وخت تېر شو. انټرنیټ وګورئ او بیا په ګوی ټک وکړئ."],
+    startingMic: ["Mikrofon açılıyor…", "Microfoon wordt geopend…", "Opening the microphone…", "Mikrofon wird geöffnet…", "Ouverture du microphone…", "Abriendo el micrófono…", "Apertura del microfono…", "جارٍ فتح الميكروفون…", "Микрофонът се отваря…", "Mikrofon se otvara…", "Otwieranie mikrofonu…", "A abrir o microfone…", "Открывается микрофон…", "Se deschide microfonul…", "میکروفون باز می‌شود…", "مایکروفون پرانیستل کېږي…"]
+  };
+  Object.keys(I18N_V151).forEach(function (key) { I18N[key] = I18N_V151[key]; });
 
   LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
   LANG_NAMES.sr = ["Sırpça", "Servisch", "Serbian", "Serbisch", "serbe", "serbio", "serbo"];
@@ -2252,99 +2327,57 @@
     ]
   };
 
-  /* v1.5.0 hazır cümleler: öğrenilen dilde cümle + Türkçe anlamı */
+  /* v1.5.1 hazır cümleler: gündelik kategoriler, öğrenilen dilde cümle + Türkçe anlamı */
+  var PHRASE_CATS = [
+    { cat: "greet", btn: "phraseCatGreet", key: "phraseCatGreet" },
+    { cat: "home", btn: "phraseCatHome", key: "phraseCatHome" },
+    { cat: "shopping", btn: "phraseCatShopping", key: "phraseCatShopping" },
+    { cat: "health", btn: "phraseCatHealth", key: "phraseCatHealth" },
+    { cat: "travel", btn: "phraseCatTravel", key: "phraseCatTravel" },
+    { cat: "school", btn: "phraseCatSchool", key: "phraseCatSchool" },
+    { cat: "official", btn: "phraseCatOfficial", key: "phraseCatOfficial" },
+    { cat: "phone", btn: "phraseCatPhone", key: "phraseCatPhone" },
+    { cat: "restaurant", btn: "phraseCatRestaurant", key: "phraseCatRestaurant" },
+    { cat: "fav", btn: "phraseCatFav", key: "phraseFavs" }
+  ];
   var PHRASES = [
-    { id: "w1", cat: "work", tr: "Merhaba, ben elektrikçiyim. Size nasıl yardım edebilirim?", x: {
-      nl: "Hallo, ik ben elektricien. Hoe kan ik u helpen?", en: "Hello, I am an electrician. How can I help you?",
-      de: "Hallo, ich bin Elektriker. Wie kann ich Ihnen helfen?", fr: "Bonjour, je suis électricien. Comment puis-je vous aider ?",
-      es: "Hola, soy electricista. ¿En qué puedo ayudarle?", it: "Buongiorno, sono un elettricista. Come posso aiutarla?",
-      ar: "مرحبًا، أنا كهربائي. كيف يمكنني مساعدتك؟", ru: "Здравствуйте, я электрик. Чем могу помочь?",
-      pl: "Dzień dobry, jestem elektrykiem. W czym mogę pomóc?", pt: "Olá, sou eletricista. Como posso ajudar?",
-      bg: "Здравейте, аз съм електротехник. Как мога да помогна?", sr: "Zdravo, ja sam električar. Kako mogu da pomognem?",
-      ro: "Bună ziua, sunt electrician. Cu ce vă pot ajuta?", fa: "سلام، من برق‌کار هستم. چطور می‌توانم کمک کنم؟",
-      ps: "سلام، زه برېښناکار یم. څنګه مرسته کولی شم؟" } },
-    { id: "w2", cat: "work", tr: "Önce elektriği kapatmam gerekiyor, güvenlik için.", x: {
-      nl: "Ik moet eerst de stroom uitschakelen, voor de veiligheid.", en: "I need to switch off the power first, for safety.",
-      de: "Ich muss zuerst den Strom abschalten, zur Sicherheit.", fr: "Je dois d’abord couper le courant, pour la sécurité.",
-      es: "Primero tengo que cortar la electricidad, por seguridad.", it: "Prima devo staccare la corrente, per sicurezza.",
-      ar: "يجب أن أقطع الكهرباء أولًا من أجل السلامة.", ru: "Сначала мне нужно отключить электричество, для безопасности.",
-      pl: "Najpierw muszę wyłączyć prąd, dla bezpieczeństwa.", pt: "Primeiro preciso desligar a eletricidade, por segurança.",
-      bg: "Първо трябва да изключа тока, за безопасност.", sr: "Prvo moram da isključim struju, radi bezbednosti.",
-      ro: "Mai întâi trebuie să opresc curentul, pentru siguranță.", fa: "اول باید برق را قطع کنم، برای ایمنی.",
-      ps: "لومړی باید برېښنا بنده کړم، د خوندیتوب لپاره." } },
-    { id: "w3", cat: "work", tr: "Sorun sigorta kutusunda; sigorta atmış.", x: {
-      nl: "Het probleem zit in de zekeringkast; de zekering is gesprongen.", en: "The problem is in the fuse box; the fuse has tripped.",
-      de: "Das Problem ist im Sicherungskasten; die Sicherung ist herausgesprungen.", fr: "Le problème est dans le tableau électrique ; le fusible a sauté.",
-      es: "El problema está en el cuadro eléctrico; ha saltado el fusible.", it: "Il problema è nel quadro elettrico; è scattato il fusibile.",
-      ar: "المشكلة في صندوق القواطع؛ لقد فصل القاطع.", ru: "Проблема в электрощитке; предохранитель выбило.",
-      pl: "Problem jest w skrzynce bezpieczników; bezpiecznik wyskoczył.", pt: "O problema está no quadro elétrico; o fusível disparou.",
-      bg: "Проблемът е в таблото; предпазителят е изключил.", sr: "Problem je u kutiji osigurača; osigurač je iskočio.",
-      ro: "Problema este în tabloul electric; siguranța a sărit.", fa: "مشکل در جعبه فیوز است؛ فیوز پریده است.",
-      ps: "ستونزه د فیوز په بکس کې ده؛ فیوز لوېدلی دی." } },
-    { id: "w4", cat: "work", tr: "Bu iş yaklaşık iki saat sürer.", x: {
-      nl: "Dit werk duurt ongeveer twee uur.", en: "This job will take about two hours.",
-      de: "Diese Arbeit dauert ungefähr zwei Stunden.", fr: "Ce travail prendra environ deux heures.",
-      es: "Este trabajo tardará unas dos horas.", it: "Questo lavoro richiederà circa due ore.",
-      ar: "سيستغرق هذا العمل حوالي ساعتين.", ru: "Эта работа займёт около двух часов.",
-      pl: "Ta praca zajmie około dwóch godzin.", pt: "Este trabalho demora cerca de duas horas.",
-      bg: "Тази работа ще отнеме около два часа.", sr: "Ovaj posao će trajati oko dva sata.",
-      ro: "Această lucrare durează aproximativ două ore.", fa: "این کار حدود دو ساعت طول می‌کشد.",
-      ps: "دا کار شاوخوا دوه ساعته نیسي." } },
-    { id: "w5", cat: "work", tr: "Size bugün fiyat teklifi göndereceğim.", x: {
-      nl: "Ik stuur u vandaag een offerte.", en: "I will send you a quote today.",
-      de: "Ich schicke Ihnen heute ein Angebot.", fr: "Je vous enverrai un devis aujourd’hui.",
-      es: "Hoy le enviaré un presupuesto.", it: "Oggi le invierò un preventivo.",
-      ar: "سأرسل لك عرض سعر اليوم.", ru: "Сегодня я отправлю вам смету.",
-      pl: "Dzisiaj wyślę panu ofertę cenową.", pt: "Hoje envio-lhe um orçamento.",
-      bg: "Днес ще ви изпратя оферта.", sr: "Danas ću vam poslati ponudu.",
-      ro: "Astăzi vă trimit o ofertă de preț.", fa: "امروز برایتان پیش‌فاکتور می‌فرستم.",
-      ps: "نن به درته د بیې وړاندیز واستوم." } },
-    { id: "w6", cat: "work", tr: "Malzeme ve işçilik dahil toplam fiyat budur.", x: {
-      nl: "Dit is de totaalprijs, inclusief materiaal en werkuren.", en: "This is the total price, including materials and labour.",
-      de: "Das ist der Gesamtpreis, inklusive Material und Arbeitszeit.", fr: "Voici le prix total, matériel et main-d’œuvre compris.",
-      es: "Este es el precio total, con material y mano de obra incluidos.", it: "Questo è il prezzo totale, materiali e manodopera inclusi.",
-      ar: "هذا هو السعر الإجمالي، شاملًا المواد واليد العاملة.", ru: "Это общая цена, включая материалы и работу.",
-      pl: "To jest cena całkowita, z materiałem i robocizną.", pt: "Este é o preço total, incluindo material e mão de obra.",
-      bg: "Това е общата цена, включително материали и труд.", sr: "Ovo je ukupna cena, uključujući materijal i rad.",
-      ro: "Acesta este prețul total, inclusiv materialele și manopera.", fa: "این قیمت کلی است، با مواد و دستمزد.",
-      ps: "دا ټوله بیه ده، له موادو او کار سره." } },
-    { id: "w7", cat: "work", tr: "Yarın saat dokuzda gelebilir miyim?", x: {
-      nl: "Kan ik morgen om negen uur komen?", en: "Can I come tomorrow at nine o’clock?",
-      de: "Kann ich morgen um neun Uhr kommen?", fr: "Puis-je venir demain à neuf heures ?",
-      es: "¿Puedo venir mañana a las nueve?", it: "Posso venire domani alle nove?",
-      ar: "هل يمكنني المجيء غدًا في الساعة التاسعة؟", ru: "Могу я прийти завтра в девять часов?",
-      pl: "Czy mogę przyjść jutro o dziewiątej?", pt: "Posso vir amanhã às nove horas?",
-      bg: "Мога ли да дойда утре в девет часа?", sr: "Mogu li da dođem sutra u devet sati?",
-      ro: "Pot veni mâine la ora nouă?", fa: "می‌توانم فردا ساعت نه بیایم؟",
-      ps: "سبا په نهه بجو راتلی شم؟" } },
-    { id: "w8", cat: "work", tr: "Lütfen faturayı banka havalesiyle ödeyin.", x: {
-      nl: "Betaal de factuur alstublieft via bankoverschrijving.", en: "Please pay the invoice by bank transfer.",
-      de: "Bitte bezahlen Sie die Rechnung per Banküberweisung.", fr: "Veuillez payer la facture par virement bancaire.",
-      es: "Por favor, pague la factura por transferencia bancaria.", it: "Per favore, paghi la fattura con bonifico bancario.",
-      ar: "يرجى دفع الفاتورة عن طريق التحويل البنكي.", ru: "Пожалуйста, оплатите счёт банковским переводом.",
-      pl: "Proszę zapłacić fakturę przelewem bankowym.", pt: "Por favor, pague a fatura por transferência bancária.",
-      bg: "Моля, платете фактурата с банков превод.", sr: "Molim vas, platite račun bankovnim transferom.",
-      ro: "Vă rog să plătiți factura prin transfer bancar.", fa: "لطفاً صورتحساب را با انتقال بانکی پرداخت کنید.",
-      ps: "مهرباني وکړئ بل د بانکي لېږد له لارې ورکړئ." } },
-    { id: "d1", cat: "daily", tr: "Affedersiniz, belediye binası nerede?", x: {
-      nl: "Excuseer, waar is het gemeentehuis?", en: "Excuse me, where is the town hall?",
-      de: "Entschuldigung, wo ist das Rathaus?", fr: "Excusez-moi, où est la mairie ?",
-      es: "Perdón, ¿dónde está el ayuntamiento?", it: "Mi scusi, dov’è il municipio?",
-      ar: "عفوًا، أين مبنى البلدية؟", ru: "Извините, где находится мэрия?",
-      pl: "Przepraszam, gdzie jest urząd miasta?", pt: "Com licença, onde fica a câmara municipal?",
-      bg: "Извинете, къде е общината?", sr: "Izvinite, gde je opština?",
-      ro: "Scuzați-mă, unde este primăria?", fa: "ببخشید، شهرداری کجاست؟",
-      ps: "بخښنه غواړم، ښاروالۍ چېرته ده؟" } },
-    { id: "d2", cat: "daily", tr: "Randevum var, adım Fahrettin.", x: {
-      nl: "Ik heb een afspraak, mijn naam is Fahrettin.", en: "I have an appointment, my name is Fahrettin.",
-      de: "Ich habe einen Termin, mein Name ist Fahrettin.", fr: "J’ai un rendez-vous, je m’appelle Fahrettin.",
-      es: "Tengo una cita, me llamo Fahrettin.", it: "Ho un appuntamento, mi chiamo Fahrettin.",
-      ar: "لدي موعد، اسمي فخر الدين.", ru: "У меня назначена встреча, меня зовут Фахреттин.",
-      pl: "Mam umówione spotkanie, nazywam się Fahrettin.", pt: "Tenho uma marcação, chamo-me Fahrettin.",
-      bg: "Имам час, казвам се Фахреттин.", sr: "Imam zakazan termin, zovem se Fahrettin.",
-      ro: "Am o programare, mă numesc Fahrettin.", fa: "قرار دارم، اسمم فخرالدین است.",
-      ps: "زه ملاقات لرم، نوم مې فخرالدین دی." } },
-    { id: "d3", cat: "daily", tr: "Bir ekmek ve bir litre süt alabilir miyim?", x: {
+    { id: "greet1", cat: "greet", tr: "Merhaba, nasılsınız?", x: {
+      nl: "Hallo, hoe gaat het met u?", en: "Hello, how are you?",
+      de: "Hallo, wie geht es Ihnen?", fr: "Bonjour, comment allez-vous ?",
+      es: "Hola, ¿cómo está usted?", it: "Buongiorno, come sta?",
+      ar: "مرحبًا، كيف حالك؟", ru: "Здравствуйте, как у вас дела?",
+      pl: "Dzień dobry, jak się masz?", pt: "Olá, como está?",
+      bg: "Здравейте, как сте?", sr: "Zdravo, kako ste?",
+      ro: "Bună ziua, ce mai faceți?", fa: "سلام، چطور هستید؟",
+      ps: "سلام، څنګه یاست؟" } },
+    { id: "greet2", cat: "greet", tr: "Teşekkür ederim, iyi günler!", x: {
+      nl: "Dank u wel, fijne dag!", en: "Thank you, have a nice day!",
+      de: "Vielen Dank, einen schönen Tag!", fr: "Merci beaucoup, bonne journée !",
+      es: "¡Muchas gracias, que tenga un buen día!", it: "Grazie mille, buona giornata!",
+      ar: "شكرًا جزيلًا، أتمنى لك يومًا سعيدًا!", ru: "Большое спасибо, хорошего дня!",
+      pl: "Dziękuję bardzo, miłego dnia!", pt: "Muito obrigado, tenha um bom dia!",
+      bg: "Благодаря много, приятен ден!", sr: "Hvala puno, prijatan dan!",
+      ro: "Mulțumesc mult, o zi bună!", fa: "بسیار تشکر، روز خوبی داشته باشید!",
+      ps: "ډېره مننه، ښه ورځ ولرئ!" } },
+    { id: "home1", cat: "home", tr: "Evde su akıtıyor, yardım edebilir misiniz?", x: {
+      nl: "Er lekt water in huis, kunt u helpen?", en: "There is a water leak at home, can you help?",
+      de: "Zu Hause gibt es ein Wasserleck, können Sie helfen?", fr: "Il y a une fuite d’eau à la maison, pouvez-vous aider ?",
+      es: "Hay una fuga de agua en casa, ¿puede ayudarme?", it: "C’è una perdita d’acqua in casa, può aiutarmi?",
+      ar: "يوجد تسرب ماء في المنزل، هل يمكنك المساعدة؟", ru: "Дома протекает вода, вы можете помочь?",
+      pl: "W domu cieknie woda, pomożesz mi?", pt: "Há uma fuga de água em casa, pode ajudar?",
+      bg: "Вкъщи тече вода, можете ли да помогнете?", sr: "Kod kuće curi voda, možete li da pomognete?",
+      ro: "Acasă curge apă, puteți ajuta?", fa: "در خانه آب چکه می‌کند، می‌توانید کمک کنید؟",
+      ps: "په کور کې اوبه څڅېږي، مرسته کولی شئ؟" } },
+    { id: "home2", cat: "home", tr: "Anahtarımı evde unuttum.", x: {
+      nl: "Ik heb mijn sleutel thuis vergeten.", en: "I forgot my key at home.",
+      de: "Ich habe meinen Schlüssel zu Hause vergessen.", fr: "J’ai oublié ma clé à la maison.",
+      es: "Olvidé mi llave en casa.", it: "Ho dimenticato la mia chiave a casa.",
+      ar: "نسيت مفتاحي في المنزل.", ru: "Я забыл ключ дома.",
+      pl: "Zapomniałem klucza w domu.", pt: "Esqueci-me da minha chave em casa.",
+      bg: "Забравих ключа си вкъщи.", sr: "Zaboravio sam ključ kod kuće.",
+      ro: "Mi-am uitat cheia acasă.", fa: "کلیدم را در خانه فراموش کردم.",
+      ps: "کیلي مې په کور کې هېره کړه." } },
+    { id: "shopping1", cat: "shopping", tr: "Bir ekmek ve bir litre süt alabilir miyim?", x: {
       nl: "Mag ik een brood en een liter melk?", en: "Can I have a loaf of bread and a litre of milk?",
       de: "Kann ich ein Brot und einen Liter Milch haben?", fr: "Puis-je avoir un pain et un litre de lait ?",
       es: "¿Me da un pan y un litro de leche?", it: "Posso avere un pane e un litro di latte?",
@@ -2353,16 +2386,88 @@
       bg: "Мога ли да взема един хляб и един литър мляко?", sr: "Mogu li da dobijem hleb i litar mleka?",
       ro: "Pot lua o pâine și un litru de lapte?", fa: "می‌توانم یک نان و یک لیتر شیر بگیرم؟",
       ps: "یوه ډوډۍ او یو لیتر شیدې اخیستلی شم؟" } },
-    { id: "d4", cat: "daily", tr: "Hesabı alabilir miyim, lütfen?", x: {
-      nl: "Mag ik de rekening, alstublieft?", en: "Can I have the bill, please?",
-      de: "Kann ich bitte die Rechnung haben?", fr: "Puis-je avoir l’addition, s’il vous plaît ?",
-      es: "¿Me trae la cuenta, por favor?", it: "Posso avere il conto, per favore?",
-      ar: "هل يمكنني الحصول على الفاتورة من فضلك؟", ru: "Можно счёт, пожалуйста?",
-      pl: "Czy mogę prosić rachunek?", pt: "Posso ter a conta, por favor?",
-      bg: "Мога ли да получа сметката, моля?", sr: "Mogu li da dobijem račun, molim vas?",
-      ro: "Pot primi nota de plată, vă rog?", fa: "می‌توانم صورتحساب را بگیرم، لطفاً؟",
-      ps: "بل اخیستلی شم، مهرباني وکړئ؟" } },
-    { id: "d5", cat: "daily", tr: "Daha yavaş konuşabilir misiniz, lütfen?", x: {
+    { id: "shopping2", cat: "shopping", tr: "Bu ne kadar tutuyor?", x: {
+      nl: "Hoeveel kost dit?", en: "How much does this cost?",
+      de: "Wie viel kostet das?", fr: "Combien ça coûte ?",
+      es: "¿Cuánto cuesta esto?", it: "Quanto costa questo?",
+      ar: "كم سعر هذا؟", ru: "Сколько это стоит?",
+      pl: "Ile to kosztuje?", pt: "Quanto custa isto?",
+      bg: "Колко струва това?", sr: "Koliko ovo košta?",
+      ro: "Cât costă asta?", fa: "قیمت این چقدر است؟",
+      ps: "دا په څومره دی؟" } },
+    { id: "health1", cat: "health", tr: "Doktor randevusu almak istiyorum.", x: {
+      nl: "Ik wil een afspraak maken bij de dokter.", en: "I would like to make a doctor’s appointment.",
+      de: "Ich möchte einen Arzttermin vereinbaren.", fr: "Je voudrais prendre rendez-vous chez le médecin.",
+      es: "Quisiera pedir cita con el médico.", it: "Vorrei prendere un appuntamento dal medico.",
+      ar: "أريد حجز موعد عند الطبيب.", ru: "Я хочу записаться на приём к врачу.",
+      pl: "Chcę umówić się na wizytę u lekarza.", pt: "Quero marcar uma consulta no médico.",
+      bg: "Искам да си запиша час при лекар.", sr: "Želim da zakažem termin kod lekara.",
+      ro: "Vreau să fac o programare la medic.", fa: "می‌خواهم از داکتر وقت بگیرم.",
+      ps: "غواړم له ډاکټر څخه وخت واخلم." } },
+    { id: "health2", cat: "health", tr: "Kendimi iyi hissetmiyorum, başım ağrıyor.", x: {
+      nl: "Ik voel me niet goed, ik heb hoofdpijn.", en: "I don’t feel well, I have a headache.",
+      de: "Mir geht es nicht gut, ich habe Kopfschmerzen.", fr: "Je ne me sens pas bien, j’ai mal à la tête.",
+      es: "No me siento bien, me duele la cabeza.", it: "Non mi sento bene, mi fa male la testa.",
+      ar: "لا أشعر أنني بخير، رأسي يؤلمني.", ru: "Я плохо себя чувствую, у меня болит голова.",
+      pl: "Źle się czuję, boli mnie głowa.", pt: "Não me sinto bem, dói-me a cabeça.",
+      bg: "Не се чувствам добре, боли ме главата.", sr: "Ne osećam se dobro, boli me glava.",
+      ro: "Nu mă simt bine, mă doare capul.", fa: "احساس خوبی ندارم، سرم درد می‌کند.",
+      ps: "ښه احساس نه کوم، سر مې درد کوي." } },
+    { id: "travel1", cat: "travel", tr: "Affedersiniz, tren istasyonu nerede?", x: {
+      nl: "Excuseer, waar is het treinstation?", en: "Excuse me, where is the train station?",
+      de: "Entschuldigung, wo ist der Bahnhof?", fr: "Excusez-moi, où est la gare ?",
+      es: "Perdón, ¿dónde está la estación de tren?", it: "Mi scusi, dov’è la stazione ferroviaria?",
+      ar: "عفوًا، أين محطة القطار؟", ru: "Извините, где находится железнодорожный вокзал?",
+      pl: "Przepraszam, gdzie jest dworzec kolejowy?", pt: "Com licença, onde fica a estação de comboios?",
+      bg: "Извинете, къде е железопътната гара?", sr: "Izvinite, gde je železnička stanica?",
+      ro: "Scuzați-mă, unde este gara?", fa: "ببخشید، ایستگاه ریل کجاست؟",
+      ps: "بخښنه غواړم، د اورګاډي تمځای چېرته دی؟" } },
+    { id: "travel2", cat: "travel", tr: "Bu otobüs şehir merkezine gidiyor mu?", x: {
+      nl: "Gaat deze bus naar het stadscentrum?", en: "Does this bus go to the city centre?",
+      de: "Fährt dieser Bus ins Stadtzentrum?", fr: "Ce bus va-t-il au centre-ville ?",
+      es: "¿Este autobús va al centro de la ciudad?", it: "Questo autobus va in centro città?",
+      ar: "هل تذهب هذه الحافلة إلى وسط المدينة؟", ru: "Этот автобус идёт в центр города?",
+      pl: "Czy ten autobus jedzie do centrum miasta?", pt: "Este autocarro vai para o centro da cidade?",
+      bg: "Този автобус отива ли до центъра на града?", sr: "Da li ovaj autobus ide do centra grada?",
+      ro: "Acest autobuz merge în centrul orașului?", fa: "آیا این بس به مرکز شهر می‌رود؟",
+      ps: "ایا دا بس د ښار مرکز ته ځي؟" } },
+    { id: "school1", cat: "school", tr: "Çocuğum bugün okula gelemeyecek.", x: {
+      nl: "Mijn kind kan vandaag niet naar school komen.", en: "My child cannot come to school today.",
+      de: "Mein Kind kann heute nicht zur Schule kommen.", fr: "Mon enfant ne pourra pas venir à l’école aujourd’hui.",
+      es: "Mi hijo no podrá venir hoy a la escuela.", it: "Mio figlio oggi non potrà venire a scuola.",
+      ar: "لن يستطيع طفلي الحضور إلى المدرسة اليوم.", ru: "Мой ребёнок сегодня не сможет прийти в школу.",
+      pl: "Moje dziecko nie może dziś przyjść do szkoły.", pt: "O meu filho não pode vir à escola hoje.",
+      bg: "Детето ми няма да може да дойде на училище днес.", sr: "Moje dete danas neće moći da dođe u školu.",
+      ro: "Copilul meu nu poate veni astăzi la școală.", fa: "طفلم امروز به مکتب آمده نمی‌تواند.",
+      ps: "زما ماشوم نن ښوونځي ته نه شي راتلی." } },
+    { id: "school2", cat: "school", tr: "Öğretmenle görüşebilir miyim?", x: {
+      nl: "Kan ik met de leerkracht spreken?", en: "Can I speak with the teacher?",
+      de: "Kann ich mit der Lehrkraft sprechen?", fr: "Puis-je parler à l’enseignant ?",
+      es: "¿Puedo hablar con el profesor?", it: "Posso parlare con l’insegnante?",
+      ar: "هل يمكنني التحدث مع المعلم؟", ru: "Могу я поговорить с учителем?",
+      pl: "Czy mogę porozmawiać z nauczycielem?", pt: "Posso falar com o professor?",
+      bg: "Мога ли да говоря с учителя?", sr: "Mogu li da razgovaram sa učiteljem?",
+      ro: "Pot vorbi cu profesorul?", fa: "می‌توانم با معلم صحبت کنم؟",
+      ps: "له ښوونکي سره خبرې کولی شم؟" } },
+    { id: "official1", cat: "official", tr: "Affedersiniz, belediye binası nerede?", x: {
+      nl: "Excuseer, waar is het gemeentehuis?", en: "Excuse me, where is the town hall?",
+      de: "Entschuldigung, wo ist das Rathaus?", fr: "Excusez-moi, où est la mairie ?",
+      es: "Perdón, ¿dónde está el ayuntamiento?", it: "Mi scusi, dov’è il municipio?",
+      ar: "عفوًا، أين مبنى البلدية؟", ru: "Извините, где находится мэрия?",
+      pl: "Przepraszam, gdzie jest urząd miasta?", pt: "Com licença, onde fica a câmara municipal?",
+      bg: "Извинете, къде е общината?", sr: "Izvinite, gde je opština?",
+      ro: "Scuzați-mă, unde este primăria?", fa: "ببخشید، شهرداری کجاست؟",
+      ps: "بخښنه غواړم، ښاروالۍ چېرته ده؟" } },
+    { id: "official2", cat: "official", tr: "Randevum var.", x: {
+      nl: "Ik heb een afspraak.", en: "I have an appointment.",
+      de: "Ich habe einen Termin.", fr: "J’ai un rendez-vous.",
+      es: "Tengo una cita.", it: "Ho un appuntamento.",
+      ar: "لدي موعد.", ru: "У меня назначена встреча.",
+      pl: "Mam umówione spotkanie.", pt: "Tenho uma marcação.",
+      bg: "Имам час.", sr: "Imam zakazan termin.",
+      ro: "Am o programare.", fa: "قرار دارم.",
+      ps: "زه ملاقات لرم." } },
+    { id: "phone1", cat: "phone", tr: "Daha yavaş konuşabilir misiniz, lütfen?", x: {
       nl: "Kunt u alstublieft wat langzamer praten?", en: "Could you speak more slowly, please?",
       de: "Könnten Sie bitte langsamer sprechen?", fr: "Pouvez-vous parler plus lentement, s’il vous plaît ?",
       es: "¿Podría hablar más despacio, por favor?", it: "Potrebbe parlare più lentamente, per favore?",
@@ -2371,33 +2476,33 @@
       bg: "Можете ли да говорите по-бавно, моля?", sr: "Možete li da govorite sporije, molim vas?",
       ro: "Puteți vorbi mai rar, vă rog?", fa: "می‌توانید آهسته‌تر صحبت کنید، لطفاً؟",
       ps: "ورو خبرې کولی شئ، مهرباني وکړئ؟" } },
-    { id: "d6", cat: "daily", tr: "Anlamadım, tekrar eder misiniz?", x: {
-      nl: "Ik begrijp het niet, kunt u dat herhalen?", en: "I don’t understand, could you repeat that?",
-      de: "Ich verstehe nicht, könnten Sie das wiederholen?", fr: "Je ne comprends pas, pouvez-vous répéter ?",
-      es: "No entiendo, ¿podría repetirlo?", it: "Non capisco, potrebbe ripetere?",
-      ar: "لم أفهم، هل يمكنك التكرار؟", ru: "Я не понял, не могли бы вы повторить?",
-      pl: "Nie rozumiem, czy może pan powtórzyć?", pt: "Não percebi, pode repetir?",
-      bg: "Не разбрах, можете ли да повторите?", sr: "Nisam razumeo, možete li da ponovite?",
-      ro: "Nu am înțeles, puteți repeta?", fa: "نفهمیدم، می‌توانید تکرار کنید؟",
-      ps: "پوه نه شوم، بیا یې ویلې شئ؟" } },
-    { id: "d7", cat: "daily", tr: "Bugün hava çok güzel.", x: {
-      nl: "Het is vandaag heel mooi weer.", en: "The weather is very nice today.",
-      de: "Das Wetter ist heute sehr schön.", fr: "Il fait très beau aujourd’hui.",
-      es: "Hoy hace muy buen tiempo.", it: "Oggi il tempo è molto bello.",
-      ar: "الطقس جميل جدًا اليوم.", ru: "Сегодня очень хорошая погода.",
-      pl: "Dzisiaj jest bardzo ładna pogoda.", pt: "Hoje o tempo está muito bom.",
-      bg: "Днес времето е много хубаво.", sr: "Danas je vreme veoma lepo.",
-      ro: "Astăzi vremea este foarte frumoasă.", fa: "امروز هوا خیلی خوب است.",
-      ps: "نن هوا ډېره ښه ده." } },
-    { id: "d8", cat: "daily", tr: "Teşekkür ederim, iyi günler!", x: {
-      nl: "Dank u wel, fijne dag!", en: "Thank you, have a nice day!",
-      de: "Vielen Dank, einen schönen Tag!", fr: "Merci beaucoup, bonne journée !",
-      es: "¡Muchas gracias, que tenga un buen día!", it: "Grazie mille, buona giornata!",
-      ar: "شكرًا جزيلًا، أتمنى لك يومًا سعيدًا!", ru: "Большое спасибо, хорошего дня!",
-      pl: "Dziękuję bardzo, miłego dnia!", pt: "Muito obrigado, tenha um bom dia!",
-      bg: "Благодаря много, приятен ден!", sr: "Hvala puno, prijatan dan!",
-      ro: "Mulțumesc mult, o zi bună!", fa: "بسیار تشکر، روز خوبی داشته باشید!",
-      ps: "ډېره مننه، ښه ورځ ولرئ!" } }
+    { id: "phone2", cat: "phone", tr: "Sizi sonra tekrar arayacağım.", x: {
+      nl: "Ik bel u later terug.", en: "I will call you back later.",
+      de: "Ich rufe Sie später zurück.", fr: "Je vous rappellerai plus tard.",
+      es: "Le llamaré más tarde.", it: "La richiamerò più tardi.",
+      ar: "سأتصل بك مرة أخرى لاحقًا.", ru: "Я перезвоню вам позже.",
+      pl: "Oddzwonię później.", pt: "Volto a ligar-lhe mais tarde.",
+      bg: "Ще ви се обадя отново по-късно.", sr: "Pozvaću vas ponovo kasnije.",
+      ro: "Vă sun din nou mai târziu.", fa: "بعداً دوباره به شما زنگ می‌زنم.",
+      ps: "وروسته به بیا زنګ درته ووهم." } },
+    { id: "restaurant1", cat: "restaurant", tr: "Hesabı alabilir miyim, lütfen?", x: {
+      nl: "Mag ik de rekening, alstublieft?", en: "Can I have the bill, please?",
+      de: "Kann ich bitte die Rechnung haben?", fr: "Puis-je avoir l’addition, s’il vous plaît ?",
+      es: "¿Me trae la cuenta, por favor?", it: "Posso avere il conto, per favore?",
+      ar: "هل يمكنني الحصول على الفاتورة من فضلك؟", ru: "Можно счёт, пожалуйста?",
+      pl: "Czy mogę prosić rachunek?", pt: "Posso ter a conta, por favor?",
+      bg: "Мога ли да получа сметката, моля?", sr: "Mogu li da dobijem račun, molim vas?",
+      ro: "Pot primi nota de plată, vă rog?", fa: "می‌توانم صورتحساب را بگیرم، لطفاً؟",
+      ps: "بل اخیستلی شم، مهرباني وکړئ؟" } },
+    { id: "restaurant2", cat: "restaurant", tr: "Bir bardak su alabilir miyim, lütfen?", x: {
+      nl: "Mag ik een glas water, alstublieft?", en: "Can I have a glass of water, please?",
+      de: "Kann ich bitte ein Glas Wasser haben?", fr: "Puis-je avoir un verre d’eau, s’il vous plaît ?",
+      es: "¿Me da un vaso de agua, por favor?", it: "Posso avere un bicchiere d’acqua, per favore?",
+      ar: "هل يمكنني الحصول على كوب ماء من فضلك؟", ru: "Можно стакан воды, пожалуйста?",
+      pl: "Czy mogę prosić szklankę wody?", pt: "Posso ter um copo de água, por favor?",
+      bg: "Мога ли да получа чаша вода, моля?", sr: "Mogu li da dobijem čašu vode, molim vas?",
+      ro: "Pot primi un pahar cu apă, vă rog?", fa: "می‌توانم یک گیلاس آب بگیرم، لطفاً؟",
+      ps: "یو ګیلاس اوبه اخیستلی شم، مهرباني وکړئ؟" } }
   ];
 
   /* v1.5.0 çocuk modu kelimeleri: resim (emoji) + öğrenilen dilde kelime + Türkçe */
@@ -2432,6 +2537,8 @@
   var LS_FAV_PHRASES = "poncik-dil-fav-phrases";
   var LS_STATS = "poncik-dil-weekly-stats";
   var LS_MISTAKES = "poncik-dil-mistakes";
+  var LS_GEM_VOICE = "poncik-dil-gemini-voice";
+  var LS_TTS_VOICES = "poncik-dil-tts-voices";
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -2574,6 +2681,7 @@
         renderDailyWords();
         renderPhrases();
         renderKids();
+        renderVoiceSettings();
         if (phase === "live" || phase === "connecting") restart();
       });
       langsEl.appendChild(b);
@@ -2669,15 +2777,224 @@
     return idx.slice(0, 5).map(function (i) { return bank[i]; });
   }
 
-  function speakText(text, locale) {
+  /* ---------- ses: kilit açma, TTS, ses seçimi ----------
+     iOS Safari / ana ekran modunda speechSynthesis ve AudioContext yalnızca
+     kullanıcı dokunuşu içinde başlatılırsa ses çıkarır; ilk dokunuşta sessiz
+     bir utterance ile kilit açılır. getVoices() ilk anda boş dönebilir;
+     seçili ses varsa voiceschanged beklenir (en fazla 900 ms), yoksa
+     varsayılan sesle hemen konuşulur. Hatalar sessizce yutulmaz: toast. */
+  var GEM_VOICES = [
+    { name: "Aoede", gender: "female" }, { name: "Kore", gender: "female" },
+    { name: "Leda", gender: "female" }, { name: "Zephyr", gender: "female" },
+    { name: "Puck", gender: "male" }, { name: "Charon", gender: "male" },
+    { name: "Fenrir", gender: "male" }, { name: "Orus", gender: "male" }
+  ];
+  function selectedGemVoice() {
+    var v = lsGet(LS_GEM_VOICE);
+    for (var i = 0; i < GEM_VOICES.length; i++) if (GEM_VOICES[i].name === v) return v;
+    return "Kore";
+  }
+  var toastTimer = 0;
+  function showVoiceToast(msg) {
+    var el = document.getElementById("voiceToast");
+    if (!el || !msg) return;
+    el.textContent = msg;
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 7000);
+  }
+  var ttsUnlocked = false;
+  var ttsUnlockTried = {};
+  function unlockTTS(kind) {
+    /* iOS'ta pointerdown bazen aktivasyon sayılmaz; touchend'de de bir kez dene */
+    if (kind) { if (ttsUnlockTried[kind]) return; ttsUnlockTried[kind] = true; }
+    else if (ttsUnlocked) return;
     try {
-      if (!window.speechSynthesis || !text) return;
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = locale || "nl-BE";
-      u.rate = speechSpeed === "slow" ? 0.62 : (speechSpeed === "fast" ? 1.02 : 0.82);
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+      var u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      u.rate = 1;
       window.speechSynthesis.speak(u);
+      if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+      ttsUnlocked = true;
+      refreshTTSVoices();
+    } catch (e) { /* kilit açılamadıysa gerçek konuşmada hata gösterilir */ }
+  }
+  /* İlk dokunuşta (herhangi bir düğme) kilidi aç: Dinle/küre tıklamasından
+     önce pointerdown gelir, böylece konuşma dokunuş bağlamında başlar. */
+  document.addEventListener("pointerdown", function () { unlockTTS("pointer"); }, true);
+  document.addEventListener("touchend", function () { unlockTTS("touch"); }, true);
+
+  var ttsVoicesCache = [];
+  var pendingSpeak = null; // ses listesi beklenirken saklanan konuşma
+  var pendingSpeakTimer = 0;
+  function refreshTTSVoices() {
+    try {
+      if (window.speechSynthesis && window.speechSynthesis.getVoices) {
+        var v = window.speechSynthesis.getVoices();
+        if (v && v.length) ttsVoicesCache = v;
+      }
     } catch (e) {}
+    return ttsVoicesCache;
+  }
+  function ttsStoredVoices() { return lsGetJSON(LS_TTS_VOICES, {}); }
+  function voiceLangPrefix(voice) {
+    return String((voice && voice.lang) || "").toLowerCase().split(/[-_]/)[0];
+  }
+  function matchingTTSVoices(code) {
+    return refreshTTSVoices().filter(function (v) { return voiceLangPrefix(v) === code; });
+  }
+  function pickTTSVoice(locale) {
+    var code = String(locale || "").toLowerCase().split(/[-_]/)[0];
+    var stored = ttsStoredVoices()[code];
+    if (!stored) return null; // seçim yok: u.lang ile cihaz varsayılanı
+    var list = matchingTTSVoices(code);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].voiceURI === stored || list[i].name === stored) return list[i];
+    }
+    return null;
+  }
+  /* Ses adından kadın/erkek tahmini (bilinmiyorsa null) */
+  var FEMALE_VOICE_NAMES = ["samantha","karen","moira","tessa","fiona","veena","zira","aria","jenny","michelle","ana","ellen","claire","anna","petra","amelie","amélie","audrey","aurelie","aurélie","monica","mónica","paulina","alice","federica","paola","milena","katya","zosia","ewa","joana","luciana","ioana","filiz","laila","daria","female","woman","kadın","weiblich","feminin","féminin","femme","mujer","donna","женский","kobiecy","feminina","feminină"];
+  var MALE_VOICE_NAMES = ["daniel","alex","fred","david","guy","christopher","eric","roger","xander","markus","yannick","thomas","jorge","diego","luca","maged","yuri","pavel","krzysztof","marek","felipe","joaquim","cem","dariush","male","man","erkek","männlich","masculin","homme","hombre","uomo","мужской","męski","masculina","masculin"];
+  function guessVoiceGender(voice) {
+    var name = String((voice && voice.name) || "").toLowerCase();
+    var i;
+    for (i = 0; i < FEMALE_VOICE_NAMES.length; i++) {
+      if (name.indexOf(FEMALE_VOICE_NAMES[i]) !== -1) return "female";
+    }
+    for (i = 0; i < MALE_VOICE_NAMES.length; i++) {
+      if (name.indexOf(MALE_VOICE_NAMES[i]) !== -1) return "male";
+    }
+    return null;
+  }
+  function doSpeak(text, locale) {
+    var synth = window.speechSynthesis;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = locale || "nl-BE";
+    u.rate = speechSpeed === "slow" ? 0.62 : (speechSpeed === "fast" ? 1.02 : 0.82);
+    var voice = pickTTSVoice(u.lang);
+    if (voice) { u.voice = voice; if (voice.lang) u.lang = voice.lang; }
+    var started = false, finished = false;
+    var watchdog = setTimeout(function () {
+      if (!started && !finished) {
+        try { if (synth.resume) synth.resume(); } catch (e) {}
+        showVoiceToast(t("ttsError", { reason: "timeout" }));
+      }
+    }, 4000);
+    u.onstart = function () { started = true; clearTimeout(watchdog); };
+    u.onend = function () { finished = true; clearTimeout(watchdog); };
+    u.onerror = function (ev) {
+      finished = true;
+      clearTimeout(watchdog);
+      var reason = (ev && ev.error) || "unknown";
+      /* Önceki konuşmayı cancel() etmek iOS'ta interrupted/canceled üretir;
+         bu bizim kendi iptalimizdir, kullanıcıya hata gösterme. */
+      if (reason === "interrupted" || reason === "canceled" || reason === "cancelled") return;
+      showVoiceToast(t("ttsError", { reason: reason }));
+    };
+    /* iOS: cancel() hemen ardından speak() bazen takılır; konuşma sürüyorsa
+       iptal edip kısa bekleyerek konuş, sonra resume() ile kilidi çöz. */
+    var wasBusy = false;
+    try { wasBusy = !!(synth.speaking || synth.pending); } catch (e) {}
+    if (wasBusy) {
+      try { synth.cancel(); } catch (e) {}
+      setTimeout(function () {
+        try {
+          synth.speak(u);
+          if (synth.resume) synth.resume();
+        } catch (e) { clearTimeout(watchdog); showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); }
+      }, 60);
+    } else {
+      synth.speak(u);
+      if (synth.resume) synth.resume();
+    }
+  }
+  function speakText(text, locale) {
+    if (!text) return;
+    unlockTTS();
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+      showVoiceToast(t("ttsUnsupported"));
+      return;
+    }
+    var loc = locale || "nl-BE";
+    var code = String(loc).toLowerCase().split(/[-_]/)[0];
+    var voices = refreshTTSVoices();
+    /* Seçili ses var ama liste henüz boş: voiceschanged'i kısa süre bekle,
+       gelmezse varsayılan sesle konuş (sessiz kalma). */
+    if (!voices.length && ttsStoredVoices()[code]) {
+      pendingSpeak = { text: text, locale: loc };
+      if (pendingSpeakTimer) clearTimeout(pendingSpeakTimer);
+      pendingSpeakTimer = setTimeout(function () {
+        if (pendingSpeak) { var p = pendingSpeak; pendingSpeak = null; try { doSpeak(p.text, p.locale); } catch (e) { showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); } }
+      }, 900);
+      return;
+    }
+    try { doSpeak(text, loc); }
+    catch (e) { showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); }
+  }
+  if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", function () {
+      refreshTTSVoices();
+      renderVoiceSettings();
+      if (pendingSpeak) {
+        var p = pendingSpeak;
+        pendingSpeak = null;
+        if (pendingSpeakTimer) clearTimeout(pendingSpeakTimer);
+        try { doSpeak(p.text, p.locale); }
+        catch (e) { showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); }
+      }
+    });
+  }
+  var TTS_PREVIEW_TEXT = {
+    nl: "Hallo, zo klinkt mijn stem.", en: "Hello, this is how my voice sounds.",
+    de: "Hallo, so klingt meine Stimme.", fr: "Bonjour, voici ma voix.",
+    es: "Hola, así suena mi voz.", it: "Ciao, questa è la mia voce.",
+    ar: "مرحبا، هكذا يبدو صوتي.", ru: "Привет, так звучит мой голос.",
+    pl: "Cześć, tak brzmi mój głos.", pt: "Olá, é assim a minha voz.",
+    bg: "Здравей, така звучи гласът ми.", sr: "Zdravo, ovako zvuči moj glas.",
+    ro: "Salut, așa sună vocea mea.", fa: "سلام، صدای من این‌گونه است.",
+    ps: "سلام، زما غږ داسې دی."
+  };
+  function renderVoiceSettings() {
+    var gemSel = document.getElementById("gemVoiceSelect");
+    var ttsSel = document.getElementById("ttsVoiceSelect");
+    if (!gemSel || !ttsSel) return;
+    var curGem = selectedGemVoice();
+    gemSel.innerHTML = "";
+    GEM_VOICES.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v.name;
+      o.textContent = v.name + " (" + t(v.gender === "female" ? "voiceFemale" : "voiceMale") + ")";
+      if (v.name === curGem) o.selected = true;
+      gemSel.appendChild(o);
+    });
+    gemSel.value = curGem;
+    var desc = document.getElementById("ttsVoiceDesc");
+    if (desc) desc.textContent = t("ttsVoiceDesc", { lang: langName(langCode) });
+    var stored = ttsStoredVoices()[langCode] || "";
+    var list = matchingTTSVoices(langCode);
+    ttsSel.innerHTML = "";
+    var def = document.createElement("option");
+    def.value = "";
+    def.textContent = t("ttsVoiceDefault");
+    ttsSel.appendChild(def);
+    var foundStored = false;
+    list.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v.voiceURI || v.name;
+      var gender = guessVoiceGender(v);
+      o.textContent = v.name + " (" + v.lang + (gender ? ", " + t(gender === "female" ? "voiceFemale" : "voiceMale") : "") + ")";
+      if (o.value === stored || v.name === stored) { o.selected = true; foundStored = true; }
+      ttsSel.appendChild(o);
+    });
+    ttsSel.value = foundStored ? ttsSel.value : "";
+    var note = document.getElementById("ttsVoiceNote");
+    if (note) {
+      if (!window.speechSynthesis) { note.textContent = t("ttsUnsupported"); note.hidden = false; }
+      else if (!list.length) { note.textContent = t("ttsVoiceNone"); note.hidden = false; }
+      else { note.textContent = ""; note.hidden = true; }
+    }
   }
   function speakWord(word, code) {
     var l = langByCode(code || langCode);
@@ -3266,7 +3583,10 @@
         playbackAnalyser.connect(audioCtx.destination);
       }
     }
-    if (audioCtx.resume) audioCtx.resume();
+    if (audioCtx.resume) {
+      var rp = audioCtx.resume();
+      if (rp && rp.catch) rp.catch(function () {});
+    }
     if (outputAudioEl) {
       var pp = outputAudioEl.play();
       if (pp && pp.catch) pp.catch(function () {});
@@ -3440,7 +3760,7 @@
         generationConfig: {
           responseModalities: ["AUDIO"],
           speechConfig: {
-            voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } }
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: selectedGemVoice() } }
           }
         },
         systemInstruction: { parts: [{ text: systemInstruction() }] },
@@ -3461,49 +3781,103 @@
     };
   }
 
+  var startInFlight = false; // çift dokunuş / çift başlatma koruması
+  var startSeq = 0;          // iptal edilen başlatmanın geç cevabını yok say
+  var lastStartAt = 0;
+  var connectTimer = 0;
+  function startError(msg) {
+    startInFlight = false;
+    if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
+    setPhase("error", msg);
+    showVoiceToast(msg);
+  }
   function start() {
+    if (startInFlight) return;
+    /* Dokunuş anında: TTS kilidi + AudioContext oluştur/resume (iOS şartı) */
+    unlockTTS();
     var key = storedApiKey();
-    if (!key) { openSettings(true); return; }
+    if (!key) {
+      setPhase("error", t("orbNoKey"));
+      showVoiceToast(t("orbNoKey"));
+      openSettings(true);
+      return;
+    }
+    try { ensureAudio(); }
+    catch (e) { startError(t("audioFailed")); return; }
+    if (!micStream && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+      startError(t("micUnsupported"));
+      return;
+    }
+    startInFlight = true;
+    lastStartAt = Date.now();
+    var seq = ++startSeq;
     intentionalClose = false;
     connected = false;
     setMuted(false);
-    setPhase("connecting");
-    ensureAudio();
+    setPhase("connecting", t("startingMic"));
 
-    var micPromise = micStream
-      ? Promise.resolve(micStream)
-      : navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-        });
+    var micPromise;
+    try {
+      micPromise = micStream
+        ? Promise.resolve(micStream)
+        : navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+    } catch (e) {
+      startError(t("micFailed"));
+      return;
+    }
 
     micPromise.then(function (stream) {
-      if (intentionalClose) return;
+      if (seq !== startSeq || intentionalClose) {
+        /* Kullanıcı izin ekranındayken iptal etti: mikrofonu kapat */
+        if (stream && stream !== micStream) {
+          try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+        }
+        return;
+      }
       micStream = stream;
-      if (!captureNode) startCapture(stream);
-      connect(key);
+      try {
+        if (!captureNode) startCapture(stream);
+      } catch (e) {
+        startError(t("audioFailed"));
+        return;
+      }
+      setPhase("connecting", t("connectingStatus"));
+      connect(key, seq);
     }).catch(function (err) {
+      if (seq !== startSeq || intentionalClose) return;
       var name = err && err.name;
       if (name === "NotAllowedError" || name === "SecurityError") {
-        setPhase("error", t("micDenied"));
-      } else if (name === "NotFoundError") {
-        setPhase("error", t("micNotFound"));
+        startError(t("micDenied"));
+      } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+        startError(t("micNotFound"));
       } else {
-        setPhase("error", t("micFailed"));
+        startError(t("micFailed"));
       }
     });
   }
 
-  function connect(key) {
+  function connect(key, seq) {
     var url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + encodeURIComponent(key);
     var socket;
     try {
       socket = new WebSocket(url);
     } catch (e) {
-      setPhase("error", t("connFailed"));
+      startError(t("connFailed"));
       return;
     }
     ws = socket;
     var setupDone = false;
+    /* Bağlantı asılı kalırsa sessizce bekleme: 15 sn'de görünür hata */
+    if (connectTimer) clearTimeout(connectTimer);
+    connectTimer = setTimeout(function () {
+      if (!setupDone && ws === socket && !intentionalClose) {
+        try { socket.close(); } catch (e) {}
+        if (ws === socket) ws = null;
+        startError(t("connTimeout"));
+      }
+    }, 15000);
 
     socket.onopen = function () {
       socket.send(JSON.stringify(setupMessage()));
@@ -3515,6 +3889,8 @@
         try { msg = JSON.parse(raw); } catch (e) { return; }
         if (msg.setupComplete) {
           setupDone = true;
+          startInFlight = false;
+          if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
           connected = true;
           markActivity();
           startSessionTimer();
@@ -3557,25 +3933,38 @@
       else if (event.data && event.data.text) event.data.text().then(handle);
     };
 
-    socket.onerror = function () { /* kapanış olayı ele alır */ };
+    socket.onerror = function () {
+      /* Kapanış olayı da gelir ve asıl mesajı gösterir; kapanış gelmezse
+         zaman aşımı devreye girer. Yine de sessiz kalmamak için not düş: */
+      if (!setupDone && !intentionalClose) setPhase("connecting", t("connFailed"));
+    };
 
-    socket.onclose = function () {
+    socket.onclose = function (ev) {
       if (ws === socket) ws = null;
       connected = false;
+      startInFlight = false;
+      if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
       stopSessionTimer();
       if (intentionalClose) return;
       stopPlayback();
+      var msg;
       if (!setupDone) {
-        setPhase("error", t("connFailedKey"));
+        msg = t("connFailedKey");
+        if (ev && ev.code && ev.code !== 1000) msg += " (" + ev.code + ")";
       } else {
         flushPartials();
-        setPhase("error", t("connDropped"));
+        msg = t("connDropped");
       }
+      setPhase("error", msg);
+      showVoiceToast(msg);
     };
   }
 
   function end(statusText) {
     stopSessionTimer();
+    startSeq++; // bekleyen mikrofon/bağlantı cevabı artık geçersiz
+    startInFlight = false;
+    if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
     intentionalClose = true;
     connected = false;
     if (ws) { try { ws.close(1000); } catch (e) {} ws = null; }
@@ -3596,10 +3985,12 @@
   }
 
   /* ---------- kontroller ---------- */
-  orb.addEventListener("click", function () {
+  function orbTap() {
+    if (phase === "connecting" && Date.now() - lastStartAt < 700) return;
     if (phase === "live" || phase === "connecting") end();
     else start();
-  });
+  }
+  orb.addEventListener("click", orbTap);
   document.getElementById("endBtn").addEventListener("click", function () { end(); });
   muteBtn.addEventListener("click", function () { setMuted(!muted); });
 
@@ -3637,6 +4028,18 @@
   bigTextBtn.addEventListener("click", function () {
     applyBigText(!document.body.classList.contains("bigtext"));
   });
+  document.getElementById("gemVoiceSelect").addEventListener("change", function (e) {
+    lsSet(LS_GEM_VOICE, e.target.value);
+  });
+  document.getElementById("ttsVoiceSelect").addEventListener("change", function (e) {
+    var map = ttsStoredVoices();
+    if (e.target.value) map[langCode] = e.target.value;
+    else delete map[langCode];
+    lsSetJSON(LS_TTS_VOICES, map);
+  });
+  document.getElementById("ttsVoicePreviewBtn").addEventListener("click", function () {
+    speakText(TTS_PREVIEW_TEXT[langCode] || TTS_PREVIEW_TEXT.nl, currentLang().tts);
+  });
 
   function refreshKeyState() {
     keyState.textContent = storedApiKey() ? t("keySavedState") : t("keyNoneState");
@@ -3646,6 +4049,8 @@
     apiKeyInput.value = "";
     refreshKeyState();
     backdrop.hidden = false;
+    refreshTTSVoices();
+    renderVoiceSettings();
     setTimeout(function () { apiKeyInput.focus(); }, 50);
   }
   function closeSettings() {
@@ -3695,6 +4100,10 @@
     reset("#scenWork", "");
     reset("#scenDaily", "");
     reset("#langs", "");
+    reset("#gemVoiceSelect", "");
+    reset("#ttsVoiceSelect", "");
+    var vt = clone.querySelector("#voiceToast");
+    if (vt) { vt.textContent = ""; vt.hidden = true; }
     var st = clone.querySelector("#status");
     if (st) st.textContent = t("ready");
     var o = clone.querySelector("#orb");
@@ -3835,9 +4244,7 @@
     setText("savedSub", t("savedSub"));
     setText("phrasesTitle", t("phrasesTitle"));
     setText("phrasesSub", t("phrasesSub"));
-    setText("phraseCatWork", t("workLife"));
-    setText("phraseCatDaily", t("dailyLife"));
-    setText("phraseCatFav", t("phraseFavs"));
+    PHRASE_CATS.forEach(function (c) { setText(c.btn, t(c.key)); });
     setText("weeklyTitle", t("weeklyTitle"));
     setText("weeklySub", t("weeklySub"));
     setText("weeklyMinutesLabel", t("weeklyMinutesLabel"));
@@ -3883,6 +4290,13 @@
     setText("closeSettingsBtn", t("close"));
     setText("bigTextTitle", t("bigText"));
     setText("bigTextDesc", t("bigTextDesc"));
+    setText("gemVoiceTitle", t("gemVoiceTitle"));
+    setText("gemVoiceDesc", t("gemVoiceDesc"));
+    setText("gemVoiceLabel", t("gemVoiceTitle"));
+    setText("ttsVoiceTitle", t("ttsVoiceTitle"));
+    setText("ttsVoiceLabel", t("ttsVoiceTitle"));
+    setText("ttsVoicePreviewBtn", t("ttsVoicePreview"));
+    renderVoiceSettings();
     bigTextBtn.textContent = document.body.classList.contains("bigtext") ? t("on") : t("off");
     refreshKeyState();
     if (wordBackdrop.hidden) {
@@ -4912,13 +5326,10 @@
   }
   document.getElementById("carModeBtn").addEventListener("click", openCarMode);
   document.getElementById("carExit").addEventListener("click", closeCarMode);
-  document.getElementById("carOrb").addEventListener("click", function () {
-    if (phase === "live" || phase === "connecting") end();
-    else start();
-  });
+  document.getElementById("carOrb").addEventListener("click", orbTap);
 
   /* ---------- v1.5.0: hazır cümleler, haftalık rapor, yanlışlarım, çocuk modu ---------- */
-  var phraseCat = "work";
+  var phraseCat = "greet";
   var kidsState = null;
   var kidsStars = 0;
   var mistakePracticeItem = null;
@@ -5028,14 +5439,23 @@
   }
 
   /* Hazır cümleler */
-  function favPhraseIds() { return lsGetJSON(LS_FAV_PHRASES, []); }
+  function favPhraseIds() {
+    var favs = lsGetJSON(LS_FAV_PHRASES, []);
+    if (!Array.isArray(favs)) favs = [];
+    /* Kaldırılan cümlelerin (örn. eski w1-w8) favorileri sessizce düşer */
+    var cleaned = favs.filter(function (id) {
+      return PHRASES.some(function (p) { return p.id === id; });
+    });
+    if (cleaned.length !== favs.length) lsSetJSON(LS_FAV_PHRASES, cleaned);
+    return cleaned;
+  }
   function phraseText(p) { return (p.x && p.x[langCode]) || p.tr; }
   function renderPhrases() {
     var box = document.getElementById("phraseList");
     if (!box) return;
-    document.getElementById("phraseCatWork").setAttribute("aria-pressed", phraseCat === "work" ? "true" : "false");
-    document.getElementById("phraseCatDaily").setAttribute("aria-pressed", phraseCat === "daily" ? "true" : "false");
-    document.getElementById("phraseCatFav").setAttribute("aria-pressed", phraseCat === "fav" ? "true" : "false");
+    PHRASE_CATS.forEach(function (c) {
+      document.getElementById(c.btn).setAttribute("aria-pressed", phraseCat === c.cat ? "true" : "false");
+    });
     var favs = favPhraseIds();
     var list = PHRASES.filter(function (p) {
       return phraseCat === "fav" ? favs.indexOf(p.id) >= 0 : p.cat === phraseCat;
@@ -5086,9 +5506,9 @@
       box.appendChild(row);
     });
   }
-  document.getElementById("phraseCatWork").addEventListener("click", function () { phraseCat = "work"; renderPhrases(); });
-  document.getElementById("phraseCatDaily").addEventListener("click", function () { phraseCat = "daily"; renderPhrases(); });
-  document.getElementById("phraseCatFav").addEventListener("click", function () { phraseCat = "fav"; renderPhrases(); });
+  PHRASE_CATS.forEach(function (c) {
+    document.getElementById(c.btn).addEventListener("click", function () { phraseCat = c.cat; renderPhrases(); });
+  });
 
   /* Yanlışlarım */
   function mistakeItems() { return lsGetJSON(LS_MISTAKES, []); }
