@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="1.7.0">
+<meta name="version" content="1.8.0">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,7 +39,7 @@ label.field>span{display:block;font-size:12px;color:#93a5bf;margin-bottom:3px;fo
 .homeHead h1 .bolt{color:#f5a623}
 .homeHead p{margin:4px 0 0;color:#93a5bf;font-size:14px}
 .createGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(min-width:900px){.createGrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.createGrid{grid-template-columns:repeat(5,1fr)}}
 .createBtn{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#131c2e;border:1px solid #24344d;border-radius:16px;padding:18px;color:#e8eef7;font-weight:700;text-align:left;font-size:15px}
 .createBtn:hover{border-color:#f5a623}
 .createBtn .ico{font-size:26px;color:#f5a623}
@@ -158,7 +158,7 @@ table.mat input{width:96px;text-align:right;padding:6px 8px;min-height:34px}
 .seg button{border:0;background:#1a2740;color:#e8eef7;padding:10px 16px;font-weight:800;min-height:42px}
 .seg button.active{background:#f5a623;color:#1a1205}
 .exportGrid{display:grid;gap:10px;max-width:680px}
-.bottomNav{position:relative;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #24344d;background:#131c2e;padding:5px calc(4px + env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px))}
+.bottomNav{position:relative;z-index:30;display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid #24344d;background:#131c2e;padding:5px calc(4px + env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px))}
 .bottomNav button{position:relative;border:0;background:transparent;color:#93a5bf;border-radius:12px;padding:8px 2px;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
 .bottomNav button .ico{font-size:20px;line-height:1.1}
 .bottomNav button.active{background:#f5a623;color:#1a1205}
@@ -168,6 +168,17 @@ table.mat input{width:96px;text-align:right;padding:6px 8px;min-height:34px}
 .helpBox ol{margin:0;padding-left:20px}
 .helpBox li{margin-bottom:7px}
 .disclaimer{color:#fcd34d;background:rgba(245,158,11,.1);border-radius:10px;padding:11px;font-size:13px;margin-top:12px}
+.statusBadge{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(245,166,35,.16);color:#fbbf24;font-size:12px;font-weight:800}
+.payBadge{display:inline-block;padding:3px 9px;border-radius:999px;background:#1a2740;color:#c8d2e1;font-size:12px;font-weight:700}
+.filterRow{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.filterRow .btn{padding:8px 12px;font-size:13px}
+.photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.photoCard{background:#131c2e;border:1px solid #24344d;border-radius:14px;padding:10px;min-width:0}
+.photoCard img{width:100%;height:180px;object-fit:cover;border-radius:10px;display:block}
+.priceListGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 16px;max-height:340px;overflow:auto;padding-right:4px}
+.priceListGrid label{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.priceListGrid label span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.priceListGrid input{width:96px;flex:none}
 @media print{.bottomNav,.edHead,.floorBar,aside.panel,.zoomBox,.selBar{display:none!important}.editor{height:auto}}
 </style>
 </head>
@@ -185,10 +196,19 @@ var GLYPHS = {"socket":[["p","M20 7.5 V21.5"],["p","M12.5 29 A7.5 7.5 0 0 1 27.5
 var L = {
 tr: {
   appName: "Elektrik Plan\u0131", tagline: "Kat, oda, priz, anahtar, LED \u2014 plan \u00E7iz, devre kur, PDF g\u00F6nder. \u0130nternetsiz \u00E7al\u0131\u015F\u0131r, projeler bu cihazda saklan\u0131r.",
-  blank: "Bo\u015F plan", templateHouse: "2 katl\u0131 ev \u015Fablonu", templateFlat: "Apartman \u015Fablonu", example: "\u00D6rnek dolu proje",
+  blank: "Bo\u015F plan", templateHouse: "2 katl\u0131 ev \u015Fablonu", templateFlat: "Apartman \u015Fablonu", templateShop: "D\u00FCkk\u00E2n \u015Fablonu", example: "\u00D6rnek dolu proje",
   importJson: "JSON yede\u011Fi i\u00E7e aktar", projects: "Projelerim", noProjects: "Hen\u00FCz proje yok. Bo\u015F plan, \u015Fablon veya \u00F6rnek projeyle ba\u015Flay\u0131n.",
   open: "A\u00E7", duplicate: "\u00C7o\u011Falt", del: "Sil", updated: "G\u00FCncellendi", back: "Projeler", saved: "Kaydedildi (bu cihaz)",
   draw: "\u00C7iz", symbols: "Sembol", circuits: "Devre", schema: "\u015Eema", materials: "Liste", exportTab: "PDF", customer: "M\u00FC\u015Fteri",
+  jobTab: "\u0130\u015F", jobTitle: "\u0130\u015F takibi", jobStatus: "Proje durumu", jobAppointment: "Randevu tarihi", jobPayment: "\u00D6deme durumu",
+  stTeklif: "Teklif verildi", stKabul: "Kabul edildi", stDevam: "Devam ediyor", stBitti: "Bitti", stOdendi: "\u00D6dendi",
+  payOdenmedi: "\u00D6denmedi", payKismi: "K\u0131smi \u00F6dendi", payOdendi: "\u00D6dendi",
+  filterAll: "T\u00FCm\u00FC", filterByStatus: "Duruma g\u00F6re filtrele", noFiltered: "Bu durumda proje yok.",
+  priceListTitle: "Fiyat listem (kal\u0131c\u0131)", priceListNote: "Burada girdi\u011Finiz birim fiyatlar bu cihazda saklan\u0131r, yeni projelerde otomatik gelir ve malzeme listesi ile teklif toplam\u0131n\u0131 g\u00FCnceller. Fiyat\u0131 listede de\u011Fi\u015Ftirmeniz yeterlidir.",
+  reportTitle: "Foto\u011Frafl\u0131 i\u015F raporu", reportNote: "\u00D6ncesi/sonras\u0131 foto\u011Fraflar projeyle saklan\u0131r (otomatik k\u00FC\u00E7\u00FClt\u00FCl\u00FCr) ve PDF raporuna eklenir.",
+  photoBefore: "\u00D6ncesi", photoAfter: "Sonras\u0131", photoOther: "Di\u011Fer", addBefore: "\u00D6ncesi foto\u011Fraf ekle", addAfter: "Sonras\u0131 foto\u011Fraf ekle",
+  caption: "A\u00E7\u0131klama", deletePhoto: "Foto\u011Fraf\u0131 sil", noPhotos: "Hen\u00FCz foto\u011Fraf yok.", reportPdf: "Foto\u011Frafl\u0131 rapor PDF indir",
+  photoLimit: "En fazla 24 foto\u011Fraf eklenebilir.", photoKind: "Foto\u011Fraf t\u00FCr\u00FC",
   select: "Se\u00E7 / ta\u015F\u0131", roomTool: "Oda \u00E7iz", door: "Kap\u0131", window: "Pencere", stairs: "Merdiven", pan: "Kayd\u0131r",
   addFloor: "Kat ekle", floor: "Kat", floorName: "Kat ad\u0131", addRoomHint: "Tuvalde s\u00FCr\u00FCkleyerek oda \u00E7izin veya haz\u0131r oda ekleyin:",
   snap: "Izgara yap\u0131\u015F", zoomIn: "Yak\u0131nla\u015Ft\u0131r", zoomOut: "Uzakla\u015Ft\u0131r", fit: "S\u0131\u011Fd\u0131r", undo: "Geri al", redo: "\u0130leri al",
@@ -256,10 +276,19 @@ tr: {
 },
 nl: {
   appName: "Elektrisch Plan", tagline: "Verdiepingen, kamers, contactdozen, schakelaars, LED \u2014 teken, kringen, PDF. Werkt offline; projecten blijven op dit toestel.",
-  blank: "Leeg plan", templateHouse: "Sjabloon huis 2 verdiepingen", templateFlat: "Sjabloon appartement", example: "Voorbeeldproject (gevuld)",
+  blank: "Leeg plan", templateHouse: "Sjabloon huis 2 verdiepingen", templateFlat: "Sjabloon appartement", templateShop: "Sjabloon winkel", example: "Voorbeeldproject (gevuld)",
   importJson: "JSON-back-up importeren", projects: "Mijn projecten", noProjects: "Nog geen projecten. Start met een leeg plan, sjabloon of voorbeeldproject.",
   open: "Openen", duplicate: "Dupliceren", del: "Verwijderen", updated: "Bijgewerkt", back: "Projecten", saved: "Opgeslagen (dit toestel)",
   draw: "Tekenen", symbols: "Symbolen", circuits: "Kringen", schema: "Schema", materials: "Lijst", exportTab: "PDF", customer: "Klant",
+  jobTab: "Werk", jobTitle: "Werkopvolging", jobStatus: "Projectstatus", jobAppointment: "Afspraakdatum", jobPayment: "Betaalstatus",
+  stTeklif: "Offerte gegeven", stKabul: "Aanvaard", stDevam: "Bezig", stBitti: "Klaar", stOdendi: "Betaald",
+  payOdenmedi: "Niet betaald", payKismi: "Deels betaald", payOdendi: "Betaald",
+  filterAll: "Alles", filterByStatus: "Filter op status", noFiltered: "Geen projecten met deze status.",
+  priceListTitle: "Mijn prijslijst (bewaard)", priceListNote: "Eenheidsprijzen die u hier invult blijven op dit toestel bewaard, komen automatisch in nieuwe projecten en werken de materiaallijst en het offertetotaal bij.",
+  reportTitle: "Werkrapport met foto's", reportNote: "Voor-/na-foto's worden bij het project bewaard (automatisch verkleind) en in het PDF-rapport opgenomen.",
+  photoBefore: "Voor", photoAfter: "Na", photoOther: "Andere", addBefore: "Foto voor toevoegen", addAfter: "Foto na toevoegen",
+  caption: "Beschrijving", deletePhoto: "Foto verwijderen", noPhotos: "Nog geen foto's.", reportPdf: "Rapport met foto's als PDF",
+  photoLimit: "Maximaal 24 foto's.", photoKind: "Soort foto",
   select: "Selecteren / verplaatsen", roomTool: "Kamer tekenen", door: "Deur", window: "Venster", stairs: "Trap", pan: "Verschuiven",
   addFloor: "Verdieping toevoegen", floor: "Verdieping", floorName: "Naam verdieping", addRoomHint: "Sleep op het canvas om een kamer te tekenen of voeg een kant-en-klare kamer toe:",
   snap: "Rastermagneet", zoomIn: "Inzoomen", zoomOut: "Uitzoomen", fit: "Passend maken", undo: "Ongedaan maken", redo: "Opnieuw",
@@ -328,6 +357,40 @@ nl: {
 };
 
 var LS_PROJECTS = "elektrik-plani-projects-v1";
+var LS_PRICES = "elektrik-fiyat-listesi-v1";
+var JOB_STATUSES = ["teklif", "kabul", "devam", "bitti", "odendi"];
+var PAYMENT_STATUSES = ["odenmedi", "kismi", "odendi"];
+function loadPriceList() {
+  try {
+    var raw = localStorage.getItem(LS_PRICES);
+    if (raw) { var pl = JSON.parse(raw); if (pl && typeof pl === "object") return { prices: pl.prices || {}, cablePrice: pl.cablePrice || 0 }; }
+  } catch (e) { /* ignore */ }
+  return { prices: {}, cablePrice: 0 };
+}
+function storePriceList(pl) { try { localStorage.setItem(LS_PRICES, JSON.stringify(pl)); } catch (e) { /* full */ } }
+function priceOf(p, key) {
+  if (p && p.prices && Object.prototype.hasOwnProperty.call(p.prices, key)) return p.prices[key] || 0;
+  var pl = loadPriceList();
+  return (pl.prices && pl.prices[key]) || 0;
+}
+function cablePriceOf(p) {
+  if (p && p.cablePriceSet) return p.cablePrice || 0;
+  return loadPriceList().cablePrice || (p && p.cablePrice) || 0;
+}
+function jobOf(p) {
+  var j = (p && p.job && typeof p.job === "object") ? p.job : {};
+  return {
+    status: JOB_STATUSES.indexOf(j.status) >= 0 ? j.status : "teklif",
+    appointment: /^\d{4}-\d{2}-\d{2}$/.test(j.appointment || "") ? j.appointment : "",
+    payment: PAYMENT_STATUSES.indexOf(j.payment) >= 0 ? j.payment : "odenmedi"
+  };
+}
+function statusLabel(st) {
+  return t({ teklif: "stTeklif", kabul: "stKabul", devam: "stDevam", bitti: "stBitti", odendi: "stOdendi" }[st] || "stTeklif");
+}
+function paymentLabel(pay) {
+  return t({ odenmedi: "payOdenmedi", kismi: "payKismi", odendi: "payOdendi" }[pay] || "payOdenmedi");
+}
 var LS_LANG = "elektrik-plani-lang";
 var lang = "tr";
 try { lang = localStorage.getItem(LS_LANG) || INIT_LANG || "tr"; } catch (e) { lang = INIT_LANG || "tr"; }
@@ -345,7 +408,12 @@ var DEFAULT_NAME_PAIRS = FLOOR_PRESETS.map(function (f) { return [f.tr, f.nl]; }
     ["1. kat panosu", "Bord 1e verdieping"],
     ["Yeni Proje", "Nieuw Project"],
     ["2 Katl\u0131 Ev", "Huis 2 verdiepingen"],
-    ["Apartman Dairesi", "Appartement"],
+    ["Apartman Dairesi", "Appartement"], ["D\u00FCkk\u00E2n", "Winkel"],
+    ["Sat\u0131\u015F alan\u0131", "Winkelruimte"], ["Depo", "Magazijn"], ["Ofis", "Bureau"],
+    ["Sat\u0131\u015F prizleri", "Contactdozen winkel"], ["Sat\u0131\u015F ayd\u0131nlatma", "Verlichting winkel"],
+    ["Ofis + depo prizleri", "Contactdozen bureau + magazijn"], ["Islak hacim", "Natte ruimte"],
+    ["Klima", "Airco"], ["Acil + d\u0131\u015F ayd\u0131nlatma", "Nood- + buitenverlichting"],
+    ["Prizler", "Contactdozen"], ["\u00DCst kat", "1e verdieping"],
     ["\u00D6rnek Ev \u2014 Elektrik Plan\u0131", "Voorbeeldwoning \u2014 Elektrisch Plan"],
     ["\u00D6rnek M\u00FC\u015Fteri", "Voorbeeldklant"],
     ["Salon prizleri", "Contactdozen woonkamer"],
@@ -519,10 +587,12 @@ function defaultCircuits() {
   ];
 }
 function emptyProject(name) {
+  var pl0 = loadPriceList();
   return {
     id: uid(), name: name, client: "", address: "", date: new Date().toISOString().slice(0, 10),
     notes: "", preparer: "", floors: [emptyFloor(lang === "tr" ? "Zemin kat" : "Gelijkvloers")],
-    circuits: defaultCircuits(), prices: {}, cablePrice: 0, symbolScale: 1,
+    circuits: defaultCircuits(), prices: clone(pl0.prices || {}), cablePrice: pl0.cablePrice || 0, cablePriceSet: !!pl0.cablePrice, symbolScale: 1,
+    job: { status: "teklif", appointment: "", payment: "odenmedi" }, reportPhotos: [],
     laborHours: 0, laborRate: 45, vatRate: 21, checklist: {}, customer: emptyCustomer(), ownCompany: emptyOwnCompany(),
     updatedAt: new Date().toISOString()
   };
@@ -645,6 +715,16 @@ function deviceForCircuit(p, circuitId) {
   });
   return found;
 }
+function tplCircuits(defs) {
+  return defs.map(function (d) {
+    return { id: uid(), code: d[0], amp: d[1], rcd: d[2], cable: d[3], phase: d[4], desc: d[5], cableMeters: 0 };
+  });
+}
+function tplItems(p, list) {
+  return list.map(function (a) {
+    return mkItem(a[0], a[1], a[2], a[3] >= 0 ? p.circuits[a[3]].id : "", a[4] || "");
+  });
+}
 function templateHouse() {
   var tr = lang === "tr";
   var p = emptyProject(tr ? "2 Katl\u0131 Ev" : "Huis 2 verdiepingen");
@@ -666,6 +746,28 @@ function templateHouse() {
   ];
   up.openings = [mkOpening("door", 4.1, 4), mkOpening("window", 2, 0, 1.5), mkOpening("stairs", 8, 4.3, 1)];
   p.floors.push(up);
+  p.circuits = tplCircuits([
+    ["A", "16", "300mA", "XVB 3G2,5", "L1", tr ? "Salon prizleri" : "Contactdozen woonkamer"],
+    ["B", "16", "30mA", "XVB 3G2,5", "L1", tr ? "Mutfak + banyo" : "Keuken + badkamer"],
+    ["C", "10", "300mA", "XVB 3G1,5", "L2", tr ? "Aydınlatma" : "Verlichting"],
+    ["D", "16", "300mA", "XVB 3G2,5", "L2", tr ? "Üst kat prizleri" : "Contactdozen verdieping"],
+    ["E", "10", "30mA", "XVB 3G1,5", "L3", tr ? "Üst kat aydınlatma" : "Verlichting verdieping"]
+  ]);
+  g.items = tplItems(p, [
+    ["pano", 8.2, 5.2, -1, tr ? "Ana pano" : "Hoofdbord"], ["sayac", 7.5, 5.2, -1], ["toprak", 8.6, 4.5, -1],
+    ["priz2", 0.4, 1, 0], ["priz2", 0.4, 3, 0], ["priz", 4.6, 0.4, 0], ["tv", 0.4, 2, 0], ["data", 0.4, 2.5, 0],
+    ["lamba", 2.5, 2, 2], ["anahtar", 4.7, 3.8, 2], ["led-spot", 1, 1, 2], ["led-spot", 4, 3.2, 2],
+    ["priz2", 5.4, 0.4, 1], ["priz2", 7, 0.4, 1], ["priz", 8.6, 2, 1], ["buzdolabi", 5.5, 3.4, 0],
+    ["lamba", 7, 2, 2], ["anahtar", 5.3, 3.8, 2],
+    ["sensor", 2.5, 5, 2], ["lamba", 2.5, 5.5, 2], ["zil", 0.4, 5.6, 2], ["duman", 2.5, 4.5, 2],
+    ["priz-su", 5.4, 5.6, 1], ["duvar-lamba", 6.8, 4.5, 2]
+  ]);
+  up.items = tplItems(p, [
+    ["priz2", 0.4, 1, 3], ["priz2", 0.4, 3, 3], ["lamba", 2.2, 2, 4], ["vavien", 4.2, 3.8, 4], ["vavien", 0.4, 3.8, 4],
+    ["priz2", 8.6, 1, 3], ["priz", 8.6, 3, 3], ["lamba", 6.7, 2, 4], ["anahtar", 4.8, 3.8, 4],
+    ["priz-su", 0.4, 5.8, 1], ["duvar-lamba", 2, 4.5, 4], ["camasir", 3.4, 5.8, 1],
+    ["sensor", 6.5, 5.2, 4], ["duman", 6.5, 4.6, 4], ["termostat", 5, 5.8, 4]
+  ]);
   return p;
 }
 function templateFlat() {
@@ -680,6 +782,59 @@ function templateFlat() {
     mkRoom(tr ? "Hol" : "Hal", "koridor", 6.4, 3.6, 2, 3.4)
   ];
   g.openings = [mkOpening("door", 4.6, 3.6), mkOpening("window", 2, 0, 1.8), mkOpening("window", 6.5, 0, 1.2)];
+  p.circuits = tplCircuits([
+    ["A", "16", "300mA", "XVB 3G2,5", "L1", tr ? "Prizler" : "Contactdozen"],
+    ["B", "16", "30mA", "XVB 3G2,5", "L1", tr ? "Mutfak + banyo" : "Keuken + badkamer"],
+    ["C", "10", "300mA", "XVB 3G1,5", "L2", tr ? "Aydınlatma" : "Verlichting"],
+    ["D", "20", "30mA", "XVB 3G4", "L3", tr ? "Fırın / ocak" : "Oven / kookplaat"]
+  ]);
+  g.items = tplItems(p, [
+    ["pano", 7.9, 6.4, -1, tr ? "Ana pano" : "Hoofdbord"], ["sayac", 7.2, 6.4, -1],
+    ["priz2", 0.4, 1, 0], ["priz2", 0.4, 2.8, 0], ["tv", 0.4, 1.9, 0], ["data", 0.4, 2.3, 0],
+    ["lamba", 2.5, 1.8, 2], ["anahtar", 4.7, 3.3, 2], ["led-spot", 1, 0.8, 2], ["led-spot", 4, 2.8, 2],
+    ["priz2", 5.4, 0.4, 1], ["priz2", 7, 0.4, 1], ["firin", 8, 0.7, 3], ["buzdolabi", 5.5, 3, 0],
+    ["lamba", 6.7, 1.8, 2], ["anahtar", 5.3, 3.3, 2],
+    ["priz2", 0.4, 4.4, 0], ["priz", 3.6, 4, 0], ["lamba", 2, 5.3, 2], ["anahtar", 3.7, 6.6, 2],
+    ["priz-su", 4.4, 6.5, 1], ["duvar-lamba", 5.3, 4, 2], ["camasir", 6, 6.5, 1],
+    ["sensor", 7.4, 5, 2], ["duman", 7.4, 4.2, 2], ["zil", 8, 6.6, 2]
+  ]);
+  return p;
+}
+function templateShop() {
+  var tr = lang === "tr";
+  var p = emptyProject(tr ? "Dükkân" : "Winkel");
+  var g = p.floors[0];
+  g.rooms = [
+    mkRoom(tr ? "Satış alanı" : "Winkelruimte", "salon", 0, 0, 7, 5),
+    mkRoom(tr ? "Depo" : "Magazijn", "diger", 7, 0, 3, 5),
+    mkRoom(tr ? "Ofis" : "Bureau", "ofis", 0, 5, 3.5, 2.5),
+    mkRoom("WC", "wc", 3.5, 5, 1.8, 2.5),
+    mkRoom(tr ? "Teknik" : "Techniek", "teknik", 5.3, 5, 2.2, 2.5),
+    mkRoom(tr ? "Mutfak" : "Keuken", "mutfak", 7.5, 5, 2.5, 2.5)
+  ];
+  g.openings = [mkOpening("door", 3, 0, 1.2), mkOpening("window", 1.5, 0, 2.2), mkOpening("window", 5.2, 0, 2.2),
+    mkOpening("door", 6.7, 2.5, 0.9, 90), mkOpening("door", 1.6, 5), mkOpening("door", 4.2, 5), mkOpening("door", 8.5, 5)];
+  p.circuits = tplCircuits([
+    ["A", "16", "300mA", "XVB 3G2,5", "L1", tr ? "Satış prizleri" : "Contactdozen winkel"],
+    ["B", "10", "300mA", "XVB 3G1,5", "L2", tr ? "Satış aydınlatma" : "Verlichting winkel"],
+    ["C", "16", "300mA", "XVB 3G2,5", "L2", tr ? "Ofis + depo prizleri" : "Contactdozen bureau + magazijn"],
+    ["D", "16", "30mA", "XVB 3G2,5", "L3", tr ? "Islak hacim" : "Natte ruimte"],
+    ["E", "20", "30mA", "XVB 3G4", "L3", tr ? "Klima" : "Airco"],
+    ["F", "10", "300mA", "XVB 3G1,5", "L1", tr ? "Acil + dış aydınlatma" : "Nood- + buitenverlichting"]
+  ]);
+  g.items = tplItems(p, [
+    ["pano", 6.9, 7, -1, tr ? "Ana pano" : "Hoofdbord"], ["sayac", 6.2, 7, -1], ["toprak", 7.1, 6, -1],
+    ["priz2", 0.4, 1, 0], ["priz2", 0.4, 3.5, 0], ["priz2", 6.6, 1, 0], ["priz", 6.6, 4.5, 0],
+    ["data", 0.4, 2.2, 0], ["kamera", 6.6, 0.5, 0], ["kamera", 0.4, 4.6, 0],
+    ["lineer", 2, 1.5, 1], ["lineer", 5, 1.5, 1], ["lineer", 2, 3.8, 1], ["lineer", 5, 3.8, 1],
+    ["led-spot", 3.5, 0.7, 1], ["anahtar", 6.7, 4.8, 1], ["acil", 3.5, 4.7, 5], ["dis-aydinlatma", 3.5, 0.3, 5],
+    ["klima", 6.5, 2.5, 4],
+    ["priz2", 9.6, 1, 2], ["priz2", 9.6, 3.5, 2], ["lamba", 8.5, 2.5, 1], ["anahtar", 7.3, 4.7, 1],
+    ["priz2", 0.4, 5.6, 2], ["priz2", 3.1, 5.6, 2], ["data", 0.4, 6.4, 2], ["lamba", 1.7, 6.2, 1], ["anahtar", 3.2, 7, 1],
+    ["priz-su", 3.9, 7, 3], ["duvar-lamba", 4.4, 5.4, 3],
+    ["priz2", 7.9, 5.4, 3], ["priz", 9.6, 5.4, 3], ["lamba", 8.7, 6.2, 1],
+    ["duman", 3.5, 2.5, 1], ["alarm", 6.7, 3.5, 0]
+  ]);
   return p;
 }
 function exampleProject() {
@@ -1016,6 +1171,18 @@ function normalizeProject(p) {
   function cleanPhoto(v) {
     return typeof v === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(v) && v.length < 900000 ? v : "";
   }
+  p.job = jobOf(p);
+  p.cablePriceSet = !!p.cablePriceSet;
+  p.reportPhotos = (Array.isArray(p.reportPhotos) ? p.reportPhotos : []).slice(0, 24).map(function (ph) {
+    ph = ph || {};
+    return {
+      id: uid(),
+      kind: ["before", "after", "other"].indexOf(ph.kind) >= 0 ? ph.kind : "other",
+      caption: str(ph.caption).slice(0, 200),
+      dataUrl: typeof ph.dataUrl === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(ph.dataUrl) && ph.dataUrl.length < 1400000 ? ph.dataUrl : "",
+      createdAt: str(ph.createdAt).slice(0, 30)
+    };
+  }).filter(function (ph) { return !!ph.dataUrl; });
   (function () {
     var custBase = emptyCustomer(), custRaw = (p.customer && typeof p.customer === "object") ? p.customer : null;
     var cust = {};
@@ -1205,9 +1372,19 @@ try {
   var raw = localStorage.getItem(LS_PROJECTS);
   if (raw) projects = (JSON.parse(raw) || []).map(normalizeProject).filter(Boolean);
 } catch (e) { projects = []; }
+(function () {
+  var pl = loadPriceList(), changed = false;
+  projects.forEach(function (pr) {
+    Object.keys(pr.prices || {}).forEach(function (k) {
+      if (!(k in pl.prices) && pr.prices[k] > 0) { pl.prices[k] = pr.prices[k]; changed = true; }
+    });
+    if (!pl.cablePrice && pr.cablePrice > 0) { pl.cablePrice = pr.cablePrice; changed = true; }
+  });
+  if (changed) storePriceList(pl);
+})();
 var project = null;
 var floorIdx = 0, tab = "draw", panelOpen = false, tool = "select", placing = "";
-var sel = null, snapOn = true, search = "", helpOpen = false, confirmDel = "";
+var sel = null, snapOn = true, search = "", helpOpen = false, confirmDel = "", statusFilter = "all";
 var view = { scale: 46, ox: 30, oy: 30 };
 var canvasSize = { w: 900, h: 620 };
 var paper = "a4", orient = "landscape";
@@ -3154,7 +3331,7 @@ function materialsViewHtml() {
   out += '<div style="overflow-x:auto"><table class="mat"><thead><tr><th>' + esc(t("material")) + '</th><th class="num">' + esc(t("qty")) +
     '</th><th class="num">' + esc(t("unitPrice")) + '</th><th class="num">' + esc(t("total")) + "</th></tr></thead><tbody>";
   rows.forEach(function (row) {
-    var price = project.prices[row.priceKey] || 0;
+    var price = priceOf(project, row.priceKey);
     var rowName = row.label || symName(row.symbol);
     grand += price * row.qty;
     out += '<tr><td><span style="display:flex;align-items:center;gap:8px">' + glyphSvg(row.symbol, 26) + esc(rowName) +
@@ -3166,15 +3343,29 @@ function materialsViewHtml() {
   project.circuits.forEach(function (c) {
     var m = cableEstimate(project, c);
     if (!m) return;
-    grand += m * (project.cablePrice || 0);
+    var cp0 = cablePriceOf(project);
+    grand += m * cp0;
     out += "<tr><td>\u{1f9f5} " + esc(t("cableEst") + " " + c.code) + ' <span style="font-family:ui-monospace,monospace;color:#93a5bf">(' + esc(c.cable) + ")</span></td>" +
       '<td class="num" style="font-weight:800">' + m + ' m</td><td class="num">' +
       '<input type="number" inputmode="decimal" min="0" step="0.01" data-bind="cablePrice" data-num="1" value="' +
-      (project.cablePrice || "") + '" placeholder="\u20AC/m" aria-label="' + esc(t("unitPrice") + " " + t("cableEst")) + '"></td>' +
-      '<td class="num" id="cableTotal-' + c.id + '">' + (project.cablePrice ? "\u20AC " + (m * project.cablePrice).toFixed(2) : "\u2014") + "</td></tr>";
+      (cp0 || "") + '" placeholder="\u20AC/m" aria-label="' + esc(t("unitPrice") + " " + t("cableEst")) + '"></td>' +
+      '<td class="num" id="cableTotal-' + c.id + '">' + (cp0 ? "\u20AC " + (m * cp0).toFixed(2) : "\u2014") + "</td></tr>";
   });
   out += '</tbody></table></div><p style="text-align:right;font-size:19px;font-weight:800">' + esc(t("grandTotal")) +
     ': <span style="color:#f5a623" id="grandTotal">\u20AC ' + grand.toFixed(2) + "</span></p>";
+  out += '<details class="card" style="margin-top:18px" open><summary style="font-weight:800;cursor:pointer">\u{1f4b6} ' +
+    esc(t("priceListTitle")) + '</summary><p class="muted small" style="line-height:1.5">' + esc(t("priceListNote")) +
+    '</p><div class="priceListGrid">';
+  SYMBOLS.forEach(function (sym) {
+    var pv = priceOf(project, sym.id);
+    out += '<label><span>' + esc(lang === "tr" ? sym.tr : sym.nl) + '</span>' +
+      '<input type="number" inputmode="decimal" min="0" step="0.01" data-bind="price:' + sym.id + '" data-num="1" value="' +
+      (pv || "") + '" placeholder="0.00" aria-label="' + esc(t("unitPrice") + " " + (lang === "tr" ? sym.tr : sym.nl)) + '"></label>';
+  });
+  out += '<label><span>\u{1f9f5} ' + esc(t("cableEst")) + ' (\u20AC/m)</span>' +
+    '<input type="number" inputmode="decimal" min="0" step="0.01" data-bind="cablePrice" data-num="1" value="' +
+    (cablePriceOf(project) || "") + '" placeholder="0.00" aria-label="' + esc(t("unitPrice") + " " + t("cableEst")) + '"></label>';
+  out += "</div></details>";
   out += '<div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px">';
   out += '<section class="card"><h3 style="margin-top:0">' + esc(t("byRoom")) + "</h3>";
   project.floors.forEach(function (fl) {
@@ -3208,27 +3399,74 @@ function materialsViewHtml() {
       }).join("") + "</select>") + "</div>" +
     '<div style="display:grid;gap:5px;font-size:14px;margin-top:8px">' +
     '<div style="display:flex;justify-content:space-between"><span>' + esc(lang === "tr" ? "Malzeme" : "Materiaal") +
-    '</span><span style="font-family:ui-monospace,monospace">\u20AC ' + grand.toFixed(2) + "</span></div>" +
+    '</span><span style="font-family:ui-monospace,monospace" id="quoteMaterial">\u20AC ' + grand.toFixed(2) + "</span></div>" +
     '<div style="display:flex;justify-content:space-between"><span>' + esc(lang === "tr" ? "\u0130\u015F\u00E7ilik" : "Arbeid") +
     " (" + (project.laborHours || 0) + " \u00D7 \u20AC " + (project.laborRate || 0) +
-    ')</span><span style="font-family:ui-monospace,monospace">\u20AC ' + labor.toFixed(2) + "</span></div>" +
+    ')</span><span style="font-family:ui-monospace,monospace" id="quoteLabor">\u20AC ' + labor.toFixed(2) + "</span></div>" +
     '<div style="display:flex;justify-content:space-between;border-top:1px solid #24344d;padding-top:5px"><span>' +
     esc(lang === "tr" ? "Ara toplam (KDV hari\u00E7)" : "Subtotaal (excl. btw)") +
-    '</span><b style="font-family:ui-monospace,monospace">\u20AC ' + subtotal.toFixed(2) + "</b></div>" +
+    '</span><b style="font-family:ui-monospace,monospace" id="quoteSubtotal">\u20AC ' + subtotal.toFixed(2) + "</b></div>" +
     '<div style="display:flex;justify-content:space-between"><span>' +
     esc(project.customer && project.customer.reverseCharge
       ? (lang === "tr" ? "KDV tevkifat\u0131 (medecontractant)" : "Btw verlegd (medecontractant)")
       : (lang === "tr" ? "KDV" : "Btw") + " " + (project.vatRate == null ? 21 : project.vatRate) + "%") +
-    '</span><span style="font-family:ui-monospace,monospace">\u20AC ' + vat.toFixed(2) + "</span></div>" +
+    '</span><span style="font-family:ui-monospace,monospace" id="quoteVat">\u20AC ' + vat.toFixed(2) + "</span></div>" +
     '<div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800"><span>' +
     esc(lang === "tr" ? "Genel toplam" : "Totaal") +
-    '</span><span style="font-family:ui-monospace,monospace;color:#f5a623">\u20AC ' + (subtotal + vat).toFixed(2) + "</span></div></div>" +
+    '</span><span style="font-family:ui-monospace,monospace;color:#f5a623" id="quoteTotal">\u20AC ' + (subtotal + vat).toFixed(2) + "</span></div></div>" +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">' +
     '<button type="button" class="btn active" data-act="export-quote" style="padding:13px">\u2B07 ' +
     esc(lang === "tr" ? "Teklif PDF" : "Offerte PDF") + "</button>" +
     '<button type="button" class="btn" data-act="export-invoice" style="padding:13px">\u{1f9fe} ' +
     esc(lang === "tr" ? "Fatura PDF" : "Factuur PDF") + "</button></div></section>";
   out += '<button type="button" class="btn" data-act="export-csv" style="margin-top:20px;padding:13px 20px">\u{1f4ca} ' + esc(t("downloadCsv")) + "</button></div>";
+  return out;
+}
+function jobViewHtml() {
+  var jb = jobOf(project);
+  var photos = project.reportPhotos || [];
+  function opts(values, current, labelFn) {
+    return values.map(function (v) {
+      return '<option value="' + v + '"' + (current === v ? " selected" : "") + ">" + esc(labelFn(v)) + "</option>";
+    }).join("");
+  }
+  var out = '<div class="viewScroll"><h2>' + esc(t("jobTitle")) + "</h2>";
+  out += '<section class="card" style="max-width:760px"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' +
+    '<span class="statusBadge">' + esc(statusLabel(jb.status)) + '</span><span class="payBadge">' +
+    esc(t("jobPayment") + ": " + paymentLabel(jb.payment)) + "</span>" +
+    (jb.appointment ? '<span class="payBadge">\u{1f4c5} ' + esc(fmtDateBE(jb.appointment)) + "</span>" : "") + "</div>" +
+    '<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' +
+    field(t("jobStatus"), '<select data-bind="job.status" aria-label="' + esc(t("jobStatus")) + '">' + opts(JOB_STATUSES, jb.status, statusLabel) + "</select>") +
+    field(t("jobAppointment"), '<input type="date" data-bind="job.appointment" value="' + esc(jb.appointment) + '" aria-label="' + esc(t("jobAppointment")) + '">') +
+    field(t("jobPayment"), '<select data-bind="job.payment" aria-label="' + esc(t("jobPayment")) + '">' + opts(PAYMENT_STATUSES, jb.payment, paymentLabel) + "</select>") +
+    "</div></section>";
+  out += '<section class="card" style="margin-top:18px"><h3 style="margin-top:0">\u{1f4f8} ' + esc(t("reportTitle")) +
+    '</h3><p class="muted small" style="line-height:1.5">' + esc(t("reportNote")) + "</p>" +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">' +
+    '<label class="btn active" style="cursor:pointer">\u{1f4f7} ' + esc(t("addBefore")) +
+    '<input type="file" accept="image/*" data-file="report-photo" data-arg="before" aria-label="' + esc(t("addBefore")) + '" style="display:none"></label>' +
+    '<label class="btn active" style="cursor:pointer">\u{1f4f7} ' + esc(t("addAfter")) +
+    '<input type="file" accept="image/*" data-file="report-photo" data-arg="after" aria-label="' + esc(t("addAfter")) + '" style="display:none"></label>' +
+    '<button type="button" class="btn" data-act="export-pdf">\u2B07 ' + esc(t("reportPdf")) + "</button></div>";
+  if (!photos.length) out += '<p class="muted">' + esc(t("noPhotos")) + "</p>";
+  else {
+    out += '<div class="photoGrid">';
+    photos.forEach(function (ph) {
+      var kindLabel = ph.kind === "before" ? t("photoBefore") : ph.kind === "after" ? t("photoAfter") : t("photoOther");
+      out += '<article class="photoCard"><img src="' + esc(ph.dataUrl) + '" alt="' + esc(kindLabel + (ph.caption ? " — " + ph.caption : "")) + '">' +
+        '<div style="margin:8px 0"><span class="statusBadge">' + esc(kindLabel) + "</span></div>" +
+        field(t("photoKind"), '<select data-bind="reportKind:' + ph.id + '" aria-label="' + esc(t("reportTitle")) + '">' +
+          opts(["before", "after", "other"], ph.kind, function (v) {
+            return v === "before" ? t("photoBefore") : v === "after" ? t("photoAfter") : t("photoOther");
+          }) + "</select>") +
+        field(t("caption"), '<input data-bind="reportCaption:' + ph.id + '" value="' + esc(ph.caption) +
+          '" placeholder="' + esc(t("caption")) + '" aria-label="' + esc(t("caption")) + '">') +
+        '<button type="button" class="btn danger" data-act="report-photo-delete" data-arg="' + ph.id + '">\u{1f5d1} ' +
+        esc(t("deletePhoto")) + "</button></article>";
+    });
+    out += "</div>";
+  }
+  out += "</section></div>";
   return out;
 }
 function exportViewHtml() {
@@ -3305,6 +3543,7 @@ function homeHtml() {
     '<button type="button" class="createBtn" data-act="create" data-arg="blank"><span class="ico">\uFF0B</span>' + esc(t("blank")) + "</button>" +
     '<button type="button" class="createBtn" data-act="create" data-arg="house"><span class="ico">\u{1f3e0}</span>' + esc(t("templateHouse")) + "</button>" +
     '<button type="button" class="createBtn" data-act="create" data-arg="flat"><span class="ico">\u{1f3e2}</span>' + esc(t("templateFlat")) + "</button>" +
+    '<button type="button" class="createBtn" data-act="create" data-arg="shop"><span class="ico">\u{1f3ea}</span>' + esc(t("templateShop")) + "</button>" +
     '<button type="button" class="createBtn" data-act="create" data-arg="example"><span class="ico">\u2728</span>' + esc(t("example")) + "</button></div>";
   out += '<label class="importLabel">\u{1f5c2} ' + esc(t("importJson")) +
     '<input type="file" accept="application/json,.json" data-file="json" aria-label="' + esc(t("importJson")) + '"></label>';
@@ -3328,13 +3567,32 @@ function homeHtml() {
         esc(lang === "tr" ? "14 g\u00FCn sonra hat\u0131rlat" : "Herinner over 14 dagen") + "</button></div></section>";
   }
   out += '<h2 style="margin:28px 0 12px">' + esc(t("projects")) + "</h2>";
+  if (projects.length) {
+    out += '<div class="filterRow" role="group" aria-label="' + esc(t("filterByStatus")) + '">';
+    [["all", t("filterAll")]].concat(JOB_STATUSES.map(function (st) { return [st, statusLabel(st)]; }))
+      .forEach(function (f) {
+        var n = f[0] === "all" ? projects.length
+          : projects.filter(function (pr) { return jobOf(pr).status === f[0]; }).length;
+        out += '<button type="button" class="btn' + (statusFilter === f[0] ? " active" : "") +
+          '" data-act="status-filter" data-arg="' + f[0] + '" aria-pressed="' + (statusFilter === f[0]) + '">' +
+          esc(f[1]) + " (" + n + ")</button>";
+      });
+    out += "</div>";
+  }
   if (!projects.length) {
     out += '<p class="card muted">' + esc(t("noProjects")) + "</p>";
   } else {
+    var visibleProjects = statusFilter === "all" ? projects
+      : projects.filter(function (pr) { return jobOf(pr).status === statusFilter; });
+    if (!visibleProjects.length) out += '<p class="card muted">' + esc(t("noFiltered")) + "</p>";
     out += '<div class="projGrid">';
-    projects.forEach(function (pr) {
+    visibleProjects.forEach(function (pr) {
       var when = pr.updatedAt ? new Date(pr.updatedAt).toLocaleString(lang === "tr" ? "tr-TR" : "nl-BE") : "";
+      var jb = jobOf(pr);
       out += '<article class="projCard"><div class="name">' + esc(pr.name) + "</div>" +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><span class="statusBadge">' + esc(statusLabel(jb.status)) +
+        '</span><span class="payBadge">' + esc(t("jobPayment") + ": " + paymentLabel(jb.payment)) + "</span>" +
+        (jb.appointment ? '<span class="payBadge">\u{1f4c5} ' + esc(fmtDateBE(jb.appointment)) + "</span>" : "") + "</div>" +
         (pr.client ? '<div class="muted small">' + esc(pr.client) + "</div>" : "") +
         '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(t("updated")) + ": " + esc(when) + " \u2022 " +
         pr.floors.length + " " + esc(t("floor")) + "</div>" +
@@ -3741,7 +3999,8 @@ function areaModalHtml() {
 function editorHtml() {
   var tabs = [
     ["draw", "\u{1f4d0}", t("draw")], ["symbols", "\u2B23", t("symbols")], ["circuits", "\u{1f50c}", t("circuits")],
-    ["schema", "\u{1f33f}", t("schema")], ["customer", "\u{1f464}", t("customer")], ["materials", "\u{1f4cb}", t("materials")], ["export", "\u2B07", t("exportTab")]
+    ["schema", "\u{1f33f}", t("schema")], ["customer", "\u{1f464}", t("customer")], ["materials", "\u{1f4cb}", t("materials")],
+    ["job", "\u{1f9f0}", t("jobTab")], ["export", "\u2B07", t("exportTab")]
   ];
   var warns = projectWarnings(project).length;
   var out = '<div class="editor"><header class="edHead">' +
@@ -3760,6 +4019,7 @@ function editorHtml() {
   if (tab === "schema") out += schemaViewHtml();
   else if (tab === "customer") out += customerViewHtml();
   else if (tab === "materials") out += materialsViewHtml();
+  else if (tab === "job") out += jobViewHtml();
   else if (tab === "export") out += exportViewHtml();
   else {
     out += '<div class="canvasWrap" id="canvasWrap"><svg class="plan" id="planSvg" role="application" aria-label="Plan"></svg>' +
@@ -3773,7 +4033,7 @@ function editorHtml() {
   }
   out += '</main><nav class="bottomNav" aria-label="Menu">';
   tabs.forEach(function (tb) {
-    var active = tab === tb[0] && (tb[0] === "schema" || tb[0] === "customer" || tb[0] === "materials" || tb[0] === "export" || panelOpen);
+    var active = tab === tb[0] && (tb[0] === "schema" || tb[0] === "customer" || tb[0] === "materials" || tb[0] === "job" || tb[0] === "export" || panelOpen);
     out += '<button type="button" data-act="tab" data-arg="' + tb[0] + '" class="' + (active ? "active" : "") +
       '" aria-label="' + esc(tb[2]) + '"><span class="ico">' + tb[1] + "</span>" + esc(tb[2]) +
       (tb[0] === "circuits" && warns ? '<span class="badge">' + warns + "</span>" : "") + "</button>";
@@ -4791,19 +5051,28 @@ function refreshTotals() {
   if (!project) return;
   var grand = 0;
   materialRows(project).forEach(function (row) {
-    var price = project.prices[row.priceKey] || 0;
+    var price = priceOf(project, row.priceKey);
     grand += price * row.qty;
     var cell = document.getElementById("rowTotal-" + row.priceKey);
     if (cell) cell.textContent = price ? "\u20AC " + (price * row.qty).toFixed(2) : "\u2014";
   });
+  var cpR = cablePriceOf(project);
   project.circuits.forEach(function (c) {
     var m = cableEstimate(project, c);
-    grand += m * (project.cablePrice || 0);
+    grand += m * cpR;
     var cell = document.getElementById("cableTotal-" + c.id);
-    if (cell) cell.textContent = project.cablePrice ? "\u20AC " + (m * project.cablePrice).toFixed(2) : "\u2014";
+    if (cell) cell.textContent = cpR ? "\u20AC " + (m * cpR).toFixed(2) : "\u2014";
   });
   var g = document.getElementById("grandTotal");
   if (g) g.textContent = "\u20AC " + grand.toFixed(2);
+  var laborR = (project.laborHours || 0) * (project.laborRate || 0);
+  var subR = grand + laborR;
+  var vatR = subR * (effectiveVatRate(project) / 100);
+  [["quoteMaterial", grand], ["quoteLabor", laborR], ["quoteSubtotal", subR], ["quoteVat", vatR], ["quoteTotal", subR + vatR]]
+    .forEach(function (pair) {
+      var el2 = document.getElementById(pair[0]);
+      if (el2) el2.textContent = "\u20AC " + pair[1].toFixed(2);
+    });
 }
 function applyBind(bind, value, isNum, el) {
   if (bind === "calibMeters") { calibMeters = String(value); return; }
@@ -4843,10 +5112,30 @@ function applyBind(bind, value, isNum, el) {
     persist();
     return;
   }
+  if (path.indexOf("job.") === 0) {
+    project.job = jobOf(project);
+    var jk = path.slice(4);
+    if (jk === "status" && JOB_STATUSES.indexOf(value) >= 0) {
+      project.job.status = value;
+      if (value === "odendi") project.job.payment = "odendi";
+    } else if (jk === "payment" && PAYMENT_STATUSES.indexOf(value) >= 0) project.job.payment = value;
+    else if (jk === "appointment") project.job.appointment = /^\d{4}-\d{2}-\d{2}$/.test(value || "") ? value : "";
+    persist();
+    return;
+  }
+  if (path === "reportCaption" || path === "reportKind") {
+    (project.reportPhotos || []).forEach(function (ph) {
+      if (ph.id !== arg) return;
+      if (path === "reportCaption") ph.caption = String(value).slice(0, 200);
+      else if (["before", "after", "other"].indexOf(value) >= 0) ph.kind = value;
+    });
+    persist();
+    return;
+  }
   if (path.indexOf("project.") === 0) {
     if (path === "project.laborHours" || path === "project.laborRate" || path === "project.vatRate") {
       project[path.slice(8)] = Math.max(0, parseFloat(String(value).replace(",", ".")) || 0);
-      persist();
+      persist(); refreshTotals();
       return;
     }
     if (path === "project.symbolScale") {
@@ -5014,12 +5303,22 @@ function applyBind(bind, value, isNum, el) {
     return;
   }
   if (path === "price") {
-    project.prices[bind.slice(6)] = Math.max(0, num);
+    var pk = bind.slice(6), pv2 = Math.max(0, num);
+    project.prices[pk] = pv2;
+    var pl1 = loadPriceList(); pl1.prices[pk] = pv2; storePriceList(pl1);
+    document.querySelectorAll('[data-bind="price:' + pk + '"]').forEach(function (inp) {
+      if (inp !== el) inp.value = pv2 || "";
+    });
     persist(); refreshTotals();
     return;
   }
   if (path === "cablePrice") {
     project.cablePrice = Math.max(0, num);
+    project.cablePriceSet = true;
+    var pl2 = loadPriceList(); pl2.cablePrice = project.cablePrice; storePriceList(pl2);
+    document.querySelectorAll('[data-bind="cablePrice"]').forEach(function (inp) {
+      if (inp !== el) inp.value = project.cablePrice || "";
+    });
     persist(); refreshTotals();
   }
 }
@@ -5032,7 +5331,8 @@ document.addEventListener("change", function (e) {
   if (!el || !el.dataset) return;
   if (el.dataset.bind && el.tagName === "SELECT") {
     applyBind(el.dataset.bind, el.value, false, el);
-    if (el.dataset.bind === "project.vatRate" && tab === "customer") renderAll();
+    if (el.dataset.bind === "project.vatRate") { if (tab === "customer") renderAll(); else refreshTotals(); }
+    if (el.dataset.bind && (el.dataset.bind.indexOf("job.") === 0 || el.dataset.bind.indexOf("reportKind") === 0) && project) renderAll();
   }
   if (el.dataset.checkcust && project) {
     ensureCustomer(project);
@@ -5111,6 +5411,33 @@ document.addEventListener("change", function (e) {
     reader2.readAsDataURL(photoFile);
     el.value = "";
   }
+  if (el.dataset.file === "report-photo" && el.files && el.files[0] && project) {
+    var rpFile = el.files[0], rpKind = el.dataset.arg === "after" ? "after" : "before";
+    if ((project.reportPhotos || []).length >= 24) { showNotice(t("photoLimit")); el.value = ""; return; }
+    var rpReader = new FileReader();
+    rpReader.onload = function () {
+      var rpImg = new Image();
+      rpImg.onload = function () {
+        var rpMax = 1024;
+        var rpScale = Math.min(1, rpMax / Math.max(rpImg.width, rpImg.height));
+        var rpCanvas = document.createElement("canvas");
+        rpCanvas.width = Math.max(1, Math.round(rpImg.width * rpScale));
+        rpCanvas.height = Math.max(1, Math.round(rpImg.height * rpScale));
+        rpCanvas.getContext("2d").drawImage(rpImg, 0, 0, rpCanvas.width, rpCanvas.height);
+        var rpUrl = rpCanvas.toDataURL("image/jpeg", 0.75);
+        update(function (p) {
+          p.reportPhotos = p.reportPhotos || [];
+          if (p.reportPhotos.length < 24) {
+            p.reportPhotos.push({ id: uid(), kind: rpKind, caption: "", dataUrl: rpUrl, createdAt: new Date().toISOString() });
+          }
+        });
+        renderAll();
+      };
+      rpImg.src = String(rpReader.result);
+    };
+    rpReader.readAsDataURL(rpFile);
+    el.value = "";
+  }
   if (el.dataset.file === "json" && el.files && el.files[0]) {
     var file = el.files[0];
     file.text().then(function (text) {
@@ -5160,8 +5487,15 @@ document.addEventListener("click", function (e) {
     renderAll();
   }
   else if (act === "help") { helpOpen = !helpOpen; renderAll(); }
+  else if (act === "status-filter") { statusFilter = arg || "all"; renderAll(); }
+  else if (act === "report-photo-delete" && project) {
+    update(function (p) {
+      p.reportPhotos = (p.reportPhotos || []).filter(function (ph) { return ph.id !== arg; });
+    });
+    renderAll();
+  }
   else if (act === "create") {
-    var p = arg === "house" ? templateHouse() : arg === "flat" ? templateFlat()
+    var p = arg === "house" ? templateHouse() : arg === "flat" ? templateFlat() : arg === "shop" ? templateShop()
       : arg === "example" ? exampleProject() : emptyProject(t("newProject"));
     openProject(p);
   }
@@ -5257,7 +5591,7 @@ document.addEventListener("click", function (e) {
   else if (act === "undo") undo();
   else if (act === "redo") redo();
   else if (act === "tab") {
-    if (arg === "schema" || arg === "customer" || arg === "materials" || arg === "export") { tab = arg; panelOpen = false; }
+    if (arg === "schema" || arg === "customer" || arg === "materials" || arg === "job" || arg === "export") { tab = arg; panelOpen = false; }
     else if (tab === arg && panelOpen) panelOpen = false;
     else { tab = arg; panelOpen = true; }
     renderAll();
@@ -5752,7 +6086,7 @@ function exportCsv() {
   var rows = [t("material") + ";" + t("qty") + ";" + t("unitPrice") + ";" + t("total")];
   var grand = 0;
   materialRows(project).forEach(function (row) {
-    var price = project.prices[row.priceKey] || 0;
+    var price = priceOf(project, row.priceKey);
     grand += price * row.qty;
     rows.push((row.label || symName(row.symbol)) + ";" + row.qty + ";" + price.toFixed(2).replace(".", ",") + ";" +
       (price * row.qty).toFixed(2).replace(".", ","));
@@ -5760,10 +6094,10 @@ function exportCsv() {
   project.circuits.forEach(function (c) {
     var m = cableEstimate(project, c);
     if (!m) return;
-    grand += m * (project.cablePrice || 0);
+    grand += m * cablePriceOf(project);
     rows.push(t("cableEst") + " " + c.code + " (" + c.cable + ");" + m + " m;" +
-      (project.cablePrice || 0).toFixed(2).replace(".", ",") + ";" +
-      (m * (project.cablePrice || 0)).toFixed(2).replace(".", ","));
+      cablePriceOf(project).toFixed(2).replace(".", ",") + ";" +
+      (m * cablePriceOf(project)).toFixed(2).replace(".", ","));
   });
   rows.push(t("grandTotal") + ";;;" + grand.toFixed(2).replace(".", ","));
   downloadBlob(new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }),
@@ -6056,7 +6390,10 @@ function pdfPages() {
     .concat(custCover.length <= 1 && project.address ? [t("address") + ": " + project.address] : [])
     .concat([
       t("date") + ": " + fmtDateBE(project.date),
-      t("preparer") + ": " + (project.preparer || "-")
+      t("preparer") + ": " + (project.preparer || "-"),
+      t("jobStatus") + ": " + statusLabel(jobOf(project).status) +
+        (jobOf(project).appointment ? "  \u2022  " + t("jobAppointment") + ": " + fmtDateBE(jobOf(project).appointment) : "") +
+        "  \u2022  " + t("jobPayment") + ": " + paymentLabel(jobOf(project).payment)
     ])
     .concat(ownCover.length ? ["", (lang === "tr" ? "Firma" : "Bedrijf") + ": " + ownCover[0]].concat(ownCover.slice(1)) : [])
     .concat([
@@ -6210,7 +6547,7 @@ function pdfPages() {
   textLines.push({ text: t("materialsTitle"), size: 36, bold: true, gap: 22 });
   var grand = 0;
   materialRows(project).forEach(function (row) {
-    var price = project.prices[row.priceKey] || 0;
+    var price = priceOf(project, row.priceKey);
     grand += price * row.qty;
     textLines.push({
       text: (row.label || symName(row.symbol)) + "   \u00D7 " + row.qty +
@@ -6221,10 +6558,10 @@ function pdfPages() {
   project.circuits.forEach(function (c) {
     var m = cableEstimate(project, c);
     if (!m) return;
-    grand += m * (project.cablePrice || 0);
+    grand += m * cablePriceOf(project);
     textLines.push({
       text: t("cableEst") + " " + c.code + " (" + c.cable + ")   " + m + " m" +
-        (project.cablePrice ? "   @ \u20AC " + project.cablePrice.toFixed(2) + "   = \u20AC " + (m * project.cablePrice).toFixed(2) : ""),
+        (cablePriceOf(project) ? "   @ \u20AC " + cablePriceOf(project).toFixed(2) + "   = \u20AC " + (m * cablePriceOf(project)).toFixed(2) : ""),
       size: 26, gap: 8
     });
   });
@@ -6315,7 +6652,44 @@ function pdfPages() {
     }
   });
   if (pageCtx) footer(pageCtx);
+  /* photo report pages: 2 photos per page with kind + caption */
+  var reportPhotos = project.reportPhotos || [];
+  for (var pi = 0; pi < reportPhotos.length; pi += 2) {
+    var pc = newPage();
+    header(pc, t("reportTitle"));
+    reportPhotos.slice(pi, pi + 2).forEach(function (ph, idx) {
+      var kindText = ph.kind === "before" ? t("photoBefore") : ph.kind === "after" ? t("photoAfter") : t("photoOther");
+      var boxX = 48, boxY = 120 + idx * ((H - 240) / 2), boxW = W - 96, boxH = (H - 240) / 2 - 70;
+      if (landscape) { boxX = 48 + idx * ((W - 96) / 2); boxY = 120; boxW = (W - 96) / 2 - 24; boxH = H - 310; }
+      var img = reportImgCache[ph.id];
+      pc.strokeStyle = "#cbd5e1"; pc.lineWidth = 2; pc.strokeRect(boxX, boxY, boxW, boxH);
+      if (img && img.complete && img.naturalWidth) {
+        var sc = Math.min(boxW / img.naturalWidth, boxH / img.naturalHeight);
+        var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+        pc.drawImage(img, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+      }
+      pc.fillStyle = "#0f172a"; pc.font = "bold 28px system-ui, sans-serif"; pc.textAlign = "left";
+      wrapText(pc, kindText + (ph.caption ? " — " + ph.caption : ""), boxX, boxY + boxH + 42, boxW, 34);
+    });
+    footer(pc);
+  }
   return { pages: pages, width: W, height: H };
+}
+var reportImgCache = {};
+function preloadReportPhotos(cb) {
+  var list = (project && project.reportPhotos) || [];
+  var pending = 0, done = false;
+  function finish() { if (!done && pending <= 0) { done = true; cb(); } }
+  list.forEach(function (ph) {
+    var cached = reportImgCache[ph.id];
+    if (cached && cached.complete && cached.naturalWidth) return;
+    pending++;
+    var img = new Image();
+    img.onload = function () { reportImgCache[ph.id] = img; pending--; finish(); };
+    img.onerror = function () { pending--; finish(); };
+    img.src = ph.dataUrl;
+  });
+  finish();
 }
 function buildPdfBlob() {
   var result = pdfPages();
@@ -6374,12 +6748,14 @@ function buildPdfBlob() {
   return new Blob(chunks, { type: "application/pdf" });
 }
 function exportPdf() {
-  try {
-    downloadBlob(buildPdfBlob(), safeName(project.name) + ".pdf");
-    showNotice("PDF \u2713 " + safeName(project.name) + ".pdf");
-  } catch (err) {
-    showNotice("PDF: " + (err && err.message ? err.message : "error"));
-  }
+  preloadReportPhotos(function () {
+    try {
+      downloadBlob(buildPdfBlob(), safeName(project.name) + ".pdf");
+      showNotice("PDF \u2713 " + safeName(project.name) + ".pdf");
+    } catch (err) {
+      showNotice("PDF: " + (err && err.message ? err.message : "error"));
+    }
+  });
 }
 
 function dxfText() {
@@ -6642,7 +7018,7 @@ function exportQuoteInvoicePdf(kind) {
   lines.push({ text: "", size: 14, gap: 14 });
   var grand = 0;
   materialRows(project).forEach(function (row) {
-    var price = project.prices[row.priceKey] || 0;
+    var price = priceOf(project, row.priceKey);
     grand += price * row.qty;
     lines.push({ text: (row.label || symName(row.symbol)) + "   x " + row.qty +
       (price ? "   @ \u20AC " + price.toFixed(2) + "   = \u20AC " + (price * row.qty).toFixed(2) : ""), size: 26 });
@@ -6650,9 +7026,9 @@ function exportQuoteInvoicePdf(kind) {
   project.circuits.forEach(function (circ) {
     var m = cableEstimate(project, circ);
     if (!m) return;
-    grand += m * (project.cablePrice || 0);
+    grand += m * cablePriceOf(project);
     lines.push({ text: t("cableEst") + " " + circ.code + " (" + circ.cable + ")   " + m + " m" +
-      (project.cablePrice ? "   @ \u20AC " + project.cablePrice.toFixed(2) + "   = \u20AC " + (m * project.cablePrice).toFixed(2) : ""), size: 26 });
+      (cablePriceOf(project) ? "   @ \u20AC " + cablePriceOf(project).toFixed(2) + "   = \u20AC " + (m * cablePriceOf(project)).toFixed(2) : ""), size: 26 });
   });
   var labor = (project.laborHours || 0) * (project.laborRate || 0);
   var subtotal = grand + labor;
