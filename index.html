@@ -631,10 +631,11 @@
   /* Kartlı ses seçimi: 2 sütun, seçili kart kenarlıklı + tikli */
   .voice-cards {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr; align-items: stretch;
     gap: 10px; margin-top: 4px;
   }
   .voice-card {
-    position: relative; min-width: 0; min-height: 64px;
+    position: relative; min-width: 0; min-height: 72px; height: 100%;
     display: flex; align-items: center; gap: 10px; text-align: start;
     padding: 12px 34px 12px 12px; border-radius: 18px;
     border: 1.5px solid rgba(255,255,255,.14);
@@ -648,7 +649,21 @@
     background: linear-gradient(135deg, rgba(47,128,255,.85), rgba(124,92,255,.85));
     color: #fff; font-size: 16px; font-weight: 800;
   }
-  .voice-card-label { min-width: 0; overflow-wrap: anywhere; }
+  .voice-card-text {
+    flex: 1 1 auto; min-width: 0; overflow: hidden;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  }
+  .voice-card-label {
+    display: block; max-width: 100%; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+  }
+  .voice-card-badge {
+    display: inline-block; max-width: 100%; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
+    padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,.13); opacity: .92;
+  }
   .voice-card-check {
     position: absolute; top: 8px; inset-inline-end: 8px;
     width: 22px; height: 22px; border-radius: 50%;
@@ -664,7 +679,8 @@
   .voice-card.selected .voice-card-check, .voice-card[aria-pressed="true"] .voice-card-check {
     opacity: 1; transform: scale(1);
   }
-  body.bigtext .voice-card { font-size: 17px; min-height: 74px; }
+  body.bigtext .voice-card { font-size: 17px; min-height: 84px; }
+  body.bigtext .voice-card-badge { font-size: 12.5px; }
   @media (prefers-reduced-motion: reduce) {
     .voice-card-check { transition: none; }
   }
@@ -802,6 +818,7 @@
     border-color: #1f6fe5; background: #e3eeff; color: #1559bd;
     box-shadow: 0 0 0 1px rgba(31,111,229,.45), 0 10px 24px rgba(31,111,229,.2);
   }
+  html[data-theme="light"] .voice-card-badge { background: rgba(31,111,229,.12); }
 </style>
 </head>
 <body>
@@ -1110,7 +1127,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Poncik Dil v1.5.3</p>
+    <p class="version-line" id="versionLine">Poncik Dil v1.5.4</p>
   </section>
 </main>
 
@@ -2410,6 +2427,14 @@
     themeDark: ["Koyu", "Donker", "Dark", "Dunkel", "Sombre", "Oscuro", "Scuro", "داكن", "Тъмна", "Tamna", "Ciemny", "Escuro", "Тёмная", "Întunecat", "تیره", "تیاره"]
   };
   Object.keys(I18N_V153).forEach(function (key) { I18N[key] = I18N_V153[key]; });
+  /* v1.5.4: önizleme/ayarlar canlı konuşmayı durdurunca gösterilen bilgi;
+     her satır 16 uygulama dilinde (tr, nl, en, de, fr, es, it, ar, bg, sr,
+     pl, pt, ru, ro, fa, ps) */
+  var I18N_V154 = {
+    previewStoppedLive: ["Önizleme için canlı konuşma durduruldu; mikrofon kapatıldı.", "Live gesprek gestopt voor het voorbeeld; microfoon is uit.", "Live conversation stopped for the preview; microphone is off.", "Live-Gespräch für die Vorschau gestoppt; Mikrofon ist aus.", "Conversation en direct arrêtée pour l’aperçu ; micro éteint.", "Conversación en vivo detenida para la vista previa; micrófono apagado.", "Conversazione dal vivo fermata per l’anteprima; microfono spento.", "توقفت المحادثة المباشرة من أجل المعاينة؛ الميكروفون مغلق.", "Живият разговор е спрян за прегледа; микрофонът е изключен.", "Razgovor uživo je zaustavljen za pregled; mikrofon je isključen.", "Rozmowa na żywo zatrzymana dla podglądu; mikrofon wyłączony.", "Conversa ao vivo parada para a pré-visualização; microfone desligado.", "Живой разговор остановлен для предпрослушивания; микрофон выключен.", "Conversația live a fost oprită pentru previzualizare; microfonul este oprit.", "گفتگوی زنده برای پیش‌نمایش متوقف شد؛ میکروفون خاموش است.", "ژوندۍ خبرې د مخکتنې لپاره ودرول شوې؛ مایکروفون بند دی."],
+    settingsStoppedLive: ["Ayarlar açıldı; canlı konuşma durduruldu, mikrofon kapatıldı.", "Instellingen geopend; live gesprek gestopt, microfoon is uit.", "Settings opened; live conversation stopped, microphone is off.", "Einstellungen geöffnet; Live-Gespräch gestoppt, Mikrofon ist aus.", "Réglages ouverts ; conversation en direct arrêtée, micro éteint.", "Ajustes abiertos; conversación en vivo detenida, micrófono apagado.", "Impostazioni aperte; conversazione dal vivo fermata, microfono spento.", "فُتحت الإعدادات؛ توقفت المحادثة المباشرة والميكروفون مغلق.", "Настройките са отворени; живият разговор е спрян, микрофонът е изключен.", "Podešavanja su otvorena; razgovor uživo je zaustavljen, mikrofon je isključen.", "Otwarto ustawienia; rozmowa na żywo zatrzymana, mikrofon wyłączony.", "Definições abertas; conversa ao vivo parada, microfone desligado.", "Настройки открыты; живой разговор остановлен, микрофон выключен.", "Setările sunt deschise; conversația live a fost oprită, microfonul este oprit.", "تنظیمات باز شد؛ گفتگوی زنده متوقف شد و میکروفون خاموش است.", "تنظیمات پرانیستل شول؛ ژوندۍ خبرې ودرول شوې، مایکروفون بند دی."]
+  };
+  Object.keys(I18N_V154).forEach(function (key) { I18N[key] = I18N_V154[key]; });
 
 
   LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
@@ -3340,7 +3365,7 @@
   }
   function gemVoiceLabel(voiceName) {
     var v = gemVoiceEntry(voiceName);
-    return gemVoiceDisplayName(voiceName) + " (" + t(v.gender === "female" ? "voiceFemale" : "voiceMale") + ")";
+    return gemVoiceDisplayName(voiceName) + " · " + t(v.gender === "female" ? "voiceFemale" : "voiceMale");
   }
   function selectedGemVoice() {
     var v = lsGet(LS_GEM_VOICE);
@@ -3491,7 +3516,7 @@
       used[nice] = true;
       return {
         voice: voice, gender: gender, niceName: nice,
-        label: nice + (gender ? " (" + t(gender === "female" ? "voiceFemale" : "voiceMale") + ")" : "")
+        label: nice + (gender ? " · " + t(gender === "female" ? "voiceFemale" : "voiceMale") : "")
       };
     });
   }
@@ -3622,32 +3647,63 @@
       }
     });
   }
-  /* Kartlı ses seçimi (v1.5.3 tasarım): gizli select durumun kaynağı olarak
-     kalır (mevcut işlevler aynı), kartlar select seçeneklerinden üretilir;
-     karta dokununca select değeri değişip change olayı gönderilir. */
+  /* Kartlı ses seçimi (v1.5.3 tasarım, v1.5.4 düzen): gizli select durumun
+     kaynağı olarak kalır (mevcut işlevler aynı), kartlar select
+     seçeneklerinden üretilir; karta dokununca select değeri değişip change
+     olayı gönderilir. İsim tek satır (taşarsa …), kadın/erkek vb. ayrı küçük
+     rozet, parantez yok; kartlar eşit yükseklikte (grid 1fr + height %100). */
+  function voiceCardParts(o) {
+    var name = (o.dataset && o.dataset.cardName) || "";
+    var badge = (o.dataset && o.dataset.cardBadge) || "";
+    if (name) return { name: name, badge: badge };
+    var text = String(o.textContent || "").trim();
+    var dash = text.split(" — ");
+    if (dash.length > 1) {
+      return { name: dash[0].trim(),
+        badge: dash.slice(1).join(" — ").replace(/\s*\(([^)]*)\)\s*$/, " · $1").trim() };
+    }
+    var paren = text.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    if (paren) return { name: paren[1].trim(), badge: paren[2].trim() };
+    var dot = text.split(" · ");
+    if (dot.length > 1) return { name: dot[0].trim(), badge: dot.slice(1).join(" · ").trim() };
+    return { name: text, badge: "" };
+  }
   function renderVoiceCards(sel, containerId) {
     var box = document.getElementById(containerId);
     if (!box || !sel) return;
     box.innerHTML = "";
     Array.prototype.forEach.call(sel.options, function (o) {
       var selected = o.value === sel.value;
+      var parts = voiceCardParts(o);
       var b = document.createElement("button");
       b.type = "button";
       b.className = "voice-card" + (selected ? " selected" : "");
       b.setAttribute("aria-pressed", selected ? "true" : "false");
+      var fullLabel = parts.badge ? parts.name + ", " + parts.badge : parts.name;
+      b.setAttribute("aria-label", fullLabel);
+      b.title = fullLabel;
       var avatar = document.createElement("span");
       avatar.className = "voice-card-avatar";
       avatar.setAttribute("aria-hidden", "true");
-      avatar.textContent = (o.textContent || "?").trim().charAt(0) || "?";
+      avatar.textContent = (parts.name || "?").trim().charAt(0) || "?";
+      var textBox = document.createElement("span");
+      textBox.className = "voice-card-text";
       var label = document.createElement("span");
       label.className = "voice-card-label";
-      label.textContent = o.textContent;
+      label.textContent = parts.name;
+      textBox.appendChild(label);
+      if (parts.badge) {
+        var badge = document.createElement("span");
+        badge.className = "voice-card-badge";
+        badge.textContent = parts.badge;
+        textBox.appendChild(badge);
+      }
       var check = document.createElement("span");
       check.className = "voice-card-check";
       check.setAttribute("aria-hidden", "true");
       check.textContent = "✓";
       b.appendChild(avatar);
-      b.appendChild(label);
+      b.appendChild(textBox);
       b.appendChild(check);
       b.addEventListener("click", function () {
         if (sel.value !== o.value) {
@@ -3672,6 +3728,8 @@
       var o = document.createElement("option");
       o.value = v.name;
       o.textContent = gemVoiceLabel(v.name);
+      o.dataset.cardName = gemVoiceDisplayName(v.name);
+      o.dataset.cardBadge = t(v.gender === "female" ? "voiceFemale" : "voiceMale");
       if (v.name === curGem) o.selected = true;
       gemSel.appendChild(o);
     });
@@ -3681,11 +3739,18 @@
       var curMode = ttsMode();
       modeSel.innerHTML = "";
       [["device", t("ttsModeDevice")],
-       ["natural-female", t("ttsModeNaturalFemaleNamed", { name: gemVoiceDisplayName("Kore") })],
-       ["natural-male", t("ttsModeNaturalMaleNamed", { name: gemVoiceDisplayName("Charon") })]].forEach(function (pair) {
+       ["natural-female", t("ttsModeNaturalFemaleNamed", { name: gemVoiceDisplayName("Kore") }),
+        gemVoiceDisplayName("Kore"), t("ttsModeNaturalFemale")],
+       ["natural-male", t("ttsModeNaturalMaleNamed", { name: gemVoiceDisplayName("Charon") }),
+        gemVoiceDisplayName("Charon"), t("ttsModeNaturalMale")]].forEach(function (pair) {
         var o = document.createElement("option");
         o.value = pair[0];
         o.textContent = pair[1];
+        if (pair[2]) {
+          o.dataset.cardName = pair[2];
+          /* Rozette parantez yok: "Doğal kadın sesi (Gemini)" -> "Doğal kadın sesi · Gemini" */
+          o.dataset.cardBadge = String(pair[3] || "").replace(/\s*\(([^)]*)\)\s*$/, " · $1").trim();
+        }
         if (pair[0] === curMode) o.selected = true;
         modeSel.appendChild(o);
       });
@@ -3699,6 +3764,8 @@
     var def = document.createElement("option");
     def.value = "";
     def.textContent = t("ttsVoiceDefault");
+    def.dataset.cardName = t("ttsVoiceDefault");
+    def.dataset.cardBadge = voiceCardParts({ textContent: t("ttsModeDevice"), dataset: {} }).badge;
     ttsSel.appendChild(def);
     var foundStored = false;
     deviceVoiceLabels(list).forEach(function (item) {
@@ -3706,6 +3773,8 @@
       var o = document.createElement("option");
       o.value = v.voiceURI || v.name;
       o.textContent = item.label;
+      o.dataset.cardName = item.niceName;
+      o.dataset.cardBadge = item.gender ? t(item.gender === "female" ? "voiceFemale" : "voiceMale") : "";
       if (o.value === stored || v.name === stored) { o.selected = true; foundStored = true; }
       ttsSel.appendChild(o);
     });
@@ -3722,6 +3791,21 @@
   }
 
   /* ---------- v1.5.2: ses önizlemeleri (görünür durum + toast) ---------- */
+  /* v1.5.4: "Sesi dinle" canlı konuşma sürerken basılırsa hata vermek yerine
+     konuşma nazikçe durdurulur (oturum + mikrofon track'leri kapanır, bkz.
+     end) ve önizleme çalınır. Ayarlar açılınca da mikrofon arka planda
+     açık kalmaz. end() aşağıda tanımlıdır; aynı kapsamda hoisting ile
+     buradan çağrılabilir. */
+  function stopLiveSession(statusText) {
+    if (phase === "live" || phase === "connecting" || micStream || ws) {
+      end(statusText);
+      return true;
+    }
+    return false;
+  }
+  function stopLiveForPreview() {
+    return stopLiveSession(t("previewStoppedLive"));
+  }
   function setPreviewStatus(id, msg, toast) {
     var el = document.getElementById(id);
     if (el) { el.textContent = msg || ""; el.hidden = !msg; }
@@ -3731,6 +3815,7 @@
      sesin o dildeki ismiyle söylenir; doğal ses seçiliyse doğal sesle ve
      doğru dil koduyla (appLocale), cihaz sesinde seçili cihaz sesiyle. */
   function previewTTSVoice() {
+    stopLiveForPreview();
     var statusId = "ttsVoicePreviewStatus";
     if (ttsMode() !== "device") {
       var naturalName = naturalVoiceName() || "Kore";
@@ -3776,6 +3861,7 @@
      değilse varsayılan Kore), seçili uygulama dilinde sesin ismiyle ve
      doğru dil koduyla doğal sesle söylenir. */
   function previewTurkishVoice() {
+    stopLiveForPreview();
     var voiceName = ttsMode() === "natural-male" ? "Charon" : "Kore";
     speakNatural(gemVoiceIntroText(voiceName), appLocale(),
       { statusId: "ttsVoicePreviewStatus", voiceName: voiceName });
@@ -3933,10 +4019,7 @@
     var statusId = "gemVoicePreviewStatus";
     var btn = document.getElementById("gemVoicePreviewBtn");
     if (gemPreviewSocket) return;
-    if (phase === "live" || phase === "connecting") {
-      setPreviewStatus(statusId, t("gemPreviewBusy"), true);
-      return;
-    }
+    stopLiveForPreview();
     if (!storedApiKey()) {
       setPreviewStatus(statusId, t("gemPreviewNoKey"), true);
       return;
@@ -5151,6 +5234,8 @@
     keyState.textContent = storedApiKey() ? t("keySavedState") : t("keyNoneState");
   }
   function openSettings(thenStart) {
+    /* Ayarlar açılınca canlı oturum + mikrofon arka planda açık kalmaz. */
+    stopLiveSession(t("settingsStoppedLive"));
     startAfterSave = !!thenStart;
     apiKeyInput.value = "";
     refreshKeyState();
