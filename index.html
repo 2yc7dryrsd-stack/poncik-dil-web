@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="app-version" content="1.5.5" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0b1020" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -406,6 +407,24 @@
   }
   .answer-box[hidden] { display: none; }
   .version-line { margin: 14px 0 0; color: #8a97b3; font-size: 13px; text-align: center; }
+  /* v1.5.5: yeni sürüm bildirimi (tek dokunuşla önbelleği kırıp yeniler) */
+  .update-banner {
+    position: fixed; left: 12px; right: 12px; z-index: 90;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    max-width: 536px; margin: 0 auto; display: flex; align-items: stretch; gap: 6px;
+    background: #1d4ed8; border-radius: 16px; padding: 6px;
+    box-shadow: 0 12px 32px rgba(10, 25, 70, .35);
+  }
+  .update-banner[hidden] { display: none; }
+  .update-banner .update-refresh {
+    flex: 1; border: 0; background: transparent; color: #fff; text-align: start;
+    font-size: 15.5px; font-weight: 700; line-height: 1.35; padding: 10px 12px;
+    border-radius: 11px; overflow-wrap: anywhere;
+  }
+  .update-banner .update-dismiss {
+    flex: none; width: 44px; border: 0; background: rgba(255,255,255,.16); color: #fff;
+    font-size: 16px; font-weight: 700; border-radius: 11px;
+  }
   body.bigtext .exam-controls label { font-size: 16.5px; }
   body.bigtext .exam-controls select, body.bigtext .exam-controls .start-btn { font-size: 17.5px; min-height: 56px; }
   body.bigtext .notice, body.bigtext .quiz-hint { font-size: 16.5px; }
@@ -1213,7 +1232,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Poncik Dil v1.5.4</p>
+    <p class="version-line" id="versionLine">Sürüm v1.5.5</p>
   </section>
 </main>
 
@@ -1284,7 +1303,7 @@
       <label for="ttsModeSelect" id="ttsModeLabel">Ses türü</label>
       <select class="voice-select" id="ttsModeSelect"></select>
       <div class="voice-cards" id="ttsModeCards" role="group" aria-labelledby="ttsModeLabel"></div>
-      <span class="desc" id="ttsModeDesc">Varsayılan önceki cihaz sesi. Doğal ses, saklı Gemini anahtarınla üretilir.</span>
+      <span class="desc" id="ttsModeDesc">Tüm seslendirmeler seçili doğal sesle yapılır. Doğal ses çalışmazsa sebebi gösterilir ve cihaz sesine düşülür.</span>
       <label for="ttsVoiceSelect" id="ttsVoiceLabel">Hazır cümle / kelime sesi</label>
       <select class="voice-select" id="ttsVoiceSelect"></select>
       <div class="voice-cards" id="ttsVoiceCards" role="group" aria-labelledby="ttsVoiceLabel"></div>
@@ -1310,8 +1329,14 @@
         <button type="button" id="notifAllowBtn">Bildirim izni ver</button>
       </div>
       <p id="notifState"></p>
+      <p class="version-line" id="settingsVersionLine">Sürüm v1.5.5</p>
     </div>
   </div>
+</div>
+
+<div class="update-banner" id="updateBanner" role="alert" hidden>
+  <button type="button" class="update-refresh" id="updateRefreshBtn"></button>
+  <button type="button" class="update-dismiss" id="updateDismissBtn" aria-label="Kapat">✕</button>
 </div>
 
 <div class="voice-toast" id="voiceToast" role="alert" hidden></div>
@@ -1340,6 +1365,10 @@
 <script>
 (function () {
   "use strict";
+
+  /* Uygulama sürümü: Muse programı ve iOS ile birebir aynı tutulur.
+     Ana ekran HTML'i açılışta sunucudaki app-version meta'sıyla karşılaştırır. */
+  var APP_VERSION = "1.5.5";
 
   var LANGUAGES = [
     { code: "nl", tr: "Flemenkçe", en: "Flemish Dutch (as spoken in Belgium)", tts: "nl-BE" },
@@ -2554,6 +2583,15 @@
     levelTestSaved: ["Son sonucun: {level} · {lang} · {date}", "Je laatste resultaat: {level} · {lang} · {date}", "Your latest result: {level} · {lang} · {date}", "Dein letztes Ergebnis: {level} · {lang} · {date}", "Votre dernier résultat : {level} · {lang} · {date}", "Tu último resultado: {level} · {lang} · {date}", "Il tuo ultimo risultato: {level} · {lang} · {date}", "نتيجتك الأخيرة: {level} · {lang} · {date}", "Последният ти резултат: {level} · {lang} · {date}", "Tvoj poslednji rezultat: {level} · {lang} · {date}", "Twój ostatni wynik: {level} · {lang} · {date}", "O seu último resultado: {level} · {lang} · {date}", "Ваш последний результат: {level} · {lang} · {date}", "Ultimul tău rezultat: {level} · {lang} · {date}", "آخرین نتیجهٔ شما: {level} · {lang} · {date}", "ستاسو وروستۍ پایله: {level} · {lang} · {date}"]
   };
   Object.keys(I18N_V154_FEATURES).forEach(function (key) { I18N[key] = I18N_V154_FEATURES[key]; });
+  /* v1.5.5: görünür sürüm etiketi + yeni sürüm bildirimi; her satır 16
+     uygulama dilinde (tr, nl, en, de, fr, es, it, ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var I18N_V155 = {
+    versionLabel: ["Sürüm v{version}", "Versie v{version}", "Version v{version}", "Version v{version}", "Version v{version}", "Versión v{version}", "Versione v{version}", "الإصدار v{version}", "Версия v{version}", "Verzija v{version}", "Wersja v{version}", "Versão v{version}", "Версия v{version}", "Versiunea v{version}", "نسخهٔ v{version}", "نسخه v{version}"],
+    ttsModeDesc: ["Tüm seslendirmeler seçili doğal sesle yapılır. Doğal ses çalışmazsa sebebi gösterilir ve cihaz sesine düşülür.", "Alle voorleesstemmen gebruiken de gekozen natuurlijke stem. Als die niet werkt, zie je de reden en wordt de toestelstem gebruikt.", "All read-aloud uses the selected natural voice. If it fails, the reason is shown and the device voice is used.", "Alle Sprachausgaben nutzen die gewählte natürliche Stimme. Schlägt sie fehl, wird der Grund gezeigt und die Gerätestimme verwendet.", "Toutes les lectures utilisent la voix naturelle choisie. En cas d’échec, la raison s’affiche et la voix de l’appareil est utilisée.", "Toda la lectura en voz alta usa la voz natural elegida. Si falla, se muestra el motivo y se usa la voz del dispositivo.", "Tutte le letture usano la voce naturale scelta. Se non riesce, viene mostrato il motivo e si usa la voce del dispositivo.", "تستخدم كل القراءات الصوتية الصوت الطبيعي المختار. إذا فشل، يظهر السبب ويُستخدم صوت الجهاز.", "Всички озвучавания използват избрания естествен глас. Ако не успее, причината се показва и се използва гласът на устройството.", "Sva čitanja koriste izabrani prirodan glas. Ako ne uspe, razlog se prikaže i koristi se glas uređaja.", "Wszystkie odczytania używają wybranego naturalnego głosu. Jeśli się nie uda, pokaże się powód i użyty zostanie głos urządzenia.", "Todas as leituras usam a voz natural escolhida. Se falhar, o motivo é mostrado e usa-se a voz do dispositivo.", "Все озвучивания используют выбранный естественный голос. Если не получится, причина будет показана и используется голос устройства.", "Toate citirile folosesc vocea naturală aleasă. Dacă eșuează, motivul este afișat și se folosește vocea dispozitivului.", "همهٔ خواندن‌ها با صدای طبیعی انتخاب‌شده انجام می‌شود. اگر کار نکند، دلیل نشان داده می‌شود و از صدای دستگاه استفاده می‌شود.", "ټول لوستل په ټاکل شوي طبیعي غږ کېږي. که کار ونه کړي، لامل ښودل کېږي او د وسیلې غږ کارېږي."],
+    ttsVoiceDesc: ["Cihaz sesleri ({lang}) yalnızca doğal ses çalışmazsa yedek olarak kullanılır.", "Toestelstemmen ({lang}) worden alleen als reserve gebruikt als de natuurlijke stem niet werkt.", "Device voices ({lang}) are only a fallback if the natural voice fails.", "Gerätestimmen ({lang}) dienen nur als Ersatz, wenn die natürliche Stimme fehlschlägt.", "Les voix de l’appareil ({lang}) ne servent qu’en secours si la voix naturelle échoue.", "Las voces del dispositivo ({lang}) solo se usan como reserva si la voz natural falla.", "Le voci del dispositivo ({lang}) sono solo una riserva se la voce naturale non riesce.", "أصوات الجهاز ({lang}) تُستخدم احتياطيًا فقط إذا فشل الصوت الطبيعي.", "Гласовете на устройството ({lang}) са само резерва, ако естественият глас не успее.", "Glasovi uređaja ({lang}) koriste se samo kao rezerva ako prirodan glas ne uspe.", "Głosy urządzenia ({lang}) są tylko rezerwą, gdy naturalny głos zawiedzie.", "As vozes do dispositivo ({lang}) são apenas reserva se a voz natural falhar.", "Голоса устройства ({lang}) — только запасной вариант, если естественный голос не сработает.", "Vocile dispozitivului ({lang}) sunt doar rezervă dacă vocea naturală eșuează.", "صداهای دستگاه ({lang}) فقط وقتی صدای طبیعی کار نکند به‌عنوان پشتیبان استفاده می‌شوند.", "د وسیلې غږونه ({lang}) یوازې هغه وخت کارېږي چې طبیعي غږ کار ونه کړي."],
+    updateAvailable: ["Yeni sürüm var (v{version}) — yenilemek için dokun", "Er is een nieuwe versie (v{version}) — tik om te vernieuwen", "A new version is available (v{version}) — tap to refresh", "Eine neue Version ist verfügbar (v{version}) — zum Aktualisieren tippen", "Une nouvelle version est disponible (v{version}) — touchez pour actualiser", "Hay una nueva versión (v{version}) — toca para actualizar", "È disponibile una nuova versione (v{version}) — tocca per aggiornare", "يتوفر إصدار جديد (v{version}) — المس للتحديث", "Има нова версия (v{version}) — докосни за обновяване", "Postoji nova verzija (v{version}) — dodirni za osvežavanje", "Dostępna jest nowa wersja (v{version}) — dotknij, aby odświeżyć", "Há uma nova versão (v{version}) — toque para atualizar", "Доступна новая версия (v{version}) — нажмите, чтобы обновить", "Există o versiune nouă (v{version}) — atinge pentru a reîmprospăta", "نسخهٔ جدیدی موجود است (v{version}) — برای تازه‌سازی لمس کنید", "نوې نسخه شته (v{version}) — د تازه کولو لپاره لمس کړئ"]
+  };
+  Object.keys(I18N_V155).forEach(function (key) { I18N[key] = I18N_V155[key]; });
 
 
   LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
@@ -3234,6 +3272,86 @@
     }
     return s;
   }
+  /* ---------- v1.5.5: açılışta güncelleme kontrolü ----------
+     Aynı sayfa adresi cache-busting sorgusuyla (vcheck) çekilir; dönen
+     HTML'deki app-version meta'sı gömülü APP_VERSION'dan yeniyse tek
+     dokunuşla önbelleği kırıp yenileyen bildirim gösterilir. Ağ hatası /
+     çevrimdışı / yerel dosya (file:) sessizce geçilir, uygulama çalışır.
+     Aynı sürümde bildirim yok; yenileme yalnızca dokununca olur, bu yüzden
+     sonsuz yenileme döngüsü oluşmaz. */
+  var updatePendingVersion = null;
+  function parseVersionParts(v) {
+    var m = String(v == null ? "" : v).trim().replace(/^v/i, "").match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+    if (!m) return null;
+    return [parseInt(m[1], 10) || 0, parseInt(m[2], 10) || 0, parseInt(m[3], 10) || 0];
+  }
+  function isNewerVersion(remote, current) {
+    var r = parseVersionParts(remote), c = parseVersionParts(current);
+    if (!r || !c) return false;
+    for (var i = 0; i < 3; i++) {
+      if (r[i] > c[i]) return true;
+      if (r[i] < c[i]) return false;
+    }
+    return false;
+  }
+  function updateReloadUrl() {
+    var u = new URL(window.location.href);
+    u.searchParams.set("update", String(Date.now()));
+    u.searchParams.delete("vcheck");
+    return u.toString();
+  }
+  function renderUpdateBanner() {
+    var banner = document.getElementById("updateBanner");
+    if (!banner) return;
+    if (!updatePendingVersion) { banner.hidden = true; return; }
+    document.getElementById("updateRefreshBtn").textContent =
+      t("updateAvailable", { version: updatePendingVersion });
+    document.getElementById("updateDismissBtn").setAttribute("aria-label", t("close"));
+    banner.hidden = false;
+  }
+  function checkForUpdate() {
+    try {
+      if (!window.fetch || !window.location) return;
+      var proto = window.location.protocol;
+      if (proto !== "http:" && proto !== "https:") return; /* yerel dosya: sessiz */
+      var u = new URL(window.location.href);
+      u.searchParams.set("vcheck", String(Date.now()));
+      window.fetch(u.toString(), { cache: "no-store", headers: { "Cache-Control": "no-cache" } })
+        .then(function (res) { return res && res.ok ? res.text() : null; })
+        .then(function (html) {
+          if (!html) return;
+          var m = html.match(/<meta[^>]+name=["']app-version["'][^>]+content=["']([^"']+)["']/i) ||
+                  html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']app-version["']/i);
+          if (!m) return;
+          var remote = String(m[1]).trim().replace(/^v/i, "");
+          if (isNewerVersion(remote, APP_VERSION)) {
+            updatePendingVersion = remote;
+            renderUpdateBanner();
+          }
+        })
+        .catch(function () { /* ağ hatası: sessiz geç, uygulama çalışmaya devam eder */ });
+    } catch (e) { /* kontrol başarısızsa uygulama yine açılır */ }
+  }
+  (function wireUpdateBanner() {
+    var refreshBtn = document.getElementById("updateRefreshBtn");
+    var dismissBtn = document.getElementById("updateDismissBtn");
+    if (refreshBtn) refreshBtn.addEventListener("click", function () {
+      try { window.location.replace(updateReloadUrl()); }
+      catch (e) { try { window.location.href = updateReloadUrl(); } catch (e2) {} }
+    });
+    if (dismissBtn) dismissBtn.addEventListener("click", function () {
+      updatePendingVersion = null;
+      renderUpdateBanner();
+    });
+  })();
+  /* Test/doğrulama için küçük kanca (kullanıcı verisi içermez) */
+  window.__poncikVersionCheck = {
+    APP_VERSION: APP_VERSION,
+    isNewerVersion: isNewerVersion,
+    checkForUpdate: checkForUpdate,
+    updateReloadUrl: updateReloadUrl
+  };
+
   /* Bir dilin adı, uygulama dilinde (örn. arayüz Flemenkçe ise "Turks") */
   function langName(code) {
     var row = LANG_NAMES[code];
@@ -3547,17 +3665,21 @@
     return ttsVoicesCache;
   }
   function ttsStoredVoices() { return lsGetJSON(LS_TTS_VOICES, {}); }
-  /* v1.5.2 doğal ses: varsayılan ÖNCEKİ cihaz sesi (değişmedi); kullanıcı
-     seçerse Kore (önceki güzel kadın sesi) / Charon (erkek) doğal sesi;
-     görünen isimleri uygulama diline göre yerelleşir (bkz. VOICE_NAMES).
-     Türkçe metin her durumda doğal sesle söylenir: erkek seçiliyse Charon,
-     değilse varsayılan Kore (bkz. speakText/speakNatural). */
+  /* v1.5.5: TÜM seslendirmeler (günlük ders, resimli kartlar, seviye
+     testi, hazır cümleler, kelimeler, çocuk modu, sınav/dinleme) seçili
+     doğal sesle yapılır; seçili ses tek kaynaktır (öğretmen/çevirmen
+     sesi, varsayılan Kore = Türkçe'de Elif; erkek Charon = Emre; görünen
+     isim uygulama diline göre yerelleşir, bkz. VOICE_NAMES). Cihaz/robot
+     sesi yalnızca doğal ses başarısızsa (anahtar yok, ağ, kota vb.)
+     sebebi uygulama dilinde gösterilerek yedek olarak kullanılır. */
   var NATURAL_VOICES = { "natural-female": "Kore", "natural-male": "Charon" };
   function ttsMode() {
-    var m = lsGet(LS_TTS_MODE);
-    return (m === "natural-female" || m === "natural-male") ? m : "device";
+    /* Etkin mod her zaman doğal kadın/erkek: seçili sesin cinsiyeti.
+       Eski "device" kaydı artık cihaz sesine düşürmez. */
+    return gemVoiceEntry(selectedGemVoice()).gender === "male"
+      ? "natural-male" : "natural-female";
   }
-  function naturalVoiceName() { return NATURAL_VOICES[ttsMode()] || null; }
+  function naturalVoiceName() { return selectedGemVoice(); }
   /* Üretilen PCM önbelleği: metin+dil+ses anahtarı, en fazla 50 kayıt ve
      toplam ~2,5M karakter (localStorage kotasını zorlamamak için). */
   function ttsCacheGet(key) {
@@ -3742,20 +3864,14 @@
     try { doSpeak(text, loc); }
     catch (e) { showVoiceToast(t("ttsError", { reason: String((e && e.message) || e) })); }
   }
-  /* Hazır cümle/kelime/çocuk/Dinle: doğal ses seçiliyse Gemini, değilse
-     önceki cihaz sesi (varsayılan). Türkçe metin ise her durumda doğal
-     insan sesiyle (Kore/Charon seçimine göre) söylenir; anahtar yoksa
-     speakNatural sebebi gösterip cihaz sesine düşer. */
   function isTurkishLocale(locale) {
     return String(locale || "").toLowerCase().split(/[-_]/)[0] === "tr";
   }
+  /* Tek giriş: her seslendirme seçili doğal sesle; speakNatural başarısızsa
+     sebebi gösterip cihaz sesine düşer. */
   function speakText(text, locale, opts) {
     if (!text) return;
-    if (isTurkishLocale(locale) || ttsMode() !== "device") {
-      speakNatural(text, locale, opts);
-      return;
-    }
-    speakDeviceText(text, locale);
+    speakNatural(text, locale, opts);
   }
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
     window.speechSynthesis.addEventListener("voiceschanged", function () {
@@ -3861,8 +3977,7 @@
     if (modeSel) {
       var curMode = ttsMode();
       modeSel.innerHTML = "";
-      [["device", t("ttsModeDevice")],
-       ["natural-female", t("ttsModeNaturalFemaleNamed", { name: gemVoiceDisplayName("Kore") }),
+      [["natural-female", t("ttsModeNaturalFemaleNamed", { name: gemVoiceDisplayName("Kore") }),
         gemVoiceDisplayName("Kore"), t("ttsModeNaturalFemale")],
        ["natural-male", t("ttsModeNaturalMaleNamed", { name: gemVoiceDisplayName("Charon") }),
         gemVoiceDisplayName("Charon"), t("ttsModeNaturalMale")]].forEach(function (pair) {
@@ -3940,8 +4055,8 @@
   function previewTTSVoice() {
     stopLiveForPreview();
     var statusId = "ttsVoicePreviewStatus";
-    if (ttsMode() !== "device") {
-      var naturalName = naturalVoiceName() || "Kore";
+    if (true) {
+      var naturalName = naturalVoiceName();
       speakNatural(gemVoiceIntroText(naturalName), appLocale(),
         { statusId: statusId, voiceName: naturalName });
       return;
@@ -3985,7 +4100,7 @@
      doğru dil koduyla doğal sesle söylenir. */
   function previewTurkishVoice() {
     stopLiveForPreview();
-    var voiceName = ttsMode() === "natural-male" ? "Charon" : "Kore";
+    var voiceName = naturalVoiceName();
     speakNatural(gemVoiceIntroText(voiceName), appLocale(),
       { statusId: "ttsVoicePreviewStatus", voiceName: voiceName });
   }
@@ -4109,10 +4224,7 @@
   function speakNatural(text, locale, opts) {
     opts = opts || {};
     var statusId = opts.statusId || null;
-    var voiceName = opts.voiceName || naturalVoiceName() ||
-      (isTurkishLocale(locale)
-        ? (ttsMode() === "natural-male" ? "Charon" : "Kore")
-        : null);
+    var voiceName = opts.voiceName || naturalVoiceName();
     var displayLabel = voiceName ? gemVoiceLabel(voiceName) : "";
     function fallback(reason) {
       var msg = reason === "no-key" ? t("naturalVoiceNoKey") : t("naturalVoiceFailed", { reason: reason });
@@ -4120,7 +4232,6 @@
       else showVoiceToast(msg);
       speakDeviceText(text, locale);
     }
-    if (!voiceName) { speakDeviceText(text, locale); return; }
     if (phase === "live" || phase === "connecting") { fallback(t("gemPreviewBusy")); return; }
     if (!storedApiKey()) { fallback("no-key"); return; }
     gemSpeakOnce({
@@ -5344,6 +5455,8 @@
   }
   document.getElementById("gemVoiceSelect").addEventListener("change", function (e) {
     lsSet(LS_GEM_VOICE, e.target.value);
+    lsSet(LS_TTS_MODE, ttsMode());
+    renderVoiceSettings();
   });
   document.getElementById("ttsVoiceSelect").addEventListener("change", function (e) {
     var map = ttsStoredVoices();
@@ -5353,6 +5466,10 @@
   });
   document.getElementById("ttsModeSelect").addEventListener("change", function (e) {
     lsSet(LS_TTS_MODE, e.target.value);
+    /* Kadın/erkek kartı seçili sesi de belirler (Elif/Kore veya Emre/Charon),
+       böylece öğretmen ve tüm seslendirmeler aynı seçili sesle konuşur. */
+    if (NATURAL_VOICES[e.target.value]) lsSet(LS_GEM_VOICE, NATURAL_VOICES[e.target.value]);
+    renderVoiceSettings();
   });
   document.getElementById("ttsVoicePreviewBtn").addEventListener("click", previewTTSVoice);
   document.getElementById("ttsTurkishPreviewBtn").addEventListener("click", previewTurkishVoice);
@@ -5623,6 +5740,9 @@
       steps.appendChild(li);
     });
     setText("downloadBtn", t("download"));
+    setText("versionLine", t("versionLabel", { version: APP_VERSION }));
+    setText("settingsVersionLine", t("versionLabel", { version: APP_VERSION }));
+    renderUpdateBanner();
     setText("appLangTitle", t("appLang"));
     setText("appLangSub", t("appLangSub"));
     setText("closeAppLangBtn", t("close"));
@@ -7710,6 +7830,7 @@
   maybeRequestThemeLocationOnLoad();
   applyI18n();
   checkReminder();
+  checkForUpdate();
 })();
 </script>
 </body>
