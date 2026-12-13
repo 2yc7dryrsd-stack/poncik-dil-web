@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="1.6.1">
+<meta name="version" content="1.7.0">
 <meta name="theme-color" content="#0b1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -201,6 +201,13 @@ tr: {
   windowPlace: "Pencere \u2014 plana dokunduk\u00E7a eklenir, bitince \u0130ptal'e bas\u0131n",
   stairsPlace: "Merdiven \u2014 plana dokunduk\u00E7a eklenir, bitince \u0130ptal'e bas\u0131n",
   roomLabelHint: "Oda ismini (\u00F6l\u00E7\u00FCs\u00FCyle birlikte) planda s\u00FCr\u00FCkleyerek istedi\u011Finiz k\u00F6\u015Feye ta\u015F\u0131yabilirsiniz.",
+  textTool: "Yaz\u0131", areaTool: "\u00C7okgen alan",
+  textPlace: "Yaz\u0131 \u2014 plana dokunun, yaz\u0131n\u0131z\u0131 girin; bitince \u0130ptal'e bas\u0131n",
+  areaPlace: "\u00C7okgen alan \u2014 k\u00F6\u015Felere tek tek dokunun, kapatmak i\u00E7in ilk k\u00F6\u015Feye dokunun veya Bitir'e bas\u0131n",
+  textNew: "Yaz\u0131 ekle", textEdit: "Yaz\u0131y\u0131 d\u00FCzenle", textPlaceholder: "\u00F6rn. Salon + Mutfak",
+  areaName: "Alan ad\u0131", areaNamePlaceholder: "\u00F6rn. Salon + Mutfak", newArea: "Yeni alan",
+  sizeSmall: "K\u00FC\u00E7\u00FCk", sizeMedium: "Orta", sizeLarge: "B\u00FCy\u00FCk", add: "Ekle", save: "Kaydet",
+  finish: "Bitir", undoPoint: "Son k\u00F6\u015Feyi sil", corners: "k\u00F6\u015Fe", textSize: "Yaz\u0131 boyutu",
   label: "Etiket", qty: "Adet", height: "Y\u00FCkseklik (cm)", brand: "Marka / model", power: "G\u00FC\u00E7 (W)", note: "Not",
   circuit: "Devre", noCircuit: "\u2014 Devresiz \u2014", unassigned: "Atanmam\u0131\u015F",
   roomName: "Oda ad\u0131", roomType: "Oda tipi", width: "Geni\u015Flik (m)", depth: "Derinlik (m)", color: "Renk",
@@ -243,6 +250,7 @@ tr: {
     "Anahtar\u0131 se\u00E7ip kontrol etti\u011Fi lambalar\u0131 i\u015Faretleyin (vavien: iki anahtar ayn\u0131 lamba). Devrede y\u00FCk W/A, kesit ve voltaj d\u00FC\u015F\u00FCm\u00FC hesaplan\u0131r; pano yerle\u015Fimi, pano etiketi, teklif (i\u015F\u00E7ilik+KDV), DXF ve AREI kontrol listesi de vard\u0131r.",
     "+ Kasa ile plana elektrik kasas\u0131 koyun, kasaya dokunup Kasay\u0131 a\u00E7 ile i\u00E7ini a\u00E7\u0131n: DIN raylar\u0131na istedi\u011Finiz kadar sigorta ekleyin, her sigortaya isim verin (\u00F6rn. Mutfak prizleri, Banyo), oda ve devre ba\u011Flay\u0131n, s\u00FCr\u00FCkleyerek s\u0131ralay\u0131n.",
     "M\u00FC\u015Fteri sekmesinde m\u00FC\u015Fteri bilgilerini girin: normal ki\u015Fi veya firma sahibi (BTW/ondernemingsnummer), fatura adresi, \u00F6deme vadesi, KDV ve teklif/fatura numaras\u0131. Benim firma bilgilerim bir kez girilir, t\u00FCm projelerde teklif/fatura PDF'inin \u00FCst\u00FCnde \u00E7\u0131kar.",
+    "Yaz\u0131 arac\u0131yla plana dokunup istedi\u011Finiz yaz\u0131y\u0131 koyun (\u00F6rn. Salon + Mutfak); yaz\u0131y\u0131 s\u00FCr\u00FCkleyip ta\u015F\u0131y\u0131n, dokunup d\u00FCzenleyin, boyutunu k\u00FC\u00E7\u00FCk/orta/b\u00FCy\u00FCk yap\u0131n. \u00C7okgen alan ile k\u00F6\u015Fe k\u00F6\u015Fe dokunarak \u00FC\u00E7gen/L \u015Fekilli alan \u00E7izin, kapat\u0131nca isim verin; ismi s\u00FCr\u00FCkleyebilirsiniz.",
     "PC: fare + klavye (Ctrl+Z/Y, Ctrl+C/V, Delete, R d\u00F6nd\u00FCr, ok tu\u015Flar\u0131 ta\u015F\u0131, tekerlek yak\u0131nla\u015Ft\u0131r). Telefon: iki parmakla yak\u0131nla\u015Ft\u0131r\u0131n. Her \u015Fey otomatik kaydedilir."
   ]
 },
@@ -264,6 +272,13 @@ nl: {
   windowPlace: "Venster \u2014 tik telkens om toe te voegen, Annuleren om te stoppen",
   stairsPlace: "Trap \u2014 tik telkens om toe te voegen, Annuleren om te stoppen",
   roomLabelHint: "Sleep de kamernaam (met de maten) op het plan naar de hoek die u wilt.",
+  textTool: "Tekst", areaTool: "Ruimte (veelhoek)",
+  textPlace: "Tekst \u2014 tik op het plan en typ uw tekst; Annuleren om te stoppen",
+  areaPlace: "Veelhoekige ruimte \u2014 tik hoek per hoek, tik op de eerste hoek of op Klaar om te sluiten",
+  textNew: "Tekst toevoegen", textEdit: "Tekst bewerken", textPlaceholder: "bv. Woonkamer + Keuken",
+  areaName: "Naam van de ruimte", areaNamePlaceholder: "bv. Woonkamer + Keuken", newArea: "Nieuwe ruimte",
+  sizeSmall: "Klein", sizeMedium: "Middel", sizeLarge: "Groot", add: "Toevoegen", save: "Opslaan",
+  finish: "Klaar", undoPoint: "Laatste hoek wissen", corners: "hoeken", textSize: "Tekstgrootte",
   label: "Label", qty: "Aantal", height: "Hoogte (cm)", brand: "Merk / model", power: "Vermogen (W)", note: "Notitie",
   circuit: "Kring", noCircuit: "\u2014 Geen kring \u2014", unassigned: "Niet toegewezen",
   roomName: "Kamernaam", roomType: "Kamertype", width: "Breedte (m)", depth: "Diepte (m)", color: "Kleur",
@@ -306,6 +321,7 @@ nl: {
     "Selecteer een schakelaar en vink de lampen aan die hij bedient (wissel: twee schakelaars, zelfde lamp). Belasting W/A, sectie en spanningsval worden berekend; er zijn ook bordindeling, bordlabel, offerte (arbeid+btw), DXF en een AREI-controlelijst.",
     "Plaats met + Kast een zekeringkast op het plan, tik erop en open met Kast openen: voeg zoveel automaten toe op de DIN-rails als u wilt, geef elke automaat een naam (bv. Contactdozen keuken, Badkamer), koppel kamer en kring en sleep om te ordenen.",
     "Vul in Klant de klantgegevens in: particulier of bedrijf (btw-/ondernemingsnummer), factuuradres, betalingstermijn, btw en offerte-/factuurnummer. Mijn bedrijfsgegevens vult u \u00E9\u00E9n keer in; ze staan bovenaan elke offerte-/factuur-PDF.",
+    "Met Tekst tikt u op het plan en plaatst u een eigen tekst (bv. Woonkamer + Keuken); sleep om te verplaatsen, tik om te bewerken, kies klein/middel/groot. Met Ruimte (veelhoek) tekent u hoek per hoek een driehoekige/L-vormige ruimte en geeft u ze bij het sluiten een naam; de naam is versleepbaar.",
     "PC: muis + toetsenbord (Ctrl+Z/Y, Ctrl+C/V, Delete, R draaien, pijltjes verplaatsen, wiel zoomen). Telefoon: knijp met twee vingers om te zoomen. Alles wordt automatisch opgeslagen."
   ]
 }
@@ -324,7 +340,7 @@ var DEFAULT_NAME_PAIRS = FLOOR_PRESETS.map(function (f) { return [f.tr, f.nl]; }
   .concat([
     ["Salon", "Woonkamer"], ["Oturma odas\u0131", "Woonkamer"], ["Hol", "Hal"],
     ["Teknik", "Techniek"], ["Koridor", "Gang"], ["Kiler", "Kelder"],
-    ["Merdiven", "Trap"], ["Yeni oda", "Nieuwe kamer"], ["Wc", "WC"],
+    ["Merdiven", "Trap"], ["Yeni oda", "Nieuwe kamer"], ["Yeni alan", "Nieuwe ruimte"], ["Wc", "WC"],
     ["Ana pano", "Hoofdbord"], ["Pano", "Bord"],
     ["1. kat panosu", "Bord 1e verdieping"],
     ["Yeni Proje", "Nieuw Project"],
@@ -371,6 +387,7 @@ function translateDefaultNames(p, toLang) {
   (p.floors || []).forEach(function (f) {
     f.name = trName(f.name);
     (f.rooms || []).forEach(function (r) { r.name = trName(r.name); });
+    (f.areas || []).forEach(function (a) { a.name = trName(a.name); });
     (f.items || []).forEach(function (it) {
       if (it.symbol === "pano") it.label = trName(it.label);
       ((it.panel && it.panel.rows) || []).forEach(function (row) {
@@ -400,6 +417,83 @@ function roomLabelOffset(r) {
     dy: clamp(finite(r.labelDy, 0.02), 0, maxDy)
   };
 }
+/* Free plan texts + polygon named areas (triangle / L-shaped spaces). */
+var AREA_COLORS = ["#34d399", "#f59e0b", "#38bdf8", "#a78bfa", "#f472b6", "#94a3b8"];
+var AREA_LABEL_SIZE_M = 0.34;
+function planTextSizeM(size) { return size === "s" ? 0.22 : size === "l" ? 0.48 : 0.32; }
+function polygonCentroid(points) {
+  if (!points.length) return { x: 0, y: 0 };
+  var twice = 0, cx = 0, cy = 0, i, a, b, cross;
+  for (i = 0; i < points.length; i++) {
+    a = points[i]; b = points[(i + 1) % points.length];
+    cross = a.x * b.y - b.x * a.y;
+    twice += cross; cx += (a.x + b.x) * cross; cy += (a.y + b.y) * cross;
+  }
+  if (Math.abs(twice) < 1e-9) {
+    return {
+      x: points.reduce(function (sum, pt) { return sum + pt.x; }, 0) / points.length,
+      y: points.reduce(function (sum, pt) { return sum + pt.y; }, 0) / points.length
+    };
+  }
+  return { x: cx / (3 * twice), y: cy / (3 * twice) };
+}
+function polygonAreaM2(points) {
+  var twice = 0, i, a, b;
+  for (i = 0; i < points.length; i++) {
+    a = points[i]; b = points[(i + 1) % points.length];
+    twice += a.x * b.y - b.x * a.y;
+  }
+  return Math.abs(twice) / 2;
+}
+function pointInPolygon(x, y, points) {
+  var inside = false, i, j, a, b;
+  for (i = 0, j = points.length - 1; i < points.length; j = i++) {
+    a = points[i]; b = points[j];
+    if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+function areaLabelPos(area) {
+  if (typeof area.labelX === "number" && Number.isFinite(area.labelX) &&
+      typeof area.labelY === "number" && Number.isFinite(area.labelY)) {
+    return { x: area.labelX, y: area.labelY };
+  }
+  return polygonCentroid(area.points);
+}
+function textBoxM(text, sizeM) {
+  var fontPx = clamp(sizeM * view.scale, 10, 38);
+  var lines = String(text || "").split("\n");
+  var maxLen = 1;
+  lines.forEach(function (l) { maxLen = Math.max(maxLen, l.length); });
+  return {
+    w: (maxLen * fontPx * 0.6 + 14) / view.scale,
+    h: (lines.length * fontPx * 1.3 + 10) / view.scale,
+    fontPx: fontPx
+  };
+}
+function hitPlanText(x, y) {
+  var f = floor();
+  if (!f) return null;
+  var texts = f.texts || [];
+  for (var i = texts.length - 1; i >= 0; i--) {
+    var b = textBoxM(texts[i].text, planTextSizeM(texts[i].size));
+    if (Math.abs(x - texts[i].x) <= b.w / 2 &&
+        Math.abs(y - texts[i].y) <= Math.max(b.h / 2, 22 / view.scale)) return texts[i];
+  }
+  return null;
+}
+function hitAreaLabel(x, y) {
+  var f = floor();
+  if (!f) return null;
+  var areas = f.areas || [];
+  for (var i = areas.length - 1; i >= 0; i--) {
+    var pos = areaLabelPos(areas[i]);
+    var b = textBoxM(areas[i].name, AREA_LABEL_SIZE_M);
+    if (Math.abs(x - pos.x) <= b.w / 2 &&
+        Math.abs(y - pos.y) <= Math.max(b.h / 2 + 0.18, 24 / view.scale)) return areas[i];
+  }
+  return null;
+}
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -415,7 +509,7 @@ function roomTypeById(id) {
   return ROOM_TYPES[ROOM_TYPES.length - 1];
 }
 function emptyFloor(name) {
-  return { id: uid(), name: name, rooms: [], items: [], openings: [], walls: [], cables: [], dims: [], bgDataUrl: "", bgOpacity: 0.5, bgScale: 12, bgX: 0, bgY: 0 };
+  return { id: uid(), name: name, rooms: [], items: [], openings: [], walls: [], cables: [], dims: [], texts: [], areas: [], bgDataUrl: "", bgOpacity: 0.5, bgScale: 12, bgX: 0, bgY: 0 };
 }
 function defaultCircuits() {
   return [
@@ -958,7 +1052,7 @@ function normalizeProject(p) {
   p.floors = p.floors.map(function (f) {
     var floor = {
       id: uid(), name: str(f.name) || t("floor"),
-      rooms: [], items: [], openings: [], walls: [], cables: [], dims: [],
+      rooms: [], items: [], openings: [], walls: [], cables: [], dims: [], texts: [], areas: [],
       bgDataUrl: typeof f.bgDataUrl === "string" && /^data:image\/(png|jpeg|jpg|gif|webp);base64,/.test(f.bgDataUrl) ? f.bgDataUrl : "",
       bgOpacity: clamp(num(f.bgOpacity, 0.5), 0.05, 1),
       bgScale: clamp(num(f.bgScale, 12), 2, 60),
@@ -1064,6 +1158,26 @@ function normalizeProject(p) {
         id: uid(), x1: num(dm.x1, 0), y1: num(dm.y1, 0), x2: num(dm.x2, 0), y2: num(dm.y2, 0)
       });
     });
+    (Array.isArray(f.texts) ? f.texts : []).slice(0, 500).forEach(function (tx) {
+      var text = str(tx && tx.text).slice(0, 300);
+      if (!text.trim()) return;
+      floor.texts.push({
+        id: uid(), x: num(tx.x, 0), y: num(tx.y, 0), text: text,
+        size: ["s", "m", "l"].indexOf(tx.size) >= 0 ? tx.size : "m"
+      });
+    });
+    (Array.isArray(f.areas) ? f.areas : []).slice(0, 200).forEach(function (ar) {
+      var pts = (Array.isArray(ar && ar.points) ? ar.points : []).slice(0, 100).map(function (pt) {
+        return { x: num(pt && pt.x, 0), y: num(pt && pt.y, 0) };
+      });
+      if (pts.length < 3) return;
+      floor.areas.push({
+        id: uid(), name: str(ar.name).slice(0, 120) || t("newArea"), points: pts,
+        color: /^#[0-9a-fA-F]{6}$/.test(ar.color || "") ? ar.color : AREA_COLORS[0],
+        labelX: typeof ar.labelX === "number" && Number.isFinite(ar.labelX) ? ar.labelX : undefined,
+        labelY: typeof ar.labelY === "number" && Number.isFinite(ar.labelY) ? ar.labelY : undefined
+      });
+    });
     return floor;
   });
   if (!p.floors.length) p.floors.push(emptyFloor(t("floor")));
@@ -1104,6 +1218,8 @@ var openBox = null, selDeviceId = "", confirmRowDel = "", boxDragId = "";
 var newCircuitAmp = "16";
 var noticeTimer = null;
 var calibPts = [], calibMeters = "", sigRedraw = false;
+var areaDraft = [], textEdit = null, textDraft = "", textSizeDraft = "m";
+var areaEdit = null, areaNameDraft = "", areaColorDraft = AREA_COLORS[0];
 /* Deleted projects wait in a local trash bin; JSON backup reminder after
    14 days; favorite symbols kept on this device. */
 var LS_TRASH = "elektrik-trash-v1";
@@ -1767,6 +1883,10 @@ function fitView() {
   var maxX = 10, maxY = 7;
   f.rooms.forEach(function (r) { maxX = Math.max(maxX, r.x + r.w); maxY = Math.max(maxY, r.y + r.h); });
   f.items.forEach(function (it) { maxX = Math.max(maxX, it.x + 0.6); maxY = Math.max(maxY, it.y + 0.6); });
+  (f.areas || []).forEach(function (a) {
+    a.points.forEach(function (pt) { maxX = Math.max(maxX, pt.x); maxY = Math.max(maxY, pt.y); });
+  });
+  (f.texts || []).forEach(function (tx) { maxX = Math.max(maxX, tx.x + 1); maxY = Math.max(maxY, tx.y + 0.5); });
   var w = canvasSize.w || 900, h = canvasSize.h || 620;
   var scale = clamp(Math.min((w - 64) / maxX, (h - 64) / maxY), 14, 110);
   view = { scale: scale, ox: Math.max(32, (w - maxX * scale) / 2), oy: Math.max(32, (h - maxY * scale) / 2) };
@@ -1776,7 +1896,8 @@ function selObj() {
   if (!f || !sel) return null;
   var list = sel.kind === "item" ? f.items : sel.kind === "room" ? f.rooms
     : sel.kind === "wall" ? (f.walls || []) : sel.kind === "cable" ? (f.cables || [])
-    : sel.kind === "dim" ? (f.dims || []) : f.openings;
+    : sel.kind === "dim" ? (f.dims || []) : sel.kind === "text" ? (f.texts || [])
+    : sel.kind === "area" ? (f.areas || []) : f.openings;
   for (var i = 0; i < list.length; i++) if (list[i].id === sel.id) return list[i];
   return null;
 }
@@ -1827,6 +1948,31 @@ function planSvg() {
       out.push('<rect x="' + (SX(r.x + r.w) - 11) + '" y="' + (SY(r.y + r.h) - 11) + '" width="22" height="22" rx="5" fill="#f5a623" stroke="#0b1220" stroke-width="2"/>');
     }
   });
+  (f.areas || []).forEach(function (a) {
+    var selected = sel && sel.kind === "area" && sel.id === a.id;
+    out.push('<polygon points="' + a.points.map(function (pt) { return SX(pt.x) + "," + SY(pt.y); }).join(" ") +
+      '" fill="' + a.color + '" fill-opacity="' + (selected ? 0.32 : 0.18) +
+      '" stroke="' + (selected ? "#f5a623" : a.color) + '" stroke-width="' + (selected ? 3.5 : 2.4) +
+      '" stroke-linejoin="round"/>');
+  });
+  if (areaDraft.length) {
+    if (areaDraft.length >= 3) {
+      out.push('<polygon points="' + areaDraft.map(function (pt) { return SX(pt.x) + "," + SY(pt.y); }).join(" ") +
+        '" fill="#34d399" fill-opacity="0.16" stroke="none"/>');
+    }
+    var dg2 = '<polyline points="' + areaDraft.map(function (pt) { return SX(pt.x) + "," + SY(pt.y); }).join(" ") +
+      '" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="8 5" stroke-linejoin="round"/>';
+    if (areaDraft.length >= 2) {
+      var lastPt = areaDraft[areaDraft.length - 1];
+      dg2 += '<line x1="' + SX(lastPt.x) + '" y1="' + SY(lastPt.y) + '" x2="' + SX(areaDraft[0].x) +
+        '" y2="' + SY(areaDraft[0].y) + '" stroke="#34d399" stroke-width="1.6" stroke-dasharray="3 5" opacity="0.7"/>';
+    }
+    areaDraft.forEach(function (pt, i) {
+      dg2 += '<circle cx="' + SX(pt.x) + '" cy="' + SY(pt.y) + '" r="' + (i === 0 ? 9 : 5.5) +
+        '" fill="' + (i === 0 ? "#f5a623" : "#34d399") + '" stroke="#0b1220" stroke-width="2"/>';
+    });
+    out.push(dg2);
+  }
   if (roomPreview && roomPreview.w > 0) {
     out.push('<rect x="' + SX(roomPreview.x) + '" y="' + SY(roomPreview.y) + '" width="' + (roomPreview.w * view.scale) + '" height="' + (roomPreview.h * view.scale) +
       '" fill="#f5a623" fill-opacity="0.18" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="7 5"/>');
@@ -1957,6 +2103,58 @@ function planSvg() {
     }
     out.push(g + "</g>");
   });
+  (f.areas || []).forEach(function (a) {
+    var selected = sel && sel.kind === "area" && sel.id === a.id;
+    var pos = areaLabelPos(a);
+    var fontPx = clamp(AREA_LABEL_SIZE_M * view.scale, 11, 30);
+    var xs = a.points.map(function (pt) { return pt.x; });
+    var wide = Math.max.apply(null, xs) - Math.min.apply(null, xs) > 1.8;
+    var box = textBoxM(a.name, AREA_LABEL_SIZE_M);
+    var g2 = "<g" + (tool === "select" ? ' style="cursor:grab"' : "") + ">";
+    if (selected) {
+      g2 += '<rect x="' + SX(pos.x - box.w / 2) + '" y="' + (SY(pos.y) - fontPx * 0.85) +
+        '" width="' + (box.w * view.scale) + '" height="' + (fontPx * (wide ? 2.1 : 1.5)) +
+        '" rx="7" fill="none" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>';
+    }
+    g2 += '<text x="' + SX(pos.x) + '" y="' + (SY(pos.y) + fontPx * 0.35) +
+      '" text-anchor="middle" font-size="' + fontPx + '" font-weight="800" fill="#eef4fc" ' +
+      'style="paint-order:stroke;stroke:rgba(11,18,32,0.7);stroke-width:3.5">' + esc(a.name) + "</text>";
+    if (wide) {
+      g2 += '<text x="' + SX(pos.x) + '" y="' + (SY(pos.y) + fontPx * 1.25) +
+        '" text-anchor="middle" font-size="' + Math.max(9.5, fontPx * 0.68) +
+        '" fill="#c9d9ee" font-family="ui-monospace,monospace" ' +
+        'style="paint-order:stroke;stroke:rgba(11,18,32,0.7);stroke-width:3">' +
+        polygonAreaM2(a.points).toFixed(1) + " m\u00B2</text>";
+    }
+    if (selected) {
+      a.points.forEach(function (pt) {
+        g2 += '<rect x="' + (SX(pt.x) - 8) + '" y="' + (SY(pt.y) - 8) +
+          '" width="16" height="16" rx="4" fill="#f5a623" stroke="#0b1220" stroke-width="2"/>';
+      });
+    }
+    out.push(g2 + "</g>");
+  });
+  (f.texts || []).forEach(function (tx) {
+    var selected = sel && sel.kind === "text" && sel.id === tx.id;
+    var sizeM = planTextSizeM(tx.size);
+    var fontPx = clamp(sizeM * view.scale, 10, 38);
+    var lines = String(tx.text).split("\n");
+    var box = textBoxM(tx.text, sizeM);
+    var lh = fontPx * 1.25;
+    var g3 = "<g" + (tool === "select" ? ' style="cursor:grab"' : "") + ">";
+    if (selected) {
+      g3 += '<rect x="' + SX(tx.x - box.w / 2) + '" y="' + SY(tx.y - box.h / 2) +
+        '" width="' + (box.w * view.scale) + '" height="' + (box.h * view.scale) +
+        '" rx="7" fill="#f5a623" fill-opacity="0.12" stroke="#f5a623" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    }
+    g3 += '<text x="' + SX(tx.x) + '" text-anchor="middle" font-size="' + fontPx +
+      '" font-weight="700" fill="#eef4fc" style="paint-order:stroke;stroke:rgba(11,18,32,0.72);stroke-width:3.5">';
+    lines.forEach(function (line, i) {
+      g3 += '<tspan x="' + SX(tx.x) + '" y="' +
+        (SY(tx.y) + (i - (lines.length - 1) / 2) * lh + fontPx * 0.35) + '">' + esc(line) + "</tspan>";
+    });
+    out.push(g3 + "</text></g>");
+  });
   return out.join("");
 }
 function renderCanvas() {
@@ -1971,7 +2169,7 @@ function renderCanvas() {
 }
 function canvasOverlayHtml() {
   var f = floor(), out = "";
-  if (tool !== "place" && tool !== "door" && tool !== "window" && tool !== "stairs") {
+  if (tool !== "place" && tool !== "door" && tool !== "window" && tool !== "stairs" && tool !== "text" && tool !== "area") {
     out += '<div class="quickAdd">' +
       '<button type="button" class="qaRoom" data-act="add-quick-room" data-arg="diger" aria-label="' + esc(t("addRoom")) + '">+ ' + esc(t("roomShort")) + "</button>" +
       '<button type="button" class="qaCorridor" data-act="add-quick-room" data-arg="koridor" aria-label="' + esc(t("addCorridor")) + '">+ ' + esc(t("corridorShort")) + "</button>" +
@@ -1997,7 +2195,24 @@ function canvasOverlayHtml() {
       esc(t(tool === "door" ? "doorPlace" : tool === "window" ? "windowPlace" : "stairsPlace")) + "</span>" +
       '<button type="button" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
   }
-  if (f && f.rooms.length === 0 && f.items.length === 0 && tool !== "place" && tool !== "door" && tool !== "window" && tool !== "stairs") {
+  if (tool === "text") {
+    out += '<div class="placeBar"><span style="font-size:20px;flex:none">\u270F\uFE0F</span>' +
+      '<span style="white-space:normal;line-height:1.25">' + esc(t("textPlace")) + "</span>" +
+      '<button type="button" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
+  }
+  if (tool === "area") {
+    out += '<div class="placeBar"><span style="font-size:20px;flex:none">\u2B20</span>' +
+      '<span style="white-space:normal;line-height:1.25">' + esc(t("areaPlace")) +
+      (areaDraft.length ? " (" + areaDraft.length + " " + esc(t("corners")) + ")" : "") + "</span>" +
+      (areaDraft.length
+        ? '<button type="button" data-act="area-undo-point" aria-label="' + esc(t("undoPoint")) + '" style="background:rgba(26,18,5,.18);color:#1a1205">\u232B</button>'
+        : "") +
+      (areaDraft.length >= 3
+        ? '<button type="button" data-act="area-finish" aria-label="' + esc(t("finish")) + '" style="background:#059669;color:#fff">\u2713 ' + esc(t("finish")) + "</button>"
+        : "") +
+      '<button type="button" data-act="cancel-tool" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
+  }
+  if (f && f.rooms.length === 0 && f.items.length === 0 && !(f.texts || []).length && !(f.areas || []).length && tool !== "place" && tool !== "door" && tool !== "window" && tool !== "stairs" && tool !== "text" && tool !== "area") {
     out += '<div class="emptyHint"><div style="font-size:36px">\u{1f4d0}</div><p>' + esc(t("emptyPlan")) + "</p></div>";
   }
   if (tool === "cable") {
@@ -2036,7 +2251,7 @@ function canvasOverlayHtml() {
       '<button type="button" class="btn" data-act="multi-close" aria-label="' + esc(t("close")) + '">\u2715</button></div>';
   }
   var obj = selObj();
-  if (sel && obj && !multiMode && tool !== "cable" && tool !== "dim" && tool !== "wall" && tool !== "door" && tool !== "window" && tool !== "stairs" && tool !== "room") {
+  if (sel && obj && !multiMode && tool !== "cable" && tool !== "dim" && tool !== "wall" && tool !== "door" && tool !== "window" && tool !== "stairs" && tool !== "room" && tool !== "text" && tool !== "area") {
     var codes = itemCodes(project);
     var name = sel.kind === "item" && obj.symbol === "pano"
       ? "\u26A1 " + (obj.label || (lang === "tr" ? "Elektrik kasas\u0131" : "Zekeringkast"))
@@ -2044,6 +2259,8 @@ function canvasOverlayHtml() {
       : sel.kind === "room" ? obj.name
       : sel.kind === "wall" ? (lang === "tr" ? "Duvar " : "Muur ") + Math.hypot(obj.x2 - obj.x1, obj.y2 - obj.y1).toFixed(1) + "m"
       : sel.kind === "cable" ? (lang === "tr" ? "Kablo " : "Kabel ") + cableRunLength(obj).toFixed(1) + "m"
+      : sel.kind === "text" ? "\u270F\uFE0F " + String(obj.text).split("\n")[0]
+      : sel.kind === "area" ? obj.name + " \u2022 " + polygonAreaM2(obj.points).toFixed(1) + " m\u00B2"
       : sel.kind === "dim" ? Math.hypot(obj.x2 - obj.x1, obj.y2 - obj.y1).toFixed(2) + " m"
       : obj.kind === "door" ? t("door") : obj.kind === "window" ? t("window") : t("stairs");
     out += '<div class="selBar">' +
@@ -2052,15 +2269,22 @@ function canvasOverlayHtml() {
           '" style="text-decoration:underline;text-decoration-color:#f5a623;text-decoration-thickness:2px;text-underline-offset:4px">\u270F\uFE0F ' + esc(name) + "</button>" +
           '<button type="button" class="btn" data-act="sel-rename" aria-label="' + esc(t("rename")) + '"><b>' + esc(t("rename")) + "</b></button>"
         : '<span class="selName">' + esc(name) + "</span>") +
+      (sel.kind === "text"
+        ? '<button type="button" class="btn" data-act="sel-text-edit" aria-label="' + esc(t("textEdit")) + '"><b>' + esc(t("edit")) + "</b></button>"
+        : sel.kind === "area"
+          ? '<button type="button" class="btn" data-act="sel-area-rename" aria-label="' + esc(t("rename")) + '"><b>' + esc(t("rename")) + "</b></button>"
+          : "") +
       (sel.kind === "item" && obj.symbol === "pano"
         ? '<button type="button" class="btn active" data-act="box-open" data-arg="' + obj.id + '" aria-label="' +
           esc(lang === "tr" ? "Kasay\u0131 a\u00E7" : "Kast openen") + '"><b>' +
           esc(lang === "tr" ? "Kasay\u0131 a\u00E7" : "Kast openen") + "</b></button>"
         : "") +
       '<button type="button" class="btn" data-act="sel-edit" aria-label="' + esc(t("edit")) + '" title="' + esc(t("edit")) + '">\u270F\uFE0F</button>' +
-      '<button type="button" class="btn" data-act="sel-rotate" aria-label="' + esc(t("rotate")) + '" title="' + esc(t("rotate")) + '">\u27F3</button>' +
+      (sel.kind !== "text" && sel.kind !== "area"
+        ? '<button type="button" class="btn" data-act="sel-rotate" aria-label="' + esc(t("rotate")) + '" title="' + esc(t("rotate")) + '">\u27F3</button>' : "") +
       '<button type="button" class="btn" data-act="sel-duplicate" aria-label="' + esc(t("duplicate")) + '" title="' + esc(t("duplicate")) + '">\u29C9</button>' +
-      '<button type="button" class="btn" data-act="sel-copy" aria-label="' + esc(t("copy")) + '" title="' + esc(t("copy")) + '">\u{1f4cb}</button>' +
+      (sel.kind !== "area"
+        ? '<button type="button" class="btn" data-act="sel-copy" aria-label="' + esc(t("copy")) + '" title="' + esc(t("copy")) + '">\u{1f4cb}</button>' : "") +
       '<button type="button" class="btn danger" data-act="sel-delete" aria-label="' + esc(t("del")) + '" title="' + esc(t("del")) + '">\u{1f5d1}</button></div>';
   }
   return out;
@@ -2213,6 +2437,36 @@ function selectionPropsHtml() {
       field(t("circuit"), '<select data-bind="cable.circuitId" aria-label="' + esc(t("circuit")) + '">' + opts2 + "</select>") +
       field(t("cable"), '<input data-bind="cable.cable" value="' + esc(obj.cable) + '" placeholder="XVB 3G2,5">') +
       "</div>" + field(t("note"), '<input data-bind="cable.note" value="' + esc(obj.note) + '">');
+  } else if (sel.kind === "text") {
+    out += '<section class="selProps"><div style="font-weight:800;margin-bottom:10px">\u270F\uFE0F ' + esc(t("textTool")) + "</div>" +
+      field(t("textTool"), '<textarea data-bind="text.text" rows="2" placeholder="' + esc(t("textPlaceholder")) +
+        '" aria-label="' + esc(t("textTool")) + '">' + esc(obj.text) + "</textarea>") +
+      '<p class="muted small" style="margin:4px 0 7px;font-weight:700">' + esc(t("textSize")) + '</p><div class="chipRow">';
+    [["s", t("sizeSmall")], ["m", t("sizeMedium")], ["l", t("sizeLarge")]].forEach(function (sz) {
+      out += '<button type="button" class="btn' + (obj.size === sz[0] ? " active" : "") +
+        '" data-act="sel-text-size" data-arg="' + sz[0] + '" style="flex:1">' + esc(sz[1]) + "</button>";
+    });
+    out += '</div><p class="muted small" style="margin:8px 0 0">' + esc(lang === "tr"
+      ? "Yaz\u0131y\u0131 planda s\u00FCr\u00FCkleyerek ta\u015F\u0131y\u0131n; dokununca d\u00FCzenleme a\u00E7\u0131l\u0131r."
+      : "Sleep de tekst op het plan om te verplaatsen; tik om te bewerken.") + "</p>";
+  } else if (sel.kind === "area") {
+    out += '<section class="selProps"><div style="font-weight:800;margin-bottom:10px">\u2B20 ' + esc(t("areaTool")) +
+      ' <span class="muted small">' + polygonAreaM2(obj.points).toFixed(1) + " m\u00B2 \u2022 " +
+      obj.points.length + " " + esc(t("corners")) + "</span></div>" +
+      '<div class="grid2">' +
+      field(t("areaName"), '<input id="areaNamePanelInput" data-bind="area.name" value="' + esc(obj.name) +
+        '" placeholder="' + esc(t("areaNamePlaceholder")) + '" aria-label="' + esc(t("areaName")) + '">') +
+      field(t("color"), '<input type="color" data-bind="area.color" value="' + esc(obj.color) + '" style="height:42px;padding:4px">') +
+      '</div><div class="chipRow">';
+    AREA_COLORS.forEach(function (c) {
+      out += '<button type="button" data-act="sel-area-color" data-arg="' + c + '" aria-label="' +
+        esc(t("color") + " " + c) + '" aria-pressed="' + (obj.color === c) +
+        '" style="flex:1;height:38px;border-radius:9px;border:0;background:' + c +
+        (obj.color === c ? ";box-shadow:0 0 0 2px #fff" : "") + '"></button>';
+    });
+    out += '</div><p class="muted small" style="margin:8px 0 0">' + esc(lang === "tr"
+      ? "\u0130smi s\u00FCr\u00FCkleyerek ta\u015F\u0131y\u0131n, k\u00F6\u015Feleri s\u00FCr\u00FCkleyerek \u015Fekli de\u011Fi\u015Ftirin, alan\u0131n i\u00E7ini s\u00FCr\u00FCkleyerek tamam\u0131n\u0131 ta\u015F\u0131y\u0131n."
+      : "Sleep de naam om te verplaatsen, sleep hoeken om de vorm te wijzigen, sleep binnen de ruimte om alles te verplaatsen.") + "</p>";
   } else if (sel.kind === "dim") {
     out += '<section class="selProps"><div style="font-weight:800;margin-bottom:10px">' +
       esc((lang === "tr" ? "\u00D6l\u00E7\u00FC \u00E7izgisi" : "Maatlijn") + " \u2022 " + Math.hypot(obj.x2 - obj.x1, obj.y2 - obj.y1).toFixed(2) + " m") + "</div>";
@@ -2233,7 +2487,7 @@ function selectionPropsHtml() {
     }
   }
   out += '<div class="rowBtns">' +
-    (sel.kind !== "room" ? '<button type="button" class="btn" data-act="sel-rotate">\u27F3 ' + esc(t("rotate")) + "</button>" : "") +
+    (sel.kind !== "room" && sel.kind !== "text" && sel.kind !== "area" ? '<button type="button" class="btn" data-act="sel-rotate">\u27F3 ' + esc(t("rotate")) + "</button>" : "") +
     '<button type="button" class="btn" data-act="sel-duplicate">\u29C9 ' + esc(t("duplicate")) + "</button>" +
     '<button type="button" class="btn danger" data-act="sel-delete">\u{1f5d1} ' + esc(t("del")) + "</button></div></section>";
   return out;
@@ -2255,6 +2509,8 @@ function drawPanelHtml() {
     ["wall", "\u{1f9f1}", lang === "tr" ? "Duvar" : "Muur"],
     ["door", "\u{1f6aa}", t("door")], ["window", "\u{1fa9f}", t("window")],
     ["stairs", "\u{1fa9c}", t("stairs")],
+    ["text", "\u270F\uFE0F", t("textTool")],
+    ["area", "\u2B20", t("areaTool")],
     ["cable", "\u3030\uFE0F", lang === "tr" ? "Kablo yolu" : "Kabelroute"],
     ["dim", "\u{1f4cf}", lang === "tr" ? "\u00D6l\u00E7\u00FC" : "Maatlijn"]
   ];
@@ -3433,6 +3689,55 @@ function boxModalHtml() {
   out += "</div></div>";
   return out;
 }
+function textModalHtml() {
+  if (!textEdit) return "";
+  var isNew = textEdit.mode === "new";
+  var out = '<div class="boxOverlay" role="dialog" aria-label="' + esc(isNew ? t("textNew") : t("textEdit")) +
+    '"><div class="boxSheet" style="max-width:520px">' +
+    '<div class="boxHead"><b style="font-size:19px;flex:1">\u270F\uFE0F ' + esc(isNew ? t("textNew") : t("textEdit")) + "</b>" +
+    '<button type="button" class="btn" data-act="text-cancel" aria-label="' + esc(t("close")) + '">\u2715</button></div>' +
+    field(t("textTool"), '<textarea id="textEditInput" data-bind="textDraft" rows="2" placeholder="' +
+      esc(t("textPlaceholder")) + '" aria-label="' + esc(t("textTool")) + '">' + esc(textDraft) + "</textarea>") +
+    '<p class="muted small" style="margin:6px 0 7px;font-weight:700">' + esc(t("textSize")) + '</p><div class="chipRow">';
+  [["s", t("sizeSmall"), 12], ["m", t("sizeMedium"), 15], ["l", t("sizeLarge"), 19]].forEach(function (sz) {
+    out += '<button type="button" class="btn' + (textSizeDraft === sz[0] ? " active" : "") +
+      '" data-act="text-size-draft" data-arg="' + sz[0] + '" style="flex:1;padding:12px">' +
+      '<b style="font-size:' + sz[2] + 'px">A</b> ' + esc(sz[1]) + "</button>";
+  });
+  out += '</div><div class="rowBtns" style="margin-top:14px">' +
+    '<button type="button" class="btn" data-act="text-cancel" style="flex:1;padding:13px">' + esc(t("cancel")) + "</button>" +
+    (!isNew ? '<button type="button" class="btn danger" data-act="text-delete" style="padding:13px">\u{1f5d1} ' + esc(t("del")) + "</button>" : "") +
+    '<button type="button" class="btn active" data-act="text-save" style="flex:1;padding:13px;font-weight:800">\u2713 ' +
+    esc(isNew ? t("add") : t("save")) + "</button></div>" +
+    (!textDraft.trim() ? '<p class="muted small" style="margin:9px 0 0">' +
+      esc(lang === "tr" ? "\u00D6nce yaz\u0131n\u0131z\u0131 girin." : "Typ eerst uw tekst.") + "</p>" : "") +
+    "</div></div>";
+  return out;
+}
+function areaModalHtml() {
+  if (!areaEdit) return "";
+  var isNew = areaEdit.mode === "new";
+  var out = '<div class="boxOverlay" role="dialog" aria-label="' + esc(t("areaName")) +
+    '"><div class="boxSheet" style="max-width:520px">' +
+    '<div class="boxHead"><b style="font-size:19px;flex:1">\u2B20 ' +
+    esc(isNew ? t("areaTool") + " \u2022 " + polygonAreaM2(areaEdit.points).toFixed(1) + " m\u00B2" : t("areaName")) + "</b>" +
+    '<button type="button" class="btn" data-act="area-cancel" aria-label="' + esc(t("close")) + '">\u2715</button></div>' +
+    field(t("areaName"), '<input id="areaNameInput" data-bind="areaNameDraft" value="' + esc(areaNameDraft) +
+      '" placeholder="' + esc(t("areaNamePlaceholder")) + '" aria-label="' + esc(t("areaName")) + '">') +
+    '<p class="muted small" style="margin:6px 0 7px;font-weight:700">' + esc(t("color")) + '</p><div class="chipRow">';
+  AREA_COLORS.forEach(function (c) {
+    out += '<button type="button" data-act="area-color-draft" data-arg="' + c + '" aria-label="' +
+      esc(t("color") + " " + c) + '" aria-pressed="' + (areaColorDraft === c) +
+      '" style="flex:1;height:42px;border-radius:9px;border:0;background:' + c +
+      (areaColorDraft === c ? ";box-shadow:0 0 0 2px #fff" : "") + '"></button>';
+  });
+  out += '</div><div class="rowBtns" style="margin-top:14px">' +
+    '<button type="button" class="btn" data-act="area-cancel" style="flex:1;padding:13px">' + esc(t("cancel")) + "</button>" +
+    (!isNew ? '<button type="button" class="btn danger" data-act="area-delete" style="padding:13px">\u{1f5d1} ' + esc(t("del")) + "</button>" : "") +
+    '<button type="button" class="btn active" data-act="area-save" style="flex:1;padding:13px;font-weight:800">\u2713 ' +
+    esc(isNew ? t("add") : t("save")) + "</button></div></div></div>";
+  return out;
+}
 function editorHtml() {
   var tabs = [
     ["draw", "\u{1f4d0}", t("draw")], ["symbols", "\u2B23", t("symbols")], ["circuits", "\u{1f50c}", t("circuits")],
@@ -3473,7 +3778,7 @@ function editorHtml() {
       '" aria-label="' + esc(tb[2]) + '"><span class="ico">' + tb[1] + "</span>" + esc(tb[2]) +
       (tb[0] === "circuits" && warns ? '<span class="badge">' + warns + "</span>" : "") + "</button>";
   });
-  out += "</nav>" + boxModalHtml() + "</div>";
+  out += "</nav>" + boxModalHtml() + textModalHtml() + areaModalHtml() + "</div>";
   return out;
 }
 function renderAll() {
@@ -3486,6 +3791,16 @@ function renderAll() {
     renderCanvas();
   }
   initSignaturePad();
+  if (textEdit || areaEdit) {
+    var modalInput = document.getElementById(textEdit ? "textEditInput" : "areaNameInput");
+    if (modalInput && document.activeElement !== modalInput) {
+      modalInput.focus();
+      if (modalInput.setSelectionRange) {
+        var len = modalInput.value.length;
+        try { modalInput.setSelectionRange(len, len); } catch (e) { /* ignore */ }
+      }
+    }
+  }
 }
 function openProject(p) {
   project = normalizeProject(clone(p));
@@ -3493,6 +3808,7 @@ function openProject(p) {
   prepareProject(project);
   floorIdx = 0; sel = null; tab = "draw"; tool = "select"; placing = ""; panelOpen = false;
   openBox = null; selDeviceId = ""; sigRedraw = false; calibPts = [];
+  areaDraft = []; textEdit = null; areaEdit = null;
   undoStack = []; redoStack = [];
   persist();
   renderAll();
@@ -3580,6 +3896,8 @@ function deleteSel() {
     }
     if (kind === "cable") f.cables = (f.cables || []).filter(function (c) { return c.id !== id; });
     if (kind === "dim") f.dims = (f.dims || []).filter(function (d) { return d.id !== id; });
+    if (kind === "text") f.texts = (f.texts || []).filter(function (x) { return x.id !== id; });
+    if (kind === "area") f.areas = (f.areas || []).filter(function (a) { return a.id !== id; });
   });
   sel = null;
   renderCanvas(); renderPanel();
@@ -3598,6 +3916,11 @@ function duplicateSel() {
   var kind = sel.kind;
   if (kind === "wall" || kind === "dim") { copy.y1 += 0.5; copy.y2 += 0.5; }
   else if (kind === "cable") copy.points = copy.points.map(function (pt) { return { x: pt.x, y: pt.y + 0.4 }; });
+  else if (kind === "area") {
+    var pos = areaLabelPos(obj);
+    copy.points = copy.points.map(function (pt) { return { x: pt.x + 0.4, y: pt.y + 0.4 }; });
+    copy.labelX = pos.x + 0.4; copy.labelY = pos.y + 0.4;
+  }
   else { copy.x += 0.4; copy.y += 0.4; if (kind === "opening") copy.wallId = undefined; }
   update(function (p) {
     var f = p.floors[floorIdx];
@@ -3607,6 +3930,8 @@ function duplicateSel() {
     else if (kind === "wall") (f.walls = f.walls || []).push(copy);
     else if (kind === "cable") (f.cables = f.cables || []).push(copy);
     else if (kind === "dim") (f.dims = f.dims || []).push(copy);
+    else if (kind === "text") (f.texts = f.texts || []).push(copy);
+    else if (kind === "area") (f.areas = f.areas || []).push(copy);
     else f.openings.push(copy);
   });
   sel = { kind: kind, id: copy.id };
@@ -3761,10 +4086,93 @@ function copyFloor() {
   });
   (copy.cables || []).forEach(function (c) { c.id = remap(c.id); });
   (copy.dims || []).forEach(function (d) { d.id = remap(d.id); });
+  (copy.texts || []).forEach(function (x) { x.id = remap(x.id); });
+  (copy.areas || []).forEach(function (a) { a.id = remap(a.id); });
   update(function (p) { p.floors.splice(floorIdx + 1, 0, copy); });
   floorIdx = floorIdx + 1;
   sel = null;
   renderAll(); fitView(); renderCanvas();
+}
+
+/* ---------- plan text / polygon area editing ---------- */
+function openNewText(x, y) {
+  textDraft = "";
+  textEdit = { mode: "new", x: x, y: y };
+  renderAll();
+}
+function openEditText(id) {
+  var f = floor(), tx = null;
+  (f.texts || []).forEach(function (v) { if (v.id === id) tx = v; });
+  if (!tx) return;
+  textDraft = tx.text;
+  textSizeDraft = tx.size;
+  textEdit = { mode: "edit", id: id };
+  renderAll();
+}
+function openRenameArea(id) {
+  var f = floor(), ar = null;
+  (f.areas || []).forEach(function (v) { if (v.id === id) ar = v; });
+  if (!ar) return;
+  areaNameDraft = ar.name;
+  areaColorDraft = ar.color;
+  areaEdit = { mode: "rename", id: id };
+  renderAll();
+}
+function finishAreaDraft() {
+  if (areaDraft.length < 3) return;
+  areaNameDraft = "";
+  areaColorDraft = AREA_COLORS[0];
+  areaEdit = { mode: "new", points: areaDraft };
+  areaDraft = [];
+  renderAll();
+}
+function saveTextEdit() {
+  var text = textDraft.trim();
+  if (!textEdit || !text) return;
+  if (textEdit.mode === "new") {
+    var item = { id: uid(), x: textEdit.x, y: textEdit.y, text: text, size: textSizeDraft };
+    update(function (p) {
+      var fl = p.floors[floorIdx];
+      if (fl) (fl.texts = fl.texts || []).push(item);
+    });
+    sel = { kind: "text", id: item.id };
+    /* Tool stays active: tap again for the next text, \u2715 \u0130ptal to stop. */
+  } else {
+    var id = textEdit.id;
+    update(function (p) {
+      ((p.floors[floorIdx] || {}).texts || []).forEach(function (tx) {
+        if (tx.id === id) { tx.text = text; tx.size = textSizeDraft; }
+      });
+    });
+  }
+  textEdit = null;
+  renderAll();
+}
+function saveAreaEdit() {
+  if (!areaEdit) return;
+  var name = areaNameDraft.trim() || t("newArea");
+  if (areaEdit.mode === "new") {
+    var pos = polygonCentroid(areaEdit.points);
+    var area = {
+      id: uid(), name: name, points: areaEdit.points, color: areaColorDraft,
+      labelX: Math.round(pos.x * 100) / 100, labelY: Math.round(pos.y * 100) / 100
+    };
+    update(function (p) {
+      var fl = p.floors[floorIdx];
+      if (fl) (fl.areas = fl.areas || []).push(area);
+    });
+    sel = { kind: "area", id: area.id };
+    /* Tool stays active for the next area, \u2715 \u0130ptal to stop. */
+  } else {
+    var id = areaEdit.id;
+    update(function (p) {
+      ((p.floors[floorIdx] || {}).areas || []).forEach(function (a) {
+        if (a.id === id) { a.name = name; a.color = areaColorDraft; }
+      });
+    });
+  }
+  areaEdit = null;
+  renderAll();
 }
 
 /* ---------- pointer interaction on the plan ---------- */
@@ -3779,7 +4187,7 @@ function toWorld(clientX, clientY) {
   return { x: (px - view.ox) / view.scale, y: (py - view.oy) / view.scale, px: px, py: py };
 }
 function cancelTool() {
-  tool = "select"; placing = ""; cableDraft = []; dimDraft = null; calibPts = [];
+  tool = "select"; placing = ""; cableDraft = []; dimDraft = null; calibPts = []; areaDraft = [];
   wallPreview = null; roomPreview = null; drag = null;
 }
 function onPointerDown(e) {
@@ -3875,6 +4283,23 @@ function onPointerDown(e) {
     renderCanvas();
     return;
   }
+  if (tool === "text") {
+    openNewText(wx, wy);
+    return;
+  }
+  if (tool === "area") {
+    var firstPt = areaDraft[0];
+    if (firstPt && areaDraft.length >= 3 &&
+        Math.hypot(firstPt.x - w.x, firstPt.y - w.y) < Math.max(0.38, 28 / view.scale)) {
+      finishAreaDraft();
+      return;
+    }
+    var apt = snapToWalls(wx, wy, f);
+    var lastPt = areaDraft[areaDraft.length - 1];
+    if (!lastPt || Math.hypot(apt.x - lastPt.x, apt.y - lastPt.y) > 0.05) areaDraft.push(apt);
+    renderCanvas();
+    return;
+  }
   if (tool === "room") {
     drag = { mode: "create-room", startX: wx, startY: wy, moved: false };
     roomPreview = { x: wx, y: wy, w: 0, h: 0 };
@@ -3886,6 +4311,35 @@ function onPointerDown(e) {
   }
   var hitR = Math.max(0.32, 24 / view.scale);
   var i, hit = null;
+  hit = hitPlanText(w.x, w.y);
+  if (hit) {
+    sel = { kind: "text", id: hit.id };
+    pushUndo();
+    drag = { mode: "move-text", id: hit.id, startX: w.x, startY: w.y, origX: hit.x, origY: hit.y, moved: false };
+    renderCanvas(); renderPanel();
+    return;
+  }
+  var selAreaObj = sel && sel.kind === "area" ? selObj() : null;
+  if (selAreaObj) {
+    for (i = 0; i < selAreaObj.points.length; i++) {
+      if (Math.hypot(selAreaObj.points[i].x - w.x, selAreaObj.points[i].y - w.y) < hitR) {
+        pushUndo();
+        drag = { mode: "move-area-vertex", id: selAreaObj.id, vertexIdx: i, startX: w.x, startY: w.y,
+          origX: selAreaObj.points[i].x, origY: selAreaObj.points[i].y, moved: false };
+        return;
+      }
+    }
+  }
+  hit = hitAreaLabel(w.x, w.y);
+  if (hit) {
+    var lblPos = areaLabelPos(hit);
+    sel = { kind: "area", id: hit.id };
+    pushUndo();
+    drag = { mode: "move-area-label", id: hit.id, startX: w.x, startY: w.y, origX: lblPos.x, origY: lblPos.y, moved: false };
+    renderCanvas(); renderPanel();
+    return;
+  }
+  hit = null;
   for (i = f.items.length - 1; i >= 0; i--) {
     if (Math.hypot(f.items[i].x - w.x, f.items[i].y - w.y) < hitR) { hit = f.items[i]; break; }
   }
@@ -3981,6 +4435,20 @@ function onPointerDown(e) {
     return;
   }
   hit = null;
+  var areas = f.areas || [];
+  for (i = areas.length - 1; i >= 0; i--) {
+    if (pointInPolygon(w.x, w.y, areas[i].points)) { hit = areas[i]; break; }
+  }
+  if (hit) {
+    var areaPos = areaLabelPos(hit);
+    sel = { kind: "area", id: hit.id };
+    pushUndo();
+    drag = { mode: "move-area", id: hit.id, startX: w.x, startY: w.y,
+      origX: areaPos.x, origY: areaPos.y, origPoints: clone(hit.points), moved: false };
+    renderCanvas(); renderPanel();
+    return;
+  }
+  hit = null;
   for (i = f.rooms.length - 1; i >= 0; i--) {
     var r = f.rooms[i];
     if (w.x >= r.x && w.x <= r.x + r.w && w.y >= r.y && w.y <= r.y + r.h) { hit = r; break; }
@@ -4020,7 +4488,7 @@ function onPointerMove(e) {
   }
   var w = toWorld(e.clientX, e.clientY);
   var dx = w.x - drag.startX, dy = w.y - drag.startY;
-  if (drag.mode === "move-room-label") {
+  if (["move-room-label", "move-text", "move-area-label", "move-area"].indexOf(drag.mode) >= 0) {
     if (Math.hypot(dx, dy) * view.scale >= 7) drag.moved = true;
   } else if (Math.abs(dx) + Math.abs(dy) > 0.02) drag.moved = true;
   if (drag.mode === "create-wall") {
@@ -4049,6 +4517,27 @@ function onPointerMove(e) {
   }
   var f = floor();
   if (!f) return;
+  if (["move-text", "move-area-label", "move-area"].indexOf(drag.mode) >= 0 && !drag.moved) return;
+  if (drag.mode === "move-text") (f.texts || []).forEach(function (tx) {
+    if (tx.id === drag.id) { tx.x = snapV(drag.origX + dx); tx.y = snapV(drag.origY + dy); }
+  });
+  if (drag.mode === "move-area-label") (f.areas || []).forEach(function (a) {
+    if (a.id === drag.id) { a.labelX = snapV(drag.origX + dx); a.labelY = snapV(drag.origY + dy); }
+  });
+  if (drag.mode === "move-area") (f.areas || []).forEach(function (a) {
+    if (a.id !== drag.id || !drag.origPoints) return;
+    var ddx = snapV(dx), ddy = snapV(dy);
+    a.points = drag.origPoints.map(function (pt) {
+      return { x: Math.round((pt.x + ddx) * 100) / 100, y: Math.round((pt.y + ddy) * 100) / 100 };
+    });
+    a.labelX = Math.round((drag.origX + ddx) * 100) / 100;
+    a.labelY = Math.round((drag.origY + ddy) * 100) / 100;
+  });
+  if (drag.mode === "move-area-vertex") (f.areas || []).forEach(function (a) {
+    if (a.id !== drag.id) return;
+    var pt = a.points[drag.vertexIdx];
+    if (pt) { pt.x = snapV(drag.origX + dx); pt.y = snapV(drag.origY + dy); }
+  });
   if (drag.mode === "move-item") f.items.forEach(function (it) {
     if (it.id === drag.id) { it.x = snapV(drag.origX + dx); it.y = snapV(drag.origY + dy); }
   });
@@ -4148,9 +4637,12 @@ function onPointerUp(e) {
     renderCanvas(); renderPanel();
     return;
   }
-  if (["move-item", "move-room", "move-room-label", "move-opening", "resize-room", "move-wall", "move-cable", "move-dim"].indexOf(d.mode) >= 0) {
-    if (!d.moved) undoStack.pop();
-    else { persist(); renderPanel(); }
+  if (["move-item", "move-room", "move-room-label", "move-opening", "resize-room", "move-wall", "move-cable", "move-dim", "move-text", "move-area", "move-area-label", "move-area-vertex"].indexOf(d.mode) >= 0) {
+    if (!d.moved) {
+      undoStack.pop();
+      if (d.mode === "move-text") openEditText(d.id);
+      if (d.mode === "move-area-label") openRenameArea(d.id);
+    } else { persist(); renderPanel(); }
   }
 }
 document.addEventListener("contextmenu", function (e) {
@@ -4173,6 +4665,16 @@ document.addEventListener("dblclick", function (e) {
   var f = floor();
   if (!f) return;
   var w = toWorld(e.clientX, e.clientY);
+  var hitTx = hitPlanText(w.x, w.y);
+  if (hitTx) { sel = { kind: "text", id: hitTx.id }; openEditText(hitTx.id); return; }
+  var hitAr = hitAreaLabel(w.x, w.y);
+  if (!hitAr) {
+    var ars = f.areas || [];
+    for (var ai = ars.length - 1; ai >= 0; ai--) {
+      if (pointInPolygon(w.x, w.y, ars[ai].points)) { hitAr = ars[ai]; break; }
+    }
+  }
+  if (hitAr) { sel = { kind: "area", id: hitAr.id }; openRenameArea(hitAr.id); return; }
   for (var i = f.rooms.length - 1; i >= 0; i--) {
     var r = f.rooms[i];
     if (w.x >= r.x && w.x <= r.x + r.w && w.y >= r.y && w.y <= r.y + r.h) {
@@ -4205,6 +4707,23 @@ window.addEventListener("resize", function () {
 document.addEventListener("keydown", function (e) {
   if (!project) return;
   var tag = e.target && e.target.tagName;
+  if (e.target && (e.target.id === "textEditInput" || e.target.id === "areaNameInput")) {
+    if (e.key === "Escape") {
+      if (textEdit) textEdit = null;
+      if (areaEdit) {
+        if (areaEdit.mode === "new") areaDraft = areaEdit.points;
+        areaEdit = null;
+      }
+      renderAll();
+    } else if (e.key === "Enter" && e.target.id === "areaNameInput") {
+      e.preventDefault();
+      saveAreaEdit();
+    } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      saveTextEdit();
+    }
+    return;
+  }
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
   var key = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && key === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
@@ -4213,7 +4732,7 @@ document.addEventListener("keydown", function (e) {
     var obj = selObj();
     if (obj && sel) { clipboard = { kind: sel.kind, data: clone(obj) }; showNotice(t("copied")); }
   } else if ((e.ctrlKey || e.metaKey) && key === "v") {
-    if (clipboard && ["item", "room", "opening"].indexOf(clipboard.kind) >= 0) {
+    if (clipboard && ["item", "room", "opening", "text"].indexOf(clipboard.kind) >= 0) {
       var copy = clone(clipboard.data);
       copy.id = uid(); copy.x += 0.4; copy.y += 0.4;
       if (copy.panel) {
@@ -4227,6 +4746,7 @@ document.addEventListener("keydown", function (e) {
         var f = p.floors[floorIdx];
         if (kind === "item") f.items.push(copy);
         else if (kind === "room") f.rooms.push(copy);
+        else if (kind === "text") (f.texts = f.texts || []).push(copy);
         else f.openings.push(copy);
       });
       sel = { kind: kind, id: copy.id };
@@ -4236,7 +4756,12 @@ document.addEventListener("keydown", function (e) {
   else if (e.key === "Delete" || e.key === "Backspace") deleteSel();
   else if (key === "r") rotateSel();
   else if (e.key === "Escape") {
-    if (openBox) { openBox = null; selDeviceId = ""; renderAll(); }
+    if (textEdit) { textEdit = null; renderAll(); }
+    else if (areaEdit) {
+      if (areaEdit.mode === "new") areaDraft = areaEdit.points;
+      areaEdit = null; renderAll();
+    }
+    else if (openBox) { openBox = null; selDeviceId = ""; renderAll(); }
     else { sel = null; cancelTool(); panelOpen = false; renderAll(); }
   }
   else if (e.key.indexOf("Arrow") === 0 && sel) {
@@ -4245,7 +4770,15 @@ document.addEventListener("keydown", function (e) {
     var dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
     var dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
     var obj2 = selObj();
-    if (obj2 && typeof obj2.x === "number") {
+    if (obj2 && sel.kind === "area") {
+      var pos2 = areaLabelPos(obj2);
+      obj2.points = obj2.points.map(function (pt) {
+        return { x: Math.round((pt.x + dx) * 100) / 100, y: Math.round((pt.y + dy) * 100) / 100 };
+      });
+      obj2.labelX = Math.round((pos2.x + dx) * 100) / 100;
+      obj2.labelY = Math.round((pos2.y + dy) * 100) / 100;
+      persist(); renderCanvas();
+    } else if (obj2 && typeof obj2.x === "number") {
       obj2.x = Math.round((obj2.x + dx) * 100) / 100;
       obj2.y = Math.round((obj2.y + dy) * 100) / 100;
       persist(); renderCanvas();
@@ -4274,6 +4807,8 @@ function refreshTotals() {
 }
 function applyBind(bind, value, isNum, el) {
   if (bind === "calibMeters") { calibMeters = String(value); return; }
+  if (bind === "textDraft") { textDraft = String(value); return; }
+  if (bind === "areaNameDraft") { areaNameDraft = String(value); return; }
   if (bind === "newCircuitAmp") {
     newCircuitAmp = BREAKER_AMPS.indexOf(String(value)) >= 0 ? String(value) : "16";
     renderPanel();
@@ -4367,6 +4902,16 @@ function applyBind(bind, value, isNum, el) {
   }
   if (path.indexOf("cable.") === 0 && obj && sel.kind === "cable") {
     obj[path.slice(6)] = value;
+    persist(); renderCanvas();
+    return;
+  }
+  if (path === "text.text" && obj && sel.kind === "text") {
+    obj.text = String(value).slice(0, 300);
+    persist(); renderCanvas();
+    return;
+  }
+  if (path.indexOf("area.") === 0 && obj && sel.kind === "area") {
+    obj[path.slice(5)] = String(value).slice(0, 120);
     persist(); renderCanvas();
     return;
   }
@@ -4750,6 +5295,7 @@ document.addEventListener("click", function (e) {
     tool = arg;
     if (arg !== "cable") cableDraft = [];
     if (arg !== "dim") dimDraft = null;
+    if (arg !== "area") areaDraft = [];
     if (arg !== "room") panelOpen = false;
     renderAll();
   }
@@ -4781,6 +5327,58 @@ document.addEventListener("click", function (e) {
   }
   else if (act === "align") alignMulti(arg);
   else if (act === "cable-finish") finishCable();
+  else if (act === "area-finish") finishAreaDraft();
+  else if (act === "area-undo-point") { areaDraft = areaDraft.slice(0, -1); renderCanvas(); }
+  else if (act === "text-save") saveTextEdit();
+  else if (act === "text-cancel") { textEdit = null; renderAll(); }
+  else if (act === "text-delete") {
+    if (textEdit && textEdit.mode === "edit") {
+      var delTextId = textEdit.id;
+      update(function (p) {
+        var f = p.floors[floorIdx];
+        if (f) f.texts = (f.texts || []).filter(function (x) { return x.id !== delTextId; });
+      });
+      sel = null;
+    }
+    textEdit = null;
+    renderAll();
+  }
+  else if (act === "text-size-draft") { textSizeDraft = arg; renderAll(); }
+  else if (act === "area-save") saveAreaEdit();
+  else if (act === "area-cancel") {
+    if (areaEdit && areaEdit.mode === "new") areaDraft = areaEdit.points;
+    areaEdit = null;
+    renderAll();
+  }
+  else if (act === "area-delete") {
+    if (areaEdit && areaEdit.mode === "rename") {
+      var delAreaId = areaEdit.id;
+      update(function (p) {
+        var f = p.floors[floorIdx];
+        if (f) f.areas = (f.areas || []).filter(function (a) { return a.id !== delAreaId; });
+      });
+      sel = null;
+    }
+    areaEdit = null;
+    renderAll();
+  }
+  else if (act === "area-color-draft") { areaColorDraft = arg; renderAll(); }
+  else if (act === "sel-text-edit") { if (sel) openEditText(sel.id); }
+  else if (act === "sel-area-rename") { if (sel) openRenameArea(sel.id); }
+  else if (act === "sel-text-size") {
+    update(function (p) {
+      var f = p.floors[floorIdx];
+      if (f && sel) (f.texts || []).forEach(function (tx) { if (tx.id === sel.id) tx.size = arg; });
+    });
+    renderCanvas(); renderPanel();
+  }
+  else if (act === "sel-area-color") {
+    update(function (p) {
+      var f = p.floors[floorIdx];
+      if (f && sel) (f.areas || []).forEach(function (a) { if (a.id === sel.id) a.color = arg; });
+    });
+    renderCanvas(); renderPanel();
+  }
   else if (act === "cable-cancel") { cableDraft = []; tool = "select"; renderCanvas(); }
   else if (act === "floor-copy") copyFloor();
   else if (act === "toggle-control") {
@@ -5187,6 +5785,13 @@ function floorBounds(f) {
   (f.cables || []).forEach(function (run) { run.points.forEach(function (pt) { pts.push([pt.x, pt.y]); }); });
   (f.dims || []).forEach(function (d) { pts.push([d.x1, d.y1 - 0.4], [d.x2, d.y2 - 0.4]); });
   f.openings.forEach(function (o) { pts.push([o.x, o.y], [o.x + o.w, o.y + o.w]); });
+  (f.areas || []).forEach(function (a) {
+    a.points.forEach(function (pt) { pts.push([pt.x, pt.y]); });
+  });
+  (f.texts || []).forEach(function (tx) {
+    var halfW = Math.max(0.6, String(tx.text).length * planTextSizeM(tx.size) * 0.32);
+    pts.push([tx.x - halfW, tx.y - 0.3], [tx.x + halfW, tx.y + 0.3]);
+  });
   pts.forEach(function (pt) {
     minX = Math.min(minX, pt[0] - 0.3); minY = Math.min(minY, pt[1] - 0.3);
     maxX = Math.max(maxX, pt[0] + 0.3); maxY = Math.max(maxY, pt[1] + 0.3);
@@ -5220,6 +5825,32 @@ function drawPlan(ctx, f, areaX, areaY, areaW, areaH) {
     ctx.fillText(r.name, X(r.x + labelOff3.dx), Y(r.y + labelOff3.dy) + Math.max(20, scale * 0.32));
     ctx.font = Math.max(12, scale * 0.19) + "px system-ui, sans-serif";
     ctx.fillText(r.w.toFixed(1) + " \u00D7 " + r.h.toFixed(1) + " m", X(r.x + labelOff3.dx), Y(r.y + labelOff3.dy) + Math.max(38, scale * 0.56));
+  });
+  (f.areas || []).forEach(function (a) {
+    if (a.points.length < 3) return;
+    ctx.beginPath();
+    a.points.forEach(function (pt, i) {
+      if (i === 0) ctx.moveTo(X(pt.x), Y(pt.y)); else ctx.lineTo(X(pt.x), Y(pt.y));
+    });
+    ctx.closePath();
+    ctx.fillStyle = a.color + "33";
+    ctx.fill();
+    ctx.strokeStyle = a.color;
+    ctx.lineWidth = Math.max(2.5, scale * 0.04);
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    var pos = areaLabelPos(a);
+    var xs = a.points.map(function (pt) { return pt.x; });
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold " + Math.max(15, AREA_LABEL_SIZE_M * scale) + "px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(a.name, X(pos.x), Y(pos.y) + AREA_LABEL_SIZE_M * scale * 0.35);
+    if (Math.max.apply(null, xs) - Math.min.apply(null, xs) > 1.8) {
+      ctx.font = Math.max(12, AREA_LABEL_SIZE_M * scale * 0.68) + "px ui-monospace, monospace";
+      ctx.fillStyle = "#475569";
+      ctx.fillText(polygonAreaM2(a.points).toFixed(1) + " m\u00B2", X(pos.x), Y(pos.y) + AREA_LABEL_SIZE_M * scale * 1.25);
+    }
+    ctx.textAlign = "left";
   });
   (f.walls || []).forEach(function (wl) {
     ctx.strokeStyle = "#0f172a";
@@ -5335,6 +5966,18 @@ function drawPlan(ctx, f, areaX, areaY, areaW, areaH) {
       ctx.textAlign = "center";
       ctx.fillText("h=" + it.height, cx, cy + size / 2 + clamp(size * 0.44, 13, 20) + 22);
     }
+    ctx.textAlign = "left";
+  });
+  (f.texts || []).forEach(function (tx) {
+    var sizeM = planTextSizeM(tx.size);
+    var fontPx = Math.max(13, sizeM * scale);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold " + fontPx + "px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    var lines = String(tx.text).split("\n");
+    lines.forEach(function (line, i) {
+      ctx.fillText(line, X(tx.x), Y(tx.y) + (i - (lines.length - 1) / 2) * fontPx * 1.25 + fontPx * 0.35);
+    });
     ctx.textAlign = "left";
   });
 }
@@ -5804,6 +6447,23 @@ function dxfText() {
       line("DIMS", ox + dm.x1, oy + dm.y1, ox + dm.x2, oy + dm.y2);
       text("TEXT", ox + (dm.x1 + dm.x2) / 2, oy + (dm.y1 + dm.y2) / 2 - 0.25, 0.24,
         Math.hypot(dm.x2 - dm.x1, dm.y2 - dm.y1).toFixed(2) + " m");
+    });
+    (f.areas || []).forEach(function (a) {
+      for (var i = 0; i < a.points.length; i++) {
+        var pt = a.points[i], nx = a.points[(i + 1) % a.points.length];
+        line("AREAS", ox + pt.x, oy + pt.y, ox + nx.x, oy + nx.y);
+      }
+      var pos = areaLabelPos(a);
+      text("TEXT", ox + pos.x - a.name.length * 0.09, oy + pos.y + 0.12, AREA_LABEL_SIZE_M,
+        a.name + " " + polygonAreaM2(a.points).toFixed(1) + " m2");
+    });
+    (f.texts || []).forEach(function (tx) {
+      var sizeM = planTextSizeM(tx.size);
+      var lines = String(tx.text).split("\n");
+      lines.forEach(function (lineText, i) {
+        text("TEXT", ox + tx.x - lineText.length * sizeM * 0.3,
+          oy + tx.y + (i - (lines.length - 1) / 2) * sizeM * 1.25 + sizeM * 0.35, sizeM, lineText);
+      });
     });
     f.items.forEach(function (it) {
       circle("ITEMS", ox + it.x, oy + it.y, 0.18);
