@@ -63,7 +63,11 @@ label.field>span{display:block;font-size:12px;color:#93a5bf;margin-bottom:3px;fo
 .canvasWrap{position:relative;flex:1;min-width:0;overflow:hidden;background:#0d1626}
 .canvasWrap svg.plan{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .zoomBox{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
-.zoomBox .btn{width:42px;height:42px;padding:0;font-size:18px;background:rgba(26,39,64,.94)}
+.zoomBox .btn{width:42px;height:42px;padding:0;font-size:18px;background:rgba(26,39,64,.94);position:relative}
+.zoomBox .btn.active{background:#f5a623;color:#1a1205;box-shadow:0 0 0 2px rgba(253,230,138,.8),0 6px 16px rgba(0,0,0,.45)}
+.zoomBox .btn.snapOff{color:#93a5bf;box-shadow:inset 0 0 0 1px #24344d}
+.zoomBox .btn.snapOff .snapIco{opacity:.45}
+.snapSlash{position:absolute;left:6px;right:6px;top:50%;height:2.5px;margin-top:-1px;background:#f87171;border-radius:2px;transform:rotate(-45deg);pointer-events:none}
 .quickAdd{position:absolute;left:12px;top:12px;z-index:6;display:flex;gap:8px}
 .quickAdd button{border:0;border-radius:999px;padding:11px 17px;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.45);min-height:44px}
 .quickAdd .qaRoom{background:#f5a623;color:#1a1205}
@@ -183,6 +187,8 @@ tr: {
   select: "Se\u00E7 / ta\u015F\u0131", roomTool: "Oda \u00E7iz", door: "Kap\u0131", window: "Pencere", stairs: "Merdiven", pan: "Kayd\u0131r",
   addFloor: "Kat ekle", floor: "Kat", floorName: "Kat ad\u0131", addRoomHint: "Tuvalde s\u00FCr\u00FCkleyerek oda \u00E7izin veya haz\u0131r oda ekleyin:",
   snap: "Izgara yap\u0131\u015F", zoomIn: "Yak\u0131nla\u015Ft\u0131r", zoomOut: "Uzakla\u015Ft\u0131r", fit: "S\u0131\u011Fd\u0131r", undo: "Geri al", redo: "\u0130leri al",
+  snapOnMsg: "M\u0131knat\u0131s a\u00E7\u0131k \u2014 semboller \u0131zgaraya yap\u0131\u015F\u0131r",
+  snapOffMsg: "M\u0131knat\u0131s kapal\u0131 \u2014 serbest yerle\u015Ftirme",
   copy: "Kopyala", rotate: "D\u00F6nd\u00FCr", searchSymbol: "Sembol ara\u2026",
   placeHint: "Sembol se\u00E7in, sonra plana dokunarak yerle\u015Ftirin. Tekrar dokunarak \u00E7o\u011Faltabilirsiniz.",
   tapPlace: "Yerle\u015Ftirmek i\u00E7in plana dokunun", cancel: "Vazge\u00E7", edit: "D\u00FCzenle", close: "Kapat", help: "Yard\u0131m",
@@ -240,6 +246,8 @@ nl: {
   select: "Selecteren / verplaatsen", roomTool: "Kamer tekenen", door: "Deur", window: "Venster", stairs: "Trap", pan: "Verschuiven",
   addFloor: "Verdieping toevoegen", floor: "Verdieping", floorName: "Naam verdieping", addRoomHint: "Sleep op het canvas om een kamer te tekenen of voeg een kant-en-klare kamer toe:",
   snap: "Rastermagneet", zoomIn: "Inzoomen", zoomOut: "Uitzoomen", fit: "Passend maken", undo: "Ongedaan maken", redo: "Opnieuw",
+  snapOnMsg: "Magneet aan \u2014 symbolen klikken op het raster vast",
+  snapOffMsg: "Magneet uit \u2014 vrij plaatsen",
   copy: "Kopi\u00EBren", rotate: "Draaien", searchSymbol: "Symbool zoeken\u2026",
   placeHint: "Kies een symbool en tik op het plan om te plaatsen. Tik opnieuw om meer te plaatsen.",
   tapPlace: "Tik op het plan om te plaatsen", cancel: "Annuleren", edit: "Bewerken", close: "Sluiten", help: "Help",
@@ -1594,7 +1602,9 @@ function canvasOverlayHtml() {
     '<button type="button" class="btn" data-act="zoom-in" aria-label="' + esc(t("zoomIn")) + '" title="' + esc(t("zoomIn")) + '">+</button>' +
     '<button type="button" class="btn" data-act="zoom-out" aria-label="' + esc(t("zoomOut")) + '" title="' + esc(t("zoomOut")) + '">\u2212</button>' +
     '<button type="button" class="btn" data-act="fit" aria-label="' + esc(t("fit")) + '" title="' + esc(t("fit")) + '">\u26F6</button>' +
-    '<button type="button" class="btn' + (snapOn ? " active" : "") + '" data-act="snap" aria-label="' + esc(t("snap")) + '" title="' + esc(t("snap")) + '">\u{1f9f2}</button></div>';
+    '<button type="button" class="btn' + (snapOn ? " active" : " snapOff") + '" data-act="snap" aria-pressed="' + (snapOn ? "true" : "false") +
+    '" aria-label="' + esc(t(snapOn ? "snapOnMsg" : "snapOffMsg")) + '" title="' + esc(t(snapOn ? "snapOnMsg" : "snapOffMsg")) +
+    '"><span class="snapIco">\u{1f9f2}</span>' + (snapOn ? "" : '<span class="snapSlash"></span>') + "</button></div>";
   if (tool === "place" && placing) {
     out += '<div class="placeBar">' + glyphSvg(placing, 22, "#1a1205") + "<span>" + esc(symName(placing)) + " \u2014 " + esc(t("tapPlace")) + "</span>" +
       '<button type="button" data-act="cancel-place" aria-label="' + esc(lang === "tr" ? "\u0130ptal" : "Annuleren") + '">' + (lang === "tr" ? "\u2715 \u0130ptal" : "\u2715 Annuleren") + "</button></div>";
@@ -4104,7 +4114,7 @@ document.addEventListener("click", function (e) {
   else if (act === "zoom-in") { view.scale = clamp(view.scale * 1.25, 12, 160); renderCanvas(); }
   else if (act === "zoom-out") { view.scale = clamp(view.scale / 1.25, 12, 160); renderCanvas(); }
   else if (act === "fit") { fitView(); renderCanvas(); }
-  else if (act === "snap") { snapOn = !snapOn; renderCanvas(); }
+  else if (act === "snap") { snapOn = !snapOn; renderCanvas(); showNotice(t(snapOn ? "snapOnMsg" : "snapOffMsg")); }
   else if (act === "sel-edit") { tab = sel && sel.kind === "item" ? "symbols" : "draw"; panelOpen = true; renderAll(); }
   else if (act === "sel-rotate") rotateSel();
   else if (act === "sel-duplicate") duplicateSel();
