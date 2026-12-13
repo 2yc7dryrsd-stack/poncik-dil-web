@@ -348,6 +348,46 @@
   body.bigtext .exam-controls select, body.bigtext .exam-controls .start-btn { font-size: 17.5px; min-height: 56px; }
   body.bigtext .notice, body.bigtext .quiz-hint { font-size: 16.5px; }
   body.bigtext .answer-box { font-size: 18px; }
+  /* v1.5.0: hazır cümleler, haftalık rapor, yanlışlarım, çocuk modu */
+  .phrase-item, .mistake-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eef2f9; }
+  .phrase-item:first-of-type, .mistake-item:first-of-type { border-top: 0; }
+  .phrase-main { flex: 1; min-width: 0; text-align: start; border: 0; background: transparent; padding: 4px 0; color: inherit; }
+  .phrase-text { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+  .phrase-tr { display: block; font-size: 14px; color: #44557a; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
+  .fav-btn { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #d5e0f2; background: #fff; color: #b9c6dd; font-size: 22px; line-height: 1; }
+  .fav-btn[aria-pressed="true"] { color: #f2a900; border-color: #f3ddae; background: #fff8e6; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .stat-box { border: 1.5px solid #d5e0f2; background: #fbfdff; border-radius: 14px; padding: 14px; text-align: center; }
+  .stat-num { display: block; font-size: 30px; font-weight: 800; color: #1559bd; line-height: 1.1; }
+  .stat-label { display: block; font-size: 13.5px; color: #44557a; margin-top: 4px; line-height: 1.35; }
+  .hard-list { margin: 0; padding-inline-start: 20px; color: #44557a; font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; }
+  .mistake-wrong { font-size: 15px; color: #b42318; overflow-wrap: anywhere; }
+  .mistake-correct { font-size: 15.5px; font-weight: 700; color: #1e7a3c; overflow-wrap: anywhere; margin-top: 2px; }
+  .mistake-note { font-size: 13px; color: #8a97b3; margin-top: 2px; overflow-wrap: anywhere; }
+  .mistake-add input { width: 100%; min-height: 48px; border: 1.5px solid #cfdcf2; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 16px; color: #14213d; background: #fff; margin-top: 8px; }
+  .practice-card { margin-top: 12px; border: 1.5px solid #d5e0f2; background: #fbfdff; border-radius: 16px; padding: 18px 16px; text-align: center; }
+  .practice-card[hidden] { display: none; }
+  .practice-wrong { font-size: 20px; font-weight: 750; color: #b42318; overflow-wrap: anywhere; }
+  .practice-answer { margin-top: 10px; font-size: 19px; font-weight: 700; color: #1e7a3c; overflow-wrap: anywhere; }
+  .practice-card .row { justify-content: center; }
+  .kids-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .kids-grid button { min-height: 104px; border-radius: 20px; border: 2.5px solid #d5e0f2; background: #fbfdff; font-size: 56px; line-height: 1.15; padding: 10px; }
+  .kids-grid button.correct { background: #e6f6ec; border-color: #34a853; }
+  .kids-grid button.wrong { background: #fdecea; border-color: #e5736b; }
+  .kids-words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 380px) { .kids-words { grid-template-columns: 1fr; } }
+  .kids-words button { min-height: 72px; border-radius: 16px; border: 1.5px solid #d5e0f2; background: #fbfdff; color: #2c3d63; padding: 10px 12px; text-align: start; }
+  .kids-words .kw-emoji { font-size: 30px; margin-inline-end: 8px; vertical-align: middle; }
+  .kids-words .kw-word { font-size: 19px; font-weight: 750; vertical-align: middle; overflow-wrap: anywhere; }
+  .kids-words .kw-tr { display: block; font-size: 14px; color: #71809f; margin-top: 2px; }
+  .kids-prompt { font-size: 24px; font-weight: 800; text-align: center; margin: 14px 0 0; overflow-wrap: anywhere; }
+  .kids-feedback { font-size: 19px; font-weight: 700; text-align: center; margin: 12px 0 0; min-height: 26px; }
+  .kids-score { text-align: center; color: #9a6200; font-size: 17px; font-weight: 700; margin: 8px 0 0; }
+  body.bigtext .phrase-text { font-size: 18.5px; }
+  body.bigtext .phrase-tr, body.bigtext .stat-label { font-size: 16px; }
+  body.bigtext .stat-num { font-size: 34px; }
+  body.bigtext .kids-grid button { min-height: 120px; font-size: 64px; }
+  body.bigtext .kids-prompt { font-size: 28px; }
 </style>
 </head>
 <body>
@@ -543,6 +583,73 @@
     </div>
   </section>
 
+  <section class="panel" id="phrasesPanel">
+    <h2 id="phrasesTitle">Hazır cümleler</h2>
+    <p class="sub" id="phrasesSub">Cümleye dokun, seçili dilde sesli söylensin. Yıldızla favorilerine ekle.</p>
+    <div class="seg" role="group" id="phraseCatSeg">
+      <button type="button" id="phraseCatWork" aria-pressed="true">İş hayatı</button>
+      <button type="button" id="phraseCatDaily" aria-pressed="false">Günlük hayat</button>
+      <button type="button" id="phraseCatFav" aria-pressed="false">Favorilerim</button>
+    </div>
+    <div id="phraseList"></div>
+  </section>
+
+  <section class="panel" id="weeklyPanel">
+    <h2 id="weeklyTitle">Haftalık ilerleme raporu</h2>
+    <p class="sub" id="weeklySub">Son 7 gündeki çalışman.</p>
+    <div class="stat-grid">
+      <div class="stat-box"><span class="stat-num" id="weeklyMinutes">0</span><span class="stat-label" id="weeklyMinutesLabel">Çalışma dakikası</span></div>
+      <div class="stat-box"><span class="stat-num" id="weeklySessions">0</span><span class="stat-label" id="weeklySessionsLabel">Oturum sayısı</span></div>
+    </div>
+    <h3 id="weeklyHardTitle">Zorlandığın kelimeler</h3>
+    <div id="weeklyHard"></div>
+    <p class="sub" id="weeklyNote" style="margin:10px 0 0">Kayıt bugünden itibaren bu cihazda tutulur.</p>
+  </section>
+
+  <section class="panel" id="mistakesPanel">
+    <h2 id="mistakesTitle">Yanlışlarım</h2>
+    <p class="sub" id="mistakesSub">Öğretmen düzeltmeleri, sınav ve test yanlışların burada toplanır. Tekrar çalış, öğrenince sil.</p>
+    <div class="practice-card" id="mistakePractice" hidden>
+      <div class="practice-wrong" id="mistakePracticeWrong"></div>
+      <div class="practice-answer" id="mistakePracticeAnswer" hidden></div>
+      <div class="row">
+        <button type="button" id="mistakeShowBtn">Doğrusunu göster</button>
+        <button type="button" id="mistakeListenBtn">Dinle</button>
+        <button type="button" id="mistakeLearnedBtn" hidden>Öğrendim, sil</button>
+      </div>
+    </div>
+    <div id="mistakeList"></div>
+    <h3 id="mistakeAddTitle">Kendin ekle</h3>
+    <div class="mistake-add">
+      <input id="mistakeWrongInput" type="text" placeholder="Yanlış hâli" autocomplete="off" />
+      <input id="mistakeCorrectInput" type="text" placeholder="Doğru hâli" autocomplete="off" />
+    </div>
+    <div class="row">
+      <button type="button" id="mistakeAddBtn">Listeye ekle</button>
+      <button type="button" class="danger" id="mistakeClearBtn" hidden>Tümünü sil</button>
+    </div>
+  </section>
+
+  <section class="panel" id="kidsPanel">
+    <h2 id="kidsTitle">Çocuk modu</h2>
+    <p class="sub" id="kidsSub">Basit kelimeler ve resim oyunu. Kelimeye dokun, dinle; oyunda doğru resmi bul.</p>
+    <div class="row">
+      <button type="button" id="kidsStartBtn">Oyuna başla</button>
+    </div>
+    <div id="kidsGame" hidden>
+      <p class="kids-prompt" id="kidsPrompt"></p>
+      <div class="row" style="justify-content:center">
+        <button type="button" id="kidsListenBtn">Dinle</button>
+        <button type="button" id="kidsNextBtn" hidden>Sonraki</button>
+      </div>
+      <div class="kids-grid" id="kidsOptions"></div>
+      <p class="kids-feedback" id="kidsFeedback" role="status"></p>
+      <p class="kids-score" id="kidsScore"></p>
+    </div>
+    <h3 id="kidsWordsTitle">Kelimeler</h3>
+    <div class="kids-words" id="kidsWords"></div>
+  </section>
+
   <section class="help">
     <h2 id="helpTitle">Ana ekrana ekle</h2>
     <ol id="helpSteps">
@@ -554,7 +661,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Poncik Dil v1.4.2</p>
+    <p class="version-line" id="versionLine">Poncik Dil v1.5.0</p>
   </section>
 </main>
 
@@ -1702,6 +1809,46 @@
   };
   Object.keys(I18N_NEW).forEach(function (key) { I18N[key] = I18N_NEW[key]; });
 
+  /* v1.5.0 metinleri: her satır 16 uygulama dilinde
+     (tr, nl, en, de, fr, es, it, ar, bg, sr, pl, pt, ru, ro, fa, ps) */
+  var I18N_V15 = {
+    phrasesTitle: ["Hazır cümleler", "Kant-en-klare zinnen", "Ready-made phrases", "Fertige Sätze", "Phrases toutes faites", "Frases listas", "Frasi pronte", "جمل جاهزة", "Готови изречения", "Gotove rečenice", "Gotowe zdania", "Frases prontas", "Готовые фразы", "Fraze gata făcute", "جمله‌های آماده", "چمتو جملې"],
+    phrasesSub: ["Cümleye dokun, seçili dilde sesli söylensin. Yıldızla favorilerine ekle.", "Tik op een zin om hem in de gekozen taal te horen. Tik op de ster voor favorieten.", "Tap a phrase to hear it in the selected language. Tap the star to add it to favourites.", "Tippe auf einen Satz, um ihn in der gewählten Sprache zu hören. Mit dem Stern zu Favoriten hinzufügen.", "Touchez une phrase pour l’entendre dans la langue choisie. Touchez l’étoile pour l’ajouter aux favoris.", "Toca una frase para escucharla en el idioma elegido. Toca la estrella para añadirla a favoritos.", "Tocca una frase per ascoltarla nella lingua scelta. Tocca la stella per aggiungerla ai preferiti.", "المس جملة لسماعها باللغة المختارة. المس النجمة لإضافتها إلى المفضلة.", "Докосни изречение, за да го чуеш на избрания език. Докосни звездата за любими.", "Dodirni rečenicu da je čuješ na izabranom jeziku. Dodirni zvezdicu za omiljene.", "Dotknij zdania, aby usłyszeć je w wybranym języku. Dotknij gwiazdki, aby dodać do ulubionych.", "Toque numa frase para a ouvir no idioma escolhido. Toque na estrela para a adicionar aos favoritos.", "Нажмите на фразу, чтобы услышать её на выбранном языке. Нажмите звезду, чтобы добавить в избранное.", "Atinge o frază ca să o auzi în limba aleasă. Atinge steaua ca să o adaugi la favorite.", "روی جمله بزنید تا به زبان انتخاب‌شده شنیده شود. برای افزودن به علاقه‌مندی‌ها روی ستاره بزنید.", "په جمله ټک وکړئ چې په ټاکلې ژبه یې واورئ. د خوښې لپاره په ستوري ټک وکړئ."],
+    phraseFavs: ["Favorilerim", "Mijn favorieten", "My favourites", "Meine Favoriten", "Mes favoris", "Mis favoritos", "I miei preferiti", "المفضلة لدي", "Моите любими", "Moji omiljeni", "Moje ulubione", "Os meus favoritos", "Моё избранное", "Favoritele mele", "علاقه‌مندی‌های من", "زما خوښې"],
+    phraseFavAria: ["Favorilere ekle veya çıkar", "Toevoegen aan of verwijderen uit favorieten", "Add to or remove from favourites", "Zu Favoriten hinzufügen oder entfernen", "Ajouter aux favoris ou retirer", "Añadir a favoritos o quitar", "Aggiungi ai preferiti o rimuovi", "إضافة إلى المفضلة أو إزالتها", "Добави или премахни от любими", "Dodaj u omiljene ili ukloni", "Dodaj do ulubionych lub usuń", "Adicionar aos favoritos ou remover", "Добавить в избранное или убрать", "Adaugă la favorite sau elimină", "افزودن به علاقه‌مندی‌ها یا حذف", "خوښو ته اضافه کول یا لرې کول"],
+    phrasesEmptyFav: ["Henüz favori cümlen yok. Bir cümlenin yıldızına dokun.", "Je hebt nog geen favoriete zinnen. Tik op de ster bij een zin.", "You have no favourite phrases yet. Tap the star on a phrase.", "Du hast noch keine Lieblingssätze. Tippe auf den Stern bei einem Satz.", "Vous n’avez pas encore de phrases favorites. Touchez l’étoile d’une phrase.", "Aún no tienes frases favoritas. Toca la estrella de una frase.", "Non hai ancora frasi preferite. Tocca la stella di una frase.", "ليس لديك جمل مفضلة بعد. المس نجمة جملة ما.", "Все още нямаш любими изречения. Докосни звездата на изречение.", "Još nemaš omiljene rečenice. Dodirni zvezdicu pored rečenice.", "Nie masz jeszcze ulubionych zdań. Dotknij gwiazdki przy zdaniu.", "Ainda não tem frases favoritas. Toque na estrela de uma frase.", "У вас пока нет избранных фраз. Нажмите звезду у фразы.", "Nu ai încă fraze favorite. Atinge steaua unei fraze.", "هنوز جملهٔ علاقه‌مندی ندارید. روی ستارهٔ یک جمله بزنید.", "لا تر اوسه خوښې جملې نلرئ. د یوې جملې په ستوري ټک وکړئ."],
+    weeklyTitle: ["Haftalık ilerleme raporu", "Wekelijks voortgangsrapport", "Weekly progress report", "Wöchentlicher Fortschrittsbericht", "Rapport hebdomadaire de progrès", "Informe semanal de progreso", "Rapporto settimanale sui progressi", "تقرير التقدم الأسبوعي", "Седмичен отчет за напредъка", "Nedeljni izveštaj o napretku", "Tygodniowy raport postępów", "Relatório semanal de progresso", "Недельный отчёт о прогрессе", "Raport săptămânal de progres", "گزارش پیشرفت هفتگی", "اوونیز پرمختګ راپور"],
+    weeklySub: ["Son 7 gündeki çalışman.", "Je oefening van de laatste 7 dagen.", "Your practice over the last 7 days.", "Dein Üben in den letzten 7 Tagen.", "Votre pratique des 7 derniers jours.", "Tu práctica de los últimos 7 días.", "Il tuo esercizio degli ultimi 7 giorni.", "تدربك في آخر 7 أيام.", "Твоето упражнение през последните 7 дни.", "Tvoje vežbanje u poslednjih 7 dana.", "Twoja nauka z ostatnich 7 dni.", "A sua prática dos últimos 7 dias.", "Ваша практика за последние 7 дней.", "Practica ta din ultimele 7 zile.", "تمرین شما در ۷ روز گذشته.", "په تېرو ۷ ورځو کې ستاسو تمرین."],
+    weeklyMinutesLabel: ["Çalışma dakikası", "Oefenminuten", "Practice minutes", "Übungsminuten", "Minutes de pratique", "Minutos de práctica", "Minuti di esercizio", "دقائق التدرب", "Минути упражнение", "Minuta vežbanja", "Minuty nauki", "Minutos de prática", "Минуты практики", "Minute de practică", "دقیقه تمرین", "د تمرین دقیقې"],
+    weeklySessionsLabel: ["Oturum sayısı", "Aantal sessies", "Number of sessions", "Anzahl der Sitzungen", "Nombre de séances", "Número de sesiones", "Numero di sessioni", "عدد الجلسات", "Брой сесии", "Broj sesija", "Liczba sesji", "Número de sessões", "Количество занятий", "Numărul de sesiuni", "تعداد جلسه‌ها", "د ناستو شمېر"],
+    weeklyHardTitle: ["Zorlandığın kelimeler", "Woorden die moeilijk voor je zijn", "Words you found hard", "Wörter, die dir schwerfallen", "Mots qui vous posent difficulté", "Palabras que te cuestan", "Parole che trovi difficili", "الكلمات التي وجدتها صعبة", "Думи, които ти бяха трудни", "Reči koje su ti bile teške", "Słowa, które sprawiały trudność", "Palavras que achou difíceis", "Слова, которые давались трудно", "Cuvinte care ți-au fost grele", "واژه‌هایی که برایتان دشوار بود", "هغه ټکي چې درته سخت وو"],
+    weeklyHardEmpty: ["Bu hafta zorlandığın kelime kaydedilmedi.", "Deze week zijn er geen moeilijke woorden geregistreerd.", "No hard words recorded this week.", "Diese Woche wurden keine schwierigen Wörter aufgezeichnet.", "Aucun mot difficile enregistré cette semaine.", "Esta semana no se registraron palabras difíciles.", "Questa settimana non sono state registrate parole difficili.", "لم تُسجل كلمات صعبة هذا الأسبوع.", "Тази седмица не са записани трудни думи.", "Ove nedelje nisu zabeležene teške reči.", "W tym tygodniu nie zapisano trudnych słów.", "Esta semana não foram registadas palavras difíceis.", "На этой неделе трудных слов не записано.", "Săptămâna aceasta nu au fost înregistrate cuvinte grele.", "این هفته واژهٔ دشواری ثبت نشده است.", "دا اوونۍ سخت ټکي نه دي ثبت شوي."],
+    weeklyNote: ["Kayıt bugünden itibaren bu cihazda tutulur.", "De registratie wordt vanaf vandaag op dit toestel bijgehouden.", "Recording starts today and stays on this device.", "Die Aufzeichnung beginnt heute und bleibt auf diesem Gerät.", "L’enregistrement commence aujourd’hui et reste sur cet appareil.", "El registro empieza hoy y se guarda en este dispositivo.", "La registrazione inizia oggi e resta su questo dispositivo.", "يبدأ التسجيل من اليوم ويبقى على هذا الجهاز.", "Записът започва от днес и остава на това устройство.", "Beleženje počinje od danas i ostaje na ovom uređaju.", "Zapis zaczyna się dziś i zostaje na tym urządzeniu.", "O registo começa hoje e fica neste dispositivo.", "Запись начинается сегодня и хранится на этом устройстве.", "Înregistrarea începe azi și rămâne pe acest dispozitiv.", "ثبت از امروز شروع می‌شود و روی همین دستگاه می‌ماند.", "ثبت له نن څخه پیلېږي او په همدې وسیله کې پاتې کېږي."],
+    mistakesTitle: ["Yanlışlarım", "Mijn fouten", "My mistakes", "Meine Fehler", "Mes erreurs", "Mis errores", "I miei errori", "أخطائي", "Моите грешки", "Moje greške", "Moje błędy", "Os meus erros", "Мои ошибки", "Greșelile mele", "اشتباه‌های من", "زما تېروتنې"],
+    mistakesSub: ["Öğretmen düzeltmeleri, sınav ve test yanlışların burada toplanır. Tekrar çalış, öğrenince sil.", "Correcties van de leraar en je fouten uit examen en test komen hier. Oefen opnieuw en verwijder als je het kent.", "Teacher corrections and your exam and test mistakes collect here. Practise again and delete when you know them.", "Lehrerkorrekturen sowie deine Fehler aus Prüfung und Test sammeln sich hier. Übe erneut und lösche, wenn du es kannst.", "Les corrections du professeur et vos erreurs d’examen et de test se rassemblent ici. Repratiquez et supprimez quand vous les savez.", "Aquí se reúnen las correcciones del profesor y tus errores de examen y prueba. Practica de nuevo y borra cuando lo sepas.", "Qui si raccolgono le correzioni dell’insegnante e i tuoi errori di esame e test. Esercitati di nuovo ed elimina quando lo sai.", "تجتمع هنا تصحيحات المعلم وأخطاؤك في الامتحان والاختبار. تدرب من جديد واحذف عندما تتقنها.", "Тук се събират поправките на учителя и грешките ти от изпита и теста. Упражнявай отново и изтрий, когато го научиш.", "Ovde se skupljaju ispravke nastavnika i tvoje greške sa ispita i testa. Vežbaj ponovo i obriši kad naučiš.", "Tutaj zbierają się poprawki nauczyciela oraz twoje błędy z egzaminu i testu. Ćwicz ponownie i usuń, gdy umiesz.", "Aqui juntam-se as correções do professor e os seus erros de exame e teste. Pratique de novo e apague quando souber.", "Здесь собираются исправления учителя и ваши ошибки из экзамена и теста. Повторяйте и удаляйте, когда выучите.", "Aici se adună corecturile profesorului și greșelile tale de la examen și test. Exersează din nou și șterge când știi.", "اصلاح‌های معلم و اشتباه‌های امتحان و آزمون شما اینجا جمع می‌شود. دوباره تمرین کنید و وقتی یاد گرفتید حذف کنید.", "د ښوونکي سمونې او ستاسو د ازموینې او ټیسټ تېروتنې دلته راټولېږي. بیا تمرین وکړئ او چې زده مو کړل ړنګ یې کړئ."],
+    mistakesEmpty: ["Henüz yanlışın yok. Sınavda, testte veya konuşmada düzeltme olunca buraya eklenir.", "Je hebt nog geen fouten. Correcties uit examen, test of gesprek verschijnen hier.", "You have no mistakes yet. Corrections from exams, tests or conversation will appear here.", "Du hast noch keine Fehler. Korrekturen aus Prüfung, Test oder Gespräch erscheinen hier.", "Vous n’avez pas encore d’erreurs. Les corrections d’examen, de test ou de conversation apparaîtront ici.", "Aún no tienes errores. Las correcciones de examen, prueba o conversación aparecerán aquí.", "Non hai ancora errori. Le correzioni di esame, test o conversazione appariranno qui.", "ليس لديك أخطاء بعد. ستظهر هنا تصحيحات الامتحان والاختبار والمحادثة.", "Все още нямаш грешки. Поправките от изпит, тест или разговор ще се появят тук.", "Još nemaš grešaka. Ispravke sa ispita, testa ili razgovora pojaviće se ovde.", "Nie masz jeszcze błędów. Poprawki z egzaminu, testu lub rozmowy pojawią się tutaj.", "Ainda não tem erros. As correções de exame, teste ou conversa aparecerão aqui.", "У вас пока нет ошибок. Исправления из экзамена, теста или разговора появятся здесь.", "Nu ai încă greșeli. Corecturile de la examen, test sau conversație vor apărea aici.", "هنوز اشتباهی ندارید. اصلاح‌های امتحان، آزمون یا گفتگو اینجا می‌آید.", "لا تر اوسه تېروتنې نلرئ. د ازموینې، ټیسټ یا خبرو سمونې به دلته راشي."],
+    mistakePractice: ["Tekrar çalış", "Opnieuw oefenen", "Practise again", "Erneut üben", "Repratiquer", "Practicar de nuevo", "Esercitati di nuovo", "تدرب من جديد", "Упражнявай отново", "Vežbaj ponovo", "Ćwicz ponownie", "Praticar de novo", "Повторить", "Exersează din nou", "دوباره تمرین", "بیا تمرین وکړئ"],
+    mistakeShow: ["Doğrusunu göster", "Toon het juiste", "Show the correct form", "Richtiges zeigen", "Montrer la forme correcte", "Mostrar lo correcto", "Mostra la forma corretta", "أظهر الصحيح", "Покажи правилното", "Prikaži tačno", "Pokaż poprawną formę", "Mostrar o correto", "Показать правильно", "Arată forma corectă", "درستش را نشان بده", "سم یې وښایاست"],
+    mistakeLearned: ["Öğrendim, sil", "Geleerd, verwijderen", "Learned it, delete", "Gelernt, löschen", "Appris, supprimer", "Aprendido, borrar", "Imparato, elimina", "تعلمته، احذف", "Научих, изтрий", "Naučio sam, obriši", "Nauczyłem się, usuń", "Aprendi, apagar", "Выучил, удалить", "Am învățat, șterge", "یاد گرفتم، حذف کن", "زده مې کړل، ړنګ یې کړئ"],
+    mistakeAddTitle: ["Kendin ekle", "Zelf toevoegen", "Add your own", "Selbst hinzufügen", "Ajouter vous-même", "Añade tú mismo", "Aggiungi tu", "أضف بنفسك", "Добави сам", "Dodaj sam", "Dodaj sam", "Adicione você mesmo", "Добавить самому", "Adaugă tu însuți", "خودتان اضافه کنید", "پخپله اضافه کړئ"],
+    mistakeWrongPh: ["Yanlış hâli", "Foute vorm", "Wrong form", "Falsche Form", "Forme incorrecte", "Forma incorrecta", "Forma sbagliata", "الصيغة الخاطئة", "Грешна форма", "Pogrešan oblik", "Błędna forma", "Forma errada", "Неправильная форма", "Forma greșită", "شکل نادرست", "ناسمه بڼه"],
+    mistakeCorrectPh: ["Doğru hâli", "Juiste vorm", "Correct form", "Richtige Form", "Forme correcte", "Forma correcta", "Forma corretta", "الصيغة الصحيحة", "Правилна форма", "Tačan oblik", "Poprawna forma", "Forma correta", "Правильная форма", "Forma corectă", "شکل درست", "سمه بڼه"],
+    mistakeAddBtn: ["Listeye ekle", "Aan lijst toevoegen", "Add to list", "Zur Liste hinzufügen", "Ajouter à la liste", "Añadir a la lista", "Aggiungi alla lista", "أضف إلى القائمة", "Добави в списъка", "Dodaj u listu", "Dodaj do listy", "Adicionar à lista", "Добавить в список", "Adaugă la listă", "به فهرست اضافه کن", "لېست ته اضافه کړئ"],
+    mistakeClearAll: ["Tümünü sil", "Alles verwijderen", "Delete all", "Alle löschen", "Tout supprimer", "Borrar todo", "Elimina tutto", "احذف الكل", "Изтрий всички", "Obriši sve", "Usuń wszystko", "Apagar tudo", "Удалить все", "Șterge tot", "همه را حذف کن", "ټول ړنګ کړئ"],
+    mistakeWrongLabel: ["Yanlış", "Fout", "Wrong", "Falsch", "Incorrect", "Incorrecto", "Sbagliato", "خطأ", "Грешно", "Pogrešno", "Błędnie", "Errado", "Неправильно", "Greșit", "نادرست", "ناسم"],
+    mistakeCorrectLabel: ["Doğru", "Juist", "Correct", "Richtig", "Correct", "Correcto", "Corretto", "صحيح", "Правилно", "Tačno", "Poprawnie", "Correto", "Правильно", "Corect", "درست", "سم"],
+    kidsTitle: ["Çocuk modu", "Kindermodus", "Kids mode", "Kindermodus", "Mode enfant", "Modo infantil", "Modalità bambini", "وضع الأطفال", "Детски режим", "Dečji režim", "Tryb dziecięcy", "Modo criança", "Детский режим", "Modul copii", "حالت کودک", "د ماشوم حالت"],
+    kidsSub: ["Basit kelimeler ve resim oyunu. Kelimeye dokun, dinle; oyunda doğru resmi bul.", "Eenvoudige woorden en een plaatjesspel. Tik op een woord om te luisteren; vind in het spel het juiste plaatje.", "Simple words and a picture game. Tap a word to listen; in the game, find the right picture.", "Einfache Wörter und ein Bilderspiel. Tippe auf ein Wort zum Anhören; finde im Spiel das richtige Bild.", "Mots simples et jeu d’images. Touchez un mot pour écouter ; dans le jeu, trouvez la bonne image.", "Palabras simples y un juego de imágenes. Toca una palabra para escucharla; en el juego, encuentra la imagen correcta.", "Parole semplici e gioco di immagini. Tocca una parola per ascoltarla; nel gioco trova l’immagine giusta.", "كلمات بسيطة ولعبة صور. المس كلمة للاستماع؛ وفي اللعبة اعثر على الصورة الصحيحة.", "Прости думи и игра с картинки. Докосни дума, за да я чуеш; в играта намери правилната картинка.", "Jednostavne reči i igra sa slikama. Dodirni reč da je čuješ; u igri pronađi pravu sliku.", "Proste słowa i gra obrazkowa. Dotknij słowa, aby posłuchać; w grze znajdź właściwy obrazek.", "Palavras simples e um jogo de imagens. Toque numa palavra para ouvir; no jogo, encontre a imagem certa.", "Простые слова и игра с картинками. Нажмите на слово, чтобы послушать; в игре найдите правильную картинку.", "Cuvinte simple și un joc cu imagini. Atinge un cuvânt ca să-l auzi; în joc găsește imaginea corectă.", "واژه‌های ساده و بازی تصویری. روی واژه بزنید تا بشنوید؛ در بازی تصویر درست را پیدا کنید.", "ساده ټکي او د انځور لوبه. په ټکي ټک وکړئ چې واورئ؛ په لوبه کې سم انځور ومومئ."],
+    kidsStart: ["Oyuna başla", "Start het spel", "Start the game", "Spiel starten", "Commencer le jeu", "Empezar el juego", "Inizia il gioco", "ابدأ اللعبة", "Започни играта", "Počni igru", "Zacznij grę", "Começar o jogo", "Начать игру", "Începe jocul", "بازی را شروع کن", "لوبه پیل کړئ"],
+    kidsPrompt: ["Hangisi: {word}?", "Welke is: {word}?", "Which one is: {word}?", "Welches ist: {word}?", "Lequel est : {word} ?", "¿Cuál es: {word}?", "Quale è: {word}?", "أيها: {word}؟", "Кое е: {word}?", "Koje je: {word}?", "Które to: {word}?", "Qual é: {word}?", "Какая картинка: {word}?", "Care este: {word}?", "کدام است: {word}؟", "کوم یو دی: {word}؟"],
+    kidsCorrect: ["Aferin! Doğru!", "Goed zo! Juist!", "Well done! Correct!", "Gut gemacht! Richtig!", "Bravo ! Correct !", "¡Muy bien! ¡Correcto!", "Bravo! Corretto!", "أحسنت! صحيح!", "Браво! Вярно!", "Bravo! Tačno!", "Brawo! Dobrze!", "Muito bem! Correto!", "Молодец! Правильно!", "Bravo! Corect!", "آفرین! درست است!", "آفرین! سم دی!"],
+    kidsWrong: ["Tekrar dene!", "Probeer opnieuw!", "Try again!", "Versuch es noch einmal!", "Réessaie !", "¡Inténtalo de nuevo!", "Riprova!", "حاول من جديد!", "Опитай отново!", "Pokušaj ponovo!", "Spróbuj ponownie!", "Tente de novo!", "Попробуй ещё раз!", "Mai încearcă!", "دوباره تلاش کن!", "بیا هڅه وکړئ!"],
+    kidsScore: ["Yıldız: {n}", "Sterren: {n}", "Stars: {n}", "Sterne: {n}", "Étoiles : {n}", "Estrellas: {n}", "Stelle: {n}", "النجوم: {n}", "Звезди: {n}", "Zvezdice: {n}", "Gwiazdki: {n}", "Estrelas: {n}", "Звёзды: {n}", "Stele: {n}", "ستاره: {n}", "ستوري: {n}"],
+    kidsNext: ["Sonraki", "Volgende", "Next", "Weiter", "Suivant", "Siguiente", "Avanti", "التالي", "Следващо", "Sledeće", "Następne", "Seguinte", "Далее", "Următorul", "بعدی", "بل"],
+    kidsWordsTitle: ["Kelimeler", "Woorden", "Words", "Wörter", "Mots", "Palabras", "Parole", "الكلمات", "Думи", "Reči", "Słowa", "Palavras", "Слова", "Cuvinte", "واژه‌ها", "ټکي"]
+  };
+  Object.keys(I18N_V15).forEach(function (key) { I18N[key] = I18N_V15[key]; });
+
   LANG_NAMES.bg = ["Bulgarca", "Bulgaars", "Bulgarian", "Bulgarisch", "bulgare", "búlgaro", "bulgaro"];
   LANG_NAMES.sr = ["Sırpça", "Servisch", "Serbian", "Serbisch", "serbe", "serbio", "serbo"];
   LANG_NAMES.ro = ["Romence", "Roemeens", "Romanian", "Rumänisch", "roumain", "rumano", "rumeno"];
@@ -2105,6 +2252,170 @@
     ]
   };
 
+  /* v1.5.0 hazır cümleler: öğrenilen dilde cümle + Türkçe anlamı */
+  var PHRASES = [
+    { id: "w1", cat: "work", tr: "Merhaba, ben elektrikçiyim. Size nasıl yardım edebilirim?", x: {
+      nl: "Hallo, ik ben elektricien. Hoe kan ik u helpen?", en: "Hello, I am an electrician. How can I help you?",
+      de: "Hallo, ich bin Elektriker. Wie kann ich Ihnen helfen?", fr: "Bonjour, je suis électricien. Comment puis-je vous aider ?",
+      es: "Hola, soy electricista. ¿En qué puedo ayudarle?", it: "Buongiorno, sono un elettricista. Come posso aiutarla?",
+      ar: "مرحبًا، أنا كهربائي. كيف يمكنني مساعدتك؟", ru: "Здравствуйте, я электрик. Чем могу помочь?",
+      pl: "Dzień dobry, jestem elektrykiem. W czym mogę pomóc?", pt: "Olá, sou eletricista. Como posso ajudar?",
+      bg: "Здравейте, аз съм електротехник. Как мога да помогна?", sr: "Zdravo, ja sam električar. Kako mogu da pomognem?",
+      ro: "Bună ziua, sunt electrician. Cu ce vă pot ajuta?", fa: "سلام، من برق‌کار هستم. چطور می‌توانم کمک کنم؟",
+      ps: "سلام، زه برېښناکار یم. څنګه مرسته کولی شم؟" } },
+    { id: "w2", cat: "work", tr: "Önce elektriği kapatmam gerekiyor, güvenlik için.", x: {
+      nl: "Ik moet eerst de stroom uitschakelen, voor de veiligheid.", en: "I need to switch off the power first, for safety.",
+      de: "Ich muss zuerst den Strom abschalten, zur Sicherheit.", fr: "Je dois d’abord couper le courant, pour la sécurité.",
+      es: "Primero tengo que cortar la electricidad, por seguridad.", it: "Prima devo staccare la corrente, per sicurezza.",
+      ar: "يجب أن أقطع الكهرباء أولًا من أجل السلامة.", ru: "Сначала мне нужно отключить электричество, для безопасности.",
+      pl: "Najpierw muszę wyłączyć prąd, dla bezpieczeństwa.", pt: "Primeiro preciso desligar a eletricidade, por segurança.",
+      bg: "Първо трябва да изключа тока, за безопасност.", sr: "Prvo moram da isključim struju, radi bezbednosti.",
+      ro: "Mai întâi trebuie să opresc curentul, pentru siguranță.", fa: "اول باید برق را قطع کنم، برای ایمنی.",
+      ps: "لومړی باید برېښنا بنده کړم، د خوندیتوب لپاره." } },
+    { id: "w3", cat: "work", tr: "Sorun sigorta kutusunda; sigorta atmış.", x: {
+      nl: "Het probleem zit in de zekeringkast; de zekering is gesprongen.", en: "The problem is in the fuse box; the fuse has tripped.",
+      de: "Das Problem ist im Sicherungskasten; die Sicherung ist herausgesprungen.", fr: "Le problème est dans le tableau électrique ; le fusible a sauté.",
+      es: "El problema está en el cuadro eléctrico; ha saltado el fusible.", it: "Il problema è nel quadro elettrico; è scattato il fusibile.",
+      ar: "المشكلة في صندوق القواطع؛ لقد فصل القاطع.", ru: "Проблема в электрощитке; предохранитель выбило.",
+      pl: "Problem jest w skrzynce bezpieczników; bezpiecznik wyskoczył.", pt: "O problema está no quadro elétrico; o fusível disparou.",
+      bg: "Проблемът е в таблото; предпазителят е изключил.", sr: "Problem je u kutiji osigurača; osigurač je iskočio.",
+      ro: "Problema este în tabloul electric; siguranța a sărit.", fa: "مشکل در جعبه فیوز است؛ فیوز پریده است.",
+      ps: "ستونزه د فیوز په بکس کې ده؛ فیوز لوېدلی دی." } },
+    { id: "w4", cat: "work", tr: "Bu iş yaklaşık iki saat sürer.", x: {
+      nl: "Dit werk duurt ongeveer twee uur.", en: "This job will take about two hours.",
+      de: "Diese Arbeit dauert ungefähr zwei Stunden.", fr: "Ce travail prendra environ deux heures.",
+      es: "Este trabajo tardará unas dos horas.", it: "Questo lavoro richiederà circa due ore.",
+      ar: "سيستغرق هذا العمل حوالي ساعتين.", ru: "Эта работа займёт около двух часов.",
+      pl: "Ta praca zajmie około dwóch godzin.", pt: "Este trabalho demora cerca de duas horas.",
+      bg: "Тази работа ще отнеме около два часа.", sr: "Ovaj posao će trajati oko dva sata.",
+      ro: "Această lucrare durează aproximativ două ore.", fa: "این کار حدود دو ساعت طول می‌کشد.",
+      ps: "دا کار شاوخوا دوه ساعته نیسي." } },
+    { id: "w5", cat: "work", tr: "Size bugün fiyat teklifi göndereceğim.", x: {
+      nl: "Ik stuur u vandaag een offerte.", en: "I will send you a quote today.",
+      de: "Ich schicke Ihnen heute ein Angebot.", fr: "Je vous enverrai un devis aujourd’hui.",
+      es: "Hoy le enviaré un presupuesto.", it: "Oggi le invierò un preventivo.",
+      ar: "سأرسل لك عرض سعر اليوم.", ru: "Сегодня я отправлю вам смету.",
+      pl: "Dzisiaj wyślę panu ofertę cenową.", pt: "Hoje envio-lhe um orçamento.",
+      bg: "Днес ще ви изпратя оферта.", sr: "Danas ću vam poslati ponudu.",
+      ro: "Astăzi vă trimit o ofertă de preț.", fa: "امروز برایتان پیش‌فاکتور می‌فرستم.",
+      ps: "نن به درته د بیې وړاندیز واستوم." } },
+    { id: "w6", cat: "work", tr: "Malzeme ve işçilik dahil toplam fiyat budur.", x: {
+      nl: "Dit is de totaalprijs, inclusief materiaal en werkuren.", en: "This is the total price, including materials and labour.",
+      de: "Das ist der Gesamtpreis, inklusive Material und Arbeitszeit.", fr: "Voici le prix total, matériel et main-d’œuvre compris.",
+      es: "Este es el precio total, con material y mano de obra incluidos.", it: "Questo è il prezzo totale, materiali e manodopera inclusi.",
+      ar: "هذا هو السعر الإجمالي، شاملًا المواد واليد العاملة.", ru: "Это общая цена, включая материалы и работу.",
+      pl: "To jest cena całkowita, z materiałem i robocizną.", pt: "Este é o preço total, incluindo material e mão de obra.",
+      bg: "Това е общата цена, включително материали и труд.", sr: "Ovo je ukupna cena, uključujući materijal i rad.",
+      ro: "Acesta este prețul total, inclusiv materialele și manopera.", fa: "این قیمت کلی است، با مواد و دستمزد.",
+      ps: "دا ټوله بیه ده، له موادو او کار سره." } },
+    { id: "w7", cat: "work", tr: "Yarın saat dokuzda gelebilir miyim?", x: {
+      nl: "Kan ik morgen om negen uur komen?", en: "Can I come tomorrow at nine o’clock?",
+      de: "Kann ich morgen um neun Uhr kommen?", fr: "Puis-je venir demain à neuf heures ?",
+      es: "¿Puedo venir mañana a las nueve?", it: "Posso venire domani alle nove?",
+      ar: "هل يمكنني المجيء غدًا في الساعة التاسعة؟", ru: "Могу я прийти завтра в девять часов?",
+      pl: "Czy mogę przyjść jutro o dziewiątej?", pt: "Posso vir amanhã às nove horas?",
+      bg: "Мога ли да дойда утре в девет часа?", sr: "Mogu li da dođem sutra u devet sati?",
+      ro: "Pot veni mâine la ora nouă?", fa: "می‌توانم فردا ساعت نه بیایم؟",
+      ps: "سبا په نهه بجو راتلی شم؟" } },
+    { id: "w8", cat: "work", tr: "Lütfen faturayı banka havalesiyle ödeyin.", x: {
+      nl: "Betaal de factuur alstublieft via bankoverschrijving.", en: "Please pay the invoice by bank transfer.",
+      de: "Bitte bezahlen Sie die Rechnung per Banküberweisung.", fr: "Veuillez payer la facture par virement bancaire.",
+      es: "Por favor, pague la factura por transferencia bancaria.", it: "Per favore, paghi la fattura con bonifico bancario.",
+      ar: "يرجى دفع الفاتورة عن طريق التحويل البنكي.", ru: "Пожалуйста, оплатите счёт банковским переводом.",
+      pl: "Proszę zapłacić fakturę przelewem bankowym.", pt: "Por favor, pague a fatura por transferência bancária.",
+      bg: "Моля, платете фактурата с банков превод.", sr: "Molim vas, platite račun bankovnim transferom.",
+      ro: "Vă rog să plătiți factura prin transfer bancar.", fa: "لطفاً صورتحساب را با انتقال بانکی پرداخت کنید.",
+      ps: "مهرباني وکړئ بل د بانکي لېږد له لارې ورکړئ." } },
+    { id: "d1", cat: "daily", tr: "Affedersiniz, belediye binası nerede?", x: {
+      nl: "Excuseer, waar is het gemeentehuis?", en: "Excuse me, where is the town hall?",
+      de: "Entschuldigung, wo ist das Rathaus?", fr: "Excusez-moi, où est la mairie ?",
+      es: "Perdón, ¿dónde está el ayuntamiento?", it: "Mi scusi, dov’è il municipio?",
+      ar: "عفوًا، أين مبنى البلدية؟", ru: "Извините, где находится мэрия?",
+      pl: "Przepraszam, gdzie jest urząd miasta?", pt: "Com licença, onde fica a câmara municipal?",
+      bg: "Извинете, къде е общината?", sr: "Izvinite, gde je opština?",
+      ro: "Scuzați-mă, unde este primăria?", fa: "ببخشید، شهرداری کجاست؟",
+      ps: "بخښنه غواړم، ښاروالۍ چېرته ده؟" } },
+    { id: "d2", cat: "daily", tr: "Randevum var, adım Fahrettin.", x: {
+      nl: "Ik heb een afspraak, mijn naam is Fahrettin.", en: "I have an appointment, my name is Fahrettin.",
+      de: "Ich habe einen Termin, mein Name ist Fahrettin.", fr: "J’ai un rendez-vous, je m’appelle Fahrettin.",
+      es: "Tengo una cita, me llamo Fahrettin.", it: "Ho un appuntamento, mi chiamo Fahrettin.",
+      ar: "لدي موعد، اسمي فخر الدين.", ru: "У меня назначена встреча, меня зовут Фахреттин.",
+      pl: "Mam umówione spotkanie, nazywam się Fahrettin.", pt: "Tenho uma marcação, chamo-me Fahrettin.",
+      bg: "Имам час, казвам се Фахреттин.", sr: "Imam zakazan termin, zovem se Fahrettin.",
+      ro: "Am o programare, mă numesc Fahrettin.", fa: "قرار دارم، اسمم فخرالدین است.",
+      ps: "زه ملاقات لرم، نوم مې فخرالدین دی." } },
+    { id: "d3", cat: "daily", tr: "Bir ekmek ve bir litre süt alabilir miyim?", x: {
+      nl: "Mag ik een brood en een liter melk?", en: "Can I have a loaf of bread and a litre of milk?",
+      de: "Kann ich ein Brot und einen Liter Milch haben?", fr: "Puis-je avoir un pain et un litre de lait ?",
+      es: "¿Me da un pan y un litro de leche?", it: "Posso avere un pane e un litro di latte?",
+      ar: "هل يمكنني الحصول على رغيف خبز ولتر حليب؟", ru: "Можно мне буханку хлеба и литр молока?",
+      pl: "Czy mogę dostać chleb i litr mleka?", pt: "Posso levar um pão e um litro de leite?",
+      bg: "Мога ли да взема един хляб и един литър мляко?", sr: "Mogu li da dobijem hleb i litar mleka?",
+      ro: "Pot lua o pâine și un litru de lapte?", fa: "می‌توانم یک نان و یک لیتر شیر بگیرم؟",
+      ps: "یوه ډوډۍ او یو لیتر شیدې اخیستلی شم؟" } },
+    { id: "d4", cat: "daily", tr: "Hesabı alabilir miyim, lütfen?", x: {
+      nl: "Mag ik de rekening, alstublieft?", en: "Can I have the bill, please?",
+      de: "Kann ich bitte die Rechnung haben?", fr: "Puis-je avoir l’addition, s’il vous plaît ?",
+      es: "¿Me trae la cuenta, por favor?", it: "Posso avere il conto, per favore?",
+      ar: "هل يمكنني الحصول على الفاتورة من فضلك؟", ru: "Можно счёт, пожалуйста?",
+      pl: "Czy mogę prosić rachunek?", pt: "Posso ter a conta, por favor?",
+      bg: "Мога ли да получа сметката, моля?", sr: "Mogu li da dobijem račun, molim vas?",
+      ro: "Pot primi nota de plată, vă rog?", fa: "می‌توانم صورتحساب را بگیرم، لطفاً؟",
+      ps: "بل اخیستلی شم، مهرباني وکړئ؟" } },
+    { id: "d5", cat: "daily", tr: "Daha yavaş konuşabilir misiniz, lütfen?", x: {
+      nl: "Kunt u alstublieft wat langzamer praten?", en: "Could you speak more slowly, please?",
+      de: "Könnten Sie bitte langsamer sprechen?", fr: "Pouvez-vous parler plus lentement, s’il vous plaît ?",
+      es: "¿Podría hablar más despacio, por favor?", it: "Potrebbe parlare più lentamente, per favore?",
+      ar: "هل يمكنك التحدث ببطء أكثر من فضلك؟", ru: "Не могли бы вы говорить медленнее, пожалуйста?",
+      pl: "Czy mógłby pan mówić wolniej?", pt: "Pode falar mais devagar, por favor?",
+      bg: "Можете ли да говорите по-бавно, моля?", sr: "Možete li da govorite sporije, molim vas?",
+      ro: "Puteți vorbi mai rar, vă rog?", fa: "می‌توانید آهسته‌تر صحبت کنید، لطفاً؟",
+      ps: "ورو خبرې کولی شئ، مهرباني وکړئ؟" } },
+    { id: "d6", cat: "daily", tr: "Anlamadım, tekrar eder misiniz?", x: {
+      nl: "Ik begrijp het niet, kunt u dat herhalen?", en: "I don’t understand, could you repeat that?",
+      de: "Ich verstehe nicht, könnten Sie das wiederholen?", fr: "Je ne comprends pas, pouvez-vous répéter ?",
+      es: "No entiendo, ¿podría repetirlo?", it: "Non capisco, potrebbe ripetere?",
+      ar: "لم أفهم، هل يمكنك التكرار؟", ru: "Я не понял, не могли бы вы повторить?",
+      pl: "Nie rozumiem, czy może pan powtórzyć?", pt: "Não percebi, pode repetir?",
+      bg: "Не разбрах, можете ли да повторите?", sr: "Nisam razumeo, možete li da ponovite?",
+      ro: "Nu am înțeles, puteți repeta?", fa: "نفهمیدم، می‌توانید تکرار کنید؟",
+      ps: "پوه نه شوم، بیا یې ویلې شئ؟" } },
+    { id: "d7", cat: "daily", tr: "Bugün hava çok güzel.", x: {
+      nl: "Het is vandaag heel mooi weer.", en: "The weather is very nice today.",
+      de: "Das Wetter ist heute sehr schön.", fr: "Il fait très beau aujourd’hui.",
+      es: "Hoy hace muy buen tiempo.", it: "Oggi il tempo è molto bello.",
+      ar: "الطقس جميل جدًا اليوم.", ru: "Сегодня очень хорошая погода.",
+      pl: "Dzisiaj jest bardzo ładna pogoda.", pt: "Hoje o tempo está muito bom.",
+      bg: "Днес времето е много хубаво.", sr: "Danas je vreme veoma lepo.",
+      ro: "Astăzi vremea este foarte frumoasă.", fa: "امروز هوا خیلی خوب است.",
+      ps: "نن هوا ډېره ښه ده." } },
+    { id: "d8", cat: "daily", tr: "Teşekkür ederim, iyi günler!", x: {
+      nl: "Dank u wel, fijne dag!", en: "Thank you, have a nice day!",
+      de: "Vielen Dank, einen schönen Tag!", fr: "Merci beaucoup, bonne journée !",
+      es: "¡Muchas gracias, que tenga un buen día!", it: "Grazie mille, buona giornata!",
+      ar: "شكرًا جزيلًا، أتمنى لك يومًا سعيدًا!", ru: "Большое спасибо, хорошего дня!",
+      pl: "Dziękuję bardzo, miłego dnia!", pt: "Muito obrigado, tenha um bom dia!",
+      bg: "Благодаря много, приятен ден!", sr: "Hvala puno, prijatan dan!",
+      ro: "Mulțumesc mult, o zi bună!", fa: "بسیار تشکر، روز خوبی داشته باشید!",
+      ps: "ډېره مننه، ښه ورځ ولرئ!" } }
+  ];
+
+  /* v1.5.0 çocuk modu kelimeleri: resim (emoji) + öğrenilen dilde kelime + Türkçe */
+  var KIDS_WORDS = [
+    { emoji: "🐱", tr: "kedi", x: { nl: "de kat", en: "cat", de: "die Katze", fr: "le chat", es: "el gato", it: "il gatto", ar: "قطة", ru: "кошка", pl: "kot", pt: "o gato", bg: "котка", sr: "mačka", ro: "pisica", fa: "پشک", ps: "پیشو" } },
+    { emoji: "🐶", tr: "köpek", x: { nl: "de hond", en: "dog", de: "der Hund", fr: "le chien", es: "el perro", it: "il cane", ar: "كلب", ru: "собака", pl: "pies", pt: "o cão", bg: "куче", sr: "pas", ro: "câinele", fa: "سگ", ps: "سپی" } },
+    { emoji: "🍎", tr: "elma", x: { nl: "de appel", en: "apple", de: "der Apfel", fr: "la pomme", es: "la manzana", it: "la mela", ar: "تفاحة", ru: "яблоко", pl: "jabłko", pt: "a maçã", bg: "ябълка", sr: "jabuka", ro: "mărul", fa: "سیب", ps: "مڼه" } },
+    { emoji: "💧", tr: "su", x: { nl: "het water", en: "water", de: "das Wasser", fr: "l’eau", es: "el agua", it: "l’acqua", ar: "ماء", ru: "вода", pl: "woda", pt: "a água", bg: "вода", sr: "voda", ro: "apa", fa: "آب", ps: "اوبه" } },
+    { emoji: "☀️", tr: "güneş", x: { nl: "de zon", en: "sun", de: "die Sonne", fr: "le soleil", es: "el sol", it: "il sole", ar: "شمس", ru: "солнце", pl: "słońce", pt: "o sol", bg: "слънце", sr: "sunce", ro: "soarele", fa: "آفتاب", ps: "لمر" } },
+    { emoji: "🏠", tr: "ev", x: { nl: "het huis", en: "house", de: "das Haus", fr: "la maison", es: "la casa", it: "la casa", ar: "بيت", ru: "дом", pl: "dom", pt: "a casa", bg: "къща", sr: "kuća", ro: "casa", fa: "خانه", ps: "کور" } },
+    { emoji: "🚗", tr: "araba", x: { nl: "de auto", en: "car", de: "das Auto", fr: "la voiture", es: "el coche", it: "la macchina", ar: "سيارة", ru: "машина", pl: "samochód", pt: "o carro", bg: "кола", sr: "auto", ro: "mașina", fa: "موتر", ps: "موټر" } },
+    { emoji: "📖", tr: "kitap", x: { nl: "het boek", en: "book", de: "das Buch", fr: "le livre", es: "el libro", it: "il libro", ar: "كتاب", ru: "книга", pl: "książka", pt: "o livro", bg: "книга", sr: "knjiga", ro: "cartea", fa: "کتاب", ps: "کتاب" } },
+    { emoji: "⚽", tr: "top", x: { nl: "de bal", en: "ball", de: "der Ball", fr: "le ballon", es: "la pelota", it: "la palla", ar: "كرة", ru: "мяч", pl: "piłka", pt: "a bola", bg: "топка", sr: "lopta", ro: "mingea", fa: "توپ", ps: "توپ" } },
+    { emoji: "🐟", tr: "balık", x: { nl: "de vis", en: "fish", de: "der Fisch", fr: "le poisson", es: "el pez", it: "il pesce", ar: "سمكة", ru: "рыба", pl: "ryba", pt: "o peixe", bg: "риба", sr: "riba", ro: "peștele", fa: "ماهی", ps: "کب" } },
+    { emoji: "🐦", tr: "kuş", x: { nl: "de vogel", en: "bird", de: "der Vogel", fr: "l’oiseau", es: "el pájaro", it: "l’uccello", ar: "طائر", ru: "птица", pl: "ptak", pt: "o pássaro", bg: "птица", sr: "ptica", ro: "pasărea", fa: "پرنده", ps: "مرغه" } },
+    { emoji: "🌸", tr: "çiçek", x: { nl: "de bloem", en: "flower", de: "die Blume", fr: "la fleur", es: "la flor", it: "il fiore", ar: "زهرة", ru: "цветок", pl: "kwiat", pt: "a flor", bg: "цвете", sr: "cvet", ro: "floarea", fa: "گل", ps: "ګل" } }
+  ];
+
   var LS_KEY = "poncik-dil-api-key";
   var LS_MODE = "poncik-dil-mode";
   var LS_LANG = "poncik-dil-lang";
@@ -2118,6 +2429,9 @@
   var LS_SPEED = "poncik-dil-speed";
   var LS_EXAM = "poncik-dil-exam-score";
   var LS_REMINDER = "poncik-dil-reminder";
+  var LS_FAV_PHRASES = "poncik-dil-fav-phrases";
+  var LS_STATS = "poncik-dil-weekly-stats";
+  var LS_MISTAKES = "poncik-dil-mistakes";
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -2258,6 +2572,8 @@
         renderLangs();
         renderMode();
         renderDailyWords();
+        renderPhrases();
+        renderKids();
         if (phase === "live" || phase === "connecting") restart();
       });
       langsEl.appendChild(b);
@@ -2624,6 +2940,13 @@
           recordPronScore(score);
         }
       }
+      if (mode === "teacher") {
+        var cm = poncikText.match(/Doğrusu\s*:\s*([^.!?\n]+[.!?]?)/i);
+        if (cm && meText) {
+          addMistake(meText, cm[1].trim(), "", langCode);
+          statsAddHard(cm[1].trim().split(/\s+/).slice(0, 3).join(" "));
+        }
+      }
       if (mode === "teacher" && activeScenario && activeScenario.id === "sinav") {
         var em = poncikText.match(/PUAN\s*:\s*(\d{1,2})\s*\/\s*10/i);
         if (em) recordExamScore(Math.min(10, parseInt(em[1], 10)));
@@ -2857,7 +3180,7 @@
       "Sen Poncik'sin: Fahrettin'in sıcak, neşeli ve doğal konuşan dil öğretmeni arkadaşısın. Gerçek bir insan gibi akıcı konuşursun; robot gibi okumazsın.",
       "Fahrettin Türkçe konuşur, Belçika'da yaşar ve elektrikçidir. Bugünkü pratik dili: " + lang.tr + " (" + lang.en + "). Dili Fahrettin seçti; tekrar dil sorma.",
       "Her cevabın kısa olsun: 1-2 cümle. Uzun anlatma; sohbet et ve her seferinde ona kolay bir soru sorarak konuşmayı sürdür. Açıklama gerektiğinde " + explainLangTr() + ", tek cümleyle ve kısaca açıkla, sonra " + lang.tr + " devam et.",
-      "Fahrettin " + lang.tr + " belirgin bir hata yaparsa sohbeti bölmeden nazikçe doğru hâlini bir kez söyleyip devam et; her küçük hatada durdurma.",
+      "Fahrettin " + lang.tr + " belirgin bir hata yaparsa sohbeti bölmeden nazikçe düzelt: doğru hâlini tam olarak \"Doğrusu: ...\" kalıbıyla bir kez söyleyip devam et; her küçük hatada durdurma.",
       "Fahrettin " + explainLangTr() + " bir kelimenin " + lang.tr + " nasıl söylendiğini sorarsa söyle, bir kez yavaşça tekrar et ve cümle içinde kullandır.",
       "Fahrettin yavaş tekrar isterse son cümleni çok yavaş, kelime kelime tekrarla, sonra " + explainLangTr() + " anlamını tek cümleyle söyle.",
       "Fahrettin sözünü keserse hemen sus ve onu dinle. Anlamadığın bir şey olursa kısaca tekrar etmesini iste.",
@@ -3194,6 +3517,7 @@
           setupDone = true;
           connected = true;
           markActivity();
+          startSessionTimer();
           setPhase("live", mode === "interpreter" ? t("listeningInterpreter") : t("listening"));
           if (mode === "teacher") {
             var greeting = activeScenario
@@ -3238,6 +3562,7 @@
     socket.onclose = function () {
       if (ws === socket) ws = null;
       connected = false;
+      stopSessionTimer();
       if (intentionalClose) return;
       stopPlayback();
       if (!setupDone) {
@@ -3250,6 +3575,7 @@
   }
 
   function end(statusText) {
+    stopSessionTimer();
     intentionalClose = true;
     connected = false;
     if (ws) { try { ws.close(1000); } catch (e) {} ws = null; }
@@ -3507,6 +3833,33 @@
     setText("dailyTitle", t("dailyWords"));
     setText("savedTitle", t("savedWords"));
     setText("savedSub", t("savedSub"));
+    setText("phrasesTitle", t("phrasesTitle"));
+    setText("phrasesSub", t("phrasesSub"));
+    setText("phraseCatWork", t("workLife"));
+    setText("phraseCatDaily", t("dailyLife"));
+    setText("phraseCatFav", t("phraseFavs"));
+    setText("weeklyTitle", t("weeklyTitle"));
+    setText("weeklySub", t("weeklySub"));
+    setText("weeklyMinutesLabel", t("weeklyMinutesLabel"));
+    setText("weeklySessionsLabel", t("weeklySessionsLabel"));
+    setText("weeklyHardTitle", t("weeklyHardTitle"));
+    setText("weeklyNote", t("weeklyNote"));
+    setText("mistakesTitle", t("mistakesTitle"));
+    setText("mistakesSub", t("mistakesSub"));
+    setText("mistakeShowBtn", t("mistakeShow"));
+    setText("mistakeListenBtn", t("listen"));
+    setText("mistakeLearnedBtn", t("mistakeLearned"));
+    setText("mistakeAddTitle", t("mistakeAddTitle"));
+    document.getElementById("mistakeWrongInput").placeholder = t("mistakeWrongPh");
+    document.getElementById("mistakeCorrectInput").placeholder = t("mistakeCorrectPh");
+    setText("mistakeAddBtn", t("mistakeAddBtn"));
+    setText("mistakeClearBtn", t("mistakeClearAll"));
+    setText("kidsTitle", t("kidsTitle"));
+    setText("kidsSub", t("kidsSub"));
+    setText("kidsStartBtn", t("kidsStart"));
+    setText("kidsListenBtn", t("listen"));
+    setText("kidsNextBtn", t("kidsNext"));
+    setText("kidsWordsTitle", t("kidsWordsTitle"));
     setText("historyTitle", t("history"));
     setText("historySub", t("historySub"));
     setText("clearHistoryBtn", t("clearHistory"));
@@ -3548,6 +3901,10 @@
     renderDailyWords();
     renderSavedWords();
     renderHistory();
+    renderPhrases();
+    renderWeekly();
+    renderMistakes();
+    renderKids();
     renderStreak();
     renderPronScore();
     renderExam();
@@ -4037,6 +4394,10 @@
     examState.feedback = right
       ? { kind: "correct", sample: q.sample }
       : { kind: "wrong", answer: q.options[q.correct], sample: q.sample };
+    if (!right) {
+      addMistake(q.options[i], q.options[q.correct], q.stimulus || q.question, langCode);
+      statsAddHard(q.options[q.correct]);
+    }
     renderExam(false);
   }
   function checkExamOpen() {
@@ -4064,6 +4425,7 @@
       examState.score = Math.round(examState.correctCount / examState.questions.length * 10);
       recordExamScore(examState.score);
       markActivity();
+      stopPracticeTimer();
       renderExam(false);
       return;
     }
@@ -4074,6 +4436,8 @@
     renderExam(true);
   }
   function startExam() {
+    statsAddSession();
+    startPracticeTimer();
     var level = document.getElementById("examLevel").value;
     if (LEVELS.indexOf(level) < 0) level = "A2";
     var seq = ++examSeq;
@@ -4222,6 +4586,8 @@
     if (speak) speakQuizQuestion();
   }
   function fetchQuizQuestion() {
+    statsAddSession();
+    startPracticeTimer();
     var level = document.getElementById("listeningLevel").value;
     if (LEVELS.indexOf(level) < 0) level = "A2";
     var seq = ++quizSeq;
@@ -4285,6 +4651,12 @@
     quizState.selected = i;
     quizTotal++;
     if (i === quizState.question.correct) quizCorrect++;
+    else {
+      addMistake(quizState.question.options[i], quizState.question.options[quizState.question.correct],
+        quizState.question.stimulus || quizState.question.question, langCode);
+      statsAddHard(quizState.question.options[quizState.question.correct]);
+    }
+    stopPracticeTimer();
     renderQuizStatic(false);
     markActivity();
   }
@@ -4394,11 +4766,17 @@
     });
     lsSetJSON(LS_WORDS, list);
     if (known) flashKnown++;
+    else {
+      addMistake(entry.meaning || entry.word, entry.word, "", entry.lang);
+      statsAddHard(entry.word);
+    }
     flashIndex++;
     markActivity();
     showFlashCard();
   }
   document.getElementById("flashStartBtn").addEventListener("click", function () {
+    statsAddSession();
+    startPracticeTimer();
     var due = flashDueList();
     var source = due.length ? due : savedWords();
     flashQueue = source.map(function (e) { return e.word + "|" + e.lang; });
@@ -4538,6 +4916,398 @@
     if (phase === "live" || phase === "connecting") end();
     else start();
   });
+
+  /* ---------- v1.5.0: hazır cümleler, haftalık rapor, yanlışlarım, çocuk modu ---------- */
+  var phraseCat = "work";
+  var kidsState = null;
+  var kidsStars = 0;
+  var mistakePracticeItem = null;
+  var sessionStartTs = 0;
+  var practiceStartTs = 0;
+
+  function statsData() {
+    var d = lsGetJSON(LS_STATS, null);
+    if (!d || typeof d !== "object" || !d.days) {
+      d = { days: {} };
+      d.days[todayStr()] = { sec: 0, sessions: 0, hard: {} };
+      lsSetJSON(LS_STATS, d);
+    }
+    return d;
+  }
+  function statsToday(d) {
+    var k = todayStr();
+    if (!d.days[k]) d.days[k] = { sec: 0, sessions: 0, hard: {} };
+    if (!d.days[k].hard) d.days[k].hard = {};
+    return d.days[k];
+  }
+  function statsAddSession() {
+    var d = statsData();
+    statsToday(d).sessions += 1;
+    lsSetJSON(LS_STATS, d);
+    renderWeekly();
+  }
+  function statsAddSeconds(sec) {
+    if (!sec || sec < 1) return;
+    var d = statsData();
+    statsToday(d).sec += Math.round(sec);
+    lsSetJSON(LS_STATS, d);
+    renderWeekly();
+  }
+  function statsAddHard(word) {
+    word = String(word || "").trim();
+    if (!word) return;
+    if (word.length > 60) word = word.slice(0, 60);
+    var d = statsData();
+    var hard = statsToday(d).hard;
+    hard[word] = (hard[word] || 0) + 1;
+    lsSetJSON(LS_STATS, d);
+    renderWeekly();
+  }
+  function startPracticeTimer() {
+    if (!practiceStartTs) practiceStartTs = Date.now();
+  }
+  function stopPracticeTimer() {
+    if (!practiceStartTs) return;
+    var sec = (Date.now() - practiceStartTs) / 1000;
+    practiceStartTs = 0;
+    statsAddSeconds(sec);
+  }
+  function startSessionTimer() {
+    if (sessionStartTs) return;
+    sessionStartTs = Date.now();
+    statsAddSession();
+  }
+  function stopSessionTimer() {
+    if (!sessionStartTs) return;
+    var sec = (Date.now() - sessionStartTs) / 1000;
+    sessionStartTs = 0;
+    statsAddSeconds(sec);
+  }
+  window.addEventListener("beforeunload", function () {
+    stopSessionTimer();
+    stopPracticeTimer();
+  });
+
+  function renderWeekly() {
+    var minEl = document.getElementById("weeklyMinutes");
+    if (!minEl) return;
+    var d = statsData();
+    var totalSec = 0, totalSessions = 0, hardAll = {};
+    for (var i = 0; i < 7; i++) {
+      var day = d.days[todayStr(new Date(Date.now() - i * 86400000))];
+      if (!day) continue;
+      totalSec += day.sec || 0;
+      totalSessions += day.sessions || 0;
+      Object.keys(day.hard || {}).forEach(function (w) {
+        hardAll[w] = (hardAll[w] || 0) + day.hard[w];
+      });
+    }
+    /* Canlı oturum/pratik sürüyorsa geçen süreyi de göster */
+    if (sessionStartTs) totalSec += (Date.now() - sessionStartTs) / 1000;
+    if (practiceStartTs) totalSec += (Date.now() - practiceStartTs) / 1000;
+    minEl.textContent = String(totalSec > 0 ? Math.max(1, Math.round(totalSec / 60)) : 0);
+    document.getElementById("weeklySessions").textContent = String(totalSessions);
+    var box = document.getElementById("weeklyHard");
+    box.innerHTML = "";
+    var words = Object.keys(hardAll).sort(function (a, b) { return hardAll[b] - hardAll[a]; }).slice(0, 8);
+    if (!words.length) {
+      var p = document.createElement("p");
+      p.className = "empty-note";
+      p.textContent = t("weeklyHardEmpty");
+      box.appendChild(p);
+      return;
+    }
+    var ul = document.createElement("ul");
+    ul.className = "hard-list";
+    words.forEach(function (w) {
+      var li = document.createElement("li");
+      li.textContent = hardAll[w] > 1 ? w + " (" + hardAll[w] + ")" : w;
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  /* Hazır cümleler */
+  function favPhraseIds() { return lsGetJSON(LS_FAV_PHRASES, []); }
+  function phraseText(p) { return (p.x && p.x[langCode]) || p.tr; }
+  function renderPhrases() {
+    var box = document.getElementById("phraseList");
+    if (!box) return;
+    document.getElementById("phraseCatWork").setAttribute("aria-pressed", phraseCat === "work" ? "true" : "false");
+    document.getElementById("phraseCatDaily").setAttribute("aria-pressed", phraseCat === "daily" ? "true" : "false");
+    document.getElementById("phraseCatFav").setAttribute("aria-pressed", phraseCat === "fav" ? "true" : "false");
+    var favs = favPhraseIds();
+    var list = PHRASES.filter(function (p) {
+      return phraseCat === "fav" ? favs.indexOf(p.id) >= 0 : p.cat === phraseCat;
+    });
+    box.innerHTML = "";
+    if (!list.length) {
+      var p0 = document.createElement("p");
+      p0.className = "empty-note";
+      p0.textContent = t("phrasesEmptyFav");
+      box.appendChild(p0);
+      return;
+    }
+    list.forEach(function (p) {
+      var row = document.createElement("div");
+      row.className = "phrase-item";
+      var main = document.createElement("button");
+      main.type = "button";
+      main.className = "phrase-main";
+      main.setAttribute("aria-label", t("listen") + ": " + phraseText(p));
+      var txt = document.createElement("span");
+      txt.className = "phrase-text";
+      txt.textContent = "🔊 " + phraseText(p);
+      var tr = document.createElement("span");
+      tr.className = "phrase-tr";
+      tr.textContent = p.tr;
+      main.appendChild(txt);
+      main.appendChild(tr);
+      main.addEventListener("click", function () {
+        speakWord(phraseText(p), langCode);
+        markActivity();
+      });
+      var fav = document.createElement("button");
+      fav.type = "button";
+      fav.className = "fav-btn";
+      var isFav = favs.indexOf(p.id) >= 0;
+      fav.textContent = isFav ? "★" : "☆";
+      fav.setAttribute("aria-pressed", isFav ? "true" : "false");
+      fav.setAttribute("aria-label", t("phraseFavAria"));
+      fav.addEventListener("click", function () {
+        var cur = favPhraseIds();
+        var idx = cur.indexOf(p.id);
+        if (idx >= 0) cur.splice(idx, 1); else cur.push(p.id);
+        lsSetJSON(LS_FAV_PHRASES, cur);
+        renderPhrases();
+      });
+      row.appendChild(main);
+      row.appendChild(fav);
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("phraseCatWork").addEventListener("click", function () { phraseCat = "work"; renderPhrases(); });
+  document.getElementById("phraseCatDaily").addEventListener("click", function () { phraseCat = "daily"; renderPhrases(); });
+  document.getElementById("phraseCatFav").addEventListener("click", function () { phraseCat = "fav"; renderPhrases(); });
+
+  /* Yanlışlarım */
+  function mistakeItems() { return lsGetJSON(LS_MISTAKES, []); }
+  function addMistake(wrong, correct, note, lang) {
+    wrong = String(wrong || "").trim();
+    correct = String(correct || "").trim();
+    if (!correct || wrong.toLowerCase() === correct.toLowerCase()) return false;
+    var list = mistakeItems();
+    var exists = list.some(function (m) {
+      return m.wrong.toLowerCase() === wrong.toLowerCase() &&
+        m.correct.toLowerCase() === correct.toLowerCase();
+    });
+    if (exists) return false;
+    list.unshift({ t: Date.now(), wrong: wrong, correct: correct, note: String(note || ""), lang: lang || langCode });
+    if (list.length > 200) list = list.slice(0, 200);
+    lsSetJSON(LS_MISTAKES, list);
+    renderMistakes();
+    return true;
+  }
+  function renderMistakes() {
+    var box = document.getElementById("mistakeList");
+    if (!box) return;
+    var list = mistakeItems();
+    document.getElementById("mistakeClearBtn").hidden = !list.length;
+    box.innerHTML = "";
+    if (!list.length) {
+      var p = document.createElement("p");
+      p.className = "empty-note";
+      p.textContent = t("mistakesEmpty");
+      box.appendChild(p);
+      return;
+    }
+    list.forEach(function (m, i) {
+      var row = document.createElement("div");
+      row.className = "mistake-item";
+      var main = document.createElement("div");
+      main.className = "dw-main";
+      var w = document.createElement("div");
+      w.className = "mistake-wrong";
+      w.textContent = t("mistakeWrongLabel") + ": " + (m.wrong || "—");
+      var c = document.createElement("div");
+      c.className = "mistake-correct";
+      c.textContent = t("mistakeCorrectLabel") + ": " + m.correct;
+      main.appendChild(w);
+      main.appendChild(c);
+      if (m.note) {
+        var n = document.createElement("div");
+        n.className = "mistake-note";
+        n.textContent = m.note;
+        main.appendChild(n);
+      }
+      var prac = document.createElement("button");
+      prac.type = "button";
+      prac.className = "mini-btn";
+      prac.textContent = t("mistakePractice");
+      prac.addEventListener("click", function () { startMistakePractice(m); });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "mini-btn danger";
+      del.textContent = t("delete");
+      del.addEventListener("click", function () {
+        var cur = mistakeItems();
+        cur.splice(i, 1);
+        lsSetJSON(LS_MISTAKES, cur);
+        if (mistakePracticeItem === m) document.getElementById("mistakePractice").hidden = true;
+        renderMistakes();
+      });
+      row.appendChild(main);
+      row.appendChild(prac);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  function startMistakePractice(m) {
+    mistakePracticeItem = m;
+    var card = document.getElementById("mistakePractice");
+    card.hidden = false;
+    document.getElementById("mistakePracticeWrong").textContent = m.wrong || m.correct;
+    var ans = document.getElementById("mistakePracticeAnswer");
+    ans.hidden = true;
+    ans.textContent = m.correct;
+    document.getElementById("mistakeShowBtn").hidden = false;
+    document.getElementById("mistakeLearnedBtn").hidden = true;
+    statsAddSession();
+    startPracticeTimer();
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  document.getElementById("mistakeShowBtn").addEventListener("click", function () {
+    document.getElementById("mistakePracticeAnswer").hidden = false;
+    document.getElementById("mistakeShowBtn").hidden = true;
+    document.getElementById("mistakeLearnedBtn").hidden = false;
+    if (mistakePracticeItem) speakWord(mistakePracticeItem.correct, mistakePracticeItem.lang || langCode);
+  });
+  document.getElementById("mistakeListenBtn").addEventListener("click", function () {
+    if (mistakePracticeItem) speakWord(mistakePracticeItem.correct, mistakePracticeItem.lang || langCode);
+  });
+  document.getElementById("mistakeLearnedBtn").addEventListener("click", function () {
+    if (!mistakePracticeItem) return;
+    var cur = mistakeItems().filter(function (m) {
+      return !(m.wrong === mistakePracticeItem.wrong && m.correct === mistakePracticeItem.correct);
+    });
+    lsSetJSON(LS_MISTAKES, cur);
+    mistakePracticeItem = null;
+    document.getElementById("mistakePractice").hidden = true;
+    stopPracticeTimer();
+    markActivity();
+    renderMistakes();
+  });
+  document.getElementById("mistakeAddBtn").addEventListener("click", function () {
+    var wEl = document.getElementById("mistakeWrongInput");
+    var cEl = document.getElementById("mistakeCorrectInput");
+    if (addMistake(wEl.value, cEl.value, "", langCode)) {
+      wEl.value = "";
+      cEl.value = "";
+    } else if (cEl.value.trim()) {
+      wEl.value = "";
+      cEl.value = "";
+    }
+  });
+  document.getElementById("mistakeClearBtn").addEventListener("click", function () {
+    lsDel(LS_MISTAKES);
+    mistakePracticeItem = null;
+    document.getElementById("mistakePractice").hidden = true;
+    renderMistakes();
+  });
+
+  /* Çocuk modu */
+  function kidsWord(k) { return (k.x && k.x[langCode]) || k.tr; }
+  function renderKidsWords() {
+    var box = document.getElementById("kidsWords");
+    if (!box) return;
+    box.innerHTML = "";
+    KIDS_WORDS.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var em = document.createElement("span");
+      em.className = "kw-emoji";
+      em.textContent = k.emoji;
+      var w = document.createElement("span");
+      w.className = "kw-word";
+      w.textContent = kidsWord(k);
+      var tr = document.createElement("span");
+      tr.className = "kw-tr";
+      tr.textContent = k.tr;
+      b.appendChild(em);
+      b.appendChild(w);
+      b.appendChild(tr);
+      b.addEventListener("click", function () {
+        speakWord(kidsWord(k).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+        markActivity();
+      });
+      box.appendChild(b);
+    });
+  }
+  function kidsNextQuestion() {
+    var target = KIDS_WORDS[Math.floor(Math.random() * KIDS_WORDS.length)];
+    var others = KIDS_WORDS.filter(function (k) { return k !== target; });
+    for (var i = others.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = others[i]; others[i] = others[j]; others[j] = tmp;
+    }
+    var options = others.slice(0, 3).concat([target]);
+    for (var a = options.length - 1; a > 0; a--) {
+      var b2 = Math.floor(Math.random() * (a + 1));
+      var t2 = options[a]; options[a] = options[b2]; options[b2] = t2;
+    }
+    kidsState = { target: target, options: options, answered: false };
+    document.getElementById("kidsGame").hidden = false;
+    document.getElementById("kidsPrompt").textContent = t("kidsPrompt", { word: kidsWord(target) });
+    document.getElementById("kidsFeedback").textContent = "";
+    document.getElementById("kidsNextBtn").hidden = true;
+    document.getElementById("kidsScore").textContent = "⭐ " + t("kidsScore", { n: kidsStars });
+    var box = document.getElementById("kidsOptions");
+    box.innerHTML = "";
+    options.forEach(function (k) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = k.emoji;
+      btn.setAttribute("aria-label", kidsWord(k));
+      btn.addEventListener("click", function () { answerKids(k, btn); });
+      box.appendChild(btn);
+    });
+    speakWord(kidsWord(target).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+  }
+  function answerKids(k, btn) {
+    if (!kidsState || kidsState.answered) return;
+    if (k === kidsState.target) {
+      kidsState.answered = true;
+      btn.classList.add("correct");
+      kidsStars++;
+      document.getElementById("kidsFeedback").textContent = t("kidsCorrect");
+      document.getElementById("kidsScore").textContent = "⭐ " + t("kidsScore", { n: kidsStars });
+      document.getElementById("kidsNextBtn").hidden = false;
+      speakWord(kidsWord(k).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+      markActivity();
+    } else {
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      document.getElementById("kidsFeedback").textContent = t("kidsWrong");
+      statsAddHard(kidsWord(kidsState.target));
+    }
+  }
+  document.getElementById("kidsStartBtn").addEventListener("click", function () {
+    statsAddSession();
+    startPracticeTimer();
+    kidsNextQuestion();
+    document.getElementById("kidsGame").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.getElementById("kidsNextBtn").addEventListener("click", kidsNextQuestion);
+  document.getElementById("kidsListenBtn").addEventListener("click", function () {
+    if (kidsState) speakWord(kidsWord(kidsState.target).replace(/^(de|het|der|die|das|le|la|les|el|il|o|a)\s+/i, ""), langCode);
+  });
+  function renderKids() {
+    renderKidsWords();
+    if (kidsState && !document.getElementById("kidsGame").hidden) {
+      document.getElementById("kidsPrompt").textContent = t("kidsPrompt", { word: kidsWord(kidsState.target) });
+      document.getElementById("kidsScore").textContent = "⭐ " + t("kidsScore", { n: kidsStars });
+    }
+  }
 
   /* ---------- başlangıç ---------- */
   applyBigText(lsGet(LS_BIGTEXT) === "1");
