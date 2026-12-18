@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="app-version" content="2.0.0" />
+<meta name="app-version" content="2.0.1" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0b1020" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1104,6 +1104,7 @@
   }
   .v2-show[hidden] { display: none; }
   .v2-show p { font-size: clamp(30px, 8vw, 54px); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  .v2-show p.v2-show-sub { font-size: clamp(15px, 4vw, 20px); font-weight: 500; opacity: .75; margin-top: 18px; }
 
   /* Yeni paneller / formlar */
   .v2-form { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
@@ -1516,7 +1517,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Sürüm v2.0.0</p>
+    <p class="version-line" id="versionLine">Sürüm v2.0.1</p>
   </section>
 </main>
 
@@ -1613,7 +1614,7 @@
         <button type="button" id="notifAllowBtn">Bildirim izni ver</button>
       </div>
       <p id="notifState"></p>
-      <p class="version-line" id="settingsVersionLine">Sürüm v2.0.0</p>
+      <p class="version-line" id="settingsVersionLine">Sürüm v2.0.1</p>
     </div>
   </div>
 </div>
@@ -1652,7 +1653,7 @@
 
   /* Uygulama sürümü: Muse programı ve iOS ile birebir aynı tutulur.
      Ana ekran HTML'i açılışta sunucudaki app-version meta'sıyla karşılaştırır. */
-  var APP_VERSION = "2.0.0";
+  var APP_VERSION = "2.0.1";
 
   var LANGUAGES = [
     { code: "nl", tr: "Flemenkçe", en: "Flemish Dutch (as spoken in Belgium)", tts: "nl-BE" },
@@ -3095,20 +3096,20 @@
 
   /* Senaryolar: Poncik karşı tarafı oynar */
   var SCENARIOS = [
-    { id: "musteri", group: "work", title: "Müşteriyle konuşma", desc: "Evinde iş isteyen müşteri",
-      role: "evinde elektrik işi yaptırmak isteyen bir müşteri",
-      goal: "Fahrettin elektrikçi olarak kendini tanıtsın, işi anlasın, keşif soruları sorsun (kaç priz, hangi oda, ne zaman). Sen müşteri olarak işi anlat, sorular sor.",
-      vocab: "priz, anahtar, aydınlatma, sigorta kutusu, keşif, malzeme, işçilik" },
-    { id: "teklif", group: "work", title: "Teklif / fiyat verme", desc: "Fiyat, KDV, pazarlık",
-      role: "fiyat soran ve biraz pazarlık yapan bir müşteri",
-      goal: "Fahrettin iş için fiyat versin: malzeme ve işçilik ayrı, KDV dahil mi hariç mi söylesin, teklifin geçerlilik süresini ve ödeme şartını anlatsın. Sen fiyatın nedenini sor, nazikçe indirim iste.",
-      vocab: "teklif, fiyat, KDV, malzeme, işçilik, indirim, fatura, ödeme" },
-    { id: "ariza", group: "work", title: "Arıza ve çözüm", desc: "Sigorta atıyor, elektrik yok",
-      role: "evinde elektrik arızası olan endişeli bir müşteri (sigorta atıyor / bir oda karanlık)",
-      goal: "Sen arızayı anlat. Fahrettin sakinleştirsin, güvenlik uyarısı versin (sigortayı kapat, suya dokunma), arızanın sebebini ve çözümünü basit dille anlatsın, ne kadar süreceğini söylesin.",
-      vocab: "arıza, sigorta, kaçak akım, kısa devre, kablo, güvenlik, tamir" },
+    { id: "musteri", group: "work", title: "Komşuyla konuşma", desc: "Tanışma, sohbet, yardım isteme",
+      role: "yeni tanışılan nazik bir komşu",
+      goal: "Fahrettin kendini tanıtsın, nereden geldiğini ve ailesini anlatsın, komşuya sorular sorsun, küçük bir yardım istesin veya teklif etsin.",
+      vocab: "komşu, tanışmak, aile, çocuklar, yardım, teşekkür, görüşmek üzere" },
+    { id: "teklif", group: "work", title: "Alışverişte pazarlık", desc: "Fiyat sorma, indirim isteme",
+      role: "mağazada fiyat söyleyen ve pazarlık yapan bir satıcı",
+      goal: "Fahrettin ürünün fiyatını sorsun, indirim istesin, ödeme şeklini (kart/nakit) ve iade şartını sorsun. Sen nazikçe pazarlık yap.",
+      vocab: "fiyat, indirim, pahalı, ucuz, kart, nakit, fiş, iade" },
+    { id: "ariza", group: "work", title: "Evde sorun", desc: "Ev sahibiyle sorunu anlatma",
+      role: "kiracının sorununu dinleyen ev sahibi",
+      goal: "Fahrettin evdeki günlük bir sorunu anlatsın (musluk damlatıyor, kapı kapanmıyor, ısıtma çalışmıyor), ne zamandır olduğunu söylesin, tamir için gün ayarlasın.",
+      vocab: "ev sahibi, kira, musluk, kapı, ısıtma, tamir, randevu" },
     { id: "randevu", group: "work", title: "Randevu ayarlama", desc: "Gün, saat, adres, gecikme",
-      role: "telefonla randevu ayarlayan bir müşteri",
+      role: "telefonla randevu ayarlayan bir görevli",
       goal: "Gün ve saat ayarlama, adres sorma, işin süresini söyleme çalışılsın. Bir ara Fahrettin gecikeceğini haber versin, sen tepki ver.",
       vocab: "randevu, saat, adres, gecikme, yarın, hafta sonu, telefon" },
     { id: "belediye", group: "daily", title: "Belediye", desc: "Kayıt, belge, randevu",
@@ -3890,7 +3891,9 @@
 
   /* ---------- günün kelimeleri ---------- */
   function dailyWords() {
-    var bank = WORD_BANK[langCode] || WORD_BANK.nl;
+    var bank = (WORD_BANK[langCode] || WORD_BANK.nl).filter(function (w) {
+      return !(typeof WORK_MEANINGS !== "undefined" && WORK_MEANINGS[w[1]]);
+    });
     var seedStr = todayStr() + "|" + langCode;
     var seed = 0;
     for (var i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
@@ -5181,7 +5184,7 @@
     }
     var base = [
       "Adın " + gemVoiceDisplayName(selectedGemVoice()) + ". Sen Fahrettin'in sıcak, neşeli ve doğal konuşan dil öğretmeni arkadaşısın. Gerçek bir insan gibi akıcı konuşursun; robot gibi okumazsın.",
-      "Fahrettin Türkçe konuşur, Belçika'da yaşar ve elektrikçidir. Bugünkü pratik dili: " + lang.tr + " (" + lang.en + "). Dili Fahrettin seçti; tekrar dil sorma.",
+      "Fahrettin Türkçe konuşur ve Belçika'da yaşar. Günlük hayat konularında pratik yapar; elektrikçi/meslek içeriği verme. Bugünkü pratik dili: " + lang.tr + " (" + lang.en + "). Dili Fahrettin seçti; tekrar dil sorma.",
       "Her cevabın kısa olsun: 1-2 cümle. Uzun anlatma; sohbet et ve her seferinde ona kolay bir soru sorarak konuşmayı sürdür. Açıklama gerektiğinde " + explainLangTr() + ", tek cümleyle ve kısaca açıkla, sonra " + lang.tr + " devam et.",
       "Fahrettin " + lang.tr + " belirgin bir hata yaparsa sohbeti bölmeden nazikçe düzelt: doğru hâlini tam olarak \"Doğrusu: ...\" kalıbıyla bir kez söyleyip devam et; her küçük hatada durdurma.",
       "Fahrettin " + explainLangTr() + " bir kelimenin " + lang.tr + " nasıl söylendiğini sorarsa söyle, bir kez yavaşça tekrar et ve cümle içinde kullandır.",
@@ -5202,7 +5205,7 @@
     }
     if (activeScenario && activeScenario.id === "telaffuz") {
       base.push(
-        "ŞU AN TELAFFUZ PRATİĞİ yapıyorsunuz: " + lang.tr + " kısa, günlük ve iş hayatından (elektrikçi) cümleler ver. " +
+        "ŞU AN TELAFFUZ PRATİĞİ yapıyorsunuz: " + lang.tr + " kısa, günlük hayat cümleleri ver (ev, aile, alışveriş, yol, okul, sağlık); elektrikçi/meslek cümlesi verme. " +
         "Her seferinde tek cümle: önce çok yavaş, sonra normal hızda söyle ve Fahrettin'in tekrar etmesini iste, sonra susup dinle. " +
         "Tekrarını duyunca " + explainLangTr() + " puan ver, puanı tam olarak \"X/10\" biçiminde söyle (örn. 8/10), neyi iyi yaptığını ve tek bir düzeltme ipucunu kısaca söyle. " +
         "Sonra yeni cümleye geç; cümleler giderek biraz zorlaşsın. Puanı dürüst ver: anlaşılır ama hatalıysa 6-7, çok iyiyse 9-10."
@@ -5222,7 +5225,7 @@
       );
     } else if (activeScenario) {
       base.push(
-        "ŞU AN ROL YAPMA SENARYOSUNDASIN: \"" + activeScenario.title + "\". Sen " + activeScenario.role + "sın; Fahrettin kendisi (elektrikçi). " +
+        "ŞU AN ROL YAPMA SENARYOSUNDASIN: \"" + activeScenario.title + "\". Sen " + activeScenario.role + "sın; Fahrettin kendisi. " +
         activeScenario.goal + " " +
         "Rolünde kal ve " + lang.tr + " konuş; sadece Fahrettin takılırsa veya " + explainLangTr() + " sorarsa kısa " + explainLangTr() + " yardım et, sonra role dön. " +
         "Bu senaryoda şu kelimeleri doğal şekilde kullandır: " + activeScenario.vocab + ". " +
@@ -6283,7 +6286,7 @@
     if (!key) return Promise.resolve({ error: { kind: "nokey", status: 0, message: "" } });
     /* 404 (model yok/kaldırılmış) olursa sıradaki denenir; gemini-flash-latest
        her zaman güncel flash modeline işaret eder. */
-    var models = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+    var models = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest"];
     function attempt(i, lastError) {
       if (i >= models.length) {
         return Promise.resolve({ error: lastError || { kind: "generic", status: 0, message: "" } });
@@ -6490,7 +6493,9 @@
   }
   /* Anlamı uygulama diline çevrilmiş kelime bankası öğeleri (Türkçe sızmasın) */
   function translatedBankWords() {
-    var bank = WORD_BANK[langCode] || WORD_BANK.nl;
+    var bank = (WORD_BANK[langCode] || WORD_BANK.nl).filter(function (w) {
+      return !(typeof WORK_MEANINGS !== "undefined" && WORK_MEANINGS[w[1]]);
+    });
     if (appLang === "tr") return bank.slice();
     return bank.filter(function (w) {
       var row = MEANING_I18N[w[1]];
@@ -8713,12 +8718,15 @@
   var v2ShowEl = v2El("div", "v2-show");
   v2ShowEl.hidden = true;
   var v2ShowText = v2El("p", "", "");
+  var v2ShowSub = v2El("p", "v2-show-sub", "");
   v2ShowEl.appendChild(v2ShowText);
+  v2ShowEl.appendChild(v2ShowSub);
   document.body.appendChild(v2ShowEl);
   var v2WakeLock = null;
-  function v2ShowFull(text) {
+  function v2ShowFull(text, sub) {
     if (!text) return;
     v2ShowText.textContent = text;
+    v2ShowSub.textContent = sub || "";
     v2ShowEl.hidden = false;
     if (navigator.wakeLock && navigator.wakeLock.request) {
       navigator.wakeLock.request("screen").then(function (wl) { v2WakeLock = wl; })
@@ -8975,18 +8983,38 @@
   v2EmergencyPanel.appendChild(v2EmergencyRow);
   var v2EmergencyResult = v2El("p", "v2-result", "");
   v2EmergencyPanel.appendChild(v2EmergencyResult);
+  var v2EmergencySeq = 0;
   function v2EmergencySay(key) {
     var trText = V2_I18N[key][0];
-    v2EmergencyResult.textContent = "…";
-    /* Once hazir ceviri dene: ayni anlamdaki hazir cumle yoksa Gemini;
-       internet yoksa Turkce cumle gosterilir ve seslendirilir. */
-    geminiGenerate([{ text: "Translate into " +
-      ((langByCode(v2PairState.dst) || {}).en || "Dutch") +
-      " only the translation:\n" + trText }], false).then(function (res) {
-      var text = res && res.text ? res.text : trText;
+    var target = v2PairState.dst && v2PairState.dst !== "tr" ? v2PairState.dst : langCode;
+    var seq = ++v2EmergencySeq;
+    /* Tam ekran yok: once Turkce yaz+oku, sonra hedef dilde yaz+oku. */
+    function showTarget(text, code) {
+      if (seq !== v2EmergencySeq) return;
       v2EmergencyResult.textContent = text;
-      speakWord(text, res && res.text ? v2PairState.dst : "tr");
-      v2ShowFull(text);
+      speakWord(text, code);
+    }
+    function afterTurkish(fn) {
+      v2EmergencyResult.textContent = trText;
+      speakWord(trText, "tr");
+      var wait = Math.min(6000, Math.max(1800, trText.length * 85));
+      setTimeout(function () { if (seq === v2EmergencySeq) fn(); }, wait);
+    }
+    var idx = -1;
+    APP_LANGS.forEach(function (l, i) { if (l.code === target) idx = i; });
+    if (idx > 0 && V2_I18N[key][idx]) {
+      afterTurkish(function () { showTarget(V2_I18N[key][idx], target); });
+      return;
+    }
+    if (target === "tr") { afterTurkish(function () {}); return; }
+    afterTurkish(function () {
+      v2EmergencyResult.textContent = "…";
+      geminiGenerate([{ text: "Translate into " +
+        ((langByCode(target) || {}).en || "Dutch") +
+        " only the translation:\n" + trText }], false).then(function (res) {
+        if (res && res.text) showTarget(res.text.trim(), target);
+        else showTarget(V2_I18N[key][1], "nl");
+      });
     });
   }
   var v2EmergencyBtns = [
