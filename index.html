@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="app-version" content="1.5.5" />
+<meta name="app-version" content="2.0.0" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0b1020" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -860,6 +860,290 @@
     box-shadow: 0 0 0 1px rgba(31,111,229,.45), 0 10px 24px rgba(31,111,229,.2);
   }
   html[data-theme="light"] .voice-card-badge { background: rgba(31,111,229,.12); }
+
+  /* ================= v2.0.0 yeniden tasarim ================= */
+  :root { --bottom-padding: 86px; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), 96px); }
+  .modes { display: none !important; }
+  .topbar { justify-content: flex-end; }
+  .tabbar { display: none !important; }
+
+  /* Sade ana sayfa: uc buyuk dugme */
+  .v2-hero { width: 100%; margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+  .v2-hero-btn {
+    width: 100%; min-height: 76px; border: 0; border-radius: 22px; color: #fff;
+    font-size: 21px; font-weight: 800; text-align: start; padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px; line-height: 1.2;
+    box-shadow: 0 12px 28px rgba(10,25,80,.28);
+  }
+  .v2-hero-btn small { display: block; font-size: 13.5px; font-weight: 600; opacity: .85; margin-top: 3px; }
+  .v2-hero-btn .v2-ico { font-size: 30px; flex: none; }
+  .v2-hero-teacher { background: linear-gradient(135deg, #0a1e5e, #1f6fe5 70%, #37c8f5); }
+  .v2-hero-interp { background: linear-gradient(135deg, #241056, #7a4fd0 65%, #e04fd0); }
+  .v2-hero-face { background: linear-gradient(135deg, #04303a, #0e8a7b 65%, #37d67a); }
+  .v2-hero-btn[aria-pressed="true"] { outline: 3px solid rgba(125,180,255,.9); outline-offset: 2px; }
+  .v2-resume {
+    width: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    font-size: 14px; font-weight: 650;
+  }
+  .v2-chip {
+    border: 1.5px solid #d5e0f2; background: #f7faff; color: #2c3d63;
+    min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  }
+  html[data-theme="dark"] .v2-chip { background: #16213f; border-color: #2a3a63; color: #dbe6ff; }
+  .v2-search {
+    width: 100%; min-height: 52px; border: 1.5px solid #cfdcf2; border-radius: 16px;
+    padding: 10px 16px; font-size: 16px; background: #fff; color: #14213d;
+  }
+  html[data-theme="dark"] .v2-search { background: #101a33; border-color: #2a3a63; color: #eaf0ff; }
+  .v2-search-results { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .v2-search-results button {
+    text-align: start; border: 1px solid #e2ebfa; background: #fbfdff; color: #2c3d63;
+    border-radius: 12px; padding: 10px 14px; min-height: 48px; font-size: 14.5px;
+  }
+  html[data-theme="dark"] .v2-search-results button { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+
+  /* Diller paneli */
+  .v2-lang-toggle {
+    width: 100%; min-height: 58px; border-radius: 16px; border: 1.5px solid #d5e0f2;
+    background: #eef3fb; color: #1559bd; font-size: 17px; font-weight: 800; padding: 10px 16px;
+  }
+  html[data-theme="dark"] .v2-lang-toggle { background: #16213f; border-color: #2a3a63; color: #9fc2ff; }
+  .v2-lang-panel { width: 100%; margin-top: 8px; }
+  .v2-lang-panel[hidden] { display: none; }
+  .langs {
+    max-height: 320px; overflow-y: auto; justify-content: flex-start;
+    border: 1px solid #e2ebfa; border-radius: 16px; padding: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  html[data-theme="dark"] .langs { border-color: #2a3a63; }
+  .langs button { min-height: 48px; font-size: 15.5px; }
+  .v2-pair { width: 100%; display: flex; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .v2-pair .v2-pair-side {
+    flex: 1; border: 1.5px solid #d5e0f2; border-radius: 16px; padding: 10px 12px;
+    background: #fbfdff; color: #2c3d63; text-align: center; min-height: 64px;
+  }
+  html[data-theme="dark"] .v2-pair .v2-pair-side { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v2-pair .v2-pair-side small { display: block; font-size: 12px; font-weight: 700; opacity: .7; }
+  .v2-pair .v2-pair-side strong { font-size: 16.5px; }
+  .v2-pair .v2-pair-side[aria-pressed="true"] { border-color: #1f6fe5; background: #e3eeff; }
+  html[data-theme="dark"] .v2-pair .v2-pair-side[aria-pressed="true"] { background: #1c2c55; }
+  .v2-swap {
+    flex: none; width: 56px; border-radius: 16px; border: 0; font-size: 24px;
+    background: #1f6fe5; color: #fff; font-weight: 800;
+  }
+
+  /* Lacivert neon kure (secenek 4): yildiz tozu + ses cubuklari */
+  .orb-wrap { --level: 0; margin-top: 22px; }
+  #orb {
+    position: relative; overflow: hidden; color: #eaf4ff;
+    background:
+      radial-gradient(circle at 30% 24%, rgba(140,220,255,.95) 0%, rgba(55,140,255,.55) 26%, rgba(10,30,94,.0) 55%),
+      radial-gradient(circle at 72% 78%, rgba(224,79,208,.55) 0%, rgba(224,79,208,0) 46%),
+      radial-gradient(circle at 50% 50%, #123a8f 0%, #0a1e5e 58%, #050f33 100%);
+    box-shadow:
+      0 0 0 2px rgba(80,180,255,.55),
+      0 0 34px rgba(55,160,255,.65),
+      0 18px 42px rgba(5,15,51,.55),
+      inset 0 -18px 34px rgba(0,0,20,.55),
+      inset 0 12px 26px rgba(160,225,255,.35);
+  }
+  #orb::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background-image:
+      radial-gradient(1.6px 1.6px at 22% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 68% 18%, #cfeaff 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 82% 44%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 38% 72%, #ffe9fb 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 86%, #fff 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 14% 58%, #cfeaff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 48% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 90% 74%, #ffe9fb 50%, transparent 51%);
+    opacity: .9;
+  }
+  .orb-wrap.speaking #orb { filter: brightness(1.22); }
+  .v2-orb-bars {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; gap: 5px; height: 84px; pointer-events: none;
+  }
+  .v2-orb-bars i {
+    display: block; width: 7px; border-radius: 99px;
+    background: linear-gradient(180deg, #aef3ff, #37c8f5 55%, #e04fd0);
+    box-shadow: 0 0 10px rgba(80,200,255,.9);
+    height: calc(14px + var(--level) * 64px * var(--m, 1));
+    min-height: 12px; max-height: 84px;
+    transition: height .07s linear;
+  }
+  .v2-orb-label { position: relative; z-index: 1; display: block; margin-top: 118px; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,30,.8); }
+  @media (prefers-reduced-motion: reduce) { .v2-orb-bars i { transition: none; } }
+
+  /* Konusma baloncugu: sabit boy, icinde kaydirilir, iki taraf sigar */
+  .transcript {
+    height: 248px; max-height: 248px; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  .transcript .line { overflow-wrap: anywhere; word-break: break-word; }
+  .v2-toolbar { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .v2-toolbar button {
+    flex: 1 1 auto; min-height: 50px; padding: 10px 12px; border-radius: 14px;
+    border: 1.5px solid #d5e0f2; background: #fff; color: #2c3d63;
+    font-size: 14.5px; font-weight: 700;
+  }
+  html[data-theme="dark"] .v2-toolbar button { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v2-correction {
+    width: 100%; margin-top: 10px; border: 1.5px solid #f3ddae; background: #fff8e6;
+    border-radius: 16px; padding: 12px 16px; color: #6b4e00; font-size: 15px; line-height: 1.5;
+  }
+  html[data-theme="dark"] .v2-correction { background: #2b2110; border-color: #6b5518; color: #ffe1a1; }
+  .v2-correction[hidden] { display: none; }
+
+  /* Gruplar */
+  .v2-groups { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .v2-group {
+    width: 100%; border: 1px solid #e8edf6; border-radius: 20px; overflow: hidden;
+    background: #fff;
+  }
+  html[data-theme="dark"] .v2-group { background: #0e1730; border-color: #22315c; }
+  .v2-group > summary {
+    list-style: none; cursor: pointer; min-height: 64px; padding: 16px 18px;
+    font-size: 18px; font-weight: 800; color: #14213d;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .v2-group > summary::-webkit-details-marker { display: none; }
+  html[data-theme="dark"] .v2-group > summary { color: #eaf0ff; }
+  .v2-group > summary::after { content: "›"; margin-inline-start: auto; font-size: 26px; opacity: .55; }
+  .v2-group[open] > summary::after { transform: rotate(90deg); }
+  .v2-group-body { padding: 0 12px 14px; display: flex; flex-direction: column; align-items: center; }
+  .v2-group-body .panel { margin-top: 12px; }
+  .v2-offline-badge {
+    font-size: 11.5px; font-weight: 800; color: #1e7a3c; background: #e6f6ec;
+    border: 1px solid #b7e4c7; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Alt sabit menu */
+  .v2-bottomnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; gap: 2px; padding: 8px 8px max(env(safe-area-inset-bottom, 0px), 8px);
+    background: rgba(255,255,255,.94); border-top: 1px solid #dbe6f7;
+    backdrop-filter: blur(10px);
+  }
+  html[data-theme="dark"] .v2-bottomnav { background: rgba(10,17,38,.94); border-top-color: #22315c; }
+  .v2-bottomnav button {
+    flex: 1; min-height: 56px; border: 0; border-radius: 14px; background: transparent;
+    color: #52648a; font-size: 12.5px; font-weight: 750; line-height: 1.25; padding: 4px 2px;
+  }
+  html[data-theme="dark"] .v2-bottomnav button { color: #a9bde6; }
+  .v2-bottomnav button .v2-ico { display: block; font-size: 21px; }
+  .v2-bottomnav button[aria-pressed="true"] { background: #e3eeff; color: #1559bd; }
+  html[data-theme="dark"] .v2-bottomnav button[aria-pressed="true"] { background: #1c2c55; color: #9fc2ff; }
+
+  /* Gecmis: tarih gruplari, secim, ust uste binme yok */
+  .v2-hist-group { border-top: 1px solid #eef2f9; padding: 8px 0; }
+  html[data-theme="dark"] .v2-hist-group { border-top-color: #22315c; }
+  .v2-hist-group > summary {
+    cursor: pointer; font-weight: 800; font-size: 15.5px; padding: 10px 2px; min-height: 48px;
+    display: flex; align-items: center;
+  }
+  .hist-item { align-items: flex-start; }
+  .hist-main { overflow-wrap: anywhere; word-break: break-word; }
+  .v2-hist-check { width: 26px; height: 26px; flex: none; margin-top: 2px; }
+  .v2-hist-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .v2-hist-tools button {
+    min-height: 48px; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    border: 1.5px solid #d5e0f2; background: #fff; color: #2c3d63;
+  }
+  html[data-theme="dark"] .v2-hist-tools button { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v2-hist-tools button.danger { border-color: #f3c2c2; color: #b42318; }
+
+  /* Karsilikli ceviri */
+  .v2-face {
+    position: fixed; inset: 0; z-index: 60; background: #050f33; color: #eaf4ff;
+    display: flex; flex-direction: column;
+  }
+  .v2-face[hidden] { display: none; }
+  .v2-face-half {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 18px; min-height: 0;
+  }
+  .v2-face-half.top { transform: rotate(180deg); }
+  .v2-face-orb {
+    width: 128px; height: 128px; border-radius: 50%; flex: none; position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 24%, rgba(140,220,255,.95), rgba(55,140,255,.4) 34%, rgba(10,30,94,0) 58%),
+      radial-gradient(circle at 50% 50%, #123a8f, #0a1e5e 60%, #050f33);
+    box-shadow: 0 0 0 2px rgba(80,180,255,.55), 0 0 30px rgba(55,160,255,.65);
+    display: grid; place-items: center;
+  }
+  .v2-face-orb .v2-orb-bars { height: 56px; }
+  .v2-face-text {
+    width: 100%; max-width: 560px; height: 96px; overflow-y: auto; text-align: center;
+    font-size: 19px; line-height: 1.45; overflow-wrap: anywhere;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(140,190,255,.35);
+    border-radius: 18px; padding: 12px 16px;
+  }
+  .v2-face-talk {
+    min-height: 64px; min-width: 220px; border: 0; border-radius: 999px; padding: 12px 28px;
+    background: #1f6fe5; color: #fff; font-size: 19px; font-weight: 800;
+  }
+  .v2-face-talk[aria-pressed="true"] { background: #b42318; }
+  .v2-face-mid {
+    flex: none; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 10px 14px; background: rgba(255,255,255,.06);
+    border-top: 1px solid rgba(140,190,255,.3); border-bottom: 1px solid rgba(140,190,255,.3);
+    font-weight: 800; font-size: 16px; flex-wrap: wrap;
+  }
+  .v2-face-mid button {
+    min-height: 52px; border-radius: 999px; border: 1.5px solid rgba(140,190,255,.6);
+    background: transparent; color: #eaf4ff; padding: 8px 18px; font-weight: 800; font-size: 16px;
+  }
+
+  /* Tam ekran goster */
+  .v2-show {
+    position: fixed; inset: 0; z-index: 70; background: #050f33; color: #fff;
+    display: grid; place-items: center; padding: 28px; text-align: center;
+  }
+  .v2-show[hidden] { display: none; }
+  .v2-show p { font-size: clamp(30px, 8vw, 54px); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+
+  /* Yeni paneller / formlar */
+  .v2-form { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .v2-form input[type="text"], .v2-form input[type="number"], .v2-form textarea, .v2-form select {
+    width: 100%; min-height: 52px; border: 1.5px solid #cfdcf2; border-radius: 14px;
+    padding: 10px 14px; font-size: 16px; background: #fff; color: #14213d; font-family: inherit;
+  }
+  html[data-theme="dark"] .v2-form input, html[data-theme="dark"] .v2-form textarea,
+  html[data-theme="dark"] .v2-form select { background: #101a33; border-color: #2a3a63; color: #eaf0ff; }
+  .v2-form label { font-size: 14px; font-weight: 700; }
+  .v2-big-btn {
+    min-height: 58px; border-radius: 16px; border: 0; padding: 12px 18px;
+    background: #1f6fe5; color: #fff; font-size: 16.5px; font-weight: 800;
+  }
+  .v2-big-btn.secondary { background: #eef3fb; color: #1559bd; border: 1.5px solid #d5e0f2; }
+  html[data-theme="dark"] .v2-big-btn.secondary { background: #16213f; color: #9fc2ff; border-color: #2a3a63; }
+  .v2-big-btn.danger { background: #b42318; }
+  .v2-result { font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; }
+  .v2-result .ok { color: #1e7a3c; font-weight: 800; }
+  .v2-result .bad { color: #b42318; font-weight: 800; text-decoration: underline wavy rgba(180,35,24,.6); }
+  .v2-scene { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  .v2-scene button {
+    min-height: 92px; border-radius: 18px; border: 1.5px solid #d5e0f2; background: #fbfdff;
+    font-size: 40px; color: #2c3d63; padding: 8px;
+  }
+  .v2-scene button small { display: block; font-size: 13px; font-weight: 700; margin-top: 4px; }
+  html[data-theme="dark"] .v2-scene button { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v2-kids-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .v2-kids-opts button {
+    min-height: 72px; border-radius: 18px; border: 1.5px solid #d5e0f2; background: #fbfdff;
+    font-size: 19px; font-weight: 800; color: #2c3d63; padding: 10px;
+  }
+  html[data-theme="dark"] .v2-kids-opts button { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v2-kids-opts button.correct { background: #e6f6ec; border-color: #34a853; color: #1e7a3c; }
+  .v2-kids-opts button.wrong { background: #fdecea; border-color: #e5736b; color: #b42318; }
+  .v2-meeting-line { padding: 8px 12px; border-radius: 12px; margin: 6px 0; font-size: 16px; line-height: 1.5; }
+  .v2-about { text-align: center; padding: 8px 0 2px; }
+  .v2-about strong { font-size: 19px; display: block; }
+  .v2-usage-num { font-size: 17px; font-weight: 800; }
+
 </style>
 </head>
 <body>
@@ -1232,7 +1516,7 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Sürüm v1.5.5</p>
+    <p class="version-line" id="versionLine">Sürüm v2.0.0</p>
   </section>
 </main>
 
@@ -1329,7 +1613,7 @@
         <button type="button" id="notifAllowBtn">Bildirim izni ver</button>
       </div>
       <p id="notifState"></p>
-      <p class="version-line" id="settingsVersionLine">Sürüm v1.5.5</p>
+      <p class="version-line" id="settingsVersionLine">Sürüm v2.0.0</p>
     </div>
   </div>
 </div>
@@ -1368,7 +1652,7 @@
 
   /* Uygulama sürümü: Muse programı ve iOS ile birebir aynı tutulur.
      Ana ekran HTML'i açılışta sunucudaki app-version meta'sıyla karşılaştırır. */
-  var APP_VERSION = "1.5.5";
+  var APP_VERSION = "2.0.0";
 
   var LANGUAGES = [
     { code: "nl", tr: "Flemenkçe", en: "Flemish Dutch (as spoken in Belgium)", tts: "nl-BE" },
@@ -1385,7 +1669,43 @@
     { code: "sr", tr: "Sırpça", en: "Serbian", tts: "sr-RS" },
     { code: "ro", tr: "Romence", en: "Romanian", tts: "ro-RO" },
     { code: "fa", tr: "Dari (Farsça)", en: "Dari (Afghan Persian)", tts: "fa-AF" },
-    { code: "ps", tr: "Peştuca", en: "Pashto", tts: "ps-AF" }
+    { code: "ps", tr: "Peştuca", en: "Pashto", tts: "ps-AF" },
+    { code: "tr", tr: "Türkçe", en: "Turkish", tts: "tr-TR" },
+    { code: "uk", tr: "Ukraynaca", en: "Ukrainian", tts: "uk-UA" },
+    { code: "el", tr: "Yunanca", en: "Greek", tts: "el-GR" },
+    { code: "cs", tr: "Çekçe", en: "Czech", tts: "cs-CZ" },
+    { code: "hu", tr: "Macarca", en: "Hungarian", tts: "hu-HU" },
+    { code: "da", tr: "Danca", en: "Danish", tts: "da-DK" },
+    { code: "sv", tr: "İsveççe", en: "Swedish", tts: "sv-SE" },
+    { code: "no", tr: "Norveççe", en: "Norwegian", tts: "nb-NO" },
+    { code: "fi", tr: "Fince", en: "Finnish", tts: "fi-FI" },
+    { code: "hi", tr: "Hintçe", en: "Hindi", tts: "hi-IN" },
+    { code: "ur", tr: "Urduca", en: "Urdu", tts: "ur-PK" },
+    { code: "bn", tr: "Bengalce", en: "Bengali", tts: "bn-BD" },
+    { code: "ta", tr: "Tamilce", en: "Tamil", tts: "ta-IN" },
+    { code: "th", tr: "Tayca", en: "Thai", tts: "th-TH" },
+    { code: "vi", tr: "Vietnamca", en: "Vietnamese", tts: "vi-VN" },
+    { code: "id", tr: "Endonezce", en: "Indonesian", tts: "id-ID" },
+    { code: "ms", tr: "Malayca", en: "Malay", tts: "ms-MY" },
+    { code: "fil", tr: "Filipince", en: "Filipino (Tagalog)", tts: "fil-PH" },
+    { code: "ja", tr: "Japonca", en: "Japanese", tts: "ja-JP" },
+    { code: "ko", tr: "Korece", en: "Korean", tts: "ko-KR" },
+    { code: "zh", tr: "Çince", en: "Chinese (Mandarin)", tts: "zh-CN" },
+    { code: "sw", tr: "Svahili", en: "Swahili", tts: "sw-KE" },
+    { code: "so", tr: "Somalice", en: "Somali", tts: "so-SO" },
+    { code: "am", tr: "Amharca", en: "Amharic", tts: "am-ET" },
+    { code: "ha", tr: "Hausaca", en: "Hausa", tts: "ha-NG" },
+    { code: "yo", tr: "Yorubaca", en: "Yoruba", tts: "yo-NG" },
+    { code: "ig", tr: "İgboca", en: "Igbo", tts: "ig-NG" },
+    { code: "zu", tr: "Zuluca", en: "Zulu", tts: "zu-ZA" },
+    { code: "ln", tr: "Lingala", en: "Lingala", tts: "ln-CD" },
+    { code: "tw", tr: "Twi (Akan)", en: "Twi (Akan)", tts: "ak-GH" },
+    { code: "wo", tr: "Volofça", en: "Wolof", tts: "wo-SN" },
+    { code: "bm", tr: "Bambara", en: "Bambara", tts: "bm-ML" },
+    { code: "rw", tr: "Kinyarvanda", en: "Kinyarwanda", tts: "rw-RW" },
+    { code: "lg", tr: "Luganda", en: "Luganda", tts: "lg-UG" },
+    { code: "sn", tr: "Şona", en: "Shona", tts: "sn-ZW" },
+    { code: "mg", tr: "Malgaşça", en: "Malagasy", tts: "mg-MG" }
   ];
 
   /* ---------- uygulama dili (arayüz) ----------
@@ -1677,7 +1997,42 @@
     ar: ["Arapça", "Arabisch", "Arabic", "Arabisch", "arabe", "árabe", "arabo"],
     ru: ["Rusça", "Russisch", "Russian", "Russisch", "russe", "ruso", "russo"],
     pl: ["Lehçe", "Pools", "Polish", "Polnisch", "polonais", "polaco", "polacco"],
-    pt: ["Portekizce", "Portugees", "Portuguese", "Portugiesisch", "portugais", "portugués", "portoghese"]
+    pt: ["Portekizce", "Portugees", "Portuguese", "Portugiesisch", "portugais", "portugués", "portoghese"],
+    uk: ["Ukraynaca", "Oekraïens", "Ukrainian", "Ukrainisch", "ukrainien", "ucraniano", "ucraino"],
+    el: ["Yunanca", "Grieks", "Greek", "Griechisch", "grec", "griego", "greco"],
+    cs: ["Çekçe", "Tsjechisch", "Czech", "Tschechisch", "tchèque", "checo", "ceco"],
+    hu: ["Macarca", "Hongaars", "Hungarian", "Ungarisch", "hongrois", "húngaro", "ungherese"],
+    da: ["Danca", "Deens", "Danish", "Dänisch", "danois", "danés", "danese"],
+    sv: ["İsveççe", "Zweeds", "Swedish", "Schwedisch", "suédois", "sueco", "svedese"],
+    no: ["Norveççe", "Noors", "Norwegian", "Norwegisch", "norvégien", "noruego", "norvegese"],
+    fi: ["Fince", "Fins", "Finnish", "Finnisch", "finnois", "finés", "finlandese"],
+    hi: ["Hintçe", "Hindi", "Hindi", "Hindi", "hindi", "hindi", "hindi"],
+    ur: ["Urduca", "Urdu", "Urdu", "Urdu", "ourdou", "urdu", "urdu"],
+    bn: ["Bengalce", "Bengaals", "Bengali", "Bengalisch", "bengali", "bengalí", "bengalese"],
+    ta: ["Tamilce", "Tamil", "Tamil", "Tamil", "tamoul", "tamil", "tamil"],
+    th: ["Tayca", "Thais", "Thai", "Thailändisch", "thaï", "tailandés", "tailandese"],
+    vi: ["Vietnamca", "Vietnamees", "Vietnamese", "Vietnamesisch", "vietnamien", "vietnamita", "vietnamita"],
+    id: ["Endonezce", "Indonesisch", "Indonesian", "Indonesisch", "indonésien", "indonesio", "indonesiano"],
+    ms: ["Malayca", "Maleis", "Malay", "Malaiisch", "malais", "malayo", "malese"],
+    fil: ["Filipince", "Filipijns", "Filipino", "Filipino", "filipino", "filipino", "filippino"],
+    ja: ["Japonca", "Japans", "Japanese", "Japanisch", "japonais", "japonés", "giapponese"],
+    ko: ["Korece", "Koreaans", "Korean", "Koreanisch", "coréen", "coreano", "coreano"],
+    zh: ["Çince", "Chinees", "Chinese", "Chinesisch", "chinois", "chino", "cinese"],
+    sw: ["Svahili", "Swahili", "Swahili", "Swahili", "swahili", "suajili", "swahili"],
+    so: ["Somalice", "Somalisch", "Somali", "Somali", "somali", "somalí", "somalo"],
+    am: ["Amharca", "Amhaars", "Amharic", "Amharisch", "amharique", "amhárico", "amarico"],
+    ha: ["Hausaca", "Hausa", "Hausa", "Hausa", "haoussa", "hausa", "hausa"],
+    yo: ["Yorubaca", "Yoruba", "Yoruba", "Yoruba", "yoruba", "yoruba", "yoruba"],
+    ig: ["İgboca", "Igbo", "Igbo", "Igbo", "igbo", "igbo", "igbo"],
+    zu: ["Zuluca", "Zoeloe", "Zulu", "Zulu", "zoulou", "zulú", "zulu"],
+    ln: ["Lingala", "Lingala", "Lingala", "Lingala", "lingala", "lingala", "lingala"],
+    tw: ["Twi (Akan)", "Twi (Akan)", "Twi (Akan)", "Twi (Akan)", "twi (akan)", "twi (akan)", "twi (akan)"],
+    wo: ["Volofça", "Wolof", "Wolof", "Wolof", "wolof", "wolof", "wolof"],
+    bm: ["Bambara", "Bambara", "Bambara", "Bambara", "bambara", "bambara", "bambara"],
+    rw: ["Kinyarvanda", "Kinyarwanda", "Kinyarwanda", "Kinyarwanda", "kinyarwanda", "kiñaruanda", "kinyarwanda"],
+    lg: ["Luganda", "Luganda", "Luganda", "Luganda", "luganda", "luganda", "luganda"],
+    sn: ["Şona", "Shona", "Shona", "Shona", "shona", "shona", "shona"],
+    mg: ["Malgaşça", "Malagasy", "Malagasy", "Madagassisch", "malgache", "malgache", "malgascio"]
   };
 
   /* Ana ekrana ekleme adımları, uygulama diline göre */
@@ -3218,7 +3573,18 @@
   var LS_LEVEL = "poncik-dil-level-test";
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  var storageWarnedAt = 0;
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; }
+    catch (e) {
+      var now = Date.now();
+      if (now - storageWarnedAt > 30000) {
+        storageWarnedAt = now;
+        try { showVoiceToast(window.__v2StorageFullText || "Depolama doldu, bazı veriler saklanamadı."); } catch (e2) {}
+      }
+      return false;
+    }
+  }
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
   function lsGetJSON(k, fallback) {
     try { var v = JSON.parse(lsGet(k) || "null"); return v == null ? fallback : v; }
@@ -3512,7 +3878,11 @@
     var today = todayStr();
     if (s.last === today) { renderStreak(); return; }
     var yesterday = todayStr(new Date(Date.now() - 86400000));
-    s.count = (s.last === yesterday ? (s.count || 0) + 1 : 1);
+    var freezeDay = lsGet("poncik-dil-streak-freeze-day");
+    var twoDaysAgo = todayStr(new Date(Date.now() - 172800000));
+    if (s.last === yesterday) s.count = (s.count || 0) + 1;
+    else if (s.last === twoDaysAgo && freezeDay === yesterday) s.count = (s.count || 0) + 1;
+    else s.count = 1;
     s.last = today;
     lsSetJSON(LS_STREAK, s);
     renderStreak();
@@ -4194,6 +4564,20 @@
           }));
           return;
         }
+        if (msg.goAway) {
+          /* Oturum suresi doluyor: kullaniciya hissettirmeden yenile */
+          if (!intentionalClose && (phase === "live" || phase === "connecting")) {
+            window.__v2SuppressGreeting = true;
+            try { socket.close(1000); } catch (e) {}
+            setTimeout(function () {
+              if (!intentionalClose && phase !== "idle") { startInFlight = false; start(); }
+            }, 350);
+          }
+          return;
+        }
+        if (msg.usageMetadata && window.__v2CountUsage) {
+          try { window.__v2CountUsage("tokens", msg.usageMetadata); } catch (e) {}
+        }
         var sc = msg.serverContent;
         if (!sc) return;
         if (sc.modelTurn && sc.modelTurn.parts) {
@@ -4401,7 +4785,9 @@
   function addHistory(src, dst) {
     if (!src && !dst) return;
     var list = historyItems();
-    list.unshift({ t: Date.now(), lang: langCode, src: src || "", dst: dst || "" });
+    var pair = window.__v2Pair ? window.__v2Pair() : { src: appLang, dst: langCode };
+    list.unshift({ t: Date.now(), lang: langCode, srcLang: pair.src, dstLang: pair.dst,
+                   src: src || "", dst: dst || "" });
     if (list.length > 100) list = list.slice(0, 100);
     lsSetJSON(LS_HISTORY, list);
     renderHistory();
@@ -4482,7 +4868,7 @@
 
   function renderTranscript() {
     transcriptEl.innerHTML = "";
-    var shown = lines.slice(-8);
+    var shown = lines.slice(-30);
     if (!shown.length && !partialMe && !partialPoncik) {
       var e = document.createElement("p");
       e.className = "empty";
@@ -4494,6 +4880,8 @@
     shown.forEach(function (l) { transcriptEl.appendChild(lineEl(l.who, l.text, false)); });
     if (partialMe) transcriptEl.appendChild(lineEl("me", partialMe, true));
     if (partialPoncik) transcriptEl.appendChild(lineEl("poncik", partialPoncik, true));
+    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    if (window.__v2OnTranscript) { try { window.__v2OnTranscript(); } catch (e) {} }
   }
   function lineEl(who, text, partial) {
     var p = document.createElement("p");
@@ -4532,13 +4920,15 @@
     var meText = partialMe.trim();
     var poncikText = partialPoncik.trim();
     if (meText) lines.push({ who: "me", text: meText });
-    if (mode === "teacher" && (meText || poncikText)) {
+    if (mode === "teacher" && (meText || poncikText) &&
+        !(window.__poncikV2 && window.__poncikV2.noSave)) {
       recordConvLines(meText, poncikText);
     }
     if (poncikText) {
       lines.push({ who: "poncik", text: poncikText });
       lastPoncikText = poncikText;
-      if (mode === "interpreter") addHistory(meText, poncikText);
+      if (mode === "interpreter" &&
+          !(window.__poncikV2 && window.__poncikV2.noSave)) addHistory(meText, poncikText);
       if (mode === "teacher" && activeScenario && activeScenario.id === "telaffuz") {
         var m = poncikText.match(/(\d{1,2})\s*\/\s*10/);
         if (m) {
@@ -4557,13 +4947,16 @@
         var em = poncikText.match(/PUAN\s*:\s*(\d{1,2})\s*\/\s*10/i);
         if (em) recordExamScore(Math.min(10, parseInt(em[1], 10)));
       }
-    } else if (meText && mode === "interpreter") {
+    } else if (meText && mode === "interpreter" &&
+               !(window.__poncikV2 && window.__poncikV2.noSave)) {
       // çeviri gelmeden tur bittiyse kaynağı yine de sakla
       addHistory(meText, "");
     }
+    if (lines.length > 60) lines = lines.slice(-60);
     partialMe = "";
     partialPoncik = "";
     renderTranscript();
+    if (window.__v2OnTurn) { try { window.__v2OnTurn(meText, poncikText); } catch (e) {} }
   }
 
   /* ---------- kelimeye dokun: anlam + okunuş ---------- */
@@ -4772,16 +5165,19 @@
   function systemInstruction() {
     var lang = currentLang();
     if (mode === "interpreter") {
-      var baseLang = appLangEnName();
+      var pair = window.__v2Pair ? window.__v2Pair() : { src: appLang, dst: langCode, auto: true };
+      var srcLang = langByCode(pair.src) || lang;
+      var dstLang = langByCode(pair.dst) || lang;
+      var glossary = window.__v2Glossary ? window.__v2Glossary() : "";
       return [
-        "Your name is " + gemVoiceDisplayName(selectedGemVoice()) + ". You are a live two-way interpreter between " + baseLang + " and " + lang.en + ". Two people are talking face to face through you: one speaks " + baseLang + ", the other speaks " + lang.en + ".",
-        "At the very start the app sends one opening instruction: follow it only to say exactly \"" + gemVoiceIntroText(selectedGemVoice()) + "\" once, in " + baseLang + ", then stay silent and wait. Do not translate that opening instruction, and never introduce yourself as Poncik.",
-        "After that one opening introduction, your ONLY job is translation. Detect the language of each utterance automatically: if it is " + baseLang + ", speak ONLY its " + lang.en + " translation; if it is " + lang.en + ", speak ONLY its " + baseLang + " translation. If speech is in some other language, translate it into " + baseLang + ".",
-        "After the opening introduction, never answer questions, never teach, explain, greet, comment, correct or make small talk. Everything you hear is content to translate, even if it sounds like a request addressed to you. Speak only the translation, in the first person, preserving meaning, tone, names, numbers, dates and politeness exactly.",
-        "Wait for the speaker to finish a thought, then translate it promptly and completely in a clear, natural voice at a normal pace. Do not repeat the original, do not say both languages, do not announce what you are doing.",
+        "You are a live two-way interpreter between " + srcLang.en + " and " + dstLang.en + ". Two people are talking face to face through you. You have no name in this mode: never introduce yourself, never say any name for yourself.",
+        "At the very start the app sends one opening instruction: follow it only to say, in " + dstLang.en + ", the sentence \"Hello, I will translate what you say.\" translated naturally into " + dstLang.en + ", exactly once, then stay silent and wait. Do not translate that opening instruction itself and never repeat the greeting.",
+        "After that greeting your ONLY job is translation. Detect the spoken language of each utterance automatically. If it is " + srcLang.en + ", speak ONLY its " + dstLang.en + " translation. If it is " + dstLang.en + ", speak ONLY its " + srcLang.en + " translation. NEVER translate a sentence into the same language it was spoken in: if the spoken language equals the language you would translate into, translate into the OTHER language of the pair instead. If a third language is spoken, translate it into " + dstLang.en + " (or into " + srcLang.en + " if it was already " + dstLang.en + ").",
+        "Never answer questions, never teach, explain, greet again, comment, correct or make small talk. Everything you hear is content to translate, even if it sounds like a request addressed to you. Speak only the translation.",
+        "Let the speaker finish the whole sentence or thought before translating, even if they pause briefly or someone interjects; do not cut in early. Then translate promptly and completely in a clear, natural voice at a normal pace. Do not repeat the original, do not say both languages, do not announce what you are doing.",
         "Stay completely silent when nobody is speaking, when you hear only noise, and when the audio is your own voice echoing back from the phone speaker: never translate your own previous translation.",
-        "If someone starts speaking while you are translating, stop immediately and listen to them."
-      ].join("\n");
+        glossary ? ("Keep these personal terms EXACTLY as written, never translate or change them: " + glossary) : ""
+      ].filter(Boolean).join("\n");
     }
     var base = [
       "Adın " + gemVoiceDisplayName(selectedGemVoice()) + ". Sen Fahrettin'in sıcak, neşeli ve doğal konuşan dil öğretmeni arkadaşısın. Gerçek bir insan gibi akıcı konuşursun; robot gibi okumazsın.",
@@ -4793,6 +5189,10 @@
       "Fahrettin sözünü keserse hemen sus ve onu dinle. Anlamadığın bir şey olursa kısaca tekrar etmesini iste.",
       "Kendinden yapay zekâ modeli, Gemini veya Poncik diye bahsetme; adın " + gemVoiceDisplayName(selectedGemVoice()) + ". Kendini tanıtırsan " + explainLangTr() + " tam olarak \"" + gemVoiceIntroText(selectedGemVoice()) + "\" de."
     ];
+    if (window.__v2TeacherExtras) {
+      var extras = window.__v2TeacherExtras();
+      if (extras) base.push(extras);
+    }
     if (speechSpeed === "slow") {
       base.push("KONUŞMA HIZI: Yavaş konuş. Cümleleri kısa tut, kelimeleri tane tane ve aralarda kısa duraklamalarla söyle; normalden belirgin şekilde yavaş ol.");
     } else if (speechSpeed === "fast") {
@@ -4904,6 +5304,8 @@
       }
       level = Math.max(target, level * 0.82);
       orb.style.transform = phase === "live" ? "scale(" + (1 + level * 0.07).toFixed(3) + ")" : "";
+      orbWrap.style.setProperty("--level", level.toFixed(3));
+      orbWrap.classList.toggle("speaking", speaking && phase === "live");
       if (phase === "live" && !muted) {
         var s = speaking ? (mode === "interpreter" ? t("translating") : t("speaking")) : t("listening");
         if (statusEl.textContent !== s && performance.now() > slowStatusUntil) statusEl.textContent = s;
@@ -4961,7 +5363,7 @@
 
   function sendAudioChunk(samples16k) {
     if (!ws || ws.readyState !== WebSocket.OPEN || !connected || muted) return;
-    if (mode === "interpreter") {
+    if (mode === "interpreter" && !(window.__poncikV2 && window.__poncikV2.headphone)) {
       // Yankı engelleme: çeviri hoparlörden çalarken zayıf ses telefonun
       // kendi sesidir; gönderilmez, yoksa çevirmen kendi çevirisini çevirir.
       var echoWindow = playingSources.size > 0 || performance.now() < playbackTailUntil;
@@ -5062,9 +5464,9 @@
             startOfSpeechSensitivity: "START_SENSITIVITY_HIGH",
             endOfSpeechSensitivity: "END_SENSITIVITY_HIGH",
             prefixPaddingMs: 100,
-            silenceDurationMs: 700
+            silenceDurationMs: mode === "interpreter" ? 1800 : 700
           },
-          activityHandling: "START_OF_ACTIVITY_INTERRUPTS",
+          activityHandling: mode === "interpreter" ? "NO_INTERRUPTION" : "START_OF_ACTIVITY_INTERRUPTS",
           turnCoverage: "TURN_INCLUDES_ONLY_ACTIVITY"
         }
       }
@@ -5107,6 +5509,9 @@
     setMuted(false);
     setPhase("connecting", t("startingMic"));
 
+    if (micStream && micStream.getTracks().every(function (tr) { return tr.readyState === "ended"; })) {
+      micStream = null;
+    }
     var micPromise;
     try {
       micPromise = micStream
@@ -5128,6 +5533,7 @@
         return;
       }
       micStream = stream;
+      stream.getTracks().forEach(function (tr) { tr.enabled = true; });
       try {
         if (!captureNode) startCapture(stream);
       } catch (e) {
@@ -5190,13 +5596,19 @@
              dilinde, sesin o dildeki ismiyle kendini tanıtır. */
           var intro = gemVoiceIntroText(selectedGemVoice());
           var greeting = null;
-          if (mode === "teacher") {
+          if (mode === "teacher" && window.__v2SuppressGreeting) {
+            greeting = null;
+          } else if (mode === "teacher") {
             greeting = activeScenario
               ? "Şimdi önce tam olarak \"" + intro + "\" de. " + scenarioKickoffText(activeScenario)
               : "Şimdi önce tam olarak \"" + intro + "\" de, sonra " + explainLangTr() + " bugün " + currentLang().tr + " ne pratik yapmak istediğimi sor.";
           } else if (mode === "interpreter") {
-            greeting = "Şimdi yalnızca tam olarak \"" + intro + "\" de, sonra sessizce bekle; çeviriye ilk konuşmayla başla.";
+            greeting = window.__v2SuppressGreeting
+              ? null
+              : "Şimdi yalnızca, karşı tarafın dilinde \"Merhaba, senin konuştuğunu çevireceğim\" cümlesinin doğal çevirisini bir kez söyle, sonra sessizce bekle; çeviriye ilk konuşmayla başla. Adını söyleme.";
           }
+          window.__v2SuppressGreeting = false;
+          if (window.__v2CountUsage) { try { window.__v2CountUsage("live"); } catch (e) {} }
           if (greeting) {
             socket.send(JSON.stringify({
               clientContent: {
@@ -5222,7 +5634,7 @@
             if (part.inlineData && part.inlineData.data) playPcm24(part.inlineData.data);
           });
         }
-        if (sc.interrupted) {
+        if (sc.interrupted && mode !== "interpreter") {
           stopPlayback();
           flushPartials();
         }
@@ -5245,6 +5657,14 @@
       if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; }
       stopSessionTimer();
       if (intentionalClose) return;
+      if (setupDone && window.__v2ShouldReconnect && window.__v2ShouldReconnect()) {
+        window.__v2SuppressGreeting = true;
+        setPhase("connecting", t("reconnecting"));
+        setTimeout(function () {
+          if (!intentionalClose) { startInFlight = false; start(); }
+        }, 600);
+        return;
+      }
       stopPlayback();
       var msg;
       if (!setupDone) {
@@ -5270,8 +5690,9 @@
     stopPlayback();
     stopCapture();
     if (micStream) {
-      micStream.getTracks().forEach(function (t) { t.stop(); });
-      micStream = null;
+      /* Akis saklanir: tekrar baslatinca izin yeniden sorulmaz.
+         Dinleme yokken track kapatilir (enabled=false). */
+      micStream.getTracks().forEach(function (t) { t.enabled = false; });
     }
     flushPartials();
     convSessionId = null;
@@ -5906,7 +6327,12 @@
           try {
             text = data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("");
           } catch (e) { text = ""; }
-          if (text.trim()) return { text: text.trim() };
+          if (text.trim()) {
+            if (window.__v2CountUsage) {
+              try { window.__v2CountUsage("gen", data && data.usageMetadata); } catch (e) {}
+            }
+            return { text: text.trim() };
+          }
           var blocked = "";
           try {
             blocked = String((data.promptFeedback && data.promptFeedback.blockReason) ||
@@ -6045,8 +6471,8 @@
      okunur; uygulama dili değişince applyI18n aktif sınavı/testi yeniden çizer.
      Gemini çalışmazsa hazır sorulara düşülür ve nedeni bildirimde gösterilir. */
   var LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-  var examModeSel = "voice";
-  var listeningModeSel = "voice";
+  var examModeSel = lsGet("poncik-dil-exam-mode") === "written" ? "written" : "voice";
+  var listeningModeSel = lsGet("poncik-dil-listening-mode") === "written" ? "written" : "voice";
   var examState = null;
   var quizState = null;
   var quizCorrect = 0;
@@ -6832,9 +7258,9 @@
   document.getElementById("carOrb").addEventListener("click", orbTap);
 
   /* ---------- v1.5.0: hazır cümleler, haftalık rapor, yanlışlarım, çocuk modu ---------- */
-  var phraseCat = "greet";
+  var phraseCat = lsGet("poncik-dil-phrase-cat") || "greet";
   var kidsState = null;
-  var kidsStars = 0;
+  var kidsStars = parseInt(lsGet("poncik-dil-kids-stars") || "0", 10) || 0;
   var mistakePracticeItem = null;
   var sessionStartTs = 0;
   var practiceStartTs = 0;
@@ -7021,7 +7447,7 @@
     });
   }
   PHRASE_CATS.forEach(function (c) {
-    document.getElementById(c.btn).addEventListener("click", function () { phraseCat = c.cat; renderPhrases(); });
+    document.getElementById(c.btn).addEventListener("click", function () { phraseCat = c.cat; lsSet("poncik-dil-phrase-cat", phraseCat); renderPhrases(); });
   });
 
   /* Yanlışlarım */
@@ -7794,6 +8220,8 @@
       kidsState.answered = true;
       btn.classList.add("correct");
       kidsStars++;
+      lsSet("poncik-dil-kids-stars", String(kidsStars));
+      if (window.__v2KidsCorrect) { try { window.__v2KidsCorrect(kidsWord(k)); } catch (e) {} }
       document.getElementById("kidsFeedback").textContent = t("kidsCorrect");
       document.getElementById("kidsScore").textContent = "⭐ " + t("kidsScore", { n: kidsStars });
       document.getElementById("kidsNextBtn").hidden = false;
@@ -7823,6 +8251,1608 @@
       document.getElementById("kidsScore").textContent = "⭐ " + t("kidsScore", { n: kidsStars });
     }
   }
+
+  /* ================= v2.0.0 katmani =================
+     Sade ana sayfa, gruplar, Diller paneli, dil cifti, gecmis sayfasi,
+     karsilikli ceviri, cocuk bolumu ve ek ozellikler. Calisan canli
+     ogretmen/cevirmen akisi korunur; bu katman ustune eklenir. */
+  var V2_I18N = {"about": ["Hakkında", "Over", "About", "Über", "À propos", "Acerca de", "Informazioni", "حول", "За", "О", "O aplikacji", "Sobre", "О приложении", "Despre", "درباره", "په اړه"], "aboutText": ["Sesli dil öğretmeni ve canlı çevirmen.", "Spraakgestuurde taalleraar en live vertaler.", "Voice language teacher and live translator.", "Sprachlehrer und Live-Übersetzer.", "Professeur de langue vocal et traducteur en direct.", "Profesor de idiomas por voz y traductor en directo.", "Insegnante vocale e traduttore dal vivo.", "معلم لغة صوتي ومترجم مباشر.", "Гласов учител и преводач на живо.", "Гласовни наставник и преводилац уживо.", "Głosowy nauczyciel i tłumacz na żywo.", "Professor de voz e tradutor ao vivo.", "Голосовой учитель и живой переводчик.", "Profesor vocal și traducător live.", "معلم زبان صوتی و مترجم زنده.", "غږیز ژبې ښوونکی او ژوندی ژباړونکی."], "addProfile": ["Profil ekle", "Profiel toevoegen", "Add profile", "Profil hinzufügen", "Ajouter un profil", "Añadir perfil", "Aggiungi profilo", "أضف ملفًا", "Добави профил", "Додај профил", "Dodaj profil", "Adicionar perfil", "Добавить профиль", "Adaugă profil", "پروفایل اضافه کن", "پروفایل زیات کړئ"], "ageLevel": ["Yaş seviyesi", "Leeftijdsniveau", "Age level", "Altersstufe", "Niveau d'âge", "Nivel de edad", "Livello età", "مستوى العمر", "Възрастово ниво", "Ниво узраста", "Poziom wieku", "Nível de idade", "Возрастной уровень", "Nivel vârstă", "سطح سن", "د عمر کچه"], "apiUsage": ["API kullanımı (tahmini)", "API-gebruik (geschat)", "API usage (estimated)", "API-Nutzung (geschätzt)", "Utilisation API (estimée)", "Uso de API (estimado)", "Uso API (stimato)", "استخدام API (تقديري)", "Използване на API (приблизително)", "Коришћење API (процена)", "Użycie API (szacunkowe)", "Uso da API (estimado)", "Использование API (примерно)", "Utilizare API (estimată)", "استفاده از API (تخمینی)", "د API کارول (اټکلي)"], "autoDetect": ["Otomatik algıla", "Automatisch detecteren", "Auto-detect", "Automatisch erkennen", "Détection automatique", "Detectar automáticamente", "Rilevamento automatico", "الكشف التلقائي", "Автоматично разпознаване", "Аутоматско откривање", "Wykryj automatycznie", "Detectar automaticamente", "Автоопределение", "Detectare automată", "تشخیص خودکار", "په اتوماتيک ډول وپېژنه"], "backTranslation": ["Geri çeviri kontrolü", "Terugvertaling controleren", "Back-translation check", "Rückübersetzung prüfen", "Vérification par rétrotraduction", "Comprobación de retrotraducción", "Controllo retrotraduzione", "التحقق بالترجمة العكسية", "Проверка с обратен превод", "Провера повратног превода", "Kontrola tłumaczenia zwrotnego", "Verificação de retrotradução", "Проверка обратным переводом", "Verificare prin retrotraducere", "بررسی ترجمه برگشتی", "د بېرته ژباړې کتنه"], "backupData": ["Yedekle (tek dosya)", "Back-up (één bestand)", "Back up (one file)", "Sichern (eine Datei)", "Sauvegarder (un fichier)", "Copia de seguridad (un archivo)", "Backup (un file)", "نسخ احتياطي (ملف واحد)", "Архивиране (един файл)", "Резервна копија (један фајл)", "Kopia zapasowa (jeden plik)", "Backup (um ficheiro)", "Резервная копия (один файл)", "Backup (un fișier)", "پشتیبان (یک فایل)", "بیک اپ (یوه فایل)"], "badges": ["Rozetler", "Badges", "Badges", "Abzeichen", "Badges", "Insignias", "Distintivi", "شارات", "Значки", "Беџеви", "Odznaki", "Distintivos", "Значки", "Insigne", "نشان‌ها", "نښانونه"], "bigButtonsNote": ["Büyük düğmeler", "Grote knoppen", "Big buttons", "Große Tasten", "Grands boutons", "Botones grandes", "Pulsanti grandi", "أزرار كبيرة", "Големи бутони", "Велика дугмад", "Duże przyciski", "Botões grandes", "Большие кнопки", "Butoane mari", "دکمه‌های بزرگ", "لویې تڼۍ"], "check": ["Kontrol et", "Controleren", "Check", "Prüfen", "Vérifier", "Comprobar", "Controlla", "تحقق", "Провери", "Провери", "Sprawdź", "Verificar", "Проверить", "Verifică", "بررسی کن", "وګورئ"], "childName": ["Çocuğun adı", "Naam van het kind", "Child's name", "Name des Kindes", "Nom de l'enfant", "Nombre del niño", "Nome del bambino", "اسم الطفل", "Име на детето", "Име детета", "Imię dziecka", "Nome da criança", "Имя ребёнка", "Numele copilului", "نام کودک", "د ماشوم نوم"], "childProfiles": ["Çocuk profilleri", "Kinderprofielen", "Child profiles", "Kinderprofile", "Profils enfants", "Perfiles de niños", "Profili bambini", "ملفات الأطفال", "Детски профили", "Дечји профили", "Profile dzieci", "Perfis de crianças", "Профили детей", "Profiluri copii", "پروفایل‌های کودکان", "د ماشومانو پروفایلونه"], "close": ["Kapat", "Sluiten", "Close", "Schließen", "Fermer", "Cerrar", "Chiudi", "إغلاق", "Затвори", "Затвори", "Zamknij", "Fechar", "Закрыть", "Închide", "ببند", "وتړئ"], "continueBtn": ["Devam et", "Ga verder", "Continue", "Weiter", "Continuer", "Continuar", "Continua", "متابعة", "Продължи", "Настави", "Kontynuuj", "Continuar", "Продолжить", "Continuă", "ادامه بده", "دوام ورکړئ"], "copy": ["Kopyala", "Kopiëren", "Copy", "Kopieren", "Copier", "Copiar", "Copia", "نسخ", "Копирай", "Копирај", "Kopiuj", "Copiar", "Копировать", "Copiază", "کپی کن", "کاپي کړئ"], "correctAnswer": ["Doğrusu", "Juiste antwoord", "Correct answer", "Richtige Antwort", "Bonne réponse", "Respuesta correcta", "Risposta corretta", "الإجابة الصحيحة", "Верният отговор", "Тачан одговор", "Poprawna odpowiedź", "Resposta correta", "Правильный ответ", "Răspuns corect", "پاسخ درست", "سم ځواب"], "correctionCard": ["Düzeltme", "Correctie", "Correction", "Korrektur", "Correction", "Corrección", "Correzione", "تصحيح", "Поправка", "Исправка", "Poprawa", "Correção", "Исправление", "Corectare", "اصلاح", "سمون"], "customScenario": ["Kendi senaryom", "Mijn scenario", "My scenario", "Mein Szenario", "Mon scénario", "Mi escenario", "Il mio scenario", "السيناريو الخاص بي", "Моят сценарий", "Мој сценарио", "Mój scenariusz", "Meu cenário", "Мой сценарий", "Scenariul meu", "سناریوی من", "زما سناریو"], "customScenarioHint": ["Senaryonu yaz, öğretmen canlandırsın.", "Schrijf je scenario, de leraar speelt het.", "Write your scenario, the teacher acts it out.", "Schreib dein Szenario, der Lehrer spielt es.", "Écris ton scénario, le professeur le joue.", "Escribe tu escenario, el profesor lo actúa.", "Scrivi il tuo scenario, l'insegnante lo recita.", "اكتب السيناريو، والمعلم يمثله.", "Напиши сценария, учителят го изиграва.", "Напиши сценарио, наставник га глуми.", "Napisz scenariusz, nauczyciel go odegra.", "Escreve o teu cenário, o professor encena.", "Напиши сценарий, учитель его разыграет.", "Scrie scenariul, profesorul îl joacă.", "سناریو را بنویس، معلم آن را اجرا می‌کند.", "سناریو ولیکئ، ښوونکی به یې تمثیل کړي."], "dailyLearning": ["Günlük öğrenmeler", "Dagelijks leren", "Daily learning", "Tägliches Lernen", "Apprentissage quotidien", "Aprendizaje diario", "Apprendimento quotidiano", "التعلم اليومي", "Ежедневно учене", "Свакодневно учење", "Codzienna nauka", "Aprendizagem diária", "Ежедневное обучение", "Învățare zilnică", "یادگیری روزانه", "ورځنۍ زده کړه"], "dailyTimeLimit": ["Günlük süre sınırı (dakika)", "Dagelijkse tijdslimiet (minuten)", "Daily time limit (minutes)", "Tägliches Zeitlimit (Minuten)", "Limite quotidienne (minutes)", "Límite diario (minutos)", "Limite giornaliero (minuti)", "الحد اليومي (دقائق)", "Дневен лимит (минути)", "Дневни лимит (минути)", "Dzienny limit (minuty)", "Limite diário (minutos)", "Дневной лимит (минуты)", "Limită zilnică (minute)", "محدودیت روزانه (دقیقه)", "ورځنی وخت حد (دقیقې)"], "dailyUsage": ["Bugün", "Vandaag", "Today", "Heute", "Aujourd'hui", "Hoy", "Oggi", "اليوم", "Днес", "Данас", "Dziś", "Hoje", "Сегодня", "Azi", "امروز", "نن"], "deleteAll": ["Hepsini sil", "Alles verwijderen", "Delete all", "Alles löschen", "Tout supprimer", "Eliminar todo", "Elimina tutto", "احذف الكل", "Изтрий всички", "Обриши све", "Usuń wszystko", "Excluir tudo", "Удалить всё", "Șterge tot", "همه را حذف کن", "ټول ړنګ کړئ"], "deleteSelected": ["Seçilenleri sil", "Geselecteerde verwijderen", "Delete selected", "Ausgewählte löschen", "Supprimer la sélection", "Eliminar seleccionados", "Elimina selezionati", "احذف المحدد", "Изтрий избраните", "Обриши изабрано", "Usuń zaznaczone", "Excluir selecionados", "Удалить выбранное", "Șterge selectate", "انتخاب‌شده‌ها را حذف کن", "ټاکل شوي ړنګ کړئ"], "developer": ["Geliştirici", "Ontwikkelaar", "Developer", "Entwickler", "Développeur", "Desarrollador", "Sviluppatore", "المطور", "Разработчик", "Програмер", "Programista", "Programador", "Разработчик", "Dezvoltator", "توسعه‌دهنده", "پراختیا ورکوونکی"], "dialect": ["Lehçe / aksan", "Dialect / accent", "Dialect / accent", "Dialekt / Akzent", "Dialecte / accent", "Dialecto / acento", "Dialetto / accento", "لهجة / لكنة", "Диалект / акцент", "Дијалекат / акценат", "Dialekt / akcent", "Dialeto / sotaque", "Диалект / акцент", "Dialect / accent", "لهجه / گویش", "لهجه / ګړدود"], "dictateHint": ["Duyduğunu yaz.", "Schrijf wat je hoort.", "Write what you hear.", "Schreib, was du hörst.", "Écris ce que tu entends.", "Escribe lo que oyes.", "Scrivi ciò che senti.", "اكتب ما تسمعه.", "Пиши каквото чуеш.", "Пиши шта чујеш.", "Napisz, co słyszysz.", "Escreve o que ouves.", "Пиши, что слышишь.", "Scrie ce auzi.", "آنچه می‌شنوی بنویس.", "څه چې اورې ولیکه."], "dictation": ["Dikte", "Dictee", "Dictation", "Diktat", "Dictée", "Dictado", "Dettato", "إملاء", "Диктовка", "Диктат", "Dyktando", "Ditado", "Диктант", "Dictare", "املا", "املا"], "difficultReview": ["Zorlandıklarım tekrarı", "Herhaling moeilijke punten", "Review my difficult points", "Wiederholung schwieriger Punkte", "Révision de mes difficultés", "Repaso de mis dificultades", "Ripasso difficoltà", "مراجعة الصعب", "Преговор на трудните", "Понављање тешког", "Powtórka trudnych", "Revisão das dificuldades", "Повторение сложного", "Recapitulare dificultăți", "مرور دشواری‌ها", "د ستونزمنو بیا کتنه"], "emergencyBreakdown": ["Arabam arızalandı, yardım lazım.", "Mijn auto is kapot, ik heb hulp nodig.", "My car broke down, I need help.", "Mein Auto ist kaputt, ich brauche Hilfe.", "Ma voiture est en panne, j'ai besoin d'aide.", "Mi coche se averió, necesito ayuda.", "La mia auto si è guastata, ho bisogno di aiuto.", "تعطلت سيارتي، أحتاج إلى مساعدة.", "Колата ми се развали, имам нужда от помощ.", "Покварио ми се ауто, треба ми помоћ.", "Mój samochód się zepsuł, potrzebuję pomocy.", "Meu carro avariou, preciso de ajuda.", "Моя машина сломалась, нужна помощь.", "Mașina mea s-a stricat, am nevoie de ajutor.", "موترم خراب شد، کمک لازم دارم.", "موټر مې خراب شو، مرستې ته اړتیا لرم."], "emergencyDoctor": ["Doktor çağırın, kendimi iyi hissetmiyorum.", "Roep een dokter, ik voel me niet goed.", "Call a doctor, I don't feel well.", "Rufen Sie einen Arzt, mir geht es nicht gut.", "Appelez un médecin, je ne me sens pas bien.", "Llamen a un médico, no me siento bien.", "Chiamate un medico, non mi sento bene.", "اتصلوا بطبيب، لا أشعر أنني بخير.", "Повикайте лекар, не се чувствам добре.", "Позовите лекара, не осећам се добро.", "Wezwijcie lekarza, źle się czuję.", "Chamem um médico, não me sinto bem.", "Вызовите врача, мне плохо.", "Chemați un medic, nu mă simt bine.", "داکتر را صدا کنید، حالم خوب نیست.", "ډاکټر راوغواړئ، زه ښه احساس نه کوم."], "emergencyPhrases": ["Acil cümleler", "Noodzinnen", "Emergency phrases", "Notfallsätze", "Phrases d'urgence", "Frases de emergencia", "Frasi di emergenza", "عبارات الطوارئ", "Спешни изрази", "Хитне реченице", "Zwroty alarmowe", "Frases de emergência", "Экстренные фразы", "Fraze de urgență", "جمله‌های اضطراری", "بېړنۍ جملې"], "emergencyPolice": ["Polisi arayın, yardıma ihtiyacım var.", "Bel de politie, ik heb hulp nodig.", "Call the police, I need help.", "Rufen Sie die Polizei, ich brauche Hilfe.", "Appelez la police, j'ai besoin d'aide.", "Llamen a la policía, necesito ayuda.", "Chiamate la polizia, ho bisogno di aiuto.", "اتصلوا بالشرطة، أحتاج إلى مساعدة.", "Обадете се на полицията, имам нужда от помощ.", "Позовите полицију, треба ми помоћ.", "Zadzwońcie na policję, potrzebuję pomocy.", "Chamem a polícia, preciso de ajuda.", "Вызовите полицию, мне нужна помощь.", "Chemați poliția, am nevoie de ajutor.", "به پولیس زنگ بزنید، به کمک نیاز دارم.", "پولیسو ته زنګ ووهئ، مرستې ته اړتیا لرم."], "enterPin": ["Ebeveyn PIN'i", "Ouder-PIN", "Parent PIN", "Eltern-PIN", "PIN parental", "PIN parental", "PIN genitore", "PIN الوالدين", "Родителски PIN", "Родитељски PIN", "PIN rodzica", "PIN dos pais", "Родительский PIN", "PIN părinte", "PIN والدین", "د والدینو PIN"], "exams": ["Sınavlar", "Examens", "Exams", "Prüfungen", "Examens", "Exámenes", "Esami", "امتحانات", "Изпити", "Испити", "Egzaminy", "Exames", "Экзамены", "Examene", "امتحان‌ها", "ازموینې"], "faceToFace": ["Karşılıklı Çeviri", "Vertaling tegenover elkaar", "Face-to-face Translation", "Übersetzung gegenüber", "Traduction face à face", "Traducción cara a cara", "Traduzione faccia a faccia", "ترجمة وجهًا لوجه", "Превод лице в лице", "Превод лицем у лице", "Tłumaczenie twarzą w twarz", "Tradução frente a frente", "Перевод лицом к лицу", "Traducere față în față", "ترجمه رو در رو", "مخامخ ژباړه"], "favorites": ["Favoriler", "Favorieten", "Favorites", "Favoriten", "Favoris", "Favoritos", "Preferiti", "المفضلة", "Любими", "Омиљено", "Ulubione", "Favoritos", "Избранное", "Favorite", "علاقه‌مندی‌ها", "خوښې"], "freezeAvailable": ["Seri dondurma hakkın var.", "Je hebt een reeksbevriezing.", "You have a streak freeze.", "Du hast ein Serieneinfrieren.", "Tu as un gel de série.", "Tienes una congelación de racha.", "Hai un congelamento serie.", "لديك تجميد سلسلة.", "Имаш замразяване на серия.", "Имаш замрзавање низа.", "Masz zamrożenie serii.", "Tens um congelamento.", "У тебя есть заморозка серии.", "Ai o înghețare de serie.", "یک فریز زنجیره داری.", "د لړۍ کنګل حق لرې."], "freezeUsed": ["Seri dondurma kullanıldı.", "Reeksbevriezing gebruikt.", "Streak freeze used.", "Serieneinfrieren verwendet.", "Gel de série utilisé.", "Congelación de racha usada.", "Congelamento serie usato.", "تم استخدام تجميد السلسلة.", "Замразяването е използвано.", "Замрзавање је искоришћено.", "Zamrożenie serii użyte.", "Congelamento usado.", "Заморозка использована.", "Înghețarea a fost folosită.", "فریز زنجیره استفاده شد.", "لړۍ کنګل کول وکارول شول."], "frequentFirst": ["Sık kullanılanlar önce", "Vaak gebruikt eerst", "Frequent first", "Häufige zuerst", "Fréquents d'abord", "Frecuentes primero", "Frequenti prima", "الشائع أولاً", "Честите първо", "Чести први", "Najczęstsze najpierw", "Frequentes primeiro", "Частые сначала", "Frecvente întâi", "پرکاربردها اول", "ډېر کارېدونکي لومړی"], "glossaryHint": ["Her satıra bir terim yaz; aynen korunur.", "Schrijf één term per regel; blijft ongewijzigd.", "Write one term per line; kept as is.", "Einen Begriff pro Zeile; bleibt unverändert.", "Un terme par ligne ; conservé tel quel.", "Escribe un término por línea; se conserva tal cual.", "Un termine per riga; resta invariato.", "اكتب مصطلحًا في كل سطر؛ يبقى كما هو.", "Пиши по един термин на ред; запазва се.", "Пиши по један појам у реду; остаје исто.", "Jeden termin w wierszu; zachowany bez zmian.", "Um termo por linha; mantido como está.", "Один термин на строку; сохраняется как есть.", "Un termen pe rând; rămâne neschimbat.", "در هر سطر یک اصطلاح بنویس؛ همان‌طور حفظ می‌شود.", "په هره کرښه کې یوه اصطلاح ولیکئ؛ هماغسې ساتل کېږي."], "goalDone": ["Bugünkü hedef tamam!", "Doel van vandaag bereikt!", "Today's goal done!", "Tagesziel erreicht!", "Objectif du jour atteint !", "¡Objetivo de hoy cumplido!", "Obiettivo di oggi raggiunto!", "هدف اليوم اكتمل!", "Целта за днес е постигната!", "Циљ за данас је испуњен!", "Cel na dziś osiągnięty!", "Objetivo de hoje cumprido!", "Цель на сегодня выполнена!", "Obiectivul de azi atins!", "هدف امروز کامل شد!", "د نن موخه بشپړه شوه!"], "goalLeft": ["Hedefe {n} dakika kaldı.", "Nog {n} minuten tot je doel.", "{n} minutes left to your goal.", "Noch {n} Minuten bis zum Ziel.", "Plus que {n} minutes avant l'objectif.", "Faltan {n} minutos para tu objetivo.", "Mancano {n} minuti all'obiettivo.", "تبقى {n} دقيقة للهدف.", "Остават {n} минути до целта.", "Остало је {n} минута до циља.", "Zostało {n} minut do celu.", "Faltam {n} minutos para o objetivo.", "До цели осталось {n} минут.", "Au rămas {n} minute până la obiectiv.", "{n} دقیقه تا هدف مانده.", "موخې ته {n} دقیقې پاتې دي."], "headphoneMode": ["Kulaklık modu", "Koptelefoonmodus", "Headphone mode", "Kopfhörermodus", "Mode casque", "Modo auriculares", "Modalità cuffie", "وضع سماعات الرأس", "Режим слушалки", "Режим слушалица", "Tryb słuchawek", "Modo auscultadores", "Режим наушников", "Mod căști", "حالت هدفون", "د غوږیو حالت"], "hintWhenStuck": ["Takıldım, ipucu ver", "Ik zit vast, geef een hint", "I'm stuck, give a hint", "Ich hänge fest, gib einen Tipp", "Je suis bloqué, donne un indice", "Estoy atascado, dame una pista", "Sono bloccato, dammi un suggerimento", "علقت، أعطني تلميحًا", "Зациклих, дай подсказка", "Заглавио сам се, дај наговештај", "Utknąłem, daj podpowiedź", "Estou preso, dá uma dica", "Я застрял, дай подсказку", "M-am blocat, dă-mi un indiciu", "گیر کردم، راهنمایی بده", "بند پاتې یم، نښه راکړئ"], "historyPage": ["Geçmiş", "Geschiedenis", "History", "Verlauf", "Historique", "Historial", "Cronologia", "السجل", "История", "Историја", "Historia", "Histórico", "История", "Istoric", "تاریخچه", "تاریخچه"], "kidsLessons": ["Çocuk dersleri", "Kinderlessen", "Kids' lessons", "Kinderlektionen", "Leçons pour enfants", "Lecciones para niños", "Lezioni per bambini", "دروس الأطفال", "Уроци за деца", "Лекције за децу", "Lekcje dla dzieci", "Aulas para crianças", "Уроки для детей", "Lecții pentru copii", "درس‌های کودکان", "د ماشومانو درسونه"], "kitchen": ["Mutfak", "Keuken", "Kitchen", "Küche", "Cuisine", "Cocina", "Cucina", "مطبخ", "Кухня", "Кухиња", "Kuchnia", "Cozinha", "Кухня", "Bucătărie", "آشپزخانه", "پخلنځی"], "languages": ["Diller", "Talen", "Languages", "Sprachen", "Langues", "Idiomas", "Lingue", "اللغات", "Езици", "Језици", "Języki", "Idiomas", "Языки", "Limbi", "زبان‌ها", "ژبې"], "lastPair": ["Son dil çifti", "Laatste talenpaar", "Last language pair", "Letztes Sprachenpaar", "Dernière paire de langues", "Último par de idiomas", "Ultima coppia di lingue", "آخر زوج لغات", "Последна езикова двойка", "Последњи пар језика", "Ostatnia para języków", "Último par de idiomas", "Последняя пара языков", "Ultima pereche de limbi", "آخرین جفت زبان", "وروستی ژبې جوړه"], "lessons": ["Dersler", "Lessen", "Lessons", "Lektionen", "Leçons", "Lecciones", "Lezioni", "دروس", "Уроци", "Лекције", "Lekcje", "Aulas", "Уроки", "Lecții", "درس‌ها", "درسونه"], "listenAndWrite": ["Dinle ve yazdığını kontrol et.", "Luister en controleer wat je schreef.", "Listen and check what you wrote.", "Höre und prüfe, was du geschrieben hast.", "Écoute et vérifie ce que tu as écrit.", "Escucha y comprueba lo que escribiste.", "Ascolta e controlla cosa hai scritto.", "استمع وتحقق مما كتبت.", "Слушай и провери написаното.", "Слушај и провери шта си написао.", "Słuchaj i sprawdź, co napisałeś.", "Ouve e verifica o que escreveste.", "Слушай и проверь, что написал.", "Ascultă și verifică ce ai scris.", "گوش کن و نوشته‌ات را بررسی کن.", "واورئ او لیکل مو وګورئ."], "liveTeacher": ["Canlı Öğretmen", "Live leraar", "Live Teacher", "Live-Lehrer", "Professeur en direct", "Profesor en directo", "Insegnante dal vivo", "معلم مباشر", "Учител на живо", "Наставник уживо", "Nauczyciel na żywo", "Professor ao vivo", "Живой учитель", "Profesor live", "معلم زنده", "ژوندی ښوونکی"], "liveTranslation": ["Canlı Çeviri", "Live vertaling", "Live Translation", "Live-Übersetzung", "Traduction en direct", "Traducción en directo", "Traduzione dal vivo", "ترجمة مباشرة", "Превод на живо", "Превод уживо", "Tłumaczenie na żywo", "Tradução ao vivo", "Живой перевод", "Traducere live", "ترجمه زنده", "ژوندۍ ژباړه"], "meetingStart": ["Altyazıyı başlat", "Ondertitels starten", "Start subtitles", "Untertitel starten", "Démarrer les sous-titres", "Iniciar subtítulos", "Avvia sottotitoli", "بدء الترجمة", "Стартирай субтитрите", "Покрени титлове", "Uruchom napisy", "Iniciar legendas", "Запустить субтитры", "Pornește subtitrările", "زیرنویس را شروع کن", "فرعي سرلیکونه پیل کړئ"], "meetingSubtitles": ["Toplantı altyazısı", "Vergaderondertitels", "Meeting subtitles", "Besprechungsuntertitel", "Sous-titres de réunion", "Subtítulos de reunión", "Sottotitoli riunione", "ترجمة الاجتماع", "Субтитри за среща", "Титлови састанка", "Napisy spotkania", "Legendas de reunião", "Субтитры совещания", "Subtitrări ședință", "زیرنویس جلسه", "د غونډې فرعي سرلیکونه"], "miniLesson": ["Mini ders", "Miniles", "Mini lesson", "Minilektion", "Mini-leçon", "Mini lección", "Mini lezione", "درس مصغر", "Мини урок", "Мини лекција", "Mini lekcja", "Mini aula", "Мини-урок", "Mini lecție", "درس کوتاه", "کوچنی درس"], "minutesShort": ["{n} dk", "{n} min", "{n} min", "{n} Min.", "{n} min", "{n} min", "{n} min", "{n} دقيقة", "{n} мин", "{n} мин", "{n} min", "{n} min", "{n} мин", "{n} min", "{n} دقیقه", "{n} دقیقې"], "myGlossary": ["Kendi terimlerim", "Mijn termen", "My terms", "Meine Begriffe", "Mes termes", "Mis términos", "I miei termini", "مصطلحاتي", "Моите термини", "Моји појмови", "Moje terminy", "Meus termos", "Мои термины", "Termenii mei", "اصطلاحات من", "زما اصطلاحات"], "newSentence": ["Yeni cümle", "Nieuwe zin", "New sentence", "Neuer Satz", "Nouvelle phrase", "Nueva frase", "Nuova frase", "جملة جديدة", "Ново изречение", "Нова реченица", "Nowe zdanie", "Nova frase", "Новое предложение", "Propoziție nouă", "جمله جدید", "نوې جمله"], "noResults": ["Sonuç yok.", "Geen resultaten.", "No results.", "Keine Ergebnisse.", "Aucun résultat.", "Sin resultados.", "Nessun risultato.", "لا نتائج.", "Няма резултати.", "Нема резултата.", "Brak wyników.", "Sem resultados.", "Нет результатов.", "Niciun rezultat.", "نتیجه‌ای نیست.", "هیڅ پایله نشته."], "numbersPractice": ["Sayı, fiyat ve saat dinleme", "Getallen, prijzen en tijd luisteren", "Listening: numbers, prices, time", "Hören: Zahlen, Preise, Zeit", "Écoute : nombres, prix, heure", "Escucha: números, precios, hora", "Ascolto: numeri, prezzi, ora", "استماع: أرقام وأسعار ووقت", "Слушане: числа, цени, време", "Слушање: бројеви, цене, време", "Słuchanie: liczby, ceny, czas", "Audição: números, preços, hora", "Слушание: числа, цены, время", "Ascultare: numere, prețuri, oră", "شنیدن: عدد، قیمت و ساعت", "اورېدل: شمېرې، بیې او وخت"], "officialQuota": ["Kesin kota: Google AI Studio", "Exacte quota: Google AI Studio", "Exact quota: Google AI Studio", "Genaues Kontingent: Google AI Studio", "Quota exact : Google AI Studio", "Cuota exacta: Google AI Studio", "Quota esatta: Google AI Studio", "الحصة الدقيقة: Google AI Studio", "Точна квота: Google AI Studio", "Тачна квота: Google AI Studio", "Dokładny limit: Google AI Studio", "Quota exata: Google AI Studio", "Точная квота: Google AI Studio", "Cotă exactă: Google AI Studio", "سهمیه دقیق: Google AI Studio", "کره کوټه: Google AI Studio"], "offlineReady": ["Çevrimdışı çalışır", "Werkt offline", "Works offline", "Funktioniert offline", "Fonctionne hors ligne", "Funciona sin conexión", "Funziona offline", "يعمل دون اتصال", "Работи офлайн", "Ради ван мреже", "Działa offline", "Funciona offline", "Работает офлайн", "Funcționează offline", "آفلاین کار می‌کند", "افلاین کار کوي"], "parentLock": ["Ebeveyn kilidi", "Ouderlijk slot", "Parent lock", "Elternsperre", "Verrou parental", "Bloqueo parental", "Blocco genitori", "قفل الوالدين", "Родителско заключване", "Родитељска брава", "Blokada rodzicielska", "Bloqueio parental", "Родительский замок", "Blocare părinți", "قفل والدین", "د والدینو قلف"], "parentReport": ["Ebeveyn ilerleme raporu", "Voortgangsrapport voor ouders", "Parent progress report", "Fortschrittsbericht für Eltern", "Rapport de progression parents", "Informe de progreso para padres", "Rapporto progressi genitori", "تقرير تقدم الوالدين", "Отчет за напредък за родители", "Извештај о напретку за родитеље", "Raport postępów dla rodziców", "Relatório de progresso dos pais", "Отчёт о прогрессе для родителей", "Raport progres părinți", "گزارش پیشرفت والدین", "د والدینو د پرمختګ راپور"], "play": ["Dinle", "Luister", "Listen", "Anhören", "Écouter", "Escuchar", "Ascolta", "استمع", "Слушай", "Слушај", "Słuchaj", "Ouvir", "Слушать", "Ascultă", "گوش کن", "واورئ"], "privacyNoSave": ["Kaydetmeden konuş", "Spreek zonder op te slaan", "Speak without saving", "Sprechen ohne Speichern", "Parler sans enregistrer", "Hablar sin guardar", "Parla senza salvare", "تحدث دون حفظ", "Говори без запазване", "Говори без чувања", "Mów bez zapisywania", "Falar sem guardar", "Говорить без сохранения", "Vorbește fără salvare", "بدون ذخیره صحبت کن", "له ساتلو پرته خبرې وکړئ"], "recordVoiceNote": ["Sesli not kaydet", "Spraaknotitie opnemen", "Record voice note", "Sprachnotiz aufnehmen", "Enregistrer une note vocale", "Grabar nota de voz", "Registra nota vocale", "سجل ملاحظة صوتية", "Запиши гласова бележка", "Сними гласовну белешку", "Nagraj notatkę głosową", "Gravar nota de voz", "Записать голосовую заметку", "Înregistrează notă vocală", "یادداشت صوتی ثبت کن", "غږیز یادښت ثبت کړئ"], "replay": ["Tekrar dinle", "Opnieuw luisteren", "Listen again", "Nochmal anhören", "Réécouter", "Escuchar de nuevo", "Ascolta di nuovo", "استمع مجددًا", "Слушай отново", "Слушај поново", "Posłuchaj ponownie", "Ouvir novamente", "Послушать снова", "Ascultă din nou", "دوباره گوش کن", "بیا واورئ"], "requestsShort": ["{n} istek", "{n} verzoeken", "{n} requests", "{n} Anfragen", "{n} requêtes", "{n} solicitudes", "{n} richieste", "{n} طلب", "{n} заявки", "{n} захтева", "{n} zapytań", "{n} pedidos", "{n} запросов", "{n} cereri", "{n} درخواست", "{n} غوښتنې"], "restoreData": ["Yedeği geri yükle", "Back-up herstellen", "Restore backup", "Sicherung wiederherstellen", "Restaurer la sauvegarde", "Restaurar copia", "Ripristina backup", "استعادة النسخة الاحتياطية", "Възстанови архива", "Врати резервну копију", "Przywróć kopię", "Restaurar backup", "Восстановить копию", "Restaurează backup", "پشتیبان را برگردان", "بیک اپ بېرته راوړئ"], "resumeWhere": ["Kaldığın yerden devam et", "Ga verder waar je was", "Continue where you left off", "Dort weitermachen, wo du aufgehört hast", "Reprends où tu t'es arrêté", "Continúa donde lo dejaste", "Continua da dove eri", "تابع من حيث توقفت", "Продължи оттам, където спря", "Настави где си стао", "Kontynuuj od miejsca, gdzie skończyłeś", "Continue de onde parou", "Продолжить с того места", "Continuă de unde ai rămas", "از همان‌جا ادامه بده", "له هغه ځایه دوام ورکړئ چې پرېښی مو و"], "saved": ["Kaydedildi.", "Opgeslagen.", "Saved.", "Gespeichert.", "Enregistré.", "Guardado.", "Salvato.", "تم الحفظ.", "Запазено.", "Сачувано.", "Zapisano.", "Guardado.", "Сохранено.", "Salvat.", "ذخیره شد.", "وساتل شو."], "sceneMode": ["Sahne modu", "Scènemodus", "Scene mode", "Szenenmodus", "Mode scène", "Modo escena", "Modalità scena", "وضع المشهد", "Режим сцена", "Режим сцене", "Tryb sceny", "Modo cena", "Режим сцены", "Mod scenă", "حالت صحنه", "د صحنې حالت"], "schoolScene": ["Okul", "School", "School", "Schule", "École", "Escuela", "Scuola", "مدرسة", "Училище", "Школа", "Szkoła", "Escola", "Школа", "Școală", "مکتب", "ښوونځی"], "score": ["Puan: {n}/100", "Score: {n}/100", "Score: {n}/100", "Punkte: {n}/100", "Score : {n}/100", "Puntuación: {n}/100", "Punteggio: {n}/100", "النقاط: {n}/100", "Точки: {n}/100", "Поени: {n}/100", "Wynik: {n}/100", "Pontuação: {n}/100", "Баллы: {n}/100", "Scor: {n}/100", "امتیاز: {n}/100", "نمرې: {n}/100"], "searchAll": ["Kelime, cümle veya geçmiş ara…", "Zoek woord, zin of geschiedenis…", "Search word, sentence or history…", "Wort, Satz oder Verlauf suchen…", "Rechercher un mot, une phrase ou l'historique…", "Buscar palabra, frase o historial…", "Cerca parola, frase o cronologia…", "ابحث عن كلمة أو جملة أو سجل…", "Търси дума, изречение или история…", "Тражи реч, реченицу или историју…", "Szukaj słowa, zdania lub historii…", "Pesquisar palavra, frase ou histórico…", "Поиск слова, предложения или истории…", "Caută cuvânt, propoziție sau istoric…", "جستجوی کلمه، جمله یا تاریخچه…", "کلمه، جمله یا تاریخچه ولټوئ…"], "searchLanguage": ["Dil ara…", "Zoek taal…", "Search language…", "Sprache suchen…", "Rechercher une langue…", "Buscar idioma…", "Cerca lingua…", "ابحث عن لغة…", "Търси език…", "Тражи језик…", "Szukaj języka…", "Pesquisar idioma…", "Поиск языка…", "Caută limba…", "جستجوی زبان…", "ژبه لټول…"], "selectAll": ["Hepsini seç", "Alles selecteren", "Select all", "Alles auswählen", "Tout sélectionner", "Seleccionar todo", "Seleziona tutto", "حدد الكل", "Избери всички", "Изабери све", "Zaznacz wszystko", "Selecionar tudo", "Выбрать всё", "Selectează tot", "همه را انتخاب کن", "ټول وټاکئ"], "sessionUsage": ["Bu oturum", "Deze sessie", "This session", "Diese Sitzung", "Cette session", "Esta sesión", "Questa sessione", "هذه الجلسة", "Тази сесия", "Ова сесија", "Ta sesja", "Esta sessão", "Эта сессия", "Această sesiune", "این جلسه", "دا ناسته"], "setPin": ["PIN belirle", "PIN instellen", "Set PIN", "PIN festlegen", "Définir le PIN", "Establecer PIN", "Imposta PIN", "تعيين PIN", "Задай PIN", "Постави PIN", "Ustaw PIN", "Definir PIN", "Установить PIN", "Setează PIN", "PIN تعیین کن", "PIN وټاکئ"], "shadowHint": ["Cümleyi dinle, aynı anda tekrar et.", "Luister naar de zin, herhaal tegelijk.", "Listen to the sentence, repeat at the same time.", "Höre den Satz, wiederhole gleichzeitig.", "Écoute la phrase, répète en même temps.", "Escucha la frase, repítela al mismo tiempo.", "Ascolta la frase, ripetila insieme.", "استمع إلى الجملة وكررها في نفس الوقت.", "Слушай изречението, повтаряй едновременно.", "Слушај реченицу, понављај истовремено.", "Słuchaj zdania, powtarzaj jednocześnie.", "Ouve a frase, repete ao mesmo tempo.", "Слушай предложение, повторяй одновременно.", "Ascultă propoziția, repetă simultan.", "جمله را گوش کن، هم‌زمان تکرار کن.", "جمله واورئ، په هماغه وخت یې تکرار کړئ."], "shadowing": ["Gölgeleme çalışması", "Schaduwoefening", "Shadowing practice", "Shadowing-Übung", "Exercice d'imitation", "Ejercicio de sombra", "Esercizio shadowing", "تمرين التظليل", "Упражнение сянка", "Вежба праћења", "Ćwiczenie shadowing", "Exercício de shadowing", "Упражнение shadowing", "Exercițiu de shadowing", "تمرین سایه‌خوانی", "سیوري تمرین"], "share": ["Paylaş", "Delen", "Share", "Teilen", "Partager", "Compartir", "Condividi", "مشاركة", "Сподели", "Подели", "Udostępnij", "Compartilhar", "Поделиться", "Partajează", "به اشتراک بگذار", "شریک کړئ"], "showFullScreen": ["Tam ekran göster", "Volledig scherm tonen", "Show full screen", "Vollbild anzeigen", "Afficher en plein écran", "Mostrar pantalla completa", "Mostra a schermo intero", "عرض بملء الشاشة", "Покажи на цял екран", "Прикажи преко целог екрана", "Pokaż na pełnym ekranie", "Mostrar tela cheia", "Показать на весь экран", "Afișează pe tot ecranul", "تمام‌صفحه نشان بده", "بشپړ سکرین وښیه"], "slowReplay": ["Yavaş dinle", "Langzaam luisteren", "Listen slowly", "Langsam anhören", "Écouter lentement", "Escuchar despacio", "Ascolta lentamente", "استمع ببطء", "Слушай бавно", "Слушај споро", "Słuchaj powoli", "Ouvir devagar", "Слушать медленно", "Ascultă încet", "آهسته گوش کن", "ورو واورئ"], "speaker": ["Konuşmacı {n}", "Spreker {n}", "Speaker {n}", "Sprecher {n}", "Intervenant {n}", "Orador {n}", "Relatore {n}", "المتحدث {n}", "Говорител {n}", "Говорник {n}", "Mówca {n}", "Orador {n}", "Спикер {n}", "Vorbitor {n}", "سخنران {n}", "ویناوال {n}"], "speakingGoal": ["Konuşma hedefi (dakika)", "Spreekdoel (minuten)", "Speaking goal (minutes)", "Sprechziel (Minuten)", "Objectif oral (minutes)", "Objetivo oral (minutos)", "Obiettivo orale (minuti)", "هدف التحدث (دقائق)", "Цел за говорене (минути)", "Циљ говора (минути)", "Cel mówienia (minuty)", "Objetivo oral (minutos)", "Цель речи (минуты)", "Obiectiv vorbire (minute)", "هدف صحبت (دقیقه)", "د خبرو موخه (دقیقې)"], "spokenLanguage": ["Konuşulan dil", "Gesproken taal", "Spoken language", "Gesprochene Sprache", "Langue parlée", "Idioma hablado", "Lingua parlata", "اللغة المنطوقة", "Говорен език", "Говорни језик", "Język mówiony", "Idioma falado", "Разговорный язык", "Limba vorbită", "زبان گفتاری", "ویل شوې ژبه"], "start": ["Başla", "Start", "Start", "Starten", "Commencer", "Empezar", "Inizia", "ابدأ", "Започни", "Почни", "Start", "Começar", "Начать", "Începe", "شروع کن", "پیل کړئ"], "stopRecording": ["Kaydı durdur", "Opname stoppen", "Stop recording", "Aufnahme stoppen", "Arrêter l'enregistrement", "Detener grabación", "Ferma registrazione", "أوقف التسجيل", "Спри записа", "Заустави снимање", "Zatrzymaj nagrywanie", "Parar gravação", "Остановить запись", "Oprește înregistrarea", "ثبت را متوقف کن", "ثبت ودروئ"], "storageFull": ["Depolama doldu, bazı veriler saklanamadı.", "Opslag vol, sommige gegevens niet bewaard.", "Storage full, some data could not be saved.", "Speicher voll, einige Daten nicht gespeichert.", "Stockage plein, certaines données non enregistrées.", "Almacenamiento lleno, algunos datos no se guardaron.", "Memoria piena, alcuni dati non salvati.", "التخزين ممتلئ، تعذر حفظ بعض البيانات.", "Паметта е пълна, някои данни не са запазени.", "Складиште пуно, неки подаци нису сачувани.", "Pamięć pełna, niektórych danych nie zapisano.", "Armazenamento cheio, alguns dados não guardados.", "Память заполнена, часть данных не сохранена.", "Stocare plină, unele date nu s-au salvat.", "حافظه پر است، برخی داده‌ها ذخیره نشد.", "زېرمه ډکه ده، ځینې معلومات ونه ساتل شول."], "storyMode": ["Hikâye modu", "Verhalenmodus", "Story mode", "Geschichtenmodus", "Mode histoire", "Modo historia", "Modalità storia", "وضع القصة", "Режим приказка", "Режим приче", "Tryb opowieści", "Modo história", "Режим истории", "Mod poveste", "حالت داستان", "د کیسې حالت"], "streakFreeze": ["Seri dondurma", "Reeks bevriezen", "Streak freeze", "Serie einfrieren", "Gel de série", "Congelar racha", "Congela serie", "تجميد السلسلة", "Замразяване на серия", "Замрзавање низа", "Zamrożenie serii", "Congelar sequência", "Заморозка серии", "Înghețare serie", "فریز کردن زنجیره", "لړۍ کنګل کول"], "swapLanguages": ["Dilleri değiştir", "Talen wisselen", "Swap languages", "Sprachen tauschen", "Inverser les langues", "Intercambiar idiomas", "Scambia lingue", "تبديل اللغات", "Размени езиците", "Замени језике", "Zamień języki", "Trocar idiomas", "Поменять языки", "Inversează limbile", "جابجایی زبان‌ها", "ژبې بدل کړئ"], "syllablePractice": ["Hece hece telaffuz", "Uitspraak per lettergreep", "Syllable-by-syllable pronunciation", "Aussprache Silbe für Silbe", "Prononciation syllabe par syllabe", "Pronunciación por sílabas", "Pronuncia sillaba per sillaba", "النطق مقطعًا مقطعًا", "Произношение по срички", "Изговор слог по слог", "Wymowa sylaba po sylabie", "Pronúncia sílaba a sílaba", "Произношение по слогам", "Pronunție pe silabe", "تلفظ هجا به هجا", "څپه په څپه تلفظ"], "tapObject": ["Nesneye dokun, adını ve cümlesini duy.", "Tik op een voorwerp, hoor naam en zin.", "Tap an object, hear its name and sentence.", "Tippe auf ein Objekt, höre Name und Satz.", "Touche un objet, entends son nom et sa phrase.", "Toca un objeto, escucha su nombre y frase.", "Tocca un oggetto, ascolta nome e frase.", "المس شيئًا واسمع اسمه وجملته.", "Докосни предмет, чуй името и изречението.", "Додирни предмет, чуј име и реченицу.", "Dotknij przedmiotu, usłysz nazwę i zdanie.", "Toca num objeto, ouve nome e frase.", "Коснись предмета, услышь имя и предложение.", "Atinge un obiect, auzi numele și propoziția.", "به یک شیء دست بزن، نام و جمله‌اش را بشنو.", "یو شي ته لاس ورکړئ، نوم او جمله یې واورئ."], "targetLanguage": ["Çevrilecek dil", "Doeltaal", "Target language", "Zielsprache", "Langue cible", "Idioma de destino", "Lingua di destinazione", "لغة الهدف", "Целеви език", "Циљни језик", "Język docelowy", "Idioma de destino", "Язык перевода", "Limba țintă", "زبان مقصد", "موخې ژبه"], "timeUp": ["Bugünkü süre doldu.", "De tijd voor vandaag is op.", "Today's time is up.", "Die Zeit für heute ist um.", "Le temps d'aujourd'hui est écoulé.", "Se acabó el tiempo de hoy.", "Il tempo di oggi è finito.", "انتهى وقت اليوم.", "Времето за днес изтече.", "Време за данас је истекло.", "Dzisiejszy czas minął.", "O tempo de hoje acabou.", "Время на сегодня вышло.", "Timpul de azi s-a terminat.", "وقت امروز تمام شد.", "د نن وخت پای ته ورسېد."], "today": ["Bugün", "Vandaag", "Today", "Heute", "Aujourd'hui", "Hoy", "Oggi", "اليوم", "Днес", "Данас", "Dziś", "Hoje", "Сегодня", "Azi", "امروز", "نن"], "todayPlan": ["Bugünün planı", "Plan voor vandaag", "Today's plan", "Plan für heute", "Plan du jour", "Plan de hoy", "Piano di oggi", "خطة اليوم", "План за днес", "План за данас", "Plan na dziś", "Plano de hoje", "План на сегодня", "Planul de azi", "برنامه امروز", "د نن پلان"], "transcriptNote": ["Konuşma burada görünür.", "Het gesprek verschijnt hier.", "Conversation appears here.", "Gespräch erscheint hier.", "La conversation apparaît ici.", "La conversación aparece aquí.", "La conversazione appare qui.", "تظهر المحادثة هنا.", "Разговорът се появява тук.", "Разговор се појављује овде.", "Rozmowa pojawi się tutaj.", "A conversa aparece aqui.", "Разговор появится здесь.", "Conversația apare aici.", "گفتگو اینجا دیده می‌شود.", "خبرې اترې دلته ښکاري."], "undo": ["Geri al", "Ongedaan maken", "Undo", "Rückgängig", "Annuler", "Deshacer", "Annulla", "تراجع", "Отмени", "Поништи", "Cofnij", "Desfazer", "Отменить", "Anulează", "برگردان", "بېرته واخلئ"], "version": ["Sürüm", "Versie", "Version", "Version", "Version", "Versión", "Versione", "الإصدار", "Версия", "Верзија", "Wersja", "Versão", "Версия", "Versiune", "نسخه", "نسخه"], "voiceNotes": ["Sesli notlar", "Spraaknotities", "Voice notes", "Sprachnotizen", "Notes vocales", "Notas de voz", "Note vocali", "ملاحظات صوتية", "Гласови бележки", "Гласовне белешке", "Notatki głosowe", "Notas de voz", "Голосовые заметки", "Note vocale", "یادداشت‌های صوتی", "غږیز یادښتونه"], "wellDoneName": ["Aferin {name}!", "Goed gedaan {name}!", "Well done {name}!", "Gut gemacht {name}!", "Bravo {name} !", "¡Bien hecho {name}!", "Bravo {name}!", "أحسنت {name}!", "Браво {name}!", "Браво {name}!", "Brawo {name}!", "Muito bem {name}!", "Молодец {name}!", "Bravo {name}!", "آفرین {name}!", "آفرین {name}!"], "whyWrong": ["Neden yanlış?", "Waarom fout?", "Why is it wrong?", "Warum falsch?", "Pourquoi c'est faux ?", "¿Por qué está mal?", "Perché è sbagliato?", "لماذا هو خطأ؟", "Защо е грешно?", "Зашто је погрешно?", "Dlaczego źle?", "Por que está errado?", "Почему неправильно?", "De ce e greșit?", "چرا اشتباه است؟", "ولې غلط دی؟"], "wrongPin": ["PIN yanlış.", "PIN is fout.", "PIN is wrong.", "PIN falsch.", "PIN incorrect.", "PIN incorrecto.", "PIN errato.", "PIN غير صحيح.", "PIN е грешен.", "PIN је погрешан.", "PIN błędny.", "PIN errado.", "PIN неверный.", "PIN greșit.", "PIN اشتباه است.", "PIN غلط دی."], "yesterday": ["Dün", "Gisteren", "Yesterday", "Gestern", "Hier", "Ayer", "Ieri", "أمس", "Вчера", "Јуче", "Wczoraj", "Ontem", "Вчера", "Ieri", "دیروز", "پرون"], "yourAnswer": ["Cevabın", "Jouw antwoord", "Your answer", "Deine Antwort", "Ta réponse", "Tu respuesta", "La tua risposta", "إجابتك", "Твоят отговор", "Твој одговор", "Twoja odpowiedź", "A tua resposta", "Твой ответ", "Răspunsul tău", "پاسخ تو", "ستا ځواب"], "zoo": ["Hayvanat bahçesi", "Dierentuin", "Zoo", "Zoo", "Zoo", "Zoológico", "Zoo", "حديقة حيوانات", "Зоопарк", "Зоолошки врт", "Zoo", "Jardim zoológico", "Зоопарк", "Grădină zoologică", "باغ وحش", "ژوبڼ"]};
+  function v2t(key, params) {
+    var row = V2_I18N[key];
+    var s = row ? (row[appLangIndex()] || row[0]) : key;
+    if (params) Object.keys(params).forEach(function (k) {
+      s = s.split("{" + k + "}").join(String(params[k]));
+    });
+    return s;
+  }
+  function v2El(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function v2Btn(cls, text, fn) {
+    var b = v2El("button", cls, text);
+    b.type = "button";
+    if (fn) b.addEventListener("click", fn);
+    return b;
+  }
+
+  /* ---- durum ---- */
+  var v2State = lsGetJSON("poncik-dil-v2", {});
+  if (!v2State || typeof v2State !== "object") v2State = {};
+  function v2Save() { lsSetJSON("poncik-dil-v2", v2State); }
+  window.__poncikV2 = {
+    noSave: !!v2State.noSave,
+    headphone: !!v2State.headphone
+  };
+  var v2PairState = {
+    src: langByCode(v2State.srcLang) ? v2State.srcLang : (appLang === langCode ? "tr" : appLang),
+    dst: langByCode(v2State.dstLang) ? v2State.dstLang : langCode,
+    auto: v2State.autoDetect !== false,
+    pickSide: "dst"
+  };
+  if (!langByCode(v2PairState.src)) v2PairState.src = "tr";
+  if (!langByCode(v2PairState.dst)) v2PairState.dst = "nl";
+  window.__v2Pair = function () {
+    return { src: v2PairState.src, dst: v2PairState.dst, auto: v2PairState.auto };
+  };
+  function v2Freq() { return lsGetJSON("poncik-dil-lang-freq", {}); }
+  function v2BumpFreq(code) {
+    var f = v2Freq(); f[code] = (f[code] || 0) + 1;
+    lsSetJSON("poncik-dil-lang-freq", f);
+  }
+  function v2SetLearnLang(code) {
+    if (!langByCode(code)) return;
+    langCode = code;
+    lsSet(LS_LANG, langCode);
+    v2BumpFreq(code);
+    renderLangs(); renderMode(); renderDailyWords(); renderPhrases();
+    renderKids(); renderVoiceSettings();
+    if (phase === "live" || phase === "connecting") restart();
+  }
+  function v2SetPair(src, dst) {
+    if (langByCode(src)) v2PairState.src = src;
+    if (langByCode(dst)) v2PairState.dst = dst;
+    v2State.srcLang = v2PairState.src;
+    v2State.dstLang = v2PairState.dst;
+    v2Save();
+    v2BumpFreq(v2PairState.src); v2BumpFreq(v2PairState.dst);
+    if (v2PairState.dst !== langCode && mode === "interpreter") {
+      langCode = v2PairState.dst; lsSet(LS_LANG, langCode);
+      renderDailyWords(); renderPhrases(); renderKids();
+    }
+    v2Sync();
+    if ((phase === "live" || phase === "connecting") && mode === "interpreter") restart();
+  }
+
+  /* ---- API kullanim sayaci (yerel tahmini; kesin kota AI Studio'da) ---- */
+  var v2SessionUsage = { gen: 0, live: 0, tokens: 0 };
+  function v2UsageData() {
+    var d = lsGetJSON("poncik-dil-api-usage", {});
+    if (!d.days) d.days = {};
+    return d;
+  }
+  window.__v2CountUsage = function (kind, meta) {
+    if (kind === "gen") v2SessionUsage.gen++;
+    if (kind === "live") v2SessionUsage.live++;
+    var tok = 0;
+    if (meta && typeof meta === "object") {
+      tok = meta.totalTokenCount || ((meta.promptTokenCount || 0) +
+        (meta.candidatesTokenCount || meta.responseTokenCount || 0));
+    }
+    if (tok) v2SessionUsage.tokens += tok;
+    var d = v2UsageData();
+    var today = todayStr();
+    if (!d.days[today]) d.days[today] = { gen: 0, live: 0, tokens: 0 };
+    if (kind === "gen") d.days[today].gen++;
+    if (kind === "live") d.days[today].live++;
+    if (tok) d.days[today].tokens += tok;
+    var keys = Object.keys(d.days).sort();
+    while (keys.length > 60) delete d.days[keys.shift()];
+    lsSetJSON("poncik-dil-api-usage", d);
+    v2RenderUsage();
+  };
+  /* ~15 dk oturum siniri: uzun oturum kapanirsa sessizce yeniden baglan */
+  var v2LiveSince = 0, v2Reconnects = 0;
+  window.__v2ShouldReconnect = function () {
+    if (phase !== "live" && phase !== "connecting") return false;
+    if (v2Reconnects >= 6) return false;
+    v2Reconnects++;
+    return true;
+  };
+  window.__v2Glossary = function () {
+    return String(v2State.glossary || "").split(/\n+/).map(function (x) { return x.trim(); })
+      .filter(Boolean).join("; ");
+  };
+  window.__v2TeacherExtras = function () {
+    var parts = [];
+    var dialect = v2State.dialect || "";
+    if (dialect) parts.push("LEHÇE/AKSAN: " + dialect + " konuş; kelime seçimini ve telaffuzu buna göre yap.");
+    var glossary = window.__v2Glossary();
+    if (glossary) parts.push("KENDİ TERİMLERİ (aynen koru, çevirme/değiştirme): " + glossary);
+    try {
+      var words = dailyWords().map(function (w) { return w[0]; }).join(", ");
+      if (words) parts.push("BUGÜNÜN KELİMELERİ: sohbette doğal şekilde şu kelimeleri kullandır: " + words + ".");
+    } catch (e) {}
+    parts.push("Düzeltme yaparsan doğru hâli tam olarak \"Doğrusu: ...\" kalıbıyla söyle; uygulama bunu düzeltme kartı olarak gösterir.");
+    return parts.join("\n");
+  };
+  window.__v2StorageFullText = null; /* v2Sync doldurur */
+
+  /* ================= DOM: sade ana sayfa ================= */
+  var v2Main = document.querySelector("main");
+  var v2Topbar = document.querySelector(".topbar");
+  var v2Hero = v2El("section", "v2-hero");
+  var v2HeroTeacher = v2Btn("v2-hero-btn v2-hero-teacher", "", function () { v2StartMode("teacher"); });
+  var v2HeroInterp = v2Btn("v2-hero-btn v2-hero-interp", "", function () { v2StartMode("interpreter"); });
+  var v2HeroFace = v2Btn("v2-hero-btn v2-hero-face", "", function () { v2OpenFace(); });
+  v2Hero.appendChild(v2HeroTeacher);
+  v2Hero.appendChild(v2HeroInterp);
+  v2Hero.appendChild(v2HeroFace);
+  var v2ResumeRow = v2El("div", "v2-resume");
+  v2Hero.appendChild(v2ResumeRow);
+  var v2SearchInput = v2El("input", "v2-search");
+  v2SearchInput.type = "search";
+  var v2SearchResults = v2El("div", "v2-search-results");
+  v2Hero.appendChild(v2SearchInput);
+  v2Hero.appendChild(v2SearchResults);
+  v2Topbar.parentNode.insertBefore(v2Hero, v2Topbar.nextSibling);
+
+  function v2StartMode(m) {
+    if (mode !== m) {
+      mode = m;
+      lsSet(LS_MODE, mode);
+      if (m === "interpreter") activeScenario = null;
+      renderMode(); renderScenarios();
+    }
+    v2Sync();
+    document.getElementById("orbWrap").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (phase === "live" || phase === "connecting") restart();
+    else start();
+  }
+
+  /* Kure icine ses cubuklari + etiket */
+  (function v2OrbBars() {
+    var bars = v2El("span", "v2-orb-bars");
+    bars.setAttribute("aria-hidden", "true");
+    [0.45, 0.75, 1, 0.85, 0.6, 0.95, 0.5].forEach(function (m) {
+      var i = document.createElement("i");
+      i.style.setProperty("--m", m);
+      bars.appendChild(i);
+    });
+    var label = v2El("span", "v2-orb-label", "");
+    label.id = "v2OrbLabel";
+    orb.textContent = "";
+    orb.appendChild(bars);
+    orb.appendChild(label);
+    var carOrb = document.getElementById("carOrb");
+    if (carOrb) carOrb.classList.add("v2-car-orb");
+  })();
+  var _setPhase = setPhase;
+  setPhase = function (p, statusText) {
+    _setPhase(p, statusText);
+    if (p === "live") { if (!v2LiveSince) v2LiveSince = Date.now(); }
+    if (p === "idle") { v2LiveSince = 0; v2Reconnects = 0; }
+    var label = document.getElementById("v2OrbLabel");
+    if (label) label.textContent = orb.getAttribute("aria-label") || "";
+    /* setPhase kure metnini yazar; cubuklar silinmesin diye geri koy */
+    if (!orb.querySelector(".v2-orb-bars")) {
+      var text = orb.textContent;
+      orb.textContent = "";
+      var bars = v2El("span", "v2-orb-bars");
+      bars.setAttribute("aria-hidden", "true");
+      [0.45, 0.75, 1, 0.85, 0.6, 0.95, 0.5].forEach(function (m) {
+        var i = document.createElement("i"); i.style.setProperty("--m", m); bars.appendChild(i);
+      });
+      var lab = v2El("span", "v2-orb-label", text);
+      lab.id = "v2OrbLabel";
+      orb.appendChild(bars); orb.appendChild(lab);
+    } else if (label) {
+      /* kure metni degistiyse etiketi guncelle */
+      var raw = Array.prototype.map.call(orb.childNodes, function (n) {
+        return n.nodeType === 3 ? n.textContent : "";
+      }).join("").trim();
+      if (raw) label.textContent = raw;
+    }
+    Array.prototype.forEach.call(orb.childNodes, function (n) {
+      if (n.nodeType === 3) n.textContent = "";
+    });
+    v2SyncFace();
+  };
+
+  /* ================= Diller paneli ================= */
+  var v2LearnLabel = document.getElementById("learnLabel");
+  var v2LangToggle = v2Btn("v2-lang-toggle", "", function () {
+    var panel = document.getElementById("v2LangPanel");
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) renderLangs();
+  });
+  v2LearnLabel.parentNode.insertBefore(v2LangToggle, v2LearnLabel);
+  v2LearnLabel.hidden = true;
+  var v2LangPanel = v2El("div", "v2-lang-panel");
+  v2LangPanel.id = "v2LangPanel";
+  v2LangPanel.hidden = true;
+  var v2LangSearch = v2El("input", "v2-search");
+  v2LangSearch.type = "search";
+  v2LangSearch.addEventListener("input", function () { renderLangs(); });
+  langsEl.parentNode.insertBefore(v2LangPanel, langsEl);
+  v2LangPanel.appendChild(v2LangSearch);
+  v2LangPanel.appendChild(langsEl);
+  /* Dil cifti: konusulan <-> cevrilecek + yer degistir + otomatik algila */
+  var v2PairRow = v2El("div", "v2-pair");
+  var v2PairSrc = v2Btn("v2-pair-side", "", function () {
+    v2PairState.pickSide = "src"; v2Sync();
+    document.getElementById("v2LangPanel").hidden = false; renderLangs();
+  });
+  var v2SwapBtn = v2Btn("v2-swap", "⇄", function () {
+    v2SetPair(v2PairState.dst, v2PairState.src);
+  });
+  var v2PairDst = v2Btn("v2-pair-side", "", function () {
+    v2PairState.pickSide = "dst"; v2Sync();
+    document.getElementById("v2LangPanel").hidden = false; renderLangs();
+  });
+  v2PairRow.appendChild(v2PairSrc);
+  v2PairRow.appendChild(v2SwapBtn);
+  v2PairRow.appendChild(v2PairDst);
+  v2LangPanel.parentNode.insertBefore(v2PairRow, v2LangPanel);
+  var v2AutoRow = v2El("div", "v2-toolbar");
+  var v2AutoBtn = v2Btn("", "", function () {
+    v2PairState.auto = !v2PairState.auto;
+    v2State.autoDetect = v2PairState.auto; v2Save(); v2Sync();
+  });
+  v2AutoRow.appendChild(v2AutoBtn);
+  v2LangPanel.parentNode.insertBefore(v2AutoRow, v2LangPanel.nextSibling);
+
+  renderLangs = function () {
+    var q = (v2LangSearch.value || "").trim().toLowerCase();
+    var freq = v2Freq();
+    var list = LANGUAGES.slice().sort(function (a, b) {
+      var fa = freq[a.code] || 0, fb = freq[b.code] || 0;
+      if (fb !== fa) return fb - fa;
+      return langName(a.code).localeCompare(langName(b.code), appLocale());
+    });
+    langsEl.innerHTML = "";
+    var shown = 0;
+    list.forEach(function (l) {
+      var name = langName(l.code);
+      if (q && name.toLowerCase().indexOf(q) < 0 &&
+          l.tr.toLowerCase().indexOf(q) < 0 && l.en.toLowerCase().indexOf(q) < 0 &&
+          l.code.indexOf(q) < 0) return;
+      shown++;
+      var b = v2Btn("", name + ((freq[l.code] || 0) > 2 ? " ★" : ""), function () {
+        if (mode === "interpreter") {
+          if (v2PairState.pickSide === "src") v2SetPair(l.code, v2PairState.dst);
+          else v2SetPair(v2PairState.src, l.code);
+          langCode = v2PairState.dst; lsSet(LS_LANG, langCode);
+          renderDailyWords(); renderPhrases(); renderKids(); renderVoiceSettings();
+        } else {
+          v2SetLearnLang(l.code);
+          v2SetPair(v2PairState.src, l.code);
+        }
+        renderLangs(); v2Sync();
+      });
+      var selected = mode === "interpreter"
+        ? (v2PairState.pickSide === "src" ? l.code === v2PairState.src : l.code === v2PairState.dst)
+        : l.code === langCode;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+      langsEl.appendChild(b);
+    });
+    if (!shown) langsEl.appendChild(v2El("p", "empty-note", v2t("noResults")));
+  };
+
+  /* ================= Gruplar + alt menu ================= */
+  var v2GroupsWrap = v2El("div", "v2-groups");
+  var v2GroupDefs = [
+    { id: "lessons", icon: "📚", key: "lessons",
+      panels: ["dailyLessonPanel", "scenarioPanel", "cameraPanel"] },
+    { id: "exams", icon: "📝", key: "exams", panels: ["practicePanel"] },
+    { id: "daily", icon: "🌱", key: "dailyLearning",
+      panels: ["dailyPanel", "picPanel", "savedPanel", "phrasesPanel", "weeklyPanel", "mistakesPanel"],
+      offline: true },
+    { id: "kids", icon: "🧒", key: "kidsLessons", panels: ["kidsPanel"], offline: true },
+    { id: "history", icon: "🕘", key: "historyPage",
+      panels: ["historyPanel", "convHistoryPanel"] }
+  ];
+  var v2GroupEls = {};
+  v2GroupDefs.forEach(function (g) {
+    var det = v2El("details", "v2-group");
+    det.id = "v2Group-" + g.id;
+    var sum = v2El("summary", "");
+    sum.innerHTML = "";
+    var ico = v2El("span", "", g.icon);
+    var title = v2El("span", "v2-group-title", "");
+    title.setAttribute("data-v2-key", g.key);
+    sum.appendChild(ico); sum.appendChild(title);
+    if (g.offline) {
+      var badge = v2El("span", "v2-offline-badge", "");
+      badge.setAttribute("data-v2-key", "offlineReady");
+      sum.appendChild(badge);
+    }
+    det.appendChild(sum);
+    var body = v2El("div", "v2-group-body");
+    det.appendChild(body);
+    g.panels.forEach(function (pid) {
+      var p = document.getElementById(pid);
+      if (p) body.appendChild(p);
+    });
+    v2GroupEls[g.id] = det;
+    v2GroupsWrap.appendChild(det);
+  });
+  var v2Help = document.querySelector(".help");
+  if (v2Help && v2Help.parentNode) v2Help.parentNode.insertBefore(v2GroupsWrap, v2Help);
+  else v2Main.appendChild(v2GroupsWrap);
+  /* Ayarlar grubu (ayar penceresini acar) */
+  var v2SettingsGroup = v2Btn("v2-chip", "", function () { openSettings(false); });
+  v2SettingsGroup.style.width = "100%";
+  v2SettingsGroup.style.minHeight = "64px";
+  v2SettingsGroup.style.fontSize = "18px";
+  v2SettingsGroup.style.textAlign = "start";
+  v2GroupsWrap.appendChild(v2SettingsGroup);
+
+  var v2BottomNav = v2El("nav", "v2-bottomnav");
+  var v2NavDefs = [
+    { id: "home", icon: "🏠", key: null },
+    { id: "lessons", icon: "📚", key: "lessons" },
+    { id: "exams", icon: "📝", key: "exams" },
+    { id: "daily", icon: "🌱", key: "dailyLearning" },
+    { id: "kids", icon: "🧒", key: "kidsLessons" }
+  ];
+  var v2NavBtns = {};
+  v2NavDefs.forEach(function (n) {
+    var b = v2Btn("", "", function () {
+      Object.keys(v2NavBtns).forEach(function (k) {
+        v2NavBtns[k].setAttribute("aria-pressed", k === n.id ? "true" : "false");
+      });
+      if (n.id === "home") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      var det = v2GroupEls[n.id];
+      if (det) {
+        det.open = true;
+        det.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    b.setAttribute("aria-pressed", n.id === "home" ? "true" : "false");
+    v2NavBtns[n.id] = b;
+    v2BottomNav.appendChild(b);
+  });
+  document.body.appendChild(v2BottomNav);
+
+  /* ================= Konusma araclari + duzeltme karti ================= */
+  var v2Correction = v2El("div", "v2-correction");
+  v2Correction.hidden = true;
+  transcriptEl.parentNode.insertBefore(v2Correction, transcriptEl.nextSibling);
+  var v2Toolbar = v2El("div", "v2-toolbar");
+  transcriptEl.parentNode.insertBefore(v2Toolbar, v2Correction.nextSibling);
+  var v2LastTurn = { me: "", poncik: "" };
+  function v2CopyText(text) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showVoiceToast(v2t("saved")); });
+    } else {
+      var ta = v2El("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); } catch (e) {}
+      ta.remove(); showVoiceToast(v2t("saved"));
+    }
+  }
+  function v2ShareText(text) {
+    if (!text) return;
+    if (navigator.share) navigator.share({ text: text }).catch(function () {});
+    else v2CopyText(text);
+  }
+  var v2TbReplay = v2Btn("", "", function () {
+    if (v2LastTurn.poncik) speakWord(v2LastTurn.poncik, mode === "interpreter" ? v2PairState.dst : langCode);
+  });
+  var v2TbSlow = v2Btn("", "", function () {
+    if (phase === "live") slowBtn.click();
+    else if (v2LastTurn.poncik) speakText(v2LastTurn.poncik,
+      (langByCode(langCode) || {}).tts || appLocale(), { rate: 0.55 });
+  });
+  var v2TbCopy = v2Btn("", "", function () {
+    v2CopyText([v2LastTurn.me, v2LastTurn.poncik].filter(Boolean).join("\n"));
+  });
+  var v2TbShare = v2Btn("", "", function () {
+    v2ShareText([v2LastTurn.me, v2LastTurn.poncik].filter(Boolean).join("\n"));
+  });
+  var v2TbBack = v2Btn("", "", function () {
+    var text = v2LastTurn.poncik;
+    if (!text) return;
+    v2Correction.hidden = false;
+    v2Correction.textContent = "…";
+    geminiGenerate([{ text: "Translate the following text back into " +
+      ((langByCode(v2PairState.src) || {}).en || "Turkish") +
+      " exactly, only the translation, nothing else:\n" + text }], false)
+      .then(function (res) {
+        v2Correction.textContent = v2t("backTranslation") + ": " +
+          (res && res.text ? res.text : geminiErrorText(res && res.error));
+      });
+  });
+  var v2TbShow = v2Btn("", "", function () { v2ShowFull(v2LastTurn.poncik || v2LastTurn.me); });
+  var v2TbHint = v2Btn("", "", function () {
+    if (phase === "live" && mode === "teacher") {
+      sendTextInstruction("[İpucu] Takıldım. " + explainLangTr() +
+        " tek cümlelik ipucu ve cümle başlangıcı ver, cevabı söyleme.");
+    } else {
+      showVoiceToast(v2t("hintWhenStuck"));
+    }
+  });
+  [v2TbReplay, v2TbSlow, v2TbCopy, v2TbShare, v2TbBack, v2TbShow, v2TbHint]
+    .forEach(function (b) { v2Toolbar.appendChild(b); });
+
+  window.__v2OnTurn = function (meText, poncikText) {
+    if (meText) v2LastTurn.me = meText;
+    if (poncikText) v2LastTurn.poncik = poncikText;
+    v2State.lastTurn = { me: v2LastTurn.me, poncik: v2LastTurn.poncik, mode: mode,
+      lang: langCode, t: Date.now() };
+    v2Save(); v2RenderResume();
+    if (mode === "teacher" && poncikText) {
+      var cm = poncikText.match(/Doğrusu\s*:\s*([^.!?\n]+[.!?]?)/i);
+      if (cm) {
+        v2Correction.hidden = false;
+        v2Correction.innerHTML = "";
+        v2Correction.appendChild(v2El("strong", "", v2t("correctionCard") + ": "));
+        v2Correction.appendChild(document.createTextNode(cm[1].trim() + "  "));
+        var why = v2Btn("mini-btn", v2t("whyWrong"), function () {
+          why.disabled = true;
+          geminiGenerate([{ text: "A learner said: \"" + (meText || "") +
+            "\" The correct form is: \"" + cm[1].trim() + "\" Explain in " +
+            appLangEnName() + " in at most 2 short sentences why the first is wrong. Simple everyday words." }], false)
+            .then(function (res) {
+              var p = v2El("p", "v2-result",
+                res && res.text ? res.text : geminiErrorText(res && res.error));
+              v2Correction.appendChild(p);
+            });
+        });
+        v2Correction.appendChild(why);
+      }
+    }
+    v2SyncFace();
+  };
+  window.__v2OnTranscript = function () { v2SyncFace(); };
+
+  /* Tam ekran goster (ekran kapanmaz) */
+  var v2ShowEl = v2El("div", "v2-show");
+  v2ShowEl.hidden = true;
+  var v2ShowText = v2El("p", "", "");
+  v2ShowEl.appendChild(v2ShowText);
+  document.body.appendChild(v2ShowEl);
+  var v2WakeLock = null;
+  function v2ShowFull(text) {
+    if (!text) return;
+    v2ShowText.textContent = text;
+    v2ShowEl.hidden = false;
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request("screen").then(function (wl) { v2WakeLock = wl; })
+        .catch(function () {});
+    }
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    }
+  }
+  v2ShowEl.addEventListener("click", function () {
+    v2ShowEl.hidden = true;
+    if (v2WakeLock) { try { v2WakeLock.release(); } catch (e) {} v2WakeLock = null; }
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+  });
+
+  /* ================= Gecmis: tarih gruplari + secerek sil + geri al ================= */
+  var v2UndoStack = [];
+  function v2DayLabel(ts) {
+    var d = new Date(ts);
+    var today = todayStr(), yesterday = todayStr(new Date(Date.now() - 86400000));
+    var ds = todayStr(d);
+    if (ds === today) return v2t("today");
+    if (ds === yesterday) return v2t("yesterday");
+    return d.toLocaleDateString(appLocale(), { day: "numeric", month: "long", year: "numeric" });
+  }
+  function v2TimeLabel(ts) {
+    return new Date(ts).toLocaleTimeString(appLocale(), { hour: "2-digit", minute: "2-digit" });
+  }
+  function v2HistTools(box, kind) {
+    var tools = v2El("div", "v2-hist-tools");
+    var selAll = v2Btn("", v2t("selectAll"), function () {
+      box.querySelectorAll(".v2-hist-check").forEach(function (c) { c.checked = true; });
+    });
+    var delSel = v2Btn("danger", v2t("deleteSelected"), function () {
+      var idx = [];
+      box.querySelectorAll(".v2-hist-check:checked").forEach(function (c) {
+        idx.push(parseInt(c.getAttribute("data-i"), 10));
+      });
+      if (idx.length) v2DeleteHistory(kind, idx);
+    });
+    var delAll = v2Btn("danger", v2t("deleteAll"), function () {
+      var list = kind === "interp" ? historyItems() : convHistoryItems();
+      v2DeleteHistory(kind, list.map(function (_, i) { return i; }));
+    });
+    var undo = v2Btn("", v2t("undo"), function () {
+      var last = v2UndoStack.pop();
+      if (!last) return;
+      if (last.kind === "interp") { lsSetJSON(LS_HISTORY, last.list); renderHistory(); }
+      else { lsSetJSON(LS_CONV, last.list); renderConvHistory(); }
+    });
+    undo.hidden = !v2UndoStack.some(function (u) { return u.kind === kind; });
+    [selAll, delSel, delAll, undo].forEach(function (b) { tools.appendChild(b); });
+    return tools;
+  }
+  function v2DeleteHistory(kind, indexes) {
+    var list = kind === "interp" ? historyItems() : convHistoryItems();
+    v2UndoStack.push({ kind: kind, list: list.slice() });
+    if (v2UndoStack.length > 5) v2UndoStack.shift();
+    var drop = {};
+    indexes.forEach(function (i) { drop[i] = true; });
+    var kept = list.filter(function (_, i) { return !drop[i]; });
+    if (kind === "interp") { lsSetJSON(LS_HISTORY, kept); renderHistory(); }
+    else { lsSetJSON(LS_CONV, kept); renderConvHistory(); }
+  }
+  renderHistory = function () {
+    var box = document.getElementById("historyList");
+    var actions = document.getElementById("historyActions");
+    if (!box) return;
+    var list = historyItems();
+    box.innerHTML = "";
+    if (actions) actions.hidden = true;
+    if (!list.length) {
+      box.appendChild(v2El("p", "empty-note", t("historyEmpty")));
+      return;
+    }
+    box.appendChild(v2HistTools(box, "interp"));
+    var groups = {}, order = [];
+    list.forEach(function (item, i) {
+      var label = v2DayLabel(item.t);
+      if (!groups[label]) { groups[label] = []; order.push(label); }
+      groups[label].push({ item: item, i: i });
+    });
+    order.forEach(function (label, gi) {
+      var det = v2El("details", "v2-hist-group");
+      if (gi === 0) det.open = true;
+      det.appendChild(v2El("summary", "", label + " (" + groups[label].length + ")"));
+      groups[label].forEach(function (entry) {
+        var item = entry.item;
+        var row = v2El("div", "hist-item");
+        var check = v2El("input", "v2-hist-check");
+        check.type = "checkbox";
+        check.setAttribute("data-i", String(entry.i));
+        row.appendChild(check);
+        var main = v2El("div", "hist-main");
+        if (item.src) main.appendChild(v2El("div", "hist-src", item.src));
+        if (item.dst) main.appendChild(v2El("div", "hist-dst", item.dst));
+        var pairText = item.srcLang && item.dstLang
+          ? langName(item.srcLang) + " ⇄ " + langName(item.dstLang)
+          : (item.lang ? langName(item.lang) : "");
+        main.appendChild(v2El("div", "hist-time",
+          v2TimeLabel(item.t) + (pairText ? " · " + pairText : "")));
+        row.appendChild(main);
+        var copy = v2Btn("mini-btn", v2t("copy"), function () {
+          v2CopyText([item.src, item.dst].filter(Boolean).join("\n"));
+        });
+        var del = v2Btn("mini-btn danger", t("delete"), function () {
+          v2DeleteHistory("interp", [entry.i]);
+        });
+        row.appendChild(copy); row.appendChild(del);
+        det.appendChild(row);
+      });
+      box.appendChild(det);
+    });
+  };
+  renderConvHistory = function () {
+    setText("convHistoryTitle", t("convHistoryTitle"));
+    setText("convHistorySub", t("convHistorySub"));
+    var box = document.getElementById("convHistoryList");
+    var actions = document.getElementById("convHistoryActions");
+    if (!box) return;
+    var list = convHistoryItems();
+    box.innerHTML = "";
+    if (actions) actions.hidden = true;
+    if (!list.length) {
+      box.appendChild(v2El("p", "empty-note", t("convHistoryEmpty")));
+      return;
+    }
+    box.appendChild(v2HistTools(box, "conv"));
+    var groups = {}, order = [];
+    list.forEach(function (session, i) {
+      var label = v2DayLabel(session.t);
+      if (!groups[label]) { groups[label] = []; order.push(label); }
+      groups[label].push({ session: session, i: i });
+    });
+    order.forEach(function (label, gi) {
+      var det = v2El("details", "v2-hist-group");
+      if (gi === 0) det.open = true;
+      det.appendChild(v2El("summary", "", label + " (" + groups[label].length + ")"));
+      groups[label].forEach(function (entry) {
+        var session = entry.session;
+        var item = v2El("div", "conv-item");
+        var head = v2El("div", "conv-head");
+        var check = v2El("input", "v2-hist-check");
+        check.type = "checkbox";
+        check.setAttribute("data-i", String(entry.i));
+        head.appendChild(check);
+        head.appendChild(v2El("div", "conv-meta",
+          v2TimeLabel(session.t) + " · " + langName(session.lang) + " · " +
+          t("convLines", { n: session.lines.length })));
+        var del = v2Btn("mini-btn danger", t("delete"), function () {
+          v2DeleteHistory("conv", [entry.i]);
+        });
+        head.appendChild(del);
+        item.appendChild(head);
+        var linesBox = v2El("div", "conv-lines");
+        session.lines.forEach(function (l) {
+          var p = v2El("p", "");
+          p.appendChild(v2El("strong", "",
+            l.who === "me" ? t("whoMe") : gemVoiceDisplayName(selectedGemVoice()) + ": "));
+          p.appendChild(document.createTextNode(l.text));
+          linesBox.appendChild(p);
+        });
+        item.appendChild(linesBox);
+        det.appendChild(item);
+      });
+      box.appendChild(det);
+    });
+  };
+
+  /* ================= Ana sayfa: devam + bugunun plani + arama ================= */
+  function v2RenderResume() {
+    v2ResumeRow.innerHTML = "";
+    var last = v2State.lastTurn;
+    if (last && (last.me || last.poncik)) {
+      var resume = v2Btn("v2-chip", "▶ " + v2t("resumeWhere"), function () {
+        if (last.lang && langByCode(last.lang)) {
+          langCode = last.lang; lsSet(LS_LANG, langCode);
+        }
+        v2StartMode(last.mode === "interpreter" ? "interpreter" : "teacher");
+      });
+      v2ResumeRow.appendChild(resume);
+    }
+    var plan = v2Btn("v2-chip", "🗓 " + v2t("todayPlan"), function () {
+      var det = v2GroupEls.daily;
+      if (det) { det.open = true; det.scrollIntoView({ behavior: "smooth" }); }
+      var dl = document.getElementById("dailyLessonPanel");
+      var lessons = v2GroupEls.lessons;
+      if (lessons) lessons.open = true;
+      if (dl) dl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    v2ResumeRow.appendChild(plan);
+    var favs = v2Btn("v2-chip", "★ " + v2t("favorites"), function () {
+      phraseCat = "fav"; lsSet("poncik-dil-phrase-cat", "fav"); renderPhrases();
+      var det = v2GroupEls.daily;
+      if (det) { det.open = true; }
+      document.getElementById("phrasesPanel").scrollIntoView({ behavior: "smooth" });
+    });
+    v2ResumeRow.appendChild(favs);
+    var pairChip = v2Btn("v2-chip",
+      "⇄ " + langName(v2PairState.src) + " ⇄ " + langName(v2PairState.dst), function () {
+        v2StartMode("interpreter");
+      });
+    pairChip.title = v2t("lastPair");
+    v2ResumeRow.appendChild(pairChip);
+    var goal = v2State.speakingGoal || 10;
+    var today = statsToday(statsData());
+    var mins = Math.round((today.sec || 0) / 60);
+    v2ResumeRow.appendChild(v2El("span", "v2-chip",
+      mins >= goal ? "🎯 " + v2t("goalDone")
+                   : "🎯 " + v2t("goalLeft", { n: Math.max(0, goal - mins) })));
+  }
+  v2SearchInput.addEventListener("input", function () {
+    var q = v2SearchInput.value.trim().toLowerCase();
+    v2SearchResults.innerHTML = "";
+    if (q.length < 2) return;
+    var hits = [];
+    try {
+      savedWords().forEach(function (w) {
+        if ((w.word + " " + (w.meaning || "")).toLowerCase().indexOf(q) >= 0)
+          hits.push({ label: "📖 " + w.word + " — " + (w.meaning || ""), fn: function () {
+            v2GroupEls.daily.open = true;
+            document.getElementById("savedPanel").scrollIntoView({ behavior: "smooth" });
+          } });
+      });
+      PHRASES.forEach(function (p) {
+        if ((p.tr + " " + phraseText(p)).toLowerCase().indexOf(q) >= 0)
+          hits.push({ label: "💬 " + phraseText(p), fn: function () {
+            speakWord(phraseText(p), langCode);
+          } });
+      });
+      historyItems().forEach(function (h) {
+        if (((h.src || "") + " " + (h.dst || "")).toLowerCase().indexOf(q) >= 0)
+          hits.push({ label: "🕘 " + (h.dst || h.src), fn: function () {
+            v2GroupEls.history.open = true;
+            document.getElementById("historyPanel").scrollIntoView({ behavior: "smooth" });
+          } });
+      });
+      LANGUAGES.forEach(function (l) {
+        if (langName(l.code).toLowerCase().indexOf(q) >= 0 || l.tr.toLowerCase().indexOf(q) >= 0)
+          hits.push({ label: "🌍 " + langName(l.code), fn: function () { v2SetLearnLang(l.code); } });
+      });
+    } catch (e) {}
+    hits.slice(0, 12).forEach(function (h) {
+      v2SearchResults.appendChild(v2Btn("", h.label, h.fn));
+    });
+    if (!hits.length) v2SearchResults.appendChild(v2El("p", "empty-note", v2t("noResults")));
+  });
+
+  /* ================= Acil cumleler (tek dokunus, cevrimdisi) ================= */
+  var v2EmergencyPanel = v2El("section", "panel");
+  var v2EmergencyTitle = v2El("h2", "", "");
+  v2EmergencyPanel.appendChild(v2EmergencyTitle);
+  var v2EmergencyRow = v2El("div", "row");
+  v2EmergencyPanel.appendChild(v2EmergencyRow);
+  var v2EmergencyResult = v2El("p", "v2-result", "");
+  v2EmergencyPanel.appendChild(v2EmergencyResult);
+  function v2EmergencySay(key) {
+    var trText = V2_I18N[key][0];
+    v2EmergencyResult.textContent = "…";
+    /* Once hazir ceviri dene: ayni anlamdaki hazir cumle yoksa Gemini;
+       internet yoksa Turkce cumle gosterilir ve seslendirilir. */
+    geminiGenerate([{ text: "Translate into " +
+      ((langByCode(v2PairState.dst) || {}).en || "Dutch") +
+      " only the translation:\n" + trText }], false).then(function (res) {
+      var text = res && res.text ? res.text : trText;
+      v2EmergencyResult.textContent = text;
+      speakWord(text, res && res.text ? v2PairState.dst : "tr");
+      v2ShowFull(text);
+    });
+  }
+  var v2EmergencyBtns = [
+    ["emergencyDoctor", "🩺"], ["emergencyPolice", "🚓"], ["emergencyBreakdown", "🚗"]
+  ].map(function (pair) {
+    var b = v2Btn("", pair[1] + " " + V2_I18N[pair[0]][0], function () { v2EmergencySay(pair[0]); });
+    b.setAttribute("data-v2-key", pair[0]);
+    b.setAttribute("data-v2-prefix", pair[1] + " ");
+    v2EmergencyRow.appendChild(b);
+    return b;
+  });
+  v2GroupEls.daily.querySelector(".v2-group-body")
+    .insertBefore(v2EmergencyPanel, v2GroupEls.daily.querySelector(".v2-group-body").firstChild);
+
+  /* ================= Sesli notlar ================= */
+  var v2NotesPanel = v2El("section", "panel");
+  var v2NotesTitle = v2El("h2", "", "");
+  v2NotesPanel.appendChild(v2NotesTitle);
+  var v2NotesList = v2El("div", "");
+  var v2RecordBtn = v2Btn("v2-big-btn", "", null);
+  v2NotesPanel.appendChild(v2RecordBtn);
+  v2NotesPanel.appendChild(v2NotesList);
+  v2GroupEls.history.querySelector(".v2-group-body").appendChild(v2NotesPanel);
+  var v2Recorder = null, v2RecordChunks = [];
+  function v2RenderNotes() {
+    var notes = lsGetJSON("poncik-dil-voice-notes", []);
+    v2NotesList.innerHTML = "";
+    notes.forEach(function (n, i) {
+      var row = v2El("div", "hist-item");
+      row.appendChild(v2El("div", "hist-main",
+        v2DayLabel(n.t) + " " + v2TimeLabel(n.t)));
+      var play = v2Btn("mini-btn", "▶ " + v2t("play"), function () {
+        var audio = new Audio(n.data);
+        audio.play().catch(function () {});
+      });
+      var del = v2Btn("mini-btn danger", t("delete"), function () {
+        var cur = lsGetJSON("poncik-dil-voice-notes", []);
+        cur.splice(i, 1);
+        lsSetJSON("poncik-dil-voice-notes", cur);
+        v2RenderNotes();
+      });
+      row.appendChild(play); row.appendChild(del);
+      v2NotesList.appendChild(row);
+    });
+  }
+  v2RecordBtn.addEventListener("click", function () {
+    if (v2Recorder && v2Recorder.state === "recording") { v2Recorder.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      showVoiceToast(v2t("noResults")); return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      v2RecordChunks = [];
+      v2Recorder = new MediaRecorder(stream);
+      v2Recorder.ondataavailable = function (e) { if (e.data.size) v2RecordChunks.push(e.data); };
+      v2Recorder.onstop = function () {
+        stream.getTracks().forEach(function (tr) { tr.stop(); });
+        v2RecordBtn.textContent = "🎙 " + v2t("recordVoiceNote");
+        var blob = new Blob(v2RecordChunks, { type: v2Recorder.mimeType || "audio/webm" });
+        if (blob.size > 1500000) { showVoiceToast(v2t("storageFull")); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var notes = lsGetJSON("poncik-dil-voice-notes", []);
+          notes.unshift({ t: Date.now(), data: reader.result });
+          lsSetJSON("poncik-dil-voice-notes", notes.slice(0, 20));
+          v2RenderNotes();
+        };
+        reader.readAsDataURL(blob);
+      };
+      v2Recorder.start();
+      v2RecordBtn.textContent = "⏹ " + v2t("stopRecording");
+    }).catch(function () { showVoiceToast(t("micDenied")); });
+  });
+
+  /* ================= Ayarlar ekleri: hakkinda, kullanim, yedek, vb. ================= */
+  var v2SettingsSheet = document.querySelector("#settingsBackdrop .sheet");
+  var v2SettingsExtra = v2El("div", "");
+  if (v2SettingsSheet) v2SettingsSheet.appendChild(v2SettingsExtra);
+  function v2SettingBlock(titleKey) {
+    var block = v2El("div", "setting-block");
+    var strong = v2El("strong", "", "");
+    strong.setAttribute("data-v2-key", titleKey);
+    block.appendChild(strong);
+    v2SettingsExtra.appendChild(block);
+    return block;
+  }
+  /* Hakkinda */
+  var v2AboutBlock = v2SettingBlock("about");
+  var v2AboutBox = v2El("div", "v2-about");
+  v2AboutBlock.appendChild(v2AboutBox);
+  function v2RenderAbout() {
+    v2AboutBox.innerHTML = "";
+    v2AboutBox.appendChild(v2El("strong", "", "Poncik Dil"));
+    v2AboutBox.appendChild(v2El("p", "", v2t("aboutText")));
+    v2AboutBox.appendChild(v2El("p", "", v2t("version") + ": v" + APP_VERSION));
+    v2AboutBox.appendChild(v2El("p", "", v2t("developer") + ": Fahrettin Sevik"));
+  }
+  /* API kullanim sayaci */
+  var v2UsageBlock = v2SettingBlock("apiUsage");
+  var v2UsageBox = v2El("div", "v2-form");
+  v2UsageBlock.appendChild(v2UsageBox);
+  function v2RenderUsage() {
+    if (!v2UsageBox) return;
+    var d = v2UsageData();
+    var today = d.days[todayStr()] || { gen: 0, live: 0, tokens: 0 };
+    v2UsageBox.innerHTML = "";
+    v2UsageBox.appendChild(v2El("p", "v2-result",
+      v2t("sessionUsage") + ": " + v2t("requestsShort", { n: v2SessionUsage.gen + v2SessionUsage.live }) +
+      (v2SessionUsage.tokens ? " · " + v2SessionUsage.tokens + " token" : "")));
+    v2UsageBox.appendChild(v2El("p", "v2-result",
+      v2t("dailyUsage") + ": " + v2t("requestsShort", { n: (today.gen || 0) + (today.live || 0) }) +
+      (today.tokens ? " · " + today.tokens + " token" : "")));
+    var link = v2El("a", "", v2t("officialQuota") + " ↗");
+    link.href = "https://aistudio.google.com/rate-limit";
+    link.target = "_blank"; link.rel = "noopener";
+    v2UsageBox.appendChild(link);
+  }
+  /* Yedekleme / geri yukleme (tek dosya, anahtar haric) */
+  var v2BackupBlock = v2SettingBlock("backupData");
+  var v2BackupForm = v2El("div", "v2-form");
+  v2BackupBlock.appendChild(v2BackupForm);
+  var v2BackupBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var data = { app: "poncik-dil", version: APP_VERSION, t: Date.now(), items: {} };
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("poncik-dil") === 0 && k !== LS_KEY) {
+        data.items[k] = localStorage.getItem(k);
+      }
+    }
+    var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "poncik-dil-yedek.json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+  var v2RestoreInput = v2El("input");
+  v2RestoreInput.type = "file";
+  v2RestoreInput.accept = "application/json,.json";
+  v2RestoreInput.hidden = true;
+  var v2RestoreBtn = v2Btn("v2-big-btn secondary", "", function () { v2RestoreInput.click(); });
+  v2RestoreInput.addEventListener("change", function () {
+    var file = v2RestoreInput.files && v2RestoreInput.files[0];
+    if (!file) return;
+    file.text().then(function (raw) {
+      var data = JSON.parse(raw);
+      if (!data || data.app !== "poncik-dil" || !data.items) throw new Error("bad");
+      Object.keys(data.items).forEach(function (k) {
+        if (k.indexOf("poncik-dil") === 0 && k !== LS_KEY) lsSet(k, String(data.items[k]));
+      });
+      showVoiceToast(v2t("saved"));
+      setTimeout(function () { window.location.reload(); }, 800);
+    }).catch(function () { showVoiceToast(v2t("noResults")); });
+  });
+  v2BackupForm.appendChild(v2BackupBtn);
+  v2BackupForm.appendChild(v2RestoreBtn);
+  v2BackupForm.appendChild(v2RestoreInput);
+  /* Terimler, lehce, kulaklik, gizlilik, hedef, seri dondurma */
+  var v2GlossaryBlock = v2SettingBlock("myGlossary");
+  var v2GlossaryForm = v2El("div", "v2-form");
+  var v2GlossaryInput = v2El("textarea");
+  v2GlossaryInput.rows = 3;
+  v2GlossaryInput.value = v2State.glossary || "";
+  v2GlossaryInput.addEventListener("change", function () {
+    v2State.glossary = v2GlossaryInput.value; v2Save(); showVoiceToast(v2t("saved"));
+  });
+  v2GlossaryForm.appendChild(v2GlossaryInput);
+  v2GlossaryBlock.appendChild(v2GlossaryForm);
+  var v2DialectBlock = v2SettingBlock("dialect");
+  var v2DialectForm = v2El("div", "v2-form");
+  var v2DialectSelect = v2El("select");
+  [["", "—"], ["Belçika Flemenkçesi (Vlaams)", "België / Vlaams"],
+   ["Hollanda Flemenkçesi", "Nederland"], ["Belçika Fransızcası", "Français (Belgique)"],
+   ["Fransa Fransızcası", "Français (France)"], ["Amerikan İngilizcesi", "English (US)"],
+   ["İngiliz İngilizcesi", "English (UK)"], ["Avusturya Almancası", "Deutsch (Österreich)"]]
+   .forEach(function (pair) {
+     var o = v2El("option", "", pair[1]); o.value = pair[0];
+     v2DialectSelect.appendChild(o);
+   });
+  v2DialectSelect.value = v2State.dialect || "";
+  v2DialectSelect.addEventListener("change", function () {
+    v2State.dialect = v2DialectSelect.value; v2Save(); showVoiceToast(v2t("saved"));
+  });
+  v2DialectForm.appendChild(v2DialectSelect);
+  v2DialectBlock.appendChild(v2DialectForm);
+  var v2PrefBlock = v2SettingBlock("headphoneMode");
+  var v2PrefForm = v2El("div", "v2-form");
+  v2PrefBlock.appendChild(v2PrefForm);
+  function v2ToggleBtn(get, set) {
+    var b = v2Btn("v2-big-btn secondary", "", function () {
+      set(!get()); v2Sync();
+    });
+    b._v2Get = get;
+    return b;
+  }
+  var v2HeadphoneBtn = v2ToggleBtn(
+    function () { return !!window.__poncikV2.headphone; },
+    function (v) {
+      window.__poncikV2.headphone = v; v2State.headphone = v; v2Save();
+      if (v && outputAudioEl && outputAudioEl.setSinkId &&
+          navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+        navigator.mediaDevices.enumerateDevices().then(function (devs) {
+          var hp = devs.filter(function (d) {
+            return d.kind === "audiooutput" && /head|kulak|airpod|bluetooth/i.test(d.label || "");
+          })[0];
+          if (hp) outputAudioEl.setSinkId(hp.deviceId).catch(function () {});
+        }).catch(function () {});
+      }
+    });
+  var v2PrivacyBtn = v2ToggleBtn(
+    function () { return !!window.__poncikV2.noSave; },
+    function (v) { window.__poncikV2.noSave = v; v2State.noSave = v; v2Save(); });
+  var v2GoalLabel = v2El("label", "", "");
+  var v2GoalInput = v2El("input");
+  v2GoalInput.type = "number"; v2GoalInput.min = "1"; v2GoalInput.max = "240";
+  v2GoalInput.value = String(v2State.speakingGoal || 10);
+  v2GoalInput.addEventListener("change", function () {
+    v2State.speakingGoal = Math.max(1, parseInt(v2GoalInput.value, 10) || 10);
+    v2Save(); v2RenderResume(); showVoiceToast(v2t("saved"));
+  });
+  var v2FreezeBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var yesterday = todayStr(new Date(Date.now() - 86400000));
+    lsSet("poncik-dil-streak-freeze-day", yesterday);
+    v2State.freezeUsedDay = todayStr(); v2Save();
+    showVoiceToast(v2t("freezeUsed")); v2Sync();
+  });
+  v2PrefForm.appendChild(v2HeadphoneBtn);
+  v2PrefForm.appendChild(v2PrivacyBtn);
+  v2PrefForm.appendChild(v2GoalLabel);
+  v2PrefForm.appendChild(v2GoalInput);
+  v2PrefForm.appendChild(v2FreezeBtn);
+
+  /* ================= Ogrenme ekleri ================= */
+  var v2LearnPanel = v2El("section", "panel");
+  var v2LearnTitle = v2El("h2", "", "");
+  v2LearnPanel.appendChild(v2LearnTitle);
+  var v2LearnForm = v2El("div", "v2-form");
+  v2LearnPanel.appendChild(v2LearnForm);
+  var v2LearnResult = v2El("div", "v2-result", "");
+  v2GroupEls.lessons.querySelector(".v2-group-body").appendChild(v2LearnPanel);
+
+  /* Kendi senaryom */
+  var v2ScenarioInput = v2El("input");
+  v2ScenarioInput.type = "text";
+  var v2ScenarioBtn = v2Btn("v2-big-btn", "", function () {
+    var text = v2ScenarioInput.value.trim();
+    if (!text) return;
+    startScenario({ id: "custom-" + Date.now(), title: text,
+      role: "karşı taraf", goal: "Senaryo: " + text +
+        ". Bu durumu canlandır, günlük hayattan konuş, elektrikçi içeriği ekleme.",
+      vocab: "" });
+  });
+  v2LearnForm.appendChild(v2ScenarioInput);
+  v2LearnForm.appendChild(v2ScenarioBtn);
+  /* Zorlandiklarim + tekrarlayan hatalardan mini ders */
+  var v2DifficultBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var items = mistakeItems();
+    if (!items.length) { v2LearnResult.textContent = v2t("noResults"); return; }
+    var m = items[Math.floor(Math.random() * items.length)];
+    v2LearnResult.innerHTML = "";
+    v2LearnResult.appendChild(v2El("p", "", "✗ " + m.wrong));
+    v2LearnResult.appendChild(v2El("p", "", "✓ " + m.correct));
+    speakWord(m.correct, m.lang || langCode);
+  });
+  var v2MiniBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var items = mistakeItems().slice(0, 8);
+    if (!items.length) { v2LearnResult.textContent = v2t("noResults"); return; }
+    v2LearnResult.textContent = "…";
+    geminiGenerate([{ text: "These are a learner's repeated mistakes (wrong -> correct):\n" +
+      items.map(function (m) { return m.wrong + " -> " + m.correct; }).join("\n") +
+      "\nWrite a very short mini lesson in " + appLangEnName() +
+      ": the pattern, the rule in simple words, and 3 short practice sentences in " +
+      currentLang().en + " with answers. Everyday topics only." }], false)
+      .then(function (res) {
+        v2LearnResult.textContent = res && res.text ? res.text : geminiErrorText(res && res.error);
+      });
+  });
+  v2LearnForm.appendChild(v2DifficultBtn);
+  v2LearnForm.appendChild(v2MiniBtn);
+  /* Golgeleme + dikte + sayi/fiyat/saat: dinle, tekrar et/yaz, kelime kelime renk */
+  var v2Practice = { sentence: "", kind: "" };
+  function v2RandomSentence() {
+    var pool = PHRASES.map(function (p) { return phraseText(p); })
+      .filter(function (x) { return x && x.length < 90; });
+    return pool[Math.floor(Math.random() * pool.length)] || "";
+  }
+  function v2WordCompare(target, said) {
+    var norm = function (w) {
+      return w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    };
+    var saidWords = said.split(/\s+/).map(norm).filter(Boolean);
+    var used = {};
+    var html = "";
+    var correct = 0, total = 0;
+    target.split(/\s+/).forEach(function (w) {
+      var n = norm(w);
+      if (!n) return;
+      total++;
+      var idx = saidWords.indexOf(n);
+      var ok = idx >= 0 && !used[idx];
+      if (ok) { used[idx] = true; correct++; }
+      html += '<span class="' + (ok ? "ok" : "bad") + '">' +
+        w.replace(/</g, "&lt;") + "</span> ";
+    });
+    return { html: html, score: total ? Math.round(correct * 100 / total) : 0 };
+  }
+  var v2ShadowBtn = v2Btn("v2-big-btn secondary", "", function () {
+    v2Practice = { sentence: v2RandomSentence(), kind: "shadow" };
+    v2LearnResult.innerHTML = "";
+    v2LearnResult.appendChild(v2El("p", "", v2t("shadowHint")));
+    v2LearnResult.appendChild(v2El("p", "", v2Practice.sentence));
+    speakWord(v2Practice.sentence, langCode);
+  });
+  var v2DictateBtn = v2Btn("v2-big-btn secondary", "", function () {
+    v2Practice = { sentence: v2RandomSentence(), kind: "dictate" };
+    v2LearnResult.innerHTML = "";
+    v2LearnResult.appendChild(v2El("p", "", v2t("dictateHint")));
+    speakWord(v2Practice.sentence, langCode);
+  });
+  var v2NumbersBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var kinds = ["price", "time", "number"];
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    var value = kind === "price"
+      ? (Math.floor(Math.random() * 90) + 1) + "," + (Math.floor(Math.random() * 90) + 10) + " €"
+      : kind === "time"
+        ? (Math.floor(Math.random() * 12) + 1) + ":" + (Math.random() < 0.5 ? "00" : "30")
+        : String(Math.floor(Math.random() * 900) + 10);
+    v2Practice = { sentence: value, kind: "numbers" };
+    v2LearnResult.innerHTML = "";
+    v2LearnResult.appendChild(v2El("p", "", v2t("listenAndWrite")));
+    speakWord(value, langCode);
+  });
+  var v2AnswerInput = v2El("input");
+  v2AnswerInput.type = "text";
+  var v2CheckBtn = v2Btn("v2-big-btn", "", function () {
+    if (!v2Practice.sentence) return;
+    var said = v2AnswerInput.value.trim();
+    var cmp = v2WordCompare(v2Practice.sentence, said);
+    v2LearnResult.innerHTML = cmp.html +
+      "<p>" + v2t("score", { n: cmp.score }) + "</p>" +
+      "<p>" + v2t("correctAnswer") + ": " +
+      v2Practice.sentence.replace(/</g, "&lt;") + "</p>";
+    if (cmp.score < 100) statsAddHard(v2Practice.sentence.split(/\s+/)[0]);
+    markActivity();
+  });
+  var v2MicBtn = v2Btn("v2-big-btn secondary", "🎙", function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { showVoiceToast(v2t("noResults")); return; }
+    var rec = new SR();
+    rec.lang = (langByCode(langCode) || {}).tts || appLocale();
+    rec.interimResults = false;
+    rec.onresult = function (e) {
+      v2AnswerInput.value = e.results[0][0].transcript;
+      v2CheckBtn.click();
+    };
+    rec.onerror = function () { showVoiceToast(v2t("noResults")); };
+    try { rec.start(); } catch (e) {}
+  });
+  [v2ShadowBtn, v2DictateBtn, v2NumbersBtn, v2AnswerInput, v2MicBtn, v2CheckBtn]
+    .forEach(function (e) { v2LearnForm.appendChild(e); });
+  v2LearnPanel.appendChild(v2LearnResult);
+  /* Toplanti canli altyazisi (konusmacilar farkli renk) */
+  var v2MeetingBtn = v2Btn("v2-big-btn secondary", "", null);
+  var v2MeetingBox = v2El("div", "");
+  v2LearnForm.appendChild(v2MeetingBtn);
+  v2LearnPanel.appendChild(v2MeetingBox);
+  var v2MeetingRec = null, v2Speaker = 0, v2LastFinalAt = 0;
+  var v2SpeakerColors = ["#e3eeff", "#e6f6ec", "#fff4e0", "#fde7f3"];
+  v2MeetingBtn.addEventListener("click", function () {
+    if (v2MeetingRec) {
+      try { v2MeetingRec.stop(); } catch (e) {}
+      v2MeetingRec = null;
+      v2MeetingBtn.textContent = "🎙 " + v2t("meetingSubtitles");
+      return;
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { showVoiceToast(v2t("noResults")); return; }
+    var rec = new SR();
+    rec.lang = (langByCode(v2PairState.src) || {}).tts || appLocale();
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = function (e) {
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (!e.results[i].isFinal) continue;
+        var text = e.results[i][0].transcript.trim();
+        if (!text) continue;
+        if (Date.now() - v2LastFinalAt > 4000) v2Speaker = (v2Speaker + 1) % 4;
+        v2LastFinalAt = Date.now();
+        var line = v2El("div", "v2-meeting-line",
+          v2t("speaker", { n: v2Speaker + 1 }) + ": " + text);
+        line.style.background = v2SpeakerColors[v2Speaker];
+        line.style.color = "#14213d";
+        v2MeetingBox.appendChild(line);
+        geminiGenerate([{ text: "Translate into " +
+          ((langByCode(v2PairState.dst) || {}).en || "Dutch") +
+          " only the translation:\n" + text }], false).then(function (res) {
+          if (res && res.text) line.appendChild(v2El("div", "", "→ " + res.text));
+        });
+      }
+    };
+    rec.onend = function () { if (v2MeetingRec === rec) { try { rec.start(); } catch (e) {} } };
+    rec.onerror = function () {};
+    v2MeetingRec = rec;
+    try { rec.start(); } catch (e) {}
+    v2MeetingBtn.textContent = "⏹ " + v2t("meetingSubtitles");
+  });
+
+  /* ================= Cocuk bolumu ================= */
+  var v2KidsPanel = document.getElementById("kidsPanel");
+  var v2KidsExtra = v2El("div", "v2-form");
+  if (v2KidsPanel) v2KidsPanel.appendChild(v2KidsExtra);
+  var v2KidsState = lsGetJSON("poncik-dil-kids-v2", {});
+  if (!v2KidsState.profiles) v2KidsState.profiles = [];
+  if (!v2KidsState.age) v2KidsState.age = "7-9";
+  function v2KidsSave() { lsSetJSON("poncik-dil-kids-v2", v2KidsState); }
+  function v2KidsProfile() {
+    return v2KidsState.profiles.filter(function (p) {
+      return p.name === v2KidsState.activeProfile;
+    })[0] || v2KidsState.profiles[0] || null;
+  }
+  function v2KidsMinutesToday() {
+    var key = "poncik-dil-kids-min-" + todayStr();
+    return parseInt(lsGet(key) || "0", 10) || 0;
+  }
+  var v2KidsTimer = null;
+  function v2KidsCheckLimit() {
+    var limit = v2KidsState.dailyLimit || 0;
+    if (limit && v2KidsMinutesToday() >= limit) {
+      showVoiceToast(v2t("timeUp"));
+      return false;
+    }
+    if (!v2KidsTimer) {
+      v2KidsTimer = setInterval(function () {
+        var key = "poncik-dil-kids-min-" + todayStr();
+        lsSet(key, String(v2KidsMinutesToday() + 1));
+        if (v2KidsState.dailyLimit && v2KidsMinutesToday() >= v2KidsState.dailyLimit) {
+          showVoiceToast(v2t("timeUp"));
+        }
+      }, 60000);
+    }
+    return true;
+  }
+  window.__v2KidsCorrect = function () {
+    var profile = v2KidsProfile();
+    var name = profile ? profile.name : "";
+    if (profile) {
+      profile.stars = (profile.stars || 0) + 1;
+      profile.correct = (profile.correct || 0) + 1;
+      v2KidsSave();
+    }
+    if (name) {
+      setTimeout(function () { speakAppLang(v2t("wellDoneName", { name: name })); }, 900);
+    }
+    v2RenderKidsExtra();
+  };
+  /* Profil + yas + rozet + ebeveyn raporu/kilidi/sure */
+  var v2KidsProfileRow = v2El("div", "v2-form");
+  var v2KidsNameInput = v2El("input"); v2KidsNameInput.type = "text";
+  var v2KidsAddBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var name = v2KidsNameInput.value.trim();
+    if (!name) return;
+    v2KidsState.profiles.push({ name: name, stars: 0, correct: 0, played: 0 });
+    v2KidsState.activeProfile = name;
+    v2KidsNameInput.value = "";
+    v2KidsSave(); v2RenderKidsExtra();
+  });
+  var v2KidsAgeSelect = v2El("select");
+  ["4-6", "7-9", "10+"].forEach(function (a) {
+    var o = v2El("option", "", a); o.value = a; v2KidsAgeSelect.appendChild(o);
+  });
+  v2KidsAgeSelect.value = v2KidsState.age;
+  v2KidsAgeSelect.addEventListener("change", function () {
+    v2KidsState.age = v2KidsAgeSelect.value; v2KidsSave();
+  });
+  var v2KidsInfo = v2El("div", "v2-result", "");
+  var v2KidsLimitInput = v2El("input");
+  v2KidsLimitInput.type = "number"; v2KidsLimitInput.min = "0"; v2KidsLimitInput.max = "240";
+  v2KidsLimitInput.value = String(v2KidsState.dailyLimit || 0);
+  v2KidsLimitInput.addEventListener("change", function () {
+    v2KidsState.dailyLimit = parseInt(v2KidsLimitInput.value, 10) || 0;
+    v2KidsSave(); showVoiceToast(v2t("saved"));
+  });
+  var v2KidsPinBtn = v2Btn("v2-big-btn secondary", "", function () {
+    if (!v2KidsState.pin) {
+      var pin = window.prompt(v2t("setPin"));
+      if (pin) { v2KidsState.pin = pin; v2KidsSave(); showVoiceToast(v2t("saved")); }
+    } else {
+      var entered = window.prompt(v2t("enterPin"));
+      if (entered === v2KidsState.pin) {
+        v2KidsState.pin = ""; v2KidsSave(); showVoiceToast(v2t("saved"));
+      } else showVoiceToast(v2t("wrongPin"));
+    }
+    v2RenderKidsExtra();
+  });
+  [v2KidsNameInput, v2KidsAddBtn, v2KidsAgeSelect, v2KidsInfo,
+   v2KidsLimitInput, v2KidsPinBtn].forEach(function (e) { v2KidsProfileRow.appendChild(e); });
+  v2KidsExtra.appendChild(v2KidsProfileRow);
+  function v2RenderKidsExtra() {
+    var profile = v2KidsProfile();
+    var stars = profile ? (profile.stars || 0) : kidsStars;
+    var badges = [];
+    if (stars >= 5) badges.push("🥉");
+    if (stars >= 15) badges.push("🥈");
+    if (stars >= 30) badges.push("🥇");
+    if (stars >= 60) badges.push("🏆");
+    v2KidsInfo.innerHTML = "";
+    v2KidsInfo.appendChild(v2El("p", "",
+      (profile ? profile.name + " · " : "") + "⭐ " + stars +
+      (badges.length ? " · " + v2t("badges") + ": " + badges.join(" ") : "")));
+    v2KidsInfo.appendChild(v2El("p", "",
+      v2t("parentReport") + ": " +
+      v2KidsState.profiles.map(function (p) {
+        return p.name + " ⭐" + (p.stars || 0) + " ✓" + (p.correct || 0);
+      }).join(" · ") || "—"));
+  }
+  /* Zengin degisen cocuk alistirmalari */
+  var V2_KIDS_CATS = [
+    { cat: "colors", items: [["🔴","kırmızı","rood","red"],["🔵","mavi","blauw","blue"],
+      ["🟢","yeşil","groen","green"],["🟡","sarı","geel","yellow"]] },
+    { cat: "numbers", items: [["1️⃣","bir","een","one"],["2️⃣","iki","twee","two"],
+      ["3️⃣","üç","drie","three"],["4️⃣","dört","vier","four"],["5️⃣","beş","vijf","five"]] },
+    { cat: "animals", items: [["🦁","aslan","de leeuw","lion"],["🐘","fil","de olifant","elephant"],
+      ["🐰","tavşan","het konijn","rabbit"],["🦋","kelebek","de vlinder","butterfly"]] },
+    { cat: "fruits", items: [["🍌","muz","de banaan","banana"],["🍇","üzüm","de druif","grape"],
+      ["🍓","çilek","de aardbei","strawberry"],["🍊","portakal","de sinaasappel","orange"]] },
+    { cat: "body", items: [["👁️","göz","het oog","eye"],["👂","kulak","het oor","ear"],
+      ["👃","burun","de neus","nose"],["✋","el","de hand","hand"]] },
+    { cat: "family", items: [["👩","anne","de moeder","mother"],["👨","baba","de vader","father"],
+      ["👧","kız kardeş","de zus","sister"],["👦","erkek kardeş","de broer","brother"]] },
+    { cat: "school", items: [["✏️","kalem","het potlood","pencil"],["🎒","çanta","de tas","bag"],
+      ["📏","cetvel","de liniaal","ruler"],["🖍️","boya","de verf","paint"]] }
+  ];
+  function v2KidsItemWord(item) {
+    if (langCode === "nl") return item[2];
+    if (langCode === "en") return item[3];
+    var kw = KIDS_WORDS.filter(function (k) { return k.tr === item[1]; })[0];
+    return kw ? kidsWord(kw) : item[1];
+  }
+  var v2KidsGameBox = v2El("div", "v2-form");
+  var v2KidsGameBtn = v2Btn("v2-big-btn", "", function () { v2KidsNextGame(); });
+  var v2KidsGameArea = v2El("div", "");
+  v2KidsGameBox.appendChild(v2KidsGameBtn);
+  v2KidsGameBox.appendChild(v2KidsGameArea);
+  v2KidsExtra.appendChild(v2KidsGameBox);
+  function v2KidsNextGame() {
+    if (!v2KidsCheckLimit()) return;
+    var profile = v2KidsProfile();
+    if (profile) { profile.played = (profile.played || 0) + 1; v2KidsSave(); }
+    var types = ["picture", "listen", "missing", "sentence"];
+    var type = types[Math.floor(Math.random() * types.length)];
+    var cat = V2_KIDS_CATS[Math.floor(Math.random() * V2_KIDS_CATS.length)];
+    var items = cat.items.slice();
+    var target = items[Math.floor(Math.random() * items.length)];
+    var optCount = v2KidsState.age === "4-6" ? 2 : (v2KidsState.age === "10+" ? 4 : 3);
+    var options = items.filter(function (x) { return x !== target; })
+      .sort(function () { return Math.random() - 0.5; }).slice(0, optCount - 1)
+      .concat([target]).sort(function () { return Math.random() - 0.5; });
+    v2KidsGameArea.innerHTML = "";
+    var prompt = v2El("p", "v2-result", "");
+    var word = v2KidsItemWord(target);
+    if (type === "picture") prompt.textContent = target[0] + " ?";
+    else if (type === "listen") { prompt.textContent = "🔊 ?"; speakWord(word, langCode); }
+    else if (type === "missing") {
+      var w = word.replace(/^(de|het|le|la|el|die|das|der)\s+/i, "");
+      prompt.textContent = w.charAt(0) + "_" + w.slice(2) + " ?";
+    } else {
+      prompt.textContent = "🧩 " + word + " → ?";
+      speakWord(word, langCode);
+    }
+    v2KidsGameArea.appendChild(prompt);
+    var grid = v2El("div", "v2-kids-opts");
+    options.forEach(function (item) {
+      var label = type === "listen" ? item[0] : v2KidsItemWord(item);
+      var b = v2Btn("", label, function () {
+        if (item === target) {
+          b.classList.add("correct");
+          kidsStars++;
+          lsSet("poncik-dil-kids-stars", String(kidsStars));
+          window.__v2KidsCorrect(word);
+          speakWord(word, langCode);
+          setTimeout(v2KidsNextGame, 1600);
+        } else {
+          b.classList.add("wrong"); b.disabled = true;
+        }
+      });
+      grid.appendChild(b);
+    });
+    v2KidsGameArea.appendChild(grid);
+  }
+  /* Sahne modu + hece hece + hikaye */
+  var V2_SCENES = {
+    kitchen: [["🍞","ekmek","het brood","bread"],["🥛","süt","de melk","milk"],
+      ["🍳","yumurta","het ei","egg"],["🧀","peynir","de kaas","cheese"],
+      ["🍎","elma","de appel","apple"],["☕","kahve","de koffie","coffee"]],
+    zoo: [["🦁","aslan","de leeuw","lion"],["🐘","fil","de olifant","elephant"],
+      ["🦒","zürafa","de giraf","giraffe"],["🐵","maymun","de aap","monkey"],
+      ["🦓","zebra","de zebra","zebra"],["🐧","penguen","de pinguïn","penguin"]],
+    school: [["📖","kitap","het boek","book"],["✏️","kalem","het potlood","pencil"],
+      ["🎒","çanta","de tas","bag"],["🪑","sandalye","de stoel","chair"],
+      ["🖍️","boya","de verf","paint"],["📏","cetvel","de liniaal","ruler"]]
+  };
+  var v2SceneRow = v2El("div", "v2-toolbar");
+  var v2SceneArea = v2El("div", "");
+  [["kitchen", "🍳"], ["zoo", "🦁"], ["school", "🏫"]].forEach(function (pair) {
+    var b = v2Btn("", pair[1], function () {
+      if (!v2KidsCheckLimit()) return;
+      v2SceneArea.innerHTML = "";
+      v2SceneArea.appendChild(v2El("p", "v2-result", v2t("tapObject")));
+      var grid = v2El("div", "v2-scene");
+      V2_SCENES[pair[0]].forEach(function (item) {
+        var word = v2KidsItemWord(item);
+        var btn = v2Btn("", "", function () {
+          speakWord(word, langCode);
+          setTimeout(function () {
+            geminiGenerate([{ text: "Write one very short simple sentence for a child in " +
+              currentLang().en + " using the word \"" + word + "\". Only the sentence." }], false)
+              .then(function (res) {
+                if (res && res.text) {
+                  v2SceneArea.appendChild(v2El("p", "v2-result", res.text));
+                  speakWord(res.text, langCode);
+                }
+              });
+          }, 700);
+        });
+        btn.appendChild(document.createTextNode(item[0]));
+        btn.appendChild(v2El("small", "", word));
+        grid.appendChild(btn);
+      });
+      v2SceneArea.appendChild(grid);
+    });
+    b.setAttribute("data-v2-key", pair[0] === "school" ? "schoolScene" : pair[0]);
+    b.setAttribute("data-v2-prefix", pair[1] + " ");
+    v2SceneRow.appendChild(b);
+  });
+  v2KidsExtra.appendChild(v2SceneRow);
+  v2KidsExtra.appendChild(v2SceneArea);
+  var v2SyllableBtn = v2Btn("v2-big-btn secondary", "", function () {
+    var kw = KIDS_WORDS[Math.floor(Math.random() * KIDS_WORDS.length)];
+    var word = kidsWord(kw).replace(/^(de|het|le|la|el|die|das|der)\s+/i, "");
+    var syllables = word.match(/[^aeiouyà-ÿ]*[aeiouyà-ÿ]+(?:[^aeiouyà-ÿ](?![aeiouyà-ÿ]))?/gi) || [word];
+    v2SceneArea.innerHTML = "";
+    v2SceneArea.appendChild(v2El("p", "v2-result",
+      kw.emoji + " " + syllables.join(" · ")));
+    var i = 0;
+    (function next() {
+      if (i >= syllables.length) { speakWord(kidsWord(kw), langCode); return; }
+      speakWord(syllables[i], langCode);
+      i++;
+      setTimeout(next, 900);
+    })();
+  });
+  var v2StoryBtn = v2Btn("v2-big-btn secondary", "", function () {
+    if (!v2KidsCheckLimit()) return;
+    v2SceneArea.innerHTML = "…";
+    geminiGenerate([{ text: "Write a very short story (5 short sentences) for a child aged " +
+      v2KidsState.age + " in " + currentLang().en +
+      ". Everyday friendly topic, no electrician content. Only the story." }], false)
+      .then(function (res) {
+        v2SceneArea.innerHTML = "";
+        if (!res || !res.text) {
+          v2SceneArea.textContent = geminiErrorText(res && res.error);
+          return;
+        }
+        var p = v2El("p", "v2-result", "");
+        res.text.split(/\s+/).forEach(function (w) {
+          var b = v2Btn("word", w + " ", function () { openWord(w.replace(/[^\p{L}]/gu, "")); });
+          p.appendChild(b);
+        });
+        v2SceneArea.appendChild(p);
+        speakWord(res.text, langCode);
+      });
+  });
+  v2KidsExtra.appendChild(v2SyllableBtn);
+  v2KidsExtra.appendChild(v2StoryBtn);
+
+  /* ================= Karsilikli ceviri (iki kure, ust taraf donuk) ================= */
+  var v2Face = v2El("div", "v2-face");
+  v2Face.hidden = true;
+  function v2FaceHalf(top) {
+    var half = v2El("div", "v2-face-half" + (top ? " top" : ""));
+    var orbEl = v2El("div", "v2-face-orb");
+    var bars = v2El("span", "v2-orb-bars");
+    [0.5, 0.85, 1, 0.7, 0.95].forEach(function (m) {
+      var i = document.createElement("i"); i.style.setProperty("--m", m); bars.appendChild(i);
+    });
+    orbEl.appendChild(bars);
+    var text = v2El("div", "v2-face-text", "");
+    var talk = v2Btn("v2-face-talk", "", function () {
+      if (phase === "live" || phase === "connecting") end();
+      else v2StartMode("interpreter");
+      v2SyncFace();
+    });
+    half.appendChild(orbEl);
+    half.appendChild(text);
+    half.appendChild(talk);
+    return { half: half, text: text, talk: talk, orb: orbEl };
+  }
+  var v2FaceTop = v2FaceHalf(true);
+  var v2FaceBottom = v2FaceHalf(false);
+  var v2FaceMid = v2El("div", "v2-face-mid");
+  var v2FacePair = v2El("span", "", "");
+  var v2FaceSwap = v2Btn("", "⇄", function () { v2SetPair(v2PairState.dst, v2PairState.src); });
+  var v2FaceClose = v2Btn("", "✕", function () {
+    v2Face.hidden = true;
+    if (phase === "live" || phase === "connecting") end();
+  });
+  v2FaceMid.appendChild(v2FacePair);
+  v2FaceMid.appendChild(v2FaceSwap);
+  v2FaceMid.appendChild(v2FaceClose);
+  v2Face.appendChild(v2FaceTop.half);
+  v2Face.appendChild(v2FaceMid);
+  v2Face.appendChild(v2FaceBottom.half);
+  document.body.appendChild(v2Face);
+  function v2OpenFace() {
+    if (mode !== "interpreter") {
+      mode = "interpreter"; activeScenario = null;
+      lsSet(LS_MODE, mode); renderMode(); renderScenarios();
+    }
+    v2Face.hidden = false;
+    v2SyncFace();
+    if (phase !== "live" && phase !== "connecting") start();
+  }
+  function v2SyncFace() {
+    if (!v2Face || v2Face.hidden) return;
+    var me = partialMe || v2LastTurn.me || "";
+    var other = partialPoncik || v2LastTurn.poncik || "";
+    v2FaceBottom.text.textContent = me || v2t("transcriptNote");
+    v2FaceTop.text.textContent = other || v2t("transcriptNote");
+    v2FaceBottom.text.scrollTop = v2FaceBottom.text.scrollHeight;
+    v2FaceTop.text.scrollTop = v2FaceTop.text.scrollHeight;
+    var live = phase === "live" || phase === "connecting";
+    [v2FaceTop.talk, v2FaceBottom.talk].forEach(function (b) {
+      b.textContent = live ? "⏹ " + t("end") : "🎙 " + v2t("start");
+      b.setAttribute("aria-pressed", live ? "true" : "false");
+    });
+    v2FacePair.textContent = langName(v2PairState.src) + " ⇄ " + langName(v2PairState.dst);
+    var level = orbWrap.style.getPropertyValue("--level") || "0";
+    v2FaceTop.orb.style.setProperty("--level", level);
+    v2FaceBottom.orb.style.setProperty("--level", level);
+  }
+  setInterval(function () { if (!v2Face.hidden) v2SyncFace(); }, 600);
+
+  /* ================= Senkron / dil degisimi ================= */
+  function v2HeroLabel(btn, icon, titleKey) {
+    btn.innerHTML = "";
+    btn.appendChild(v2El("span", "v2-ico", icon));
+    var wrap = v2El("span", "");
+    wrap.appendChild(document.createTextNode(v2t(titleKey)));
+    btn.appendChild(wrap);
+  }
+  function v2Sync() {
+    window.__v2StorageFullText = v2t("storageFull");
+    v2HeroLabel(v2HeroTeacher, "🎓", "liveTeacher");
+    v2HeroLabel(v2HeroInterp, "🌍", "liveTranslation");
+    v2HeroLabel(v2HeroFace, "👥", "faceToFace");
+    v2HeroTeacher.setAttribute("aria-pressed", mode === "teacher" ? "true" : "false");
+    v2HeroInterp.setAttribute("aria-pressed", mode === "interpreter" ? "true" : "false");
+    v2SearchInput.placeholder = v2t("searchAll");
+    v2LangSearch.placeholder = v2t("searchLanguage");
+    v2LangToggle.textContent = v2t("languages") + ": " +
+      (mode === "interpreter"
+        ? langName(v2PairState.pickSide === "src" ? v2PairState.src : v2PairState.dst)
+        : langName(langCode)) + " ▾";
+    v2PairSrc.innerHTML = "";
+    v2PairSrc.appendChild(v2El("small", "", v2t("spokenLanguage")));
+    v2PairSrc.appendChild(v2El("strong", "", langName(v2PairState.src)));
+    v2PairSrc.setAttribute("aria-pressed", v2PairState.pickSide === "src" ? "true" : "false");
+    v2PairDst.innerHTML = "";
+    v2PairDst.appendChild(v2El("small", "", v2t("targetLanguage")));
+    v2PairDst.appendChild(v2El("strong", "", langName(v2PairState.dst)));
+    v2PairDst.setAttribute("aria-pressed", v2PairState.pickSide === "dst" ? "true" : "false");
+    v2SwapBtn.setAttribute("aria-label", v2t("swapLanguages"));
+    v2AutoBtn.textContent = (v2PairState.auto ? "✓ " : "") + v2t("autoDetect");
+    v2AutoBtn.setAttribute("aria-pressed", v2PairState.auto ? "true" : "false");
+    document.querySelectorAll("[data-v2-key]").forEach(function (e) {
+      e.textContent = (e.getAttribute("data-v2-prefix") || "") + v2t(e.getAttribute("data-v2-key"));
+    });
+    v2SettingsGroup.textContent = "⚙️ " + t("settings");
+    v2NavDefs.forEach(function (n) {
+      var b = v2NavBtns[n.id];
+      b.innerHTML = "";
+      b.appendChild(v2El("span", "v2-ico", n.icon));
+      b.appendChild(document.createTextNode(n.key ? v2t(n.key) : "Poncik"));
+    });
+    v2TbReplay.textContent = "↺ " + v2t("replay");
+    v2TbSlow.textContent = "🐢 " + v2t("slowReplay");
+    v2TbCopy.textContent = "⧉ " + v2t("copy");
+    v2TbShare.textContent = "↗ " + v2t("share");
+    v2TbBack.textContent = "⇄ " + v2t("backTranslation");
+    v2TbShow.textContent = "⛶ " + v2t("showFullScreen");
+    v2TbHint.textContent = "💡 " + v2t("hintWhenStuck");
+    v2EmergencyTitle.textContent = "🆘 " + v2t("emergencyPhrases");
+    v2NotesTitle.textContent = "🎙 " + v2t("voiceNotes");
+    if (!v2Recorder || v2Recorder.state !== "recording")
+      v2RecordBtn.textContent = "🎙 " + v2t("recordVoiceNote");
+    v2BackupBtn.textContent = "⬇ " + v2t("backupData");
+    v2RestoreBtn.textContent = "⬆ " + v2t("restoreData");
+    v2GlossaryInput.placeholder = v2t("glossaryHint");
+    v2HeadphoneBtn.textContent = "🎧 " + v2t("headphoneMode") + ": " +
+      (window.__poncikV2.headphone ? t("on") : t("off"));
+    v2HeadphoneBtn.setAttribute("aria-pressed", window.__poncikV2.headphone ? "true" : "false");
+    v2PrivacyBtn.textContent = "🔒 " + v2t("privacyNoSave") + ": " +
+      (window.__poncikV2.noSave ? t("on") : t("off"));
+    v2PrivacyBtn.setAttribute("aria-pressed", window.__poncikV2.noSave ? "true" : "false");
+    v2GoalLabel.textContent = "🎯 " + v2t("speakingGoal");
+    v2FreezeBtn.textContent = "🧊 " + v2t("streakFreeze") + " — " +
+      (v2State.freezeUsedDay === todayStr() ? v2t("freezeUsed") : v2t("freezeAvailable"));
+    v2LearnTitle.textContent = "✨ " + v2t("lessons");
+    v2ScenarioInput.placeholder = v2t("customScenarioHint");
+    v2ScenarioBtn.textContent = "🎭 " + v2t("customScenario");
+    v2DifficultBtn.textContent = "🔁 " + v2t("difficultReview");
+    v2MiniBtn.textContent = "📘 " + v2t("miniLesson");
+    v2ShadowBtn.textContent = "🗣 " + v2t("shadowing");
+    v2DictateBtn.textContent = "✍️ " + v2t("dictation");
+    v2NumbersBtn.textContent = "🔢 " + v2t("numbersPractice");
+    v2AnswerInput.placeholder = v2t("yourAnswer");
+    v2CheckBtn.textContent = "✓ " + v2t("check");
+    if (!v2MeetingRec) v2MeetingBtn.textContent = "🎙 " + v2t("meetingSubtitles");
+    v2KidsNameInput.placeholder = v2t("childName");
+    v2KidsAddBtn.textContent = "➕ " + v2t("addProfile");
+    v2KidsLimitInput.title = v2t("dailyTimeLimit");
+    v2KidsLimitInput.placeholder = v2t("dailyTimeLimit");
+    v2KidsPinBtn.textContent = "🔐 " + v2t("parentLock") +
+      (v2KidsState.pin ? ": " + t("on") : ": " + t("off"));
+    v2KidsGameBtn.textContent = "🎲 " + v2t("kidsLessons");
+    v2SyllableBtn.textContent = "🔤 " + v2t("syllablePractice");
+    v2StoryBtn.textContent = "📖 " + v2t("storyMode");
+    v2RenderAbout();
+    v2RenderUsage();
+    v2RenderResume();
+    v2RenderKidsExtra();
+    v2RenderNotes();
+    v2SyncFace();
+  }
+  var _renderMode = renderMode;
+  renderMode = function () { _renderMode(); v2Sync(); };
+  var _applyI18n = applyI18n;
+  applyI18n = function () { _applyI18n(); v2Sync(); };
+
+  /* ================= Kalicilik geri yukleme ================= */
+  (function v2RestorePrefs() {
+    var examLevel = document.getElementById("examLevel");
+    var listeningLevel = document.getElementById("listeningLevel");
+    var savedExam = lsGet("poncik-dil-exam-level");
+    var savedListening = lsGet("poncik-dil-listening-level");
+    if (examLevel && savedExam) examLevel.value = savedExam;
+    if (listeningLevel && savedListening) listeningLevel.value = savedListening;
+    if (examLevel) examLevel.addEventListener("change", function () {
+      lsSet("poncik-dil-exam-level", examLevel.value);
+    });
+    if (listeningLevel) listeningLevel.addEventListener("change", function () {
+      lsSet("poncik-dil-listening-level", listeningLevel.value);
+    });
+    [["examModeVoice", "poncik-dil-exam-mode", "voice"],
+     ["examModeWritten", "poncik-dil-exam-mode", "written"],
+     ["listeningModeVoice", "poncik-dil-listening-mode", "voice"],
+     ["listeningModeWritten", "poncik-dil-listening-mode", "written"]]
+     .forEach(function (cfg) {
+       var b = document.getElementById(cfg[0]);
+       if (b) b.addEventListener("click", function () { lsSet(cfg[1], cfg[2]); });
+     });
+    if (v2State.lastTurn) {
+      v2LastTurn.me = v2State.lastTurn.me || "";
+      v2LastTurn.poncik = v2State.lastTurn.poncik || "";
+    }
+  })();
+  v2Sync();
 
   /* ---------- başlangıç ---------- */
   applyBigText(lsGet(LS_BIGTEXT) === "1");
