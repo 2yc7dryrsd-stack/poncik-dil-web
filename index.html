@@ -439,7 +439,7 @@
   .phrase-text { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: break-word; word-break: normal; }
   .phrase-tr { display: block; font-size: 14px; color: #44557a; line-height: 1.4; margin-top: 2px; overflow-wrap: break-word; word-break: normal; }
   .phrase-item { flex-wrap: wrap; }
-  .phrase-tr-btn { flex: none; }
+  .phrase-tr-btn, .phrase-target-btn { flex: 1 1 auto; }
   .fav-btn { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #d5e0f2; background: #fff; color: #b9c6dd; font-size: 22px; line-height: 1; }
   .fav-btn[aria-pressed="true"] { color: #f2a900; border-color: #f3ddae; background: #fff8e6; }
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
@@ -7414,13 +7414,23 @@
       main.setAttribute("aria-label", t("listen") + ": " + phraseText(p));
       var txt = document.createElement("span");
       txt.className = "phrase-text";
-      txt.textContent = "🔊 " + phraseText(p);
+      txt.textContent = phraseText(p);
       var tr = document.createElement("span");
       tr.className = "phrase-tr";
       tr.textContent = p.tr;
       main.appendChild(txt);
       main.appendChild(tr);
       main.addEventListener("click", function () {
+        if (p.x && p.x[langCode]) speakWord(phraseText(p), langCode);
+        else speakText(phraseText(p), "tr-TR");
+        markActivity();
+      });
+      var targetListen = document.createElement("button");
+      targetListen.type = "button";
+      targetListen.className = "mini-btn phrase-target-btn";
+      targetListen.textContent = "🔊 " + langName(langCode) + " " + t("listen").toLowerCase();
+      targetListen.setAttribute("aria-label", langName(langCode) + " " + t("listen") + ": " + phraseText(p));
+      targetListen.addEventListener("click", function () {
         if (p.x && p.x[langCode]) speakWord(phraseText(p), langCode);
         else speakText(phraseText(p), "tr-TR");
         markActivity();
@@ -7449,6 +7459,7 @@
         renderPhrases();
       });
       row.appendChild(main);
+      row.appendChild(targetListen);
       row.appendChild(trListen);
       row.appendChild(fav);
       box.appendChild(row);
