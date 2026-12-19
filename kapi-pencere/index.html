@@ -3438,4 +3438,636 @@ alerts();
 window.KP_PATCH_D={paginate:paginate,topMode:function(){return topMode},setTopMode:function(v){topMode=v;syncTopMode()},signLocked:function(){return signLocked},renderMontage:renderMontage,remainingOf:remainingOf};
 })();
 
-</script></body></html>
+</script>
+<script>
+/* ============================================================================
+   KP PATCH E — batch 2 (Fahrettin phone test 2026-12-19 evening)
+   Local build only; publishing is a separate, approved step.
+   1. Reminder bell with count badge (banners removed from home; only the
+      "prices not set" warning stays as a banner).
+   2. A4 glass table fixed-layout, fits page width (Uw/mm not cut).
+   3. Part/preview card text overlap fix (block SVG, wrapping, solid cards).
+   4. Aligned top section stays aligned with columns below (400/1200/400),
+      each top piece kind selectable + drawn with opening signs, offerte text.
+   5. Ghost/double text while scrolling: remove transforms/backface/will-change/
+      text-shadow/opacity layers, solid fixed bars, no nested preview scroll.
+   6. Preview part cards tap -> edit that part.
+   7. Colour lists: Beyaz first, Antrasit RAL 7016 second, Diger last.
+   8. Hefschuifdeur door shape (thumbnail, slide arrow + handle, NL/TR/FR
+      offerte text, normal door price path).
+   9. Sema screens simplified: main shapes first; Duzen Secimi and Bolum Ekle
+      in collapsed <details> (open state remembered).
+  10. Sineklik/Rolluik filter buttons (Hepsi/Yapildi/Yapilmadi/Teslim...).
+   Records format unchanged (aligned flag already existed; new fields optional).
+   ============================================================================ */
+(function(){
+'use strict';
+if(window.KP_PATCH_E)return;
+var ORIG={};
+['alerts','applyLang','draw','current','renderPreview','renderParts','offerHTML',
+ 'svgFor','shapeKey','shapeName','pickShape','openPick','selectSection','show',
+ 'renderSineklik','renderRolluik','newPart','editPart'].forEach(function(n){ORIG[n]=window[n]});
+function el(id){return document.getElementById(id)}
+function lng(){return (typeof lang!=='undefined'&&lang=='nl')?'nl':'tr'}
+function L(tr,nl){return lng()=='tr'?tr:nl}
+function escE(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+
+ String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDaysStr(n){var d=new Date();d.setDate(d.getDate()+n);return todayStr(d)}
+function fmtE(v){return '€'+(+v||0).toFixed(2)}
+
+/* ---------- i18n additions: TR/NL equal keys, offerte NL/TR/FR equal ------- */
+var NEWK={
+ tr:{reminders:'Hatırlatmalar',noReminders:'Hatırlatma yok',sectionAdd:'Bölüm Ekle (+Sola / +Sağa / +Üste)',
+  fAll:'Hepsi',fMade:'Yapıldı',fNotMade:'Yapılmadı',fDelivered:'Teslim edildi',
+  fNotDelivered:'Teslim edilmedi',fUnpaid:'Ödeme eksik',alignedTop:'hizalı üst',
+  tapToEdit:'Düzenlemek için dokun'},
+ nl:{reminders:'Herinneringen',noReminders:'Geen herinneringen',sectionAdd:'Sectie toevoegen (+Links / +Rechts / +Boven)',
+  fAll:'Alle',fMade:'Gemaakt',fNotMade:'Niet gemaakt',fDelivered:'Geleverd',
+  fNotDelivered:'Niet geleverd',fUnpaid:'Onbetaald',alignedTop:'uitgelijnd boven',
+  tapToEdit:'Tik om te bewerken'}};
+Object.keys(NEWK.tr).forEach(function(k){T.tr[k]=NEWK.tr[k];T.nl[k]=NEWK.nl[k]});
+try{
+ O.nl.topPieces='Bovenlicht';O.tr.topPieces='Üst bölüm';O.fr.topPieces='Imposte';
+ O.nl.hefschuif='Hefschuifdeur';O.tr.hefschuif='Kaldır-sür kapı';
+ O.fr.hefschuif='Porte levante-coulissante';
+}catch(e){}
+
+/* ---------- 8. Hefschuifdeur shape entry (after Schuif) -------------------- */
+var HEF='Hefschuifdeur / Kaldır-sür kapı';
+if(shapes.door&&shapes.door.indexOf(HEF)<0){
+ var at=shapes.door.findIndex(function(s){return /^Schuif/.test(s)});
+ shapes.door.splice(at<0?shapes.door.length:at+1,0,HEF)}
+function isHef(p){return !!(p&&p.type=='door'&&/hefschuif/i.test(p.shape||''))}
+shapeKey=function(p){
+ if(isHef(p))return'hefschuif';
+ return ORIG.shapeKey(p)};
+shapeName=function(p,l){
+ if(isHef(p)){l=l||lng();
+  return l=='tr'?'Kaldır-sür kapı':l=='fr'?'Porte levante-coulissante':'Hefschuifdeur'}
+ return ORIG.shapeName(p,l)};
+pickShape=function(sh){
+ ORIG.pickShape(sh);
+ if(/hefschuif/i.test(sh||'')){
+  var main=sections.find(function(s){return s.pos=='main'})||
+           sections.find(function(s){return s.pos!='top'});
+  if(main){main.kind='schuif';main.mat=false}
+  draw()}};
+
+/* ---------- CSS: ghosting (5), cards (3), A4 table (2), bell/filters ------- */
+var st=document.createElement('style');st.id='kpPatchEStyle';st.textContent=[
+ /* 5 ghost/double text: kill compositing layers + translucent bars */
+ '*{text-shadow:none!important;will-change:auto!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;scroll-behavior:auto!important}',
+ '#bottomNav,.kpToast,.kpAfwRow input[type=checkbox]{transform:none!important;-webkit-transform:none!important}',
+ '.kpToast{left:8px;right:8px;margin-left:auto;margin-right:auto;width:fit-content;box-shadow:none}',
+ 'html,body{background:#eef2f6}body.dark{background:#10161d}',
+ 'main{background:#eef2f6}body.dark main{background:#10161d}',
+ 'header{background:#0b5cad;box-shadow:none}',
+ '#previewBar{background:#0a4f96;max-height:none;overflow:visible}',
+ '#bottomNav{background:#0b5cad;box-shadow:none;border-top:2px solid #084a87}',
+ '#bottomNav button.act{background:#ffffff;color:#0b5cad}',
+ '.card{box-shadow:none;border:1px solid #d5dee7}body.dark .card{border-color:#3a4a5a}',
+ 'canvas#sign.kpLocked{opacity:1}',
+ /* 3 part / preview cards: block SVG so text never flows over the drawing */
+ '.item{overflow:hidden;overflow-wrap:anywhere;word-break:break-word;line-height:1.4;background:#fff}',
+ 'body.dark .item{background:#1a232e}',
+ '.item svg{display:block;max-width:100%;height:auto;margin:0 auto 6px}',
+ '#partsList .item{cursor:pointer}',
+ '#previewCards{display:flex;gap:8px;overflow-x:auto;padding-top:6px;align-items:stretch}',
+ '.pvCard{background:#ffffff;color:#123;border-radius:10px;padding:6px;flex:0 0 106px;max-width:106px;min-width:0;text-align:center;font-size:11px;line-height:1.35;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;cursor:pointer}',
+ '.pvCard svg{display:block;width:100%;height:56px;border:0;background:transparent;margin:0 auto 4px}',
+ '.pvCard>div{overflow-wrap:anywhere;word-break:break-word}',
+ '.shapePick button{overflow:hidden;overflow-wrap:anywhere;word-break:break-word;line-height:1.25}',
+ /* 2 A4 glass table fits page width */
+ '.kpGlassTable,.kpA4Page table,#offerOut table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px}',
+ '.kpGlassTable th,.kpGlassTable td,.kpA4Page table th,.kpA4Page table td{overflow-wrap:anywhere;word-break:break-word;padding:4px 3px;vertical-align:top;text-align:left}',
+ '.kpGlassTable th:nth-child(1),.kpGlassTable td:nth-child(1){width:22%}',
+ '.kpGlassTable th:nth-child(2),.kpGlassTable td:nth-child(2){width:18%}',
+ '.kpGlassTable th:nth-child(3),.kpGlassTable td:nth-child(3){width:16%}',
+ '.kpGlassTable th:nth-child(4),.kpGlassTable td:nth-child(4){width:20%}',
+ '.kpGlassTable th:nth-child(5),.kpGlassTable td:nth-child(5){width:12%}',
+ '.kpGlassTable th:nth-child(6),.kpGlassTable td:nth-child(6){width:12%}',
+ '.kpA4Page{box-shadow:none}',
+ '@media(max-width:600px){.kpA4Page{padding:16px 12px;font-size:12px}.kpGlassTable{font-size:10px}}',
+ /* 1 bell */
+ '#kpBell{position:relative;margin-left:auto;background:#ffffff;color:#0b5cad;border-radius:999px;min-height:46px;min-width:54px;padding:8px 12px;font-size:20px;font-weight:800;flex:none}',
+ '#kpBellCount{position:absolute;top:-6px;right:-6px;background:#c62828;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;font-size:13px;padding:0 5px;text-align:center}',
+ '#kpBellPanel{background:#ffffff;color:#14202e;border-radius:12px;padding:10px;margin-top:8px}',
+ 'body.dark #kpBellPanel{background:#1a232e;color:#e8eef4}',
+ '#kpBellPanel h3{margin:2px 0 8px}',
+ '.kpRemItem{display:block;width:100%;text-align:left;background:#fff3e0;color:#5d4037;border:1px solid #ffb74d;border-radius:10px;padding:12px;margin:6px 0;font-weight:600;min-height:48px}',
+ 'body.dark .kpRemItem{background:#3a2c14;color:#ffe0b2}',
+ '.kp-remind-hit{outline:4px solid #ffb300!important}',
+ /* 9 collapsed sema sections */
+ '#pSema details.kpFold{background:#fff;border:1px solid #ccd;border-radius:12px;padding:6px 10px;margin:10px 0}',
+ 'body.dark #pSema details.kpFold{background:#1a232e;border-color:#3a4a5a}',
+ '#pSema details.kpFold>summary{font-weight:800;font-size:16px;padding:10px 4px;cursor:pointer}',
+ /* 10 filter buttons */
+ '.kpFilterBtns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}',
+ '.kpFilterBtns button{background:#e8f2fb;color:#123;border:2px solid #b9c4d0;border-radius:999px;padding:10px 14px;min-height:46px;font-weight:700;margin:0}',
+ '.kpFilterBtns button.sel{background:#0b5cad;color:#fff;border-color:#0b5cad}',
+ 'body.dark .kpFilterBtns button{background:#2a3948;color:#e8eef4}',
+ 'body.dark .kpFilterBtns button.sel{background:#0b5cad;color:#fff}',
+ '@media print{#kpBell,#kpBellPanel,.kpFilterBtns{display:none!important}.kpGlassTable{font-size:10pt}}'
+].join('\n');document.head.appendChild(st);
+
+/* ---------- 7. Colour order: Beyaz, Antrasit 7016, ..., Diger last -------- */
+var COLOR_FIELDS=['colorOut','colorIn','panelColorOut','panelColorIn',
+ 'rolluikColor','zonColor','skColor','rlColor'];
+function reorderColors(){
+ COLOR_FIELDS.forEach(function(id){
+  var s=el(id);if(!s||!s.options)return;
+  var val=s.value,opts=[].slice.call(s.options);
+  var beyaz=opts.find(function(o){return /9016/.test(o.value)||/^Wit \/ Beyaz$/.test(o.value)});
+  var ant=opts.find(function(o){return /7016/.test(o.value)});
+  var other=opts.find(function(o){return o.value=='__diger__'});
+  var rest=opts.filter(function(o){return o!==beyaz&&o!==ant&&o!==other});
+  [beyaz,ant].concat(rest).concat(other?[other]:[]).filter(Boolean)
+   .forEach(function(o){s.appendChild(o)});
+  if(val)s.value=val;
+ });
+ try{ /* keep the source arrays in the same order for any rebuild */
+  var i=colors.findIndex(function(c){return /7016/.test(c)});
+  if(i>1)colors.splice(1,0,colors.splice(i,1)[0]);
+  if(window.KP_PATCH_B&&KP_PATCH_B.ral){
+   var j=KP_PATCH_B.ral.findIndex(function(r){return r[0]=='7016'});
+   if(j>1)KP_PATCH_B.ral.splice(1,0,KP_PATCH_B.ral.splice(j,1)[0]);}
+ }catch(e){}
+}
+
+/* ---------- 4. Aligned top section ----------------------------------------- */
+function syncAlignedTop(){
+ if(typeof sections==='undefined'||!sections||!sections.length)return false;
+ var tops=sections.filter(function(s){return s.pos=='top'});
+ var cols=sections.filter(function(s){return s.pos!='top'});
+ if(!tops.length||!cols.length||!tops.some(function(s){return s.aligned}))return false;
+ if(tops.length!==cols.length){
+  var old=tops;
+  var rebuilt=cols.map(function(c,i){
+   var t=old[i]||old[old.length-1]||{};
+   return{pos:'top',kind:t.kind||'vast',w:+c.w||400,
+    h:t.h||(typeof defaultTopH=='function'?defaultTopH():320),
+    arch:false,mat:!!t.mat,aligned:true}});
+  sections=sections.filter(function(s){return s.pos!='top'}).concat(rebuilt);
+ }else{
+  tops.forEach(function(t,i){t.w=+cols[i].w;t.aligned=true});
+ }
+ return true;
+}
+current=function(){syncAlignedTop();return ORIG.current()};
+openPick=function(pos){
+ var mode=(window.KP_PATCH_D&&KP_PATCH_D.topMode)?KP_PATCH_D.topMode():'single';
+ if(pos=='top'&&mode=='aligned'){
+  /* re-adding aligned replaces the old top row instead of appending */
+  sections=sections.filter(function(s){return s.pos!='top'});
+ }
+ ORIG.openPick(pos);
+ syncAlignedTop();
+ var d=el('kpSectionDetails');if(d)d.open=true;
+ draw();
+};
+selectSection=function(i){
+ var d=el('kpSectionDetails');if(d)d.open=true;
+ ORIG.selectSection(i);
+};
+
+/* top-piece + hefschuif SVG overlays (drawn over the base schema) */
+function geomOf(p){
+ var secs=(p.sections&&p.sections.length)?p.sections:[{pos:'main',kind:'vast',w:+p.width||1000}];
+ var cols=secs.filter(function(s){return s.pos!='top'});
+ var tops=secs.filter(function(s){return s.pos=='top'});
+ var totW=cols.reduce(function(a,s){return a+(+s.w||0)},0)||+p.width||1000;
+ var H=+p.height||1400;
+ var topH=tops.length?Math.min(1500,Math.max(100,
+   Math.max.apply(null,tops.map(function(s){return +s.h||0}))||
+   Math.min(320,Math.max(180,H*0.22)))):0;
+ var rollH=(p.addRolluik&&p.type=='window')?Math.round(H*0.18)+70:0;
+ return{secs:secs,cols:cols,tops:tops,totW:totW,H:H,topH:topH,rollH:rollH,
+  x0:80,y0:60+topH+rollH,hingeLeft:(p.openSide=='left')!==(p.view=='outside')};
+}
+function insertOverlay(svg,chunk){
+ var markers=['<g class="access-devices','<g class="rolluik-overlay',
+  '<g class="dim-arrows','</svg>'],best=-1;
+ markers.forEach(function(m){var i=svg.indexOf(m);if(i>=0&&(best<0||i<best))best=i});
+ if(best<0)return svg+chunk;
+ return svg.slice(0,best)+chunk+svg.slice(best);
+}
+function topOverlay(p,svg){
+ if(!p||p.type=='veranda'||p.type=='garage')return svg;
+ var g=geomOf(p);if(!g.tops.length||g.tops.some(function(s){return s.arch}))return svg;
+ var aligned=g.tops.some(function(s){return s.aligned})&&g.tops.length===g.cols.length;
+ var widths,xs=[],x=g.x0;
+ if(aligned){widths=g.cols.map(function(c){return +c.w||0})}
+ else{var sum=g.tops.reduce(function(a,s){return a+(+s.w||g.totW/g.tops.length)},0)||g.totW;
+  widths=g.tops.map(function(s){return g.totW*(+s.w||g.totW/g.tops.length)/sum})}
+ widths.forEach(function(w){xs.push(x);x+=w});
+ var fc=(svg.match(/data-frame-color="([^"]+)"/)||[])[1]||'#f4f6f8';
+ var out='<g class="kp-top-overlay" pointer-events="none" data-top-aligned="'+(aligned?1:0)+'">';
+ g.tops.forEach(function(s,i){
+  var tw=widths[i],tx=xs[i],ty=g.y0-g.topH;
+  var fr=Math.min(56,Math.max(28,Math.min(g.topH*0.18,tw*0.06)));
+  var kind=s.mat?'mat':(s.kind||'vast');
+  out+='<g class="kp-top-piece" data-top-kind="'+escE(kind)+'" data-top-w="'+
+   Math.round(tw)+'" data-top-x="'+Math.round(tx)+'">'+
+   '<rect class="top-frame" x="'+tx+'" y="'+ty+'" width="'+tw+'" height="'+g.topH+
+   '" fill="'+fc+'" stroke="#123" stroke-width="16"/>'+
+   '<rect class="top-glass" x="'+(tx+fr)+'" y="'+(ty+fr)+'" width="'+
+   Math.max(1,tw-2*fr)+'" height="'+Math.max(1,g.topH-2*fr)+'" fill="'+
+   (kind=='mat'?'#dcecf2':'#cfeaff')+'" stroke="#456" stroke-width="9"/>';
+  if(typeof lines=='function'&&kind!=='mat')
+   out+=lines(tx+fr,ty+fr,tw-2*fr,g.topH-2*fr,kind,g.hingeLeft);
+  if(kind=='kiep'){
+   out+='<g class="kp-top-handle"><rect x="'+(tx+tw/2-48)+'" y="'+(ty+fr+6)+
+    '" width="96" height="22" rx="11" fill="#123"/><circle cx="'+(tx+tw/2)+
+    '" cy="'+(ty+fr+17)+'" r="24" fill="#123" stroke="#fff" stroke-width="6"/></g>';
+  }else if(kind=='draai'||kind=='draai-kiep'){
+   var hx=g.hingeLeft?tx+tw-fr-14:tx+fr+14,hy=ty+g.topH/2;
+   out+='<g class="kp-top-handle"><rect x="'+(g.hingeLeft?hx-96:hx)+'" y="'+(hy-11)+
+    '" width="96" height="22" rx="11" fill="#123"/><circle cx="'+hx+'" cy="'+hy+
+    '" r="24" fill="#123" stroke="#fff" stroke-width="6"/></g>';
+  }
+  out+='</g>';
+ });
+ out+='</g>';
+ return insertOverlay(svg,out);
+}
+function hefOverlay(p,svg){
+ var g=geomOf(p),dir=(p.openSide=='left')?-1:1;
+ var cx=g.x0+g.totW/2,ay=g.y0+g.H*0.36;
+ var x1=cx-dir*g.totW*0.30,x2=cx+dir*g.totW*0.30;
+ var hx=cx+dir*46,hy=g.y0+g.H*0.52;
+ var chunk='<g class="kp-hefschuif" pointer-events="none" data-hefschuif="1" data-slide-dir="'+
+  (dir<0?'left':'right')+'">'+
+  '<path class="hefschuif-arrow" d="M'+x1+' '+ay+' H'+x2+' M'+(x2-dir*64)+' '+(ay-40)+
+  ' L'+x2+' '+ay+' L'+(x2-dir*64)+' '+(ay+40)+'" stroke="#d50000" stroke-width="9" fill="none"/>'+
+  '<g class="hefschuif-handle"><rect x="'+(hx-15)+'" y="'+(hy-150)+'" width="30" height="300" rx="15" fill="#123"/>'+
+  '<circle cx="'+hx+'" cy="'+hy+'" r="34" fill="#123" stroke="#fff" stroke-width="7"/>'+
+  '<path class="hefschuif-lift" d="M'+hx+' '+(hy-210)+' V'+(hy-280)+' M'+(hx-26)+' '+(hy-252)+
+  ' L'+hx+' '+(hy-284)+' L'+(hx+26)+' '+(hy-252)+'" stroke="#d50000" stroke-width="9" fill="none"/></g>'+
+  '<text class="hefschuif-label" x="'+cx+'" y="'+(g.y0+92)+'" text-anchor="middle" font-size="46" font-weight="bold" fill="#123">Hefschuifdeur</text></g>';
+ return insertOverlay(svg,chunk);
+}
+svgFor=function(p,interactive){
+ var q=p,hef=isHef(p);
+ if(hef){ /* base drawing = schuif sashes/rails, overlay adds hefschuif marks */
+  q=JSON.parse(JSON.stringify(p));q.shape='Schuif / Sürgülü';
+  (q.sections||[]).forEach(function(s){if(s.pos=='main'){s.kind='schuif';s.mat=false}});
+ }
+ var out=ORIG.svgFor(q,interactive);
+ out=topOverlay(p,out);
+ if(hef)out=hefOverlay(p,out);
+ return out;
+};
+
+/* ---------- 2+4+8 offerte: glass table class, top pieces, hefschuif ------- */
+var KIND_L={vast:{nl:'vast',tr:'sabit',fr:'fixe'},mat:{nl:'mat glas',tr:'mat cam',fr:'vitrage dépoli'},
+ kiep:{nl:'kiep',tr:'kiep (devrilir)',fr:'abattant'},draai:{nl:'draai',tr:'açılır',fr:'ouvrant'},
+ 'draai-kiep':{nl:'draai-kiep',tr:'draai-kiep',fr:'oscillo-battant'},
+ schuif:{nl:'schuif',tr:'sürgülü',fr:'coulissant'}};
+function topLine(p,l){
+ var tops=(p.sections||[]).filter(function(s){return s.pos=='top'});
+ if(!tops.length)return'';
+ var cols=(p.sections||[]).filter(function(s){return s.pos!='top'});
+ var aligned=tops.some(function(s){return s.aligned})&&tops.length===cols.length;
+ var bits=tops.map(function(s,i){
+  var w=aligned?+cols[i].w:Math.round(+s.w||0);
+  var k=s.mat?'mat':(s.kind||'vast');
+  return w+' mm '+((KIND_L[k]||KIND_L.vast)[l]||k)});
+ var head=(typeof O!=='undefined'&&O[l]&&O[l].topPieces)||(l=='tr'?'Üst bölüm':l=='fr'?'Imposte':'Bovenlicht');
+ var suffix=aligned?(l=='tr'?' (alttakilerle hizalı)':l=='fr'?' (alignée sur le bas)':' (uitgelijnd met onder)'):'';
+ return head+': '+bits.join(' · ')+suffix;
+}
+offerHTML=function(docType){
+ var html=ORIG.offerHTML(docType);
+ html=html.replace('<table>',
+  '<table class="kpGlassTable" style="table-layout:fixed;width:100%;font-size:11px">');
+ var l=el('offerLang')?el('offerLang').value:'nl';
+ var chunks=html.split('<div class=item>');
+ if(chunks.length>1&&typeof parts!=='undefined'){
+  parts.forEach(function(p,i){
+   if(!chunks[i+1])return;
+   var linesOut=[];
+   var tl=topLine(p,l);if(tl)linesOut.push(tl);
+   if(isHef(p)){
+    var dir=p.openSide=='left'
+     ?(l=='tr'?'sola sürülür':l=='fr'?'coulisse vers la gauche':'schuift naar links')
+     :(l=='tr'?'sağa sürülür':l=='fr'?'coulisse vers la droite':'schuift naar rechts');
+    linesOut.push(((typeof O!=='undefined'&&O[l]&&O[l].hefschuif)||'Hefschuifdeur')+': '+dir);
+   }
+   if(linesOut.length)
+    chunks[i+1]=chunks[i+1].replace('</p>','<br>'+linesOut.map(escE).join('<br>')+'</p>');
+  });
+  html=chunks.join('<div class=item>');
+ }
+ return html;
+};
+
+/* ---------- 1. Reminder bell ----------------------------------------------- */
+function reminders(){
+ var today=todayStr(),tomorrow=addDaysStr(1),soon=addDaysStr(3),out=[];
+ function add(cat,text,action){out.push({cat:cat,text:text,action:action})}
+ ls('kp_archive',[]).forEach(function(o,i){
+  if(o.planDate==today||o.planDate==tomorrow)
+   add('montage',(o.planDate==tomorrow?L('Yarın montaj: ','Morgen montage: ')
+    :L('Bugün montaj: ','Vandaag montage: '))+(o.name||'')+' '+
+    (o.planAddr||o.address||'')+' ('+o.planDate+')',{kind:'archive',i:i});
+ });
+ ls('kp_montage',[]).forEach(function(m,i){
+  if(m.date==today||m.date==tomorrow)
+   add('montage',(m.date==tomorrow?L('Yarın montaj: ','Morgen montage: ')
+    :L('Bugün montaj: ','Vandaag montage: '))+(m.name||'')+' '+(m.addr||'')+
+    ' ('+m.date+')',{kind:'montage',i:i,name:m.name||'',date:m.date||''});
+ });
+ ls('kp_archive',[]).forEach(function(o,i){
+  var rem=Math.max(0,(+o.total||0)-(+o.paid||0));
+  if(rem>0&&o.payDue&&o.payDue<=soon)
+   add('payment',(o.payDue<today?L('Ödeme gecikti: ','Betaling te laat: ')
+    :L('Ödeme yaklaşıyor: ','Betaling nadert: '))+(o.name||'')+' '+fmtE(rem)+
+    ' ('+o.payDue+')',{kind:'archive',i:i});
+  if(o.status=='sent'&&o.validUntil&&o.validUntil<=soon)
+   add('expiry',L('Offerte süresi doluyor: ','Offerte verloopt: ')+
+    (o.offerNo||'')+' '+(o.name||'')+' ('+o.validUntil+')',{kind:'archive',i:i});
+  if(o.followUp&&o.followUp<=today&&o.status=='sent')
+   add('follow',L('Müşteriyi ara: ','Klant bellen: ')+(o.name||'')+' '+
+    (o.offerNo||''),{kind:'archive',i:i});
+ });
+ ls('kp_sineklik',[]).forEach(function(s,i){
+  if(s.delivery&&!s.delivered&&s.delivery<=soon)
+   add('delivery',L('Sineklik teslim yakın/geçti: ','Vliegenraam levering nabij/te laat: ')+
+    (s.name||'')+' '+(s.room||'')+' ('+s.delivery+')',{kind:'sineklik',i:i});
+ });
+ ls('kp_rolluik',[]).forEach(function(s,i){
+  if(s.delivery&&!s.delivered&&s.delivery<=soon)
+   add('delivery',L('Rolluik teslim yakın/geçti: ','Rolluik levering nabij/te laat: ')+
+    (s.name||'')+' '+(s.room||'')+' ('+s.delivery+')',{kind:'rolluik',i:i});
+ });
+ ls('kp_stock',[]).forEach(function(s){
+  if((+s.qty||0)<=(+s.min||0))
+   add('stock',L('Stok az: ','Voorraad laag: ')+(s.name||'')+' '+s.qty+' '+
+    (s.unit||''),{kind:'stock'});
+ });
+ var lastBackup=localStorage.kp_backupDay?new Date(localStorage.kp_backupDay):null;
+ var changedToday=localStorage.kp_changed==new Date().toDateString()||
+  localStorage.kp_changed==today;
+ var backedToday=lastBackup&&todayStr(lastBackup)==today;
+ if((changedToday&&!backedToday)||!lastBackup||isNaN(lastBackup)||
+    (Date.now()-lastBackup.getTime())>7*864e5)
+  add('backup',L('Yedek almayı unutma (Ayarlar > Yedek Al).',
+   'Vergeet geen back-up te maken (Instellingen > Back-up).'),{kind:'settings'});
+ return out;
+}
+var lastReminders=[];
+function ensureBell(){
+ if(el('kpBell'))return;
+ var row=el('brandRow');if(!row)return;
+ var b=document.createElement('button');b.type='button';b.id='kpBell';
+ b.className='noprint';b.setAttribute('aria-label',T[lng()].reminders);
+ b.innerHTML='🔔<span id="kpBellCount" class="hidden">0</span>';
+ b.onclick=function(){window.kpBellToggle()};
+ row.appendChild(b);
+ var panel=document.createElement('div');panel.id='kpBellPanel';
+ panel.className='noprint hidden';
+ var bar=el('previewBar');
+ if(bar&&bar.parentNode)bar.parentNode.insertBefore(panel,bar);
+ else row.parentNode.appendChild(panel);
+}
+function renderBell(list){
+ ensureBell();
+ lastReminders=list||reminders();
+ var badge=el('kpBellCount'),panel=el('kpBellPanel'),btn=el('kpBell');
+ if(btn)btn.setAttribute('aria-label',T[lng()].reminders+' ('+lastReminders.length+')');
+ if(badge){badge.textContent=lastReminders.length;
+  badge.classList.toggle('hidden',!lastReminders.length)}
+ if(panel){
+  panel.innerHTML='<h3>🔔 '+escE(T[lng()].reminders)+' ('+lastReminders.length+')</h3>'+
+   (lastReminders.length?lastReminders.map(function(r,i){
+     return '<button type="button" class="kpRemItem" data-rem="'+i+
+      '" onclick="kpReminderGo('+i+')">⚠ '+escE(r.text)+'</button>'}).join('')
+    :'<div>'+escE(T[lng()].noReminders)+'</div>');
+ }
+ return lastReminders;
+}
+window.kpBellToggle=function(){
+ renderBell();
+ var p=el('kpBellPanel');if(p)p.classList.toggle('hidden');
+};
+function highlight(listId,idx,matchText){
+ var list=el(listId);if(!list)return;
+ document.querySelectorAll('.kp-remind-hit').forEach(function(x){
+  x.classList.remove('kp-remind-hit')});
+ var items=list.querySelectorAll(':scope > .item');
+ var it=(idx!=null&&items[idx])?items[idx]:null;
+ if(!it&&matchText){
+  it=[].slice.call(items).find(function(x){
+   return x.textContent.indexOf(matchText)>=0})||null;
+ }
+ if(it){it.classList.add('kp-remind-hit');
+  if(it.scrollIntoView)it.scrollIntoView({block:'center'})}
+}
+window.kpReminderGo=function(i){
+ var r=lastReminders[i]||reminders()[i];if(!r)return;
+ var p=el('kpBellPanel');if(p)p.classList.add('hidden');
+ var a=r.action||{};
+ if(a.kind=='archive'){
+  if(el('search'))el('search').value='';
+  if(el('archFilter'))el('archFilter').value='';
+  show('archive');renderArchive();highlight('archiveList',a.i);
+ }else if(a.kind=='montage'){
+  show('montage');highlight('mtList',null,a.name||a.date);
+ }else if(a.kind=='sineklik'){
+  if(el('skSearch'))el('skSearch').value='';
+  if(el('skFilter'))el('skFilter').value='';
+  show('sineklik');renderSineklik();highlight('skList',a.i);
+ }else if(a.kind=='rolluik'){
+  if(el('rlSearch'))el('rlSearch').value='';
+  if(el('rlFilter'))el('rlFilter').value='';
+  show('rolluik');renderRolluik();highlight('rlList',a.i);
+ }else if(a.kind=='stock'){
+  show('stock');if(typeof renderStock=='function')renderStock();
+ }else{
+  show('settings');
+  var bb=document.querySelector('#settings button[onclick^="backup"]');
+  if(bb&&bb.scrollIntoView)bb.scrollIntoView({block:'center'});
+ }
+};
+alerts=function(){
+ var list=renderBell(reminders());
+ var box=el('alerts');
+ if(box)box.innerHTML=!localStorage.kp_pricesSet
+  ?'<div class="alert">⚠ '+escE(L(
+    'Fiyatları Ayarlar bölümünden gir, yoksa hepsi 450 €/m2 hesaplanır.',
+    'Vul de prijzen in bij Instellingen, anders rekent alles aan 450 €/m2.'))+'</div>'
+  :'';
+ return list;
+};
+show=function(id){ORIG.show(id);renderBell()};
+
+/* ---------- 6. Preview cards tap -> edit; part cards tap -> edit ---------- */
+renderPreview=function(){
+ ORIG.renderPreview();
+ var editing=el('editor')&&!el('editor').classList.contains('hidden');
+ var curIdx=editing?(editIdx>=0?editIdx:parts.length):-1;
+ document.querySelectorAll('#previewCards .pvCard').forEach(function(card,i){
+  card.setAttribute('role','button');
+  card.title=T[lng()].tapToEdit;
+  if(i<parts.length&&i!==curIdx){
+   card.dataset.partIdx=i;
+   card.onclick=function(){editPart(i)};
+  }else{
+   card.dataset.partIdx='';
+   card.onclick=null;card.style.cursor='default';
+  }
+ });
+};
+renderParts=function(){
+ ORIG.renderParts();
+ document.querySelectorAll('#partsList > .item').forEach(function(item,i){
+  item.dataset.partIdx=i;item.title=T[lng()].tapToEdit;
+  item.onclick=function(e){
+   if(e.target&&e.target.closest&&e.target.closest('button'))return;
+   editPart(i)};
+ });
+};
+
+/* ---------- 9. Sema: shapes first, layout/sections collapsed --------------- */
+function foldDetails(id,key,summaryKey){
+ var d=el(id);
+ if(!d){
+  d=document.createElement('details');d.id=id;d.className='kpFold';
+  d.innerHTML='<summary data-t="'+summaryKey+'"></summary>';
+  d.open=localStorage[key]=='1';
+  d.addEventListener('toggle',function(){
+   localStorage[key]=d.open?'1':'0'});
+ }
+ return d;
+}
+function ensureSema(){
+ var panel=el('pSema');if(!panel)return;
+ if(el('kpLayoutDetails')&&el('kpSectionDetails')){syncSema();return}
+ var shapeLabel=panel.querySelector('label[data-t="shape"]');
+ var matLabel=panel.querySelector('label[data-t="material"]');
+ var shapePick=el('shapePick'),shapeSel=el('shape'),material=el('material');
+ /* main shapes first, material right after */
+ if(shapeLabel&&panel.firstChild!==shapeLabel)panel.insertBefore(shapeLabel,panel.firstChild);
+ if(shapePick&&shapeLabel)panel.insertBefore(shapePick,shapeLabel.nextSibling);
+ if(shapeSel&&shapePick)panel.insertBefore(shapeSel,shapePick.nextSibling);
+ if(matLabel&&material){
+  var anchor=shapeSel||shapePick;
+  if(anchor){panel.insertBefore(matLabel,anchor.nextSibling);
+   panel.insertBefore(material,matLabel.nextSibling)}
+ }
+ var layoutD=foldDetails('kpLayoutDetails','kp_semaLayoutOpen','layout');
+ var sectionD=foldDetails('kpSectionDetails','kp_semaSectionOpen','sectionAdd');
+ panel.appendChild(layoutD);panel.appendChild(sectionD);
+ var layoutLabel=el('layoutLabel');
+ if(layoutLabel)layoutLabel.style.display='none';
+ ['layoutPick','layoutPreset','kpLayoutHint'].forEach(function(id){
+  if(el(id))layoutD.appendChild(el(id))});
+ ['addSecRow','kpTopMode','secPick','sectionsBox','totalW'].forEach(function(id){
+  if(el(id))sectionD.appendChild(el(id))});
+ syncSema();
+}
+function syncSema(){
+ var noLayout=(typeof curType!=='undefined'&&(curType=='veranda'||curType=='garage'));
+ var layoutD=el('kpLayoutDetails'),sectionD=el('kpSectionDetails');
+ if(layoutD){
+  layoutD.classList.toggle('hidden',noLayout);
+  var hint=el('kpLayoutHint');
+  if(hint&&hint.parentNode!==layoutD)layoutD.appendChild(hint);
+  var ls2=layoutD.querySelector('summary');
+  if(ls2)ls2.textContent=T[lng()].layout;
+ }
+ if(sectionD){
+  sectionD.classList.toggle('hidden',noLayout);
+  var tm=el('kpTopMode');
+  if(tm&&tm.parentNode!==sectionD){
+   var row=el('addSecRow');
+   if(row&&row.nextSibling)sectionD.insertBefore(tm,row.nextSibling);
+   else sectionD.appendChild(tm);
+  }
+  var ss=sectionD.querySelector('summary');
+  if(ss){
+   var n=(typeof sections!=='undefined'&&sections)?sections.length:0;
+   ss.textContent=T[lng()].sectionAdd+(n>1?' · '+n:'');
+  }
+ }
+}
+function markAlignedControls(){
+ var box=el('sectionsBox');if(!box||typeof sections==='undefined')return;
+ [].slice.call(box.children).forEach(function(item,i){
+  var s=sections[i];if(!s||s.pos!='top'||!s.aligned)return;
+  var w=item.querySelector('.secW');
+  if(w){w.disabled=true;w.title=T[lng()].alignedTop}
+  if(!item.querySelector('.kpAlignedBadge')){
+   var b=document.createElement('span');
+   b.className='badge green kpAlignedBadge';
+   b.textContent=T[lng()].alignedTop;
+   item.appendChild(b);
+  }
+ });
+}
+draw=function(){
+ syncAlignedTop();
+ ORIG.draw();
+ ensureSema();syncSema();markAlignedControls();
+};
+
+/* ---------- 10. Sineklik / Rolluik filter buttons -------------------------- */
+var FILTERS=[['','fAll'],['made','fMade'],['notmade','fNotMade'],
+ ['delivered','fDelivered'],['notdelivered','fNotDelivered'],['unpaid','fUnpaid']];
+function ensureFilterButtons(which){
+ var selId=which=='sk'?'skFilter':'rlFilter';
+ var listId=which=='sk'?'skList':'rlList';
+ var boxId=which=='sk'?'skFilterBtns':'rlFilterBtns';
+ var sel=el(selId),list=el(listId);
+ if(!sel||!list)return;
+ sel.classList.add('hidden');
+ var box=el(boxId);
+ if(!box){
+  box=document.createElement('div');box.id=boxId;box.className='kpFilterBtns';
+  list.parentNode.insertBefore(box,list);
+  box.innerHTML=FILTERS.map(function(f){
+   return '<button type="button" data-filter="'+f[0]+'" data-t="'+f[1]+
+    '" onclick="kpSetFilter(\''+which+'\',\''+f[0]+'\')"></button>'}).join('');
+ }
+ box.querySelectorAll('button').forEach(function(b){
+  var f=FILTERS.find(function(x){return x[0]==b.dataset.filter});
+  if(f)b.textContent=T[lng()][f[1]];
+  b.classList.toggle('sel',(sel.value||'')==b.dataset.filter);
+ });
+}
+window.kpSetFilter=function(which,value){
+ var sel=el(which=='sk'?'skFilter':'rlFilter');
+ if(sel)sel.value=value;
+ if(which=='sk')renderSineklik();else renderRolluik();
+ ensureFilterButtons(which);
+};
+renderSineklik=function(){ORIG.renderSineklik();ensureFilterButtons('sk')};
+renderRolluik=function(){ORIG.renderRolluik();ensureFilterButtons('rl')};
+
+/* ---------- lifecycle wrappers --------------------------------------------- */
+applyLang=function(){
+ ORIG.applyLang();
+ reorderColors();ensureSema();syncSema();
+ ensureFilterButtons('sk');ensureFilterButtons('rl');
+ renderBell();
+};
+newPart=function(t){ORIG.newPart(t);reorderColors();ensureSema();syncSema()};
+editPart=function(i){ORIG.editPart(i);reorderColors();ensureSema();syncSema()};
+
+/* ---------- init ------------------------------------------------------------ */
+reorderColors();
+ensureBell();
+ensureSema();
+ensureFilterButtons('sk');ensureFilterButtons('rl');
+alerts();
+if(el('partsList'))renderParts();
+renderPreview();
+if(el('editor')&&!el('editor').classList.contains('hidden'))draw();
+window.KP_PATCH_E={reminders:reminders,renderBell:renderBell,
+ syncAlignedTop:syncAlignedTop,reorderColors:reorderColors,
+ topLine:topLine,isHef:isHef,hefShape:HEF};
+})();
+</script>
+</body></html>
