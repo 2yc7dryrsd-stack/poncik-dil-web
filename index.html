@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="app-version" content="2.0.1" />
+<meta name="app-version" content="2.1.0" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0b1020" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1148,6 +1148,84 @@
   .v2-about strong { font-size: 19px; display: block; }
   .v2-usage-num { font-size: 17px; font-weight: 800; }
 
+
+  /* v2.1.0 */
+  .sheet { position: relative; }
+  .v21-close {
+    position: absolute; top: 10px; inset-inline-end: 10px; z-index: 5;
+    width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #d5e0f2;
+    background: #eef3fb; color: #14213d; font-size: 22px; font-weight: 800; cursor: pointer;
+  }
+  html[data-theme="dark"] .v21-close { background: #16213f; border-color: #2a3a63; color: #eaf0ff; }
+  .v21-status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 750; }
+  .v21-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; background: #2e9e4f; box-shadow: 0 0 8px rgba(46,158,79,.7); }
+  .v21-dot.connecting { background: #e6a817; box-shadow: 0 0 8px rgba(230,168,23,.7); }
+  .v21-dot.offline { background: #d92d20; box-shadow: 0 0 8px rgba(217,45,32,.7); }
+  .v21-pairbar { width: 100%; display: flex; align-items: stretch; gap: 8px; }
+  .v21-pairbar .v21-pair-label {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1.5px solid #d5e0f2; border-radius: 16px; background: #fbfdff; color: #2c3d63;
+    font-size: 16.5px; font-weight: 800; padding: 10px; text-align: center;
+  }
+  html[data-theme="dark"] .v21-pairbar .v21-pair-label { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v21-pairbar .v21-pair-start {
+    flex: none; min-height: 58px; border: 0; border-radius: 16px; padding: 10px 18px;
+    background: #7a4fd0; color: #fff; font-size: 16.5px; font-weight: 800; cursor: pointer;
+  }
+  .v21-today { width: 100%; }
+  .v21-today h3 { margin: 4px 0 8px; font-size: 16px; }
+  .v21-today-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .v21-word-card {
+    flex: 1 1 30%; min-height: 64px; border-radius: 16px; padding: 10px;
+    border: 1.5px solid #d5e0f2; background: #fbfdff; color: #2c3d63; cursor: pointer; text-align: center;
+  }
+  html[data-theme="dark"] .v21-word-card { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v21-word-card strong { display: block; font-size: 16px; }
+  .v21-word-card small { display: block; opacity: .75; font-size: 13px; margin-top: 2px; }
+  .v21-word-card.learned { border-color: #2e9e4f; background: #e6f6ec; }
+  html[data-theme="dark"] .v21-word-card.learned { background: #12351f; }
+  .v21-stop {
+    display: block; margin: 14px auto 0; min-height: 68px; min-width: 240px;
+    border: 0; border-radius: 999px; padding: 14px 30px; cursor: pointer;
+    background: #b42318; color: #fff; font-size: 20px; font-weight: 850;
+    box-shadow: 0 10px 26px rgba(180,35,24,.4);
+  }
+  .v21-stop[hidden] { display: none; }
+  .v21-emergency-quick { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .v21-emergency-quick[hidden] { display: none; }
+  .v21-emergency-quick button {
+    flex: 1 1 auto; min-height: 54px; padding: 10px 12px; border-radius: 14px; cursor: pointer;
+    border: 1.5px solid #f3c2c2; background: #fff5f5; color: #8f1d14; font-size: 15px; font-weight: 800;
+  }
+  html[data-theme="dark"] .v21-emergency-quick button { background: #351512; border-color: #6b2a24; color: #ffb4ab; }
+  .v21-kids-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .v21-kids-cats button {
+    min-height: 50px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid #d5e0f2; background: #fff; color: #2c3d63; font-size: 15px; font-weight: 750;
+  }
+  html[data-theme="dark"] .v21-kids-cats button { background: #141f3d; border-color: #2a3a63; color: #dbe6ff; }
+  .v21-kids-cats button[aria-pressed="true"] { background: #1f6fe5; border-color: #1f6fe5; color: #fff; }
+  .v21-kids-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  .v21-kids-card {
+    min-height: 118px; border-radius: 20px; cursor: pointer; padding: 12px 6px;
+    border: 1.5px solid #d5e0f2; background: #fbfdff; color: #14213d;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  html[data-theme="dark"] .v21-kids-card { background: #141f3d; border-color: #2a3a63; color: #eaf0ff; }
+  .v21-kids-card .emo { font-size: 46px; line-height: 1.1; }
+  .v21-kids-card strong { font-size: 16.5px; }
+  .v21-kids-card small { opacity: .7; font-size: 13px; }
+  .v21-pager { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .v21-pager button {
+    min-height: 54px; padding: 10px 16px; border-radius: 14px; cursor: pointer;
+    border: 1.5px solid #d5e0f2; background: #eef3fb; color: #1559bd; font-size: 15.5px; font-weight: 800;
+  }
+  html[data-theme="dark"] .v21-pager button { background: #16213f; border-color: #2a3a63; color: #9fc2ff; }
+  .v21-pager button:disabled { opacity: .4; }
+  .v21-slider-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .v21-slider-row input[type="range"] { flex: 1; min-height: 48px; }
+  .v21-slider-val { min-width: 64px; text-align: end; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .v21-settings-search { width: 100%; margin: 10px 0 4px; }
 </style>
 </head>
 <body>
@@ -1520,12 +1598,13 @@
     <div class="row">
       <button type="button" id="downloadBtn">HTML dosyası olarak indir</button>
     </div>
-    <p class="version-line" id="versionLine">Sürüm v2.0.1</p>
+    <p class="version-line" id="versionLine">Sürüm v2.1.0</p>
   </section>
 </main>
 
 <div class="backdrop" id="appLangBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="appLangTitle">
+    <button type="button" class="v21-close" id="appLangCloseX" aria-label="✕">✕</button>
     <h2 id="appLangTitle">Uygulama dili</h2>
     <p id="appLangSub">Menüler ve düğmeler bu dilde görünür. Öğrenilen dil değişmez.</p>
     <div class="app-lang-list" id="appLangList"></div>
@@ -1537,6 +1616,7 @@
 
 <div class="backdrop" id="settingsBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <button type="button" class="v21-close" id="settingsCloseX" aria-label="✕">✕</button>
     <h2 id="settingsTitle">Ayarlar</h2>
     <p id="settingsDesc">Konuşma, Google AI Studio’dan aldığın kendi Gemini API anahtarınla çalışır.
        Anahtar yalnızca bu cihazda saklanır; sayfanın içine yazılmaz.</p>
@@ -1617,7 +1697,7 @@
         <button type="button" id="notifAllowBtn">Bildirim izni ver</button>
       </div>
       <p id="notifState"></p>
-      <p class="version-line" id="settingsVersionLine">Sürüm v2.0.1</p>
+      <p class="version-line" id="settingsVersionLine">Sürüm v2.1.0</p>
     </div>
   </div>
 </div>
@@ -1638,6 +1718,7 @@
 
 <div class="backdrop" id="wordBackdrop" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+    <button type="button" class="v21-close" id="wordCloseX" aria-label="✕">✕</button>
     <h2 id="wordTitle">Kelime</h2>
     <p id="wordPron"></p>
     <p id="wordMeaning">Anlamı getiriliyor…</p>
@@ -1656,7 +1737,7 @@
 
   /* Uygulama sürümü: Muse programı ve iOS ile birebir aynı tutulur.
      Ana ekran HTML'i açılışta sunucudaki app-version meta'sıyla karşılaştırır. */
-  var APP_VERSION = "2.0.1";
+  var APP_VERSION = "2.1.0";
 
   var LANGUAGES = [
     { code: "nl", tr: "Flemenkçe", en: "Flemish Dutch (as spoken in Belgium)", tts: "nl-BE" },
@@ -4171,7 +4252,7 @@
     var u = new SpeechSynthesisUtterance(text);
     u.lang = locale || "nl-BE";
     u.volume = 1;
-    u.rate = opts.rate || (speechSpeed === "slow" ? 0.62 : (speechSpeed === "fast" ? 1.02 : 0.82));
+    u.rate = opts.rate || window.__v2SpeakRate || (speechSpeed === "slow" ? 0.62 : (speechSpeed === "fast" ? 1.02 : 0.82));
     var voice = opts.voice !== undefined ? opts.voice : pickTTSVoice(u.lang);
     if (voice) u.voice = voice; /* u.lang istenen yerel kodda kalır (örn. nl-BE); ses seçimi dili ezmez */
     var started = false, finished = false;
@@ -4570,17 +4651,7 @@
           }));
           return;
         }
-        if (msg.goAway) {
-          /* Oturum suresi doluyor: kullaniciya hissettirmeden yenile */
-          if (!intentionalClose && (phase === "live" || phase === "connecting")) {
-            window.__v2SuppressGreeting = true;
-            try { socket.close(1000); } catch (e) {}
-            setTimeout(function () {
-              if (!intentionalClose && phase !== "idle") { startInFlight = false; start(); }
-            }, 350);
-          }
-          return;
-        }
+        /* v2.1.0: goAway burada (tek seferlik TTS) islenmez; canli sokette. */
         if (msg.usageMetadata && window.__v2CountUsage) {
           try { window.__v2CountUsage("tokens", msg.usageMetadata); } catch (e) {}
         }
@@ -5353,7 +5424,7 @@
     playingSources.add(source);
     source.onended = function () {
       playingSources.delete(source);
-      if (playingSources.size === 0) playbackTailUntil = performance.now() + 250;
+      if (playingSources.size === 0) playbackTailUntil = performance.now() + 120;
     };
   }
 
@@ -5376,7 +5447,7 @@
       if (echoWindow) {
         var sum = 0;
         for (var i = 0; i < samples16k.length; i++) sum += samples16k[i] * samples16k[i];
-        if (Math.sqrt(sum / Math.max(1, samples16k.length)) < 0.05) return;
+        if (Math.sqrt(sum / Math.max(1, samples16k.length)) < 0.012) return;
       }
     }
     var pcm = new Int16Array(samples16k.length);
@@ -5622,6 +5693,18 @@
                 turnComplete: true
               }
             }));
+          }
+          return;
+        }
+        if (msg.goAway) {
+          /* Oturum suresi doluyor: selamlamayi tekrarlamadan sessizce yenile */
+          if (!intentionalClose && (phase === "live" || phase === "connecting")) {
+            window.__v2SuppressGreeting = true;
+            setPhase("connecting", t("reconnecting"));
+            try { socket.close(1000); } catch (e) {}
+            setTimeout(function () {
+              if (!intentionalClose && phase !== "idle") { startInFlight = false; start(); }
+            }, 350);
           }
           return;
         }
@@ -6289,7 +6372,8 @@
     if (!key) return Promise.resolve({ error: { kind: "nokey", status: 0, message: "" } });
     /* 404 (model yok/kaldırılmış) olursa sıradaki denenir; gemini-flash-latest
        her zaman güncel flash modeline işaret eder. */
-    var models = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest"];
+    /* v2.1.0: kotasi genis model once; 429'da zincir durur (kota ortak). */
+    var models = ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-flash-latest"];
     function attempt(i, lastError) {
       if (i >= models.length) {
         return Promise.resolve({ error: lastError || { kind: "generic", status: 0, message: "" } });
@@ -6320,7 +6404,17 @@
             var err = { kind: "generic", status: r.status, message: serverMsg || raw.slice(0, 200) };
             var keyProblem = /api key|api_key|API_KEY_INVALID|PERMISSION_DENIED|UNAUTHENTICATED/i
               .test(serverMsg + " " + serverStatus);
-            if (r.status === 429) { err.kind = "quota"; return attempt(i + 1, err); }
+            if (r.status === 429) {
+              err.kind = "quota";
+              var retryMatch = /retry in ([\d.]+)\s*s/i.exec(serverMsg);
+              if (retryMatch) err.retrySeconds = Math.ceil(parseFloat(retryMatch[1]));
+              try {
+                (data.error.details || []).forEach(function (d) {
+                  if (d && d.retryDelay) err.retrySeconds = Math.ceil(parseFloat(d.retryDelay));
+                });
+              } catch (e2) {}
+              return { error: err }; /* kota ortak: diger modelleri deneme */
+            }
             if (r.status === 404) { err.kind = "model"; return attempt(i + 1, err); }
             if ((r.status === 400 || r.status === 401 || r.status === 403) && keyProblem) {
               err.kind = "key";
@@ -6374,6 +6468,7 @@
       : kind === "network" ? "gemErrNetwork"
       : kind === "model" ? "gemErrModel" : "gemErrGeneric";
     var s = t(key);
+    if (err && err.retrySeconds) s += " (~" + err.retrySeconds + " sn)";
     var detail = err && err.message ? String(err.message).trim().slice(0, 180) : "";
     if (err && err.status) detail = "HTTP " + err.status + (detail ? ": " + detail : "");
     if (detail) s += " (" + detail + ")";
@@ -8275,7 +8370,7 @@
      Sade ana sayfa, gruplar, Diller paneli, dil cifti, gecmis sayfasi,
      karsilikli ceviri, cocuk bolumu ve ek ozellikler. Calisan canli
      ogretmen/cevirmen akisi korunur; bu katman ustune eklenir. */
-  var V2_I18N = {"about": ["Hakkında", "Over", "About", "Über", "À propos", "Acerca de", "Informazioni", "حول", "За", "О", "O aplikacji", "Sobre", "О приложении", "Despre", "درباره", "په اړه"], "aboutText": ["Sesli dil öğretmeni ve canlı çevirmen.", "Spraakgestuurde taalleraar en live vertaler.", "Voice language teacher and live translator.", "Sprachlehrer und Live-Übersetzer.", "Professeur de langue vocal et traducteur en direct.", "Profesor de idiomas por voz y traductor en directo.", "Insegnante vocale e traduttore dal vivo.", "معلم لغة صوتي ومترجم مباشر.", "Гласов учител и преводач на живо.", "Гласовни наставник и преводилац уживо.", "Głosowy nauczyciel i tłumacz na żywo.", "Professor de voz e tradutor ao vivo.", "Голосовой учитель и живой переводчик.", "Profesor vocal și traducător live.", "معلم زبان صوتی و مترجم زنده.", "غږیز ژبې ښوونکی او ژوندی ژباړونکی."], "addProfile": ["Profil ekle", "Profiel toevoegen", "Add profile", "Profil hinzufügen", "Ajouter un profil", "Añadir perfil", "Aggiungi profilo", "أضف ملفًا", "Добави профил", "Додај профил", "Dodaj profil", "Adicionar perfil", "Добавить профиль", "Adaugă profil", "پروفایل اضافه کن", "پروفایل زیات کړئ"], "ageLevel": ["Yaş seviyesi", "Leeftijdsniveau", "Age level", "Altersstufe", "Niveau d'âge", "Nivel de edad", "Livello età", "مستوى العمر", "Възрастово ниво", "Ниво узраста", "Poziom wieku", "Nível de idade", "Возрастной уровень", "Nivel vârstă", "سطح سن", "د عمر کچه"], "apiUsage": ["API kullanımı (tahmini)", "API-gebruik (geschat)", "API usage (estimated)", "API-Nutzung (geschätzt)", "Utilisation API (estimée)", "Uso de API (estimado)", "Uso API (stimato)", "استخدام API (تقديري)", "Използване на API (приблизително)", "Коришћење API (процена)", "Użycie API (szacunkowe)", "Uso da API (estimado)", "Использование API (примерно)", "Utilizare API (estimată)", "استفاده از API (تخمینی)", "د API کارول (اټکلي)"], "autoDetect": ["Otomatik algıla", "Automatisch detecteren", "Auto-detect", "Automatisch erkennen", "Détection automatique", "Detectar automáticamente", "Rilevamento automatico", "الكشف التلقائي", "Автоматично разпознаване", "Аутоматско откривање", "Wykryj automatycznie", "Detectar automaticamente", "Автоопределение", "Detectare automată", "تشخیص خودکار", "په اتوماتيک ډول وپېژنه"], "backTranslation": ["Geri çeviri kontrolü", "Terugvertaling controleren", "Back-translation check", "Rückübersetzung prüfen", "Vérification par rétrotraduction", "Comprobación de retrotraducción", "Controllo retrotraduzione", "التحقق بالترجمة العكسية", "Проверка с обратен превод", "Провера повратног превода", "Kontrola tłumaczenia zwrotnego", "Verificação de retrotradução", "Проверка обратным переводом", "Verificare prin retrotraducere", "بررسی ترجمه برگشتی", "د بېرته ژباړې کتنه"], "backupData": ["Yedekle (tek dosya)", "Back-up (één bestand)", "Back up (one file)", "Sichern (eine Datei)", "Sauvegarder (un fichier)", "Copia de seguridad (un archivo)", "Backup (un file)", "نسخ احتياطي (ملف واحد)", "Архивиране (един файл)", "Резервна копија (један фајл)", "Kopia zapasowa (jeden plik)", "Backup (um ficheiro)", "Резервная копия (один файл)", "Backup (un fișier)", "پشتیبان (یک فایل)", "بیک اپ (یوه فایل)"], "badges": ["Rozetler", "Badges", "Badges", "Abzeichen", "Badges", "Insignias", "Distintivi", "شارات", "Значки", "Беџеви", "Odznaki", "Distintivos", "Значки", "Insigne", "نشان‌ها", "نښانونه"], "bigButtonsNote": ["Büyük düğmeler", "Grote knoppen", "Big buttons", "Große Tasten", "Grands boutons", "Botones grandes", "Pulsanti grandi", "أزرار كبيرة", "Големи бутони", "Велика дугмад", "Duże przyciski", "Botões grandes", "Большие кнопки", "Butoane mari", "دکمه‌های بزرگ", "لویې تڼۍ"], "check": ["Kontrol et", "Controleren", "Check", "Prüfen", "Vérifier", "Comprobar", "Controlla", "تحقق", "Провери", "Провери", "Sprawdź", "Verificar", "Проверить", "Verifică", "بررسی کن", "وګورئ"], "childName": ["Çocuğun adı", "Naam van het kind", "Child's name", "Name des Kindes", "Nom de l'enfant", "Nombre del niño", "Nome del bambino", "اسم الطفل", "Име на детето", "Име детета", "Imię dziecka", "Nome da criança", "Имя ребёнка", "Numele copilului", "نام کودک", "د ماشوم نوم"], "childProfiles": ["Çocuk profilleri", "Kinderprofielen", "Child profiles", "Kinderprofile", "Profils enfants", "Perfiles de niños", "Profili bambini", "ملفات الأطفال", "Детски профили", "Дечји профили", "Profile dzieci", "Perfis de crianças", "Профили детей", "Profiluri copii", "پروفایل‌های کودکان", "د ماشومانو پروفایلونه"], "close": ["Kapat", "Sluiten", "Close", "Schließen", "Fermer", "Cerrar", "Chiudi", "إغلاق", "Затвори", "Затвори", "Zamknij", "Fechar", "Закрыть", "Închide", "ببند", "وتړئ"], "continueBtn": ["Devam et", "Ga verder", "Continue", "Weiter", "Continuer", "Continuar", "Continua", "متابعة", "Продължи", "Настави", "Kontynuuj", "Continuar", "Продолжить", "Continuă", "ادامه بده", "دوام ورکړئ"], "copy": ["Kopyala", "Kopiëren", "Copy", "Kopieren", "Copier", "Copiar", "Copia", "نسخ", "Копирай", "Копирај", "Kopiuj", "Copiar", "Копировать", "Copiază", "کپی کن", "کاپي کړئ"], "correctAnswer": ["Doğrusu", "Juiste antwoord", "Correct answer", "Richtige Antwort", "Bonne réponse", "Respuesta correcta", "Risposta corretta", "الإجابة الصحيحة", "Верният отговор", "Тачан одговор", "Poprawna odpowiedź", "Resposta correta", "Правильный ответ", "Răspuns corect", "پاسخ درست", "سم ځواب"], "correctionCard": ["Düzeltme", "Correctie", "Correction", "Korrektur", "Correction", "Corrección", "Correzione", "تصحيح", "Поправка", "Исправка", "Poprawa", "Correção", "Исправление", "Corectare", "اصلاح", "سمون"], "customScenario": ["Kendi senaryom", "Mijn scenario", "My scenario", "Mein Szenario", "Mon scénario", "Mi escenario", "Il mio scenario", "السيناريو الخاص بي", "Моят сценарий", "Мој сценарио", "Mój scenariusz", "Meu cenário", "Мой сценарий", "Scenariul meu", "سناریوی من", "زما سناریو"], "customScenarioHint": ["Senaryonu yaz, öğretmen canlandırsın.", "Schrijf je scenario, de leraar speelt het.", "Write your scenario, the teacher acts it out.", "Schreib dein Szenario, der Lehrer spielt es.", "Écris ton scénario, le professeur le joue.", "Escribe tu escenario, el profesor lo actúa.", "Scrivi il tuo scenario, l'insegnante lo recita.", "اكتب السيناريو، والمعلم يمثله.", "Напиши сценария, учителят го изиграва.", "Напиши сценарио, наставник га глуми.", "Napisz scenariusz, nauczyciel go odegra.", "Escreve o teu cenário, o professor encena.", "Напиши сценарий, учитель его разыграет.", "Scrie scenariul, profesorul îl joacă.", "سناریو را بنویس، معلم آن را اجرا می‌کند.", "سناریو ولیکئ، ښوونکی به یې تمثیل کړي."], "dailyLearning": ["Günlük öğrenmeler", "Dagelijks leren", "Daily learning", "Tägliches Lernen", "Apprentissage quotidien", "Aprendizaje diario", "Apprendimento quotidiano", "التعلم اليومي", "Ежедневно учене", "Свакодневно учење", "Codzienna nauka", "Aprendizagem diária", "Ежедневное обучение", "Învățare zilnică", "یادگیری روزانه", "ورځنۍ زده کړه"], "dailyTimeLimit": ["Günlük süre sınırı (dakika)", "Dagelijkse tijdslimiet (minuten)", "Daily time limit (minutes)", "Tägliches Zeitlimit (Minuten)", "Limite quotidienne (minutes)", "Límite diario (minutos)", "Limite giornaliero (minuti)", "الحد اليومي (دقائق)", "Дневен лимит (минути)", "Дневни лимит (минути)", "Dzienny limit (minuty)", "Limite diário (minutos)", "Дневной лимит (минуты)", "Limită zilnică (minute)", "محدودیت روزانه (دقیقه)", "ورځنی وخت حد (دقیقې)"], "dailyUsage": ["Bugün", "Vandaag", "Today", "Heute", "Aujourd'hui", "Hoy", "Oggi", "اليوم", "Днес", "Данас", "Dziś", "Hoje", "Сегодня", "Azi", "امروز", "نن"], "deleteAll": ["Hepsini sil", "Alles verwijderen", "Delete all", "Alles löschen", "Tout supprimer", "Eliminar todo", "Elimina tutto", "احذف الكل", "Изтрий всички", "Обриши све", "Usuń wszystko", "Excluir tudo", "Удалить всё", "Șterge tot", "همه را حذف کن", "ټول ړنګ کړئ"], "deleteSelected": ["Seçilenleri sil", "Geselecteerde verwijderen", "Delete selected", "Ausgewählte löschen", "Supprimer la sélection", "Eliminar seleccionados", "Elimina selezionati", "احذف المحدد", "Изтрий избраните", "Обриши изабрано", "Usuń zaznaczone", "Excluir selecionados", "Удалить выбранное", "Șterge selectate", "انتخاب‌شده‌ها را حذف کن", "ټاکل شوي ړنګ کړئ"], "developer": ["Geliştirici", "Ontwikkelaar", "Developer", "Entwickler", "Développeur", "Desarrollador", "Sviluppatore", "المطور", "Разработчик", "Програмер", "Programista", "Programador", "Разработчик", "Dezvoltator", "توسعه‌دهنده", "پراختیا ورکوونکی"], "dialect": ["Lehçe / aksan", "Dialect / accent", "Dialect / accent", "Dialekt / Akzent", "Dialecte / accent", "Dialecto / acento", "Dialetto / accento", "لهجة / لكنة", "Диалект / акцент", "Дијалекат / акценат", "Dialekt / akcent", "Dialeto / sotaque", "Диалект / акцент", "Dialect / accent", "لهجه / گویش", "لهجه / ګړدود"], "dictateHint": ["Duyduğunu yaz.", "Schrijf wat je hoort.", "Write what you hear.", "Schreib, was du hörst.", "Écris ce que tu entends.", "Escribe lo que oyes.", "Scrivi ciò che senti.", "اكتب ما تسمعه.", "Пиши каквото чуеш.", "Пиши шта чујеш.", "Napisz, co słyszysz.", "Escreve o que ouves.", "Пиши, что слышишь.", "Scrie ce auzi.", "آنچه می‌شنوی بنویس.", "څه چې اورې ولیکه."], "dictation": ["Dikte", "Dictee", "Dictation", "Diktat", "Dictée", "Dictado", "Dettato", "إملاء", "Диктовка", "Диктат", "Dyktando", "Ditado", "Диктант", "Dictare", "املا", "املا"], "difficultReview": ["Zorlandıklarım tekrarı", "Herhaling moeilijke punten", "Review my difficult points", "Wiederholung schwieriger Punkte", "Révision de mes difficultés", "Repaso de mis dificultades", "Ripasso difficoltà", "مراجعة الصعب", "Преговор на трудните", "Понављање тешког", "Powtórka trudnych", "Revisão das dificuldades", "Повторение сложного", "Recapitulare dificultăți", "مرور دشواری‌ها", "د ستونزمنو بیا کتنه"], "emergencyBreakdown": ["Arabam arızalandı, yardım lazım.", "Mijn auto is kapot, ik heb hulp nodig.", "My car broke down, I need help.", "Mein Auto ist kaputt, ich brauche Hilfe.", "Ma voiture est en panne, j'ai besoin d'aide.", "Mi coche se averió, necesito ayuda.", "La mia auto si è guastata, ho bisogno di aiuto.", "تعطلت سيارتي، أحتاج إلى مساعدة.", "Колата ми се развали, имам нужда от помощ.", "Покварио ми се ауто, треба ми помоћ.", "Mój samochód się zepsuł, potrzebuję pomocy.", "Meu carro avariou, preciso de ajuda.", "Моя машина сломалась, нужна помощь.", "Mașina mea s-a stricat, am nevoie de ajutor.", "موترم خراب شد، کمک لازم دارم.", "موټر مې خراب شو، مرستې ته اړتیا لرم."], "emergencyDoctor": ["Doktor çağırın, kendimi iyi hissetmiyorum.", "Roep een dokter, ik voel me niet goed.", "Call a doctor, I don't feel well.", "Rufen Sie einen Arzt, mir geht es nicht gut.", "Appelez un médecin, je ne me sens pas bien.", "Llamen a un médico, no me siento bien.", "Chiamate un medico, non mi sento bene.", "اتصلوا بطبيب، لا أشعر أنني بخير.", "Повикайте лекар, не се чувствам добре.", "Позовите лекара, не осећам се добро.", "Wezwijcie lekarza, źle się czuję.", "Chamem um médico, não me sinto bem.", "Вызовите врача, мне плохо.", "Chemați un medic, nu mă simt bine.", "داکتر را صدا کنید، حالم خوب نیست.", "ډاکټر راوغواړئ، زه ښه احساس نه کوم."], "emergencyPhrases": ["Acil cümleler", "Noodzinnen", "Emergency phrases", "Notfallsätze", "Phrases d'urgence", "Frases de emergencia", "Frasi di emergenza", "عبارات الطوارئ", "Спешни изрази", "Хитне реченице", "Zwroty alarmowe", "Frases de emergência", "Экстренные фразы", "Fraze de urgență", "جمله‌های اضطراری", "بېړنۍ جملې"], "emergencyPolice": ["Polisi arayın, yardıma ihtiyacım var.", "Bel de politie, ik heb hulp nodig.", "Call the police, I need help.", "Rufen Sie die Polizei, ich brauche Hilfe.", "Appelez la police, j'ai besoin d'aide.", "Llamen a la policía, necesito ayuda.", "Chiamate la polizia, ho bisogno di aiuto.", "اتصلوا بالشرطة، أحتاج إلى مساعدة.", "Обадете се на полицията, имам нужда от помощ.", "Позовите полицију, треба ми помоћ.", "Zadzwońcie na policję, potrzebuję pomocy.", "Chamem a polícia, preciso de ajuda.", "Вызовите полицию, мне нужна помощь.", "Chemați poliția, am nevoie de ajutor.", "به پولیس زنگ بزنید، به کمک نیاز دارم.", "پولیسو ته زنګ ووهئ، مرستې ته اړتیا لرم."], "enterPin": ["Ebeveyn PIN'i", "Ouder-PIN", "Parent PIN", "Eltern-PIN", "PIN parental", "PIN parental", "PIN genitore", "PIN الوالدين", "Родителски PIN", "Родитељски PIN", "PIN rodzica", "PIN dos pais", "Родительский PIN", "PIN părinte", "PIN والدین", "د والدینو PIN"], "exams": ["Sınavlar", "Examens", "Exams", "Prüfungen", "Examens", "Exámenes", "Esami", "امتحانات", "Изпити", "Испити", "Egzaminy", "Exames", "Экзамены", "Examene", "امتحان‌ها", "ازموینې"], "faceToFace": ["Karşılıklı Çeviri", "Vertaling tegenover elkaar", "Face-to-face Translation", "Übersetzung gegenüber", "Traduction face à face", "Traducción cara a cara", "Traduzione faccia a faccia", "ترجمة وجهًا لوجه", "Превод лице в лице", "Превод лицем у лице", "Tłumaczenie twarzą w twarz", "Tradução frente a frente", "Перевод лицом к лицу", "Traducere față în față", "ترجمه رو در رو", "مخامخ ژباړه"], "favorites": ["Favoriler", "Favorieten", "Favorites", "Favoriten", "Favoris", "Favoritos", "Preferiti", "المفضلة", "Любими", "Омиљено", "Ulubione", "Favoritos", "Избранное", "Favorite", "علاقه‌مندی‌ها", "خوښې"], "freezeAvailable": ["Seri dondurma hakkın var.", "Je hebt een reeksbevriezing.", "You have a streak freeze.", "Du hast ein Serieneinfrieren.", "Tu as un gel de série.", "Tienes una congelación de racha.", "Hai un congelamento serie.", "لديك تجميد سلسلة.", "Имаш замразяване на серия.", "Имаш замрзавање низа.", "Masz zamrożenie serii.", "Tens um congelamento.", "У тебя есть заморозка серии.", "Ai o înghețare de serie.", "یک فریز زنجیره داری.", "د لړۍ کنګل حق لرې."], "freezeUsed": ["Seri dondurma kullanıldı.", "Reeksbevriezing gebruikt.", "Streak freeze used.", "Serieneinfrieren verwendet.", "Gel de série utilisé.", "Congelación de racha usada.", "Congelamento serie usato.", "تم استخدام تجميد السلسلة.", "Замразяването е използвано.", "Замрзавање је искоришћено.", "Zamrożenie serii użyte.", "Congelamento usado.", "Заморозка использована.", "Înghețarea a fost folosită.", "فریز زنجیره استفاده شد.", "لړۍ کنګل کول وکارول شول."], "frequentFirst": ["Sık kullanılanlar önce", "Vaak gebruikt eerst", "Frequent first", "Häufige zuerst", "Fréquents d'abord", "Frecuentes primero", "Frequenti prima", "الشائع أولاً", "Честите първо", "Чести први", "Najczęstsze najpierw", "Frequentes primeiro", "Частые сначала", "Frecvente întâi", "پرکاربردها اول", "ډېر کارېدونکي لومړی"], "glossaryHint": ["Her satıra bir terim yaz; aynen korunur.", "Schrijf één term per regel; blijft ongewijzigd.", "Write one term per line; kept as is.", "Einen Begriff pro Zeile; bleibt unverändert.", "Un terme par ligne ; conservé tel quel.", "Escribe un término por línea; se conserva tal cual.", "Un termine per riga; resta invariato.", "اكتب مصطلحًا في كل سطر؛ يبقى كما هو.", "Пиши по един термин на ред; запазва се.", "Пиши по један појам у реду; остаје исто.", "Jeden termin w wierszu; zachowany bez zmian.", "Um termo por linha; mantido como está.", "Один термин на строку; сохраняется как есть.", "Un termen pe rând; rămâne neschimbat.", "در هر سطر یک اصطلاح بنویس؛ همان‌طور حفظ می‌شود.", "په هره کرښه کې یوه اصطلاح ولیکئ؛ هماغسې ساتل کېږي."], "goalDone": ["Bugünkü hedef tamam!", "Doel van vandaag bereikt!", "Today's goal done!", "Tagesziel erreicht!", "Objectif du jour atteint !", "¡Objetivo de hoy cumplido!", "Obiettivo di oggi raggiunto!", "هدف اليوم اكتمل!", "Целта за днес е постигната!", "Циљ за данас је испуњен!", "Cel na dziś osiągnięty!", "Objetivo de hoje cumprido!", "Цель на сегодня выполнена!", "Obiectivul de azi atins!", "هدف امروز کامل شد!", "د نن موخه بشپړه شوه!"], "goalLeft": ["Hedefe {n} dakika kaldı.", "Nog {n} minuten tot je doel.", "{n} minutes left to your goal.", "Noch {n} Minuten bis zum Ziel.", "Plus que {n} minutes avant l'objectif.", "Faltan {n} minutos para tu objetivo.", "Mancano {n} minuti all'obiettivo.", "تبقى {n} دقيقة للهدف.", "Остават {n} минути до целта.", "Остало је {n} минута до циља.", "Zostało {n} minut do celu.", "Faltam {n} minutos para o objetivo.", "До цели осталось {n} минут.", "Au rămas {n} minute până la obiectiv.", "{n} دقیقه تا هدف مانده.", "موخې ته {n} دقیقې پاتې دي."], "headphoneMode": ["Kulaklık modu", "Koptelefoonmodus", "Headphone mode", "Kopfhörermodus", "Mode casque", "Modo auriculares", "Modalità cuffie", "وضع سماعات الرأس", "Режим слушалки", "Режим слушалица", "Tryb słuchawek", "Modo auscultadores", "Режим наушников", "Mod căști", "حالت هدفون", "د غوږیو حالت"], "hintWhenStuck": ["Takıldım, ipucu ver", "Ik zit vast, geef een hint", "I'm stuck, give a hint", "Ich hänge fest, gib einen Tipp", "Je suis bloqué, donne un indice", "Estoy atascado, dame una pista", "Sono bloccato, dammi un suggerimento", "علقت، أعطني تلميحًا", "Зациклих, дай подсказка", "Заглавио сам се, дај наговештај", "Utknąłem, daj podpowiedź", "Estou preso, dá uma dica", "Я застрял, дай подсказку", "M-am blocat, dă-mi un indiciu", "گیر کردم، راهنمایی بده", "بند پاتې یم، نښه راکړئ"], "historyPage": ["Geçmiş", "Geschiedenis", "History", "Verlauf", "Historique", "Historial", "Cronologia", "السجل", "История", "Историја", "Historia", "Histórico", "История", "Istoric", "تاریخچه", "تاریخچه"], "kidsLessons": ["Çocuk dersleri", "Kinderlessen", "Kids' lessons", "Kinderlektionen", "Leçons pour enfants", "Lecciones para niños", "Lezioni per bambini", "دروس الأطفال", "Уроци за деца", "Лекције за децу", "Lekcje dla dzieci", "Aulas para crianças", "Уроки для детей", "Lecții pentru copii", "درس‌های کودکان", "د ماشومانو درسونه"], "kitchen": ["Mutfak", "Keuken", "Kitchen", "Küche", "Cuisine", "Cocina", "Cucina", "مطبخ", "Кухня", "Кухиња", "Kuchnia", "Cozinha", "Кухня", "Bucătărie", "آشپزخانه", "پخلنځی"], "languages": ["Diller", "Talen", "Languages", "Sprachen", "Langues", "Idiomas", "Lingue", "اللغات", "Езици", "Језици", "Języki", "Idiomas", "Языки", "Limbi", "زبان‌ها", "ژبې"], "lastPair": ["Son dil çifti", "Laatste talenpaar", "Last language pair", "Letztes Sprachenpaar", "Dernière paire de langues", "Último par de idiomas", "Ultima coppia di lingue", "آخر زوج لغات", "Последна езикова двойка", "Последњи пар језика", "Ostatnia para języków", "Último par de idiomas", "Последняя пара языков", "Ultima pereche de limbi", "آخرین جفت زبان", "وروستی ژبې جوړه"], "lessons": ["Dersler", "Lessen", "Lessons", "Lektionen", "Leçons", "Lecciones", "Lezioni", "دروس", "Уроци", "Лекције", "Lekcje", "Aulas", "Уроки", "Lecții", "درس‌ها", "درسونه"], "listenAndWrite": ["Dinle ve yazdığını kontrol et.", "Luister en controleer wat je schreef.", "Listen and check what you wrote.", "Höre und prüfe, was du geschrieben hast.", "Écoute et vérifie ce que tu as écrit.", "Escucha y comprueba lo que escribiste.", "Ascolta e controlla cosa hai scritto.", "استمع وتحقق مما كتبت.", "Слушай и провери написаното.", "Слушај и провери шта си написао.", "Słuchaj i sprawdź, co napisałeś.", "Ouve e verifica o que escreveste.", "Слушай и проверь, что написал.", "Ascultă și verifică ce ai scris.", "گوش کن و نوشته‌ات را بررسی کن.", "واورئ او لیکل مو وګورئ."], "liveTeacher": ["Canlı Öğretmen", "Live leraar", "Live Teacher", "Live-Lehrer", "Professeur en direct", "Profesor en directo", "Insegnante dal vivo", "معلم مباشر", "Учител на живо", "Наставник уживо", "Nauczyciel na żywo", "Professor ao vivo", "Живой учитель", "Profesor live", "معلم زنده", "ژوندی ښوونکی"], "liveTranslation": ["Canlı Çeviri", "Live vertaling", "Live Translation", "Live-Übersetzung", "Traduction en direct", "Traducción en directo", "Traduzione dal vivo", "ترجمة مباشرة", "Превод на живо", "Превод уживо", "Tłumaczenie na żywo", "Tradução ao vivo", "Живой перевод", "Traducere live", "ترجمه زنده", "ژوندۍ ژباړه"], "meetingStart": ["Altyazıyı başlat", "Ondertitels starten", "Start subtitles", "Untertitel starten", "Démarrer les sous-titres", "Iniciar subtítulos", "Avvia sottotitoli", "بدء الترجمة", "Стартирай субтитрите", "Покрени титлове", "Uruchom napisy", "Iniciar legendas", "Запустить субтитры", "Pornește subtitrările", "زیرنویس را شروع کن", "فرعي سرلیکونه پیل کړئ"], "meetingSubtitles": ["Toplantı altyazısı", "Vergaderondertitels", "Meeting subtitles", "Besprechungsuntertitel", "Sous-titres de réunion", "Subtítulos de reunión", "Sottotitoli riunione", "ترجمة الاجتماع", "Субтитри за среща", "Титлови састанка", "Napisy spotkania", "Legendas de reunião", "Субтитры совещания", "Subtitrări ședință", "زیرنویس جلسه", "د غونډې فرعي سرلیکونه"], "miniLesson": ["Mini ders", "Miniles", "Mini lesson", "Minilektion", "Mini-leçon", "Mini lección", "Mini lezione", "درس مصغر", "Мини урок", "Мини лекција", "Mini lekcja", "Mini aula", "Мини-урок", "Mini lecție", "درس کوتاه", "کوچنی درس"], "minutesShort": ["{n} dk", "{n} min", "{n} min", "{n} Min.", "{n} min", "{n} min", "{n} min", "{n} دقيقة", "{n} мин", "{n} мин", "{n} min", "{n} min", "{n} мин", "{n} min", "{n} دقیقه", "{n} دقیقې"], "myGlossary": ["Kendi terimlerim", "Mijn termen", "My terms", "Meine Begriffe", "Mes termes", "Mis términos", "I miei termini", "مصطلحاتي", "Моите термини", "Моји појмови", "Moje terminy", "Meus termos", "Мои термины", "Termenii mei", "اصطلاحات من", "زما اصطلاحات"], "newSentence": ["Yeni cümle", "Nieuwe zin", "New sentence", "Neuer Satz", "Nouvelle phrase", "Nueva frase", "Nuova frase", "جملة جديدة", "Ново изречение", "Нова реченица", "Nowe zdanie", "Nova frase", "Новое предложение", "Propoziție nouă", "جمله جدید", "نوې جمله"], "noResults": ["Sonuç yok.", "Geen resultaten.", "No results.", "Keine Ergebnisse.", "Aucun résultat.", "Sin resultados.", "Nessun risultato.", "لا نتائج.", "Няма резултати.", "Нема резултата.", "Brak wyników.", "Sem resultados.", "Нет результатов.", "Niciun rezultat.", "نتیجه‌ای نیست.", "هیڅ پایله نشته."], "numbersPractice": ["Sayı, fiyat ve saat dinleme", "Getallen, prijzen en tijd luisteren", "Listening: numbers, prices, time", "Hören: Zahlen, Preise, Zeit", "Écoute : nombres, prix, heure", "Escucha: números, precios, hora", "Ascolto: numeri, prezzi, ora", "استماع: أرقام وأسعار ووقت", "Слушане: числа, цени, време", "Слушање: бројеви, цене, време", "Słuchanie: liczby, ceny, czas", "Audição: números, preços, hora", "Слушание: числа, цены, время", "Ascultare: numere, prețuri, oră", "شنیدن: عدد، قیمت و ساعت", "اورېدل: شمېرې، بیې او وخت"], "officialQuota": ["Kesin kota: Google AI Studio", "Exacte quota: Google AI Studio", "Exact quota: Google AI Studio", "Genaues Kontingent: Google AI Studio", "Quota exact : Google AI Studio", "Cuota exacta: Google AI Studio", "Quota esatta: Google AI Studio", "الحصة الدقيقة: Google AI Studio", "Точна квота: Google AI Studio", "Тачна квота: Google AI Studio", "Dokładny limit: Google AI Studio", "Quota exata: Google AI Studio", "Точная квота: Google AI Studio", "Cotă exactă: Google AI Studio", "سهمیه دقیق: Google AI Studio", "کره کوټه: Google AI Studio"], "offlineReady": ["Çevrimdışı çalışır", "Werkt offline", "Works offline", "Funktioniert offline", "Fonctionne hors ligne", "Funciona sin conexión", "Funziona offline", "يعمل دون اتصال", "Работи офлайн", "Ради ван мреже", "Działa offline", "Funciona offline", "Работает офлайн", "Funcționează offline", "آفلاین کار می‌کند", "افلاین کار کوي"], "parentLock": ["Ebeveyn kilidi", "Ouderlijk slot", "Parent lock", "Elternsperre", "Verrou parental", "Bloqueo parental", "Blocco genitori", "قفل الوالدين", "Родителско заключване", "Родитељска брава", "Blokada rodzicielska", "Bloqueio parental", "Родительский замок", "Blocare părinți", "قفل والدین", "د والدینو قلف"], "parentReport": ["Ebeveyn ilerleme raporu", "Voortgangsrapport voor ouders", "Parent progress report", "Fortschrittsbericht für Eltern", "Rapport de progression parents", "Informe de progreso para padres", "Rapporto progressi genitori", "تقرير تقدم الوالدين", "Отчет за напредък за родители", "Извештај о напретку за родитеље", "Raport postępów dla rodziców", "Relatório de progresso dos pais", "Отчёт о прогрессе для родителей", "Raport progres părinți", "گزارش پیشرفت والدین", "د والدینو د پرمختګ راپور"], "play": ["Dinle", "Luister", "Listen", "Anhören", "Écouter", "Escuchar", "Ascolta", "استمع", "Слушай", "Слушај", "Słuchaj", "Ouvir", "Слушать", "Ascultă", "گوش کن", "واورئ"], "privacyNoSave": ["Kaydetmeden konuş", "Spreek zonder op te slaan", "Speak without saving", "Sprechen ohne Speichern", "Parler sans enregistrer", "Hablar sin guardar", "Parla senza salvare", "تحدث دون حفظ", "Говори без запазване", "Говори без чувања", "Mów bez zapisywania", "Falar sem guardar", "Говорить без сохранения", "Vorbește fără salvare", "بدون ذخیره صحبت کن", "له ساتلو پرته خبرې وکړئ"], "recordVoiceNote": ["Sesli not kaydet", "Spraaknotitie opnemen", "Record voice note", "Sprachnotiz aufnehmen", "Enregistrer une note vocale", "Grabar nota de voz", "Registra nota vocale", "سجل ملاحظة صوتية", "Запиши гласова бележка", "Сними гласовну белешку", "Nagraj notatkę głosową", "Gravar nota de voz", "Записать голосовую заметку", "Înregistrează notă vocală", "یادداشت صوتی ثبت کن", "غږیز یادښت ثبت کړئ"], "replay": ["Tekrar dinle", "Opnieuw luisteren", "Listen again", "Nochmal anhören", "Réécouter", "Escuchar de nuevo", "Ascolta di nuovo", "استمع مجددًا", "Слушай отново", "Слушај поново", "Posłuchaj ponownie", "Ouvir novamente", "Послушать снова", "Ascultă din nou", "دوباره گوش کن", "بیا واورئ"], "requestsShort": ["{n} istek", "{n} verzoeken", "{n} requests", "{n} Anfragen", "{n} requêtes", "{n} solicitudes", "{n} richieste", "{n} طلب", "{n} заявки", "{n} захтева", "{n} zapytań", "{n} pedidos", "{n} запросов", "{n} cereri", "{n} درخواست", "{n} غوښتنې"], "restoreData": ["Yedeği geri yükle", "Back-up herstellen", "Restore backup", "Sicherung wiederherstellen", "Restaurer la sauvegarde", "Restaurar copia", "Ripristina backup", "استعادة النسخة الاحتياطية", "Възстанови архива", "Врати резервну копију", "Przywróć kopię", "Restaurar backup", "Восстановить копию", "Restaurează backup", "پشتیبان را برگردان", "بیک اپ بېرته راوړئ"], "resumeWhere": ["Kaldığın yerden devam et", "Ga verder waar je was", "Continue where you left off", "Dort weitermachen, wo du aufgehört hast", "Reprends où tu t'es arrêté", "Continúa donde lo dejaste", "Continua da dove eri", "تابع من حيث توقفت", "Продължи оттам, където спря", "Настави где си стао", "Kontynuuj od miejsca, gdzie skończyłeś", "Continue de onde parou", "Продолжить с того места", "Continuă de unde ai rămas", "از همان‌جا ادامه بده", "له هغه ځایه دوام ورکړئ چې پرېښی مو و"], "saved": ["Kaydedildi.", "Opgeslagen.", "Saved.", "Gespeichert.", "Enregistré.", "Guardado.", "Salvato.", "تم الحفظ.", "Запазено.", "Сачувано.", "Zapisano.", "Guardado.", "Сохранено.", "Salvat.", "ذخیره شد.", "وساتل شو."], "sceneMode": ["Sahne modu", "Scènemodus", "Scene mode", "Szenenmodus", "Mode scène", "Modo escena", "Modalità scena", "وضع المشهد", "Режим сцена", "Режим сцене", "Tryb sceny", "Modo cena", "Режим сцены", "Mod scenă", "حالت صحنه", "د صحنې حالت"], "schoolScene": ["Okul", "School", "School", "Schule", "École", "Escuela", "Scuola", "مدرسة", "Училище", "Школа", "Szkoła", "Escola", "Школа", "Școală", "مکتب", "ښوونځی"], "score": ["Puan: {n}/100", "Score: {n}/100", "Score: {n}/100", "Punkte: {n}/100", "Score : {n}/100", "Puntuación: {n}/100", "Punteggio: {n}/100", "النقاط: {n}/100", "Точки: {n}/100", "Поени: {n}/100", "Wynik: {n}/100", "Pontuação: {n}/100", "Баллы: {n}/100", "Scor: {n}/100", "امتیاز: {n}/100", "نمرې: {n}/100"], "searchAll": ["Kelime, cümle veya geçmiş ara…", "Zoek woord, zin of geschiedenis…", "Search word, sentence or history…", "Wort, Satz oder Verlauf suchen…", "Rechercher un mot, une phrase ou l'historique…", "Buscar palabra, frase o historial…", "Cerca parola, frase o cronologia…", "ابحث عن كلمة أو جملة أو سجل…", "Търси дума, изречение или история…", "Тражи реч, реченицу или историју…", "Szukaj słowa, zdania lub historii…", "Pesquisar palavra, frase ou histórico…", "Поиск слова, предложения или истории…", "Caută cuvânt, propoziție sau istoric…", "جستجوی کلمه، جمله یا تاریخچه…", "کلمه، جمله یا تاریخچه ولټوئ…"], "searchLanguage": ["Dil ara…", "Zoek taal…", "Search language…", "Sprache suchen…", "Rechercher une langue…", "Buscar idioma…", "Cerca lingua…", "ابحث عن لغة…", "Търси език…", "Тражи језик…", "Szukaj języka…", "Pesquisar idioma…", "Поиск языка…", "Caută limba…", "جستجوی زبان…", "ژبه لټول…"], "selectAll": ["Hepsini seç", "Alles selecteren", "Select all", "Alles auswählen", "Tout sélectionner", "Seleccionar todo", "Seleziona tutto", "حدد الكل", "Избери всички", "Изабери све", "Zaznacz wszystko", "Selecionar tudo", "Выбрать всё", "Selectează tot", "همه را انتخاب کن", "ټول وټاکئ"], "sessionUsage": ["Bu oturum", "Deze sessie", "This session", "Diese Sitzung", "Cette session", "Esta sesión", "Questa sessione", "هذه الجلسة", "Тази сесия", "Ова сесија", "Ta sesja", "Esta sessão", "Эта сессия", "Această sesiune", "این جلسه", "دا ناسته"], "setPin": ["PIN belirle", "PIN instellen", "Set PIN", "PIN festlegen", "Définir le PIN", "Establecer PIN", "Imposta PIN", "تعيين PIN", "Задай PIN", "Постави PIN", "Ustaw PIN", "Definir PIN", "Установить PIN", "Setează PIN", "PIN تعیین کن", "PIN وټاکئ"], "shadowHint": ["Cümleyi dinle, aynı anda tekrar et.", "Luister naar de zin, herhaal tegelijk.", "Listen to the sentence, repeat at the same time.", "Höre den Satz, wiederhole gleichzeitig.", "Écoute la phrase, répète en même temps.", "Escucha la frase, repítela al mismo tiempo.", "Ascolta la frase, ripetila insieme.", "استمع إلى الجملة وكررها في نفس الوقت.", "Слушай изречението, повтаряй едновременно.", "Слушај реченицу, понављај истовремено.", "Słuchaj zdania, powtarzaj jednocześnie.", "Ouve a frase, repete ao mesmo tempo.", "Слушай предложение, повторяй одновременно.", "Ascultă propoziția, repetă simultan.", "جمله را گوش کن، هم‌زمان تکرار کن.", "جمله واورئ، په هماغه وخت یې تکرار کړئ."], "shadowing": ["Gölgeleme çalışması", "Schaduwoefening", "Shadowing practice", "Shadowing-Übung", "Exercice d'imitation", "Ejercicio de sombra", "Esercizio shadowing", "تمرين التظليل", "Упражнение сянка", "Вежба праћења", "Ćwiczenie shadowing", "Exercício de shadowing", "Упражнение shadowing", "Exercițiu de shadowing", "تمرین سایه‌خوانی", "سیوري تمرین"], "share": ["Paylaş", "Delen", "Share", "Teilen", "Partager", "Compartir", "Condividi", "مشاركة", "Сподели", "Подели", "Udostępnij", "Compartilhar", "Поделиться", "Partajează", "به اشتراک بگذار", "شریک کړئ"], "showFullScreen": ["Tam ekran göster", "Volledig scherm tonen", "Show full screen", "Vollbild anzeigen", "Afficher en plein écran", "Mostrar pantalla completa", "Mostra a schermo intero", "عرض بملء الشاشة", "Покажи на цял екран", "Прикажи преко целог екрана", "Pokaż na pełnym ekranie", "Mostrar tela cheia", "Показать на весь экран", "Afișează pe tot ecranul", "تمام‌صفحه نشان بده", "بشپړ سکرین وښیه"], "slowReplay": ["Yavaş dinle", "Langzaam luisteren", "Listen slowly", "Langsam anhören", "Écouter lentement", "Escuchar despacio", "Ascolta lentamente", "استمع ببطء", "Слушай бавно", "Слушај споро", "Słuchaj powoli", "Ouvir devagar", "Слушать медленно", "Ascultă încet", "آهسته گوش کن", "ورو واورئ"], "speaker": ["Konuşmacı {n}", "Spreker {n}", "Speaker {n}", "Sprecher {n}", "Intervenant {n}", "Orador {n}", "Relatore {n}", "المتحدث {n}", "Говорител {n}", "Говорник {n}", "Mówca {n}", "Orador {n}", "Спикер {n}", "Vorbitor {n}", "سخنران {n}", "ویناوال {n}"], "speakingGoal": ["Konuşma hedefi (dakika)", "Spreekdoel (minuten)", "Speaking goal (minutes)", "Sprechziel (Minuten)", "Objectif oral (minutes)", "Objetivo oral (minutos)", "Obiettivo orale (minuti)", "هدف التحدث (دقائق)", "Цел за говорене (минути)", "Циљ говора (минути)", "Cel mówienia (minuty)", "Objetivo oral (minutos)", "Цель речи (минуты)", "Obiectiv vorbire (minute)", "هدف صحبت (دقیقه)", "د خبرو موخه (دقیقې)"], "spokenLanguage": ["Konuşulan dil", "Gesproken taal", "Spoken language", "Gesprochene Sprache", "Langue parlée", "Idioma hablado", "Lingua parlata", "اللغة المنطوقة", "Говорен език", "Говорни језик", "Język mówiony", "Idioma falado", "Разговорный язык", "Limba vorbită", "زبان گفتاری", "ویل شوې ژبه"], "start": ["Başla", "Start", "Start", "Starten", "Commencer", "Empezar", "Inizia", "ابدأ", "Започни", "Почни", "Start", "Começar", "Начать", "Începe", "شروع کن", "پیل کړئ"], "stopRecording": ["Kaydı durdur", "Opname stoppen", "Stop recording", "Aufnahme stoppen", "Arrêter l'enregistrement", "Detener grabación", "Ferma registrazione", "أوقف التسجيل", "Спри записа", "Заустави снимање", "Zatrzymaj nagrywanie", "Parar gravação", "Остановить запись", "Oprește înregistrarea", "ثبت را متوقف کن", "ثبت ودروئ"], "storageFull": ["Depolama doldu, bazı veriler saklanamadı.", "Opslag vol, sommige gegevens niet bewaard.", "Storage full, some data could not be saved.", "Speicher voll, einige Daten nicht gespeichert.", "Stockage plein, certaines données non enregistrées.", "Almacenamiento lleno, algunos datos no se guardaron.", "Memoria piena, alcuni dati non salvati.", "التخزين ممتلئ، تعذر حفظ بعض البيانات.", "Паметта е пълна, някои данни не са запазени.", "Складиште пуно, неки подаци нису сачувани.", "Pamięć pełna, niektórych danych nie zapisano.", "Armazenamento cheio, alguns dados não guardados.", "Память заполнена, часть данных не сохранена.", "Stocare plină, unele date nu s-au salvat.", "حافظه پر است، برخی داده‌ها ذخیره نشد.", "زېرمه ډکه ده، ځینې معلومات ونه ساتل شول."], "storyMode": ["Hikâye modu", "Verhalenmodus", "Story mode", "Geschichtenmodus", "Mode histoire", "Modo historia", "Modalità storia", "وضع القصة", "Режим приказка", "Режим приче", "Tryb opowieści", "Modo história", "Режим истории", "Mod poveste", "حالت داستان", "د کیسې حالت"], "streakFreeze": ["Seri dondurma", "Reeks bevriezen", "Streak freeze", "Serie einfrieren", "Gel de série", "Congelar racha", "Congela serie", "تجميد السلسلة", "Замразяване на серия", "Замрзавање низа", "Zamrożenie serii", "Congelar sequência", "Заморозка серии", "Înghețare serie", "فریز کردن زنجیره", "لړۍ کنګل کول"], "swapLanguages": ["Dilleri değiştir", "Talen wisselen", "Swap languages", "Sprachen tauschen", "Inverser les langues", "Intercambiar idiomas", "Scambia lingue", "تبديل اللغات", "Размени езиците", "Замени језике", "Zamień języki", "Trocar idiomas", "Поменять языки", "Inversează limbile", "جابجایی زبان‌ها", "ژبې بدل کړئ"], "syllablePractice": ["Hece hece telaffuz", "Uitspraak per lettergreep", "Syllable-by-syllable pronunciation", "Aussprache Silbe für Silbe", "Prononciation syllabe par syllabe", "Pronunciación por sílabas", "Pronuncia sillaba per sillaba", "النطق مقطعًا مقطعًا", "Произношение по срички", "Изговор слог по слог", "Wymowa sylaba po sylabie", "Pronúncia sílaba a sílaba", "Произношение по слогам", "Pronunție pe silabe", "تلفظ هجا به هجا", "څپه په څپه تلفظ"], "tapObject": ["Nesneye dokun, adını ve cümlesini duy.", "Tik op een voorwerp, hoor naam en zin.", "Tap an object, hear its name and sentence.", "Tippe auf ein Objekt, höre Name und Satz.", "Touche un objet, entends son nom et sa phrase.", "Toca un objeto, escucha su nombre y frase.", "Tocca un oggetto, ascolta nome e frase.", "المس شيئًا واسمع اسمه وجملته.", "Докосни предмет, чуй името и изречението.", "Додирни предмет, чуј име и реченицу.", "Dotknij przedmiotu, usłysz nazwę i zdanie.", "Toca num objeto, ouve nome e frase.", "Коснись предмета, услышь имя и предложение.", "Atinge un obiect, auzi numele și propoziția.", "به یک شیء دست بزن، نام و جمله‌اش را بشنو.", "یو شي ته لاس ورکړئ، نوم او جمله یې واورئ."], "targetLanguage": ["Çevrilecek dil", "Doeltaal", "Target language", "Zielsprache", "Langue cible", "Idioma de destino", "Lingua di destinazione", "لغة الهدف", "Целеви език", "Циљни језик", "Język docelowy", "Idioma de destino", "Язык перевода", "Limba țintă", "زبان مقصد", "موخې ژبه"], "timeUp": ["Bugünkü süre doldu.", "De tijd voor vandaag is op.", "Today's time is up.", "Die Zeit für heute ist um.", "Le temps d'aujourd'hui est écoulé.", "Se acabó el tiempo de hoy.", "Il tempo di oggi è finito.", "انتهى وقت اليوم.", "Времето за днес изтече.", "Време за данас је истекло.", "Dzisiejszy czas minął.", "O tempo de hoje acabou.", "Время на сегодня вышло.", "Timpul de azi s-a terminat.", "وقت امروز تمام شد.", "د نن وخت پای ته ورسېد."], "today": ["Bugün", "Vandaag", "Today", "Heute", "Aujourd'hui", "Hoy", "Oggi", "اليوم", "Днес", "Данас", "Dziś", "Hoje", "Сегодня", "Azi", "امروز", "نن"], "todayPlan": ["Bugünün planı", "Plan voor vandaag", "Today's plan", "Plan für heute", "Plan du jour", "Plan de hoy", "Piano di oggi", "خطة اليوم", "План за днес", "План за данас", "Plan na dziś", "Plano de hoje", "План на сегодня", "Planul de azi", "برنامه امروز", "د نن پلان"], "transcriptNote": ["Konuşma burada görünür.", "Het gesprek verschijnt hier.", "Conversation appears here.", "Gespräch erscheint hier.", "La conversation apparaît ici.", "La conversación aparece aquí.", "La conversazione appare qui.", "تظهر المحادثة هنا.", "Разговорът се появява тук.", "Разговор се појављује овде.", "Rozmowa pojawi się tutaj.", "A conversa aparece aqui.", "Разговор появится здесь.", "Conversația apare aici.", "گفتگو اینجا دیده می‌شود.", "خبرې اترې دلته ښکاري."], "undo": ["Geri al", "Ongedaan maken", "Undo", "Rückgängig", "Annuler", "Deshacer", "Annulla", "تراجع", "Отмени", "Поништи", "Cofnij", "Desfazer", "Отменить", "Anulează", "برگردان", "بېرته واخلئ"], "version": ["Sürüm", "Versie", "Version", "Version", "Version", "Versión", "Versione", "الإصدار", "Версия", "Верзија", "Wersja", "Versão", "Версия", "Versiune", "نسخه", "نسخه"], "voiceNotes": ["Sesli notlar", "Spraaknotities", "Voice notes", "Sprachnotizen", "Notes vocales", "Notas de voz", "Note vocali", "ملاحظات صوتية", "Гласови бележки", "Гласовне белешке", "Notatki głosowe", "Notas de voz", "Голосовые заметки", "Note vocale", "یادداشت‌های صوتی", "غږیز یادښتونه"], "wellDoneName": ["Aferin {name}!", "Goed gedaan {name}!", "Well done {name}!", "Gut gemacht {name}!", "Bravo {name} !", "¡Bien hecho {name}!", "Bravo {name}!", "أحسنت {name}!", "Браво {name}!", "Браво {name}!", "Brawo {name}!", "Muito bem {name}!", "Молодец {name}!", "Bravo {name}!", "آفرین {name}!", "آفرین {name}!"], "whyWrong": ["Neden yanlış?", "Waarom fout?", "Why is it wrong?", "Warum falsch?", "Pourquoi c'est faux ?", "¿Por qué está mal?", "Perché è sbagliato?", "لماذا هو خطأ؟", "Защо е грешно?", "Зашто је погрешно?", "Dlaczego źle?", "Por que está errado?", "Почему неправильно?", "De ce e greșit?", "چرا اشتباه است؟", "ولې غلط دی؟"], "wrongPin": ["PIN yanlış.", "PIN is fout.", "PIN is wrong.", "PIN falsch.", "PIN incorrect.", "PIN incorrecto.", "PIN errato.", "PIN غير صحيح.", "PIN е грешен.", "PIN је погрешан.", "PIN błędny.", "PIN errado.", "PIN неверный.", "PIN greșit.", "PIN اشتباه است.", "PIN غلط دی."], "yesterday": ["Dün", "Gisteren", "Yesterday", "Gestern", "Hier", "Ayer", "Ieri", "أمس", "Вчера", "Јуче", "Wczoraj", "Ontem", "Вчера", "Ieri", "دیروز", "پرون"], "yourAnswer": ["Cevabın", "Jouw antwoord", "Your answer", "Deine Antwort", "Ta réponse", "Tu respuesta", "La tua risposta", "إجابتك", "Твоят отговор", "Твој одговор", "Twoja odpowiedź", "A tua resposta", "Твой ответ", "Răspunsul tău", "پاسخ تو", "ستا ځواب"], "zoo": ["Hayvanat bahçesi", "Dierentuin", "Zoo", "Zoo", "Zoo", "Zoológico", "Zoo", "حديقة حيوانات", "Зоопарк", "Зоолошки врт", "Zoo", "Jardim zoológico", "Зоопарк", "Grădină zoologică", "باغ وحش", "ژوبڼ"]};
+  var V2_I18N = {"about": ["Hakkında", "Over", "About", "Über", "À propos", "Acerca de", "Informazioni", "حول", "За", "О", "O aplikacji", "Sobre", "О приложении", "Despre", "درباره", "په اړه"], "aboutText": ["Sesli dil öğretmeni ve canlı çevirmen.", "Spraakgestuurde taalleraar en live vertaler.", "Voice language teacher and live translator.", "Sprachlehrer und Live-Übersetzer.", "Professeur de langue vocal et traducteur en direct.", "Profesor de idiomas por voz y traductor en directo.", "Insegnante vocale e traduttore dal vivo.", "معلم لغة صوتي ومترجم مباشر.", "Гласов учител и преводач на живо.", "Гласовни наставник и преводилац уживо.", "Głosowy nauczyciel i tłumacz na żywo.", "Professor de voz e tradutor ao vivo.", "Голосовой учитель и живой переводчик.", "Profesor vocal și traducător live.", "معلم زبان صوتی و مترجم زنده.", "غږیز ژبې ښوونکی او ژوندی ژباړونکی."], "addProfile": ["Profil ekle", "Profiel toevoegen", "Add profile", "Profil hinzufügen", "Ajouter un profil", "Añadir perfil", "Aggiungi profilo", "أضف ملفًا", "Добави профил", "Додај профил", "Dodaj profil", "Adicionar perfil", "Добавить профиль", "Adaugă profil", "پروفایل اضافه کن", "پروفایل زیات کړئ"], "ageLevel": ["Yaş seviyesi", "Leeftijdsniveau", "Age level", "Altersstufe", "Niveau d'âge", "Nivel de edad", "Livello età", "مستوى العمر", "Възрастово ниво", "Ниво узраста", "Poziom wieku", "Nível de idade", "Возрастной уровень", "Nivel vârstă", "سطح سن", "د عمر کچه"], "apiUsage": ["API kullanımı (tahmini)", "API-gebruik (geschat)", "API usage (estimated)", "API-Nutzung (geschätzt)", "Utilisation API (estimée)", "Uso de API (estimado)", "Uso API (stimato)", "استخدام API (تقديري)", "Използване на API (приблизително)", "Коришћење API (процена)", "Użycie API (szacunkowe)", "Uso da API (estimado)", "Использование API (примерно)", "Utilizare API (estimată)", "استفاده از API (تخمینی)", "د API کارول (اټکلي)"], "autoDetect": ["Otomatik algıla", "Automatisch detecteren", "Auto-detect", "Automatisch erkennen", "Détection automatique", "Detectar automáticamente", "Rilevamento automatico", "الكشف التلقائي", "Автоматично разпознаване", "Аутоматско откривање", "Wykryj automatycznie", "Detectar automaticamente", "Автоопределение", "Detectare automată", "تشخیص خودکار", "په اتوماتيک ډول وپېژنه"], "backTranslation": ["Geri çeviri kontrolü", "Terugvertaling controleren", "Back-translation check", "Rückübersetzung prüfen", "Vérification par rétrotraduction", "Comprobación de retrotraducción", "Controllo retrotraduzione", "التحقق بالترجمة العكسية", "Проверка с обратен превод", "Провера повратног превода", "Kontrola tłumaczenia zwrotnego", "Verificação de retrotradução", "Проверка обратным переводом", "Verificare prin retrotraducere", "بررسی ترجمه برگشتی", "د بېرته ژباړې کتنه"], "backupData": ["Yedekle (tek dosya)", "Back-up (één bestand)", "Back up (one file)", "Sichern (eine Datei)", "Sauvegarder (un fichier)", "Copia de seguridad (un archivo)", "Backup (un file)", "نسخ احتياطي (ملف واحد)", "Архивиране (един файл)", "Резервна копија (један фајл)", "Kopia zapasowa (jeden plik)", "Backup (um ficheiro)", "Резервная копия (один файл)", "Backup (un fișier)", "پشتیبان (یک فایل)", "بیک اپ (یوه فایل)"], "badges": ["Rozetler", "Badges", "Badges", "Abzeichen", "Badges", "Insignias", "Distintivi", "شارات", "Значки", "Беџеви", "Odznaki", "Distintivos", "Значки", "Insigne", "نشان‌ها", "نښانونه"], "bigButtonsNote": ["Büyük düğmeler", "Grote knoppen", "Big buttons", "Große Tasten", "Grands boutons", "Botones grandes", "Pulsanti grandi", "أزرار كبيرة", "Големи бутони", "Велика дугмад", "Duże przyciski", "Botões grandes", "Большие кнопки", "Butoane mari", "دکمه‌های بزرگ", "لویې تڼۍ"], "check": ["Kontrol et", "Controleren", "Check", "Prüfen", "Vérifier", "Comprobar", "Controlla", "تحقق", "Провери", "Провери", "Sprawdź", "Verificar", "Проверить", "Verifică", "بررسی کن", "وګورئ"], "childName": ["Çocuğun adı", "Naam van het kind", "Child's name", "Name des Kindes", "Nom de l'enfant", "Nombre del niño", "Nome del bambino", "اسم الطفل", "Име на детето", "Име детета", "Imię dziecka", "Nome da criança", "Имя ребёнка", "Numele copilului", "نام کودک", "د ماشوم نوم"], "childProfiles": ["Çocuk profilleri", "Kinderprofielen", "Child profiles", "Kinderprofile", "Profils enfants", "Perfiles de niños", "Profili bambini", "ملفات الأطفال", "Детски профили", "Дечји профили", "Profile dzieci", "Perfis de crianças", "Профили детей", "Profiluri copii", "پروفایل‌های کودکان", "د ماشومانو پروفایلونه"], "close": ["Kapat", "Sluiten", "Close", "Schließen", "Fermer", "Cerrar", "Chiudi", "إغلاق", "Затвори", "Затвори", "Zamknij", "Fechar", "Закрыть", "Închide", "ببند", "وتړئ"], "continueBtn": ["Devam et", "Ga verder", "Continue", "Weiter", "Continuer", "Continuar", "Continua", "متابعة", "Продължи", "Настави", "Kontynuuj", "Continuar", "Продолжить", "Continuă", "ادامه بده", "دوام ورکړئ"], "copy": ["Kopyala", "Kopiëren", "Copy", "Kopieren", "Copier", "Copiar", "Copia", "نسخ", "Копирай", "Копирај", "Kopiuj", "Copiar", "Копировать", "Copiază", "کپی کن", "کاپي کړئ"], "correctAnswer": ["Doğrusu", "Juiste antwoord", "Correct answer", "Richtige Antwort", "Bonne réponse", "Respuesta correcta", "Risposta corretta", "الإجابة الصحيحة", "Верният отговор", "Тачан одговор", "Poprawna odpowiedź", "Resposta correta", "Правильный ответ", "Răspuns corect", "پاسخ درست", "سم ځواب"], "correctionCard": ["Düzeltme", "Correctie", "Correction", "Korrektur", "Correction", "Corrección", "Correzione", "تصحيح", "Поправка", "Исправка", "Poprawa", "Correção", "Исправление", "Corectare", "اصلاح", "سمون"], "customScenario": ["Kendi senaryom", "Mijn scenario", "My scenario", "Mein Szenario", "Mon scénario", "Mi escenario", "Il mio scenario", "السيناريو الخاص بي", "Моят сценарий", "Мој сценарио", "Mój scenariusz", "Meu cenário", "Мой сценарий", "Scenariul meu", "سناریوی من", "زما سناریو"], "customScenarioHint": ["Senaryonu yaz, öğretmen canlandırsın.", "Schrijf je scenario, de leraar speelt het.", "Write your scenario, the teacher acts it out.", "Schreib dein Szenario, der Lehrer spielt es.", "Écris ton scénario, le professeur le joue.", "Escribe tu escenario, el profesor lo actúa.", "Scrivi il tuo scenario, l'insegnante lo recita.", "اكتب السيناريو، والمعلم يمثله.", "Напиши сценария, учителят го изиграва.", "Напиши сценарио, наставник га глуми.", "Napisz scenariusz, nauczyciel go odegra.", "Escreve o teu cenário, o professor encena.", "Напиши сценарий, учитель его разыграет.", "Scrie scenariul, profesorul îl joacă.", "سناریو را بنویس، معلم آن را اجرا می‌کند.", "سناریو ولیکئ، ښوونکی به یې تمثیل کړي."], "dailyLearning": ["Günlük öğrenmeler", "Dagelijks leren", "Daily learning", "Tägliches Lernen", "Apprentissage quotidien", "Aprendizaje diario", "Apprendimento quotidiano", "التعلم اليومي", "Ежедневно учене", "Свакодневно учење", "Codzienna nauka", "Aprendizagem diária", "Ежедневное обучение", "Învățare zilnică", "یادگیری روزانه", "ورځنۍ زده کړه"], "dailyTimeLimit": ["Günlük süre sınırı (dakika)", "Dagelijkse tijdslimiet (minuten)", "Daily time limit (minutes)", "Tägliches Zeitlimit (Minuten)", "Limite quotidienne (minutes)", "Límite diario (minutos)", "Limite giornaliero (minuti)", "الحد اليومي (دقائق)", "Дневен лимит (минути)", "Дневни лимит (минути)", "Dzienny limit (minuty)", "Limite diário (minutos)", "Дневной лимит (минуты)", "Limită zilnică (minute)", "محدودیت روزانه (دقیقه)", "ورځنی وخت حد (دقیقې)"], "dailyUsage": ["Bugün", "Vandaag", "Today", "Heute", "Aujourd'hui", "Hoy", "Oggi", "اليوم", "Днес", "Данас", "Dziś", "Hoje", "Сегодня", "Azi", "امروز", "نن"], "deleteAll": ["Hepsini sil", "Alles verwijderen", "Delete all", "Alles löschen", "Tout supprimer", "Eliminar todo", "Elimina tutto", "احذف الكل", "Изтрий всички", "Обриши све", "Usuń wszystko", "Excluir tudo", "Удалить всё", "Șterge tot", "همه را حذف کن", "ټول ړنګ کړئ"], "deleteSelected": ["Seçilenleri sil", "Geselecteerde verwijderen", "Delete selected", "Ausgewählte löschen", "Supprimer la sélection", "Eliminar seleccionados", "Elimina selezionati", "احذف المحدد", "Изтрий избраните", "Обриши изабрано", "Usuń zaznaczone", "Excluir selecionados", "Удалить выбранное", "Șterge selectate", "انتخاب‌شده‌ها را حذف کن", "ټاکل شوي ړنګ کړئ"], "developer": ["Geliştirici", "Ontwikkelaar", "Developer", "Entwickler", "Développeur", "Desarrollador", "Sviluppatore", "المطور", "Разработчик", "Програмер", "Programista", "Programador", "Разработчик", "Dezvoltator", "توسعه‌دهنده", "پراختیا ورکوونکی"], "dialect": ["Lehçe / aksan", "Dialect / accent", "Dialect / accent", "Dialekt / Akzent", "Dialecte / accent", "Dialecto / acento", "Dialetto / accento", "لهجة / لكنة", "Диалект / акцент", "Дијалекат / акценат", "Dialekt / akcent", "Dialeto / sotaque", "Диалект / акцент", "Dialect / accent", "لهجه / گویش", "لهجه / ګړدود"], "dictateHint": ["Duyduğunu yaz.", "Schrijf wat je hoort.", "Write what you hear.", "Schreib, was du hörst.", "Écris ce que tu entends.", "Escribe lo que oyes.", "Scrivi ciò che senti.", "اكتب ما تسمعه.", "Пиши каквото чуеш.", "Пиши шта чујеш.", "Napisz, co słyszysz.", "Escreve o que ouves.", "Пиши, что слышишь.", "Scrie ce auzi.", "آنچه می‌شنوی بنویس.", "څه چې اورې ولیکه."], "dictation": ["Dikte", "Dictee", "Dictation", "Diktat", "Dictée", "Dictado", "Dettato", "إملاء", "Диктовка", "Диктат", "Dyktando", "Ditado", "Диктант", "Dictare", "املا", "املا"], "difficultReview": ["Zorlandıklarım tekrarı", "Herhaling moeilijke punten", "Review my difficult points", "Wiederholung schwieriger Punkte", "Révision de mes difficultés", "Repaso de mis dificultades", "Ripasso difficoltà", "مراجعة الصعب", "Преговор на трудните", "Понављање тешког", "Powtórka trudnych", "Revisão das dificuldades", "Повторение сложного", "Recapitulare dificultăți", "مرور دشواری‌ها", "د ستونزمنو بیا کتنه"], "emergencyBreakdown": ["Arabam arızalandı, yardım lazım.", "Mijn auto is kapot, ik heb hulp nodig.", "My car broke down, I need help.", "Mein Auto ist kaputt, ich brauche Hilfe.", "Ma voiture est en panne, j'ai besoin d'aide.", "Mi coche se averió, necesito ayuda.", "La mia auto si è guastata, ho bisogno di aiuto.", "تعطلت سيارتي، أحتاج إلى مساعدة.", "Колата ми се развали, имам нужда от помощ.", "Покварио ми се ауто, треба ми помоћ.", "Mój samochód się zepsuł, potrzebuję pomocy.", "Meu carro avariou, preciso de ajuda.", "Моя машина сломалась, нужна помощь.", "Mașina mea s-a stricat, am nevoie de ajutor.", "موترم خراب شد، کمک لازم دارم.", "موټر مې خراب شو، مرستې ته اړتیا لرم."], "emergencyDoctor": ["Doktor çağırın, kendimi iyi hissetmiyorum.", "Roep een dokter, ik voel me niet goed.", "Call a doctor, I don't feel well.", "Rufen Sie einen Arzt, mir geht es nicht gut.", "Appelez un médecin, je ne me sens pas bien.", "Llamen a un médico, no me siento bien.", "Chiamate un medico, non mi sento bene.", "اتصلوا بطبيب، لا أشعر أنني بخير.", "Повикайте лекар, не се чувствам добре.", "Позовите лекара, не осећам се добро.", "Wezwijcie lekarza, źle się czuję.", "Chamem um médico, não me sinto bem.", "Вызовите врача, мне плохо.", "Chemați un medic, nu mă simt bine.", "داکتر را صدا کنید، حالم خوب نیست.", "ډاکټر راوغواړئ، زه ښه احساس نه کوم."], "emergencyPhrases": ["Acil cümleler", "Noodzinnen", "Emergency phrases", "Notfallsätze", "Phrases d'urgence", "Frases de emergencia", "Frasi di emergenza", "عبارات الطوارئ", "Спешни изрази", "Хитне реченице", "Zwroty alarmowe", "Frases de emergência", "Экстренные фразы", "Fraze de urgență", "جمله‌های اضطراری", "بېړنۍ جملې"], "emergencyPolice": ["Polisi arayın, yardıma ihtiyacım var.", "Bel de politie, ik heb hulp nodig.", "Call the police, I need help.", "Rufen Sie die Polizei, ich brauche Hilfe.", "Appelez la police, j'ai besoin d'aide.", "Llamen a la policía, necesito ayuda.", "Chiamate la polizia, ho bisogno di aiuto.", "اتصلوا بالشرطة، أحتاج إلى مساعدة.", "Обадете се на полицията, имам нужда от помощ.", "Позовите полицију, треба ми помоћ.", "Zadzwońcie na policję, potrzebuję pomocy.", "Chamem a polícia, preciso de ajuda.", "Вызовите полицию, мне нужна помощь.", "Chemați poliția, am nevoie de ajutor.", "به پولیس زنگ بزنید، به کمک نیاز دارم.", "پولیسو ته زنګ ووهئ، مرستې ته اړتیا لرم."], "enterPin": ["Ebeveyn PIN'i", "Ouder-PIN", "Parent PIN", "Eltern-PIN", "PIN parental", "PIN parental", "PIN genitore", "PIN الوالدين", "Родителски PIN", "Родитељски PIN", "PIN rodzica", "PIN dos pais", "Родительский PIN", "PIN părinte", "PIN والدین", "د والدینو PIN"], "exams": ["Sınavlar", "Examens", "Exams", "Prüfungen", "Examens", "Exámenes", "Esami", "امتحانات", "Изпити", "Испити", "Egzaminy", "Exames", "Экзамены", "Examene", "امتحان‌ها", "ازموینې"], "faceToFace": ["Karşılıklı Çeviri", "Vertaling tegenover elkaar", "Face-to-face Translation", "Übersetzung gegenüber", "Traduction face à face", "Traducción cara a cara", "Traduzione faccia a faccia", "ترجمة وجهًا لوجه", "Превод лице в лице", "Превод лицем у лице", "Tłumaczenie twarzą w twarz", "Tradução frente a frente", "Перевод лицом к лицу", "Traducere față în față", "ترجمه رو در رو", "مخامخ ژباړه"], "favorites": ["Favoriler", "Favorieten", "Favorites", "Favoriten", "Favoris", "Favoritos", "Preferiti", "المفضلة", "Любими", "Омиљено", "Ulubione", "Favoritos", "Избранное", "Favorite", "علاقه‌مندی‌ها", "خوښې"], "freezeAvailable": ["Seri dondurma hakkın var.", "Je hebt een reeksbevriezing.", "You have a streak freeze.", "Du hast ein Serieneinfrieren.", "Tu as un gel de série.", "Tienes una congelación de racha.", "Hai un congelamento serie.", "لديك تجميد سلسلة.", "Имаш замразяване на серия.", "Имаш замрзавање низа.", "Masz zamrożenie serii.", "Tens um congelamento.", "У тебя есть заморозка серии.", "Ai o înghețare de serie.", "یک فریز زنجیره داری.", "د لړۍ کنګل حق لرې."], "freezeUsed": ["Seri dondurma kullanıldı.", "Reeksbevriezing gebruikt.", "Streak freeze used.", "Serieneinfrieren verwendet.", "Gel de série utilisé.", "Congelación de racha usada.", "Congelamento serie usato.", "تم استخدام تجميد السلسلة.", "Замразяването е използвано.", "Замрзавање је искоришћено.", "Zamrożenie serii użyte.", "Congelamento usado.", "Заморозка использована.", "Înghețarea a fost folosită.", "فریز زنجیره استفاده شد.", "لړۍ کنګل کول وکارول شول."], "frequentFirst": ["Sık kullanılanlar önce", "Vaak gebruikt eerst", "Frequent first", "Häufige zuerst", "Fréquents d'abord", "Frecuentes primero", "Frequenti prima", "الشائع أولاً", "Честите първо", "Чести први", "Najczęstsze najpierw", "Frequentes primeiro", "Частые сначала", "Frecvente întâi", "پرکاربردها اول", "ډېر کارېدونکي لومړی"], "glossaryHint": ["Her satıra bir terim yaz; aynen korunur.", "Schrijf één term per regel; blijft ongewijzigd.", "Write one term per line; kept as is.", "Einen Begriff pro Zeile; bleibt unverändert.", "Un terme par ligne ; conservé tel quel.", "Escribe un término por línea; se conserva tal cual.", "Un termine per riga; resta invariato.", "اكتب مصطلحًا في كل سطر؛ يبقى كما هو.", "Пиши по един термин на ред; запазва се.", "Пиши по један појам у реду; остаје исто.", "Jeden termin w wierszu; zachowany bez zmian.", "Um termo por linha; mantido como está.", "Один термин на строку; сохраняется как есть.", "Un termen pe rând; rămâne neschimbat.", "در هر سطر یک اصطلاح بنویس؛ همان‌طور حفظ می‌شود.", "په هره کرښه کې یوه اصطلاح ولیکئ؛ هماغسې ساتل کېږي."], "goalDone": ["Bugünkü hedef tamam!", "Doel van vandaag bereikt!", "Today's goal done!", "Tagesziel erreicht!", "Objectif du jour atteint !", "¡Objetivo de hoy cumplido!", "Obiettivo di oggi raggiunto!", "هدف اليوم اكتمل!", "Целта за днес е постигната!", "Циљ за данас је испуњен!", "Cel na dziś osiągnięty!", "Objetivo de hoje cumprido!", "Цель на сегодня выполнена!", "Obiectivul de azi atins!", "هدف امروز کامل شد!", "د نن موخه بشپړه شوه!"], "goalLeft": ["Hedefe {n} dakika kaldı.", "Nog {n} minuten tot je doel.", "{n} minutes left to your goal.", "Noch {n} Minuten bis zum Ziel.", "Plus que {n} minutes avant l'objectif.", "Faltan {n} minutos para tu objetivo.", "Mancano {n} minuti all'obiettivo.", "تبقى {n} دقيقة للهدف.", "Остават {n} минути до целта.", "Остало је {n} минута до циља.", "Zostało {n} minut do celu.", "Faltam {n} minutos para o objetivo.", "До цели осталось {n} минут.", "Au rămas {n} minute până la obiectiv.", "{n} دقیقه تا هدف مانده.", "موخې ته {n} دقیقې پاتې دي."], "headphoneMode": ["Kulaklık modu", "Koptelefoonmodus", "Headphone mode", "Kopfhörermodus", "Mode casque", "Modo auriculares", "Modalità cuffie", "وضع سماعات الرأس", "Режим слушалки", "Режим слушалица", "Tryb słuchawek", "Modo auscultadores", "Режим наушников", "Mod căști", "حالت هدفون", "د غوږیو حالت"], "hintWhenStuck": ["Takıldım, ipucu ver", "Ik zit vast, geef een hint", "I'm stuck, give a hint", "Ich hänge fest, gib einen Tipp", "Je suis bloqué, donne un indice", "Estoy atascado, dame una pista", "Sono bloccato, dammi un suggerimento", "علقت، أعطني تلميحًا", "Зациклих, дай подсказка", "Заглавио сам се, дај наговештај", "Utknąłem, daj podpowiedź", "Estou preso, dá uma dica", "Я застрял, дай подсказку", "M-am blocat, dă-mi un indiciu", "گیر کردم، راهنمایی بده", "بند پاتې یم، نښه راکړئ"], "historyPage": ["Geçmiş", "Geschiedenis", "History", "Verlauf", "Historique", "Historial", "Cronologia", "السجل", "История", "Историја", "Historia", "Histórico", "История", "Istoric", "تاریخچه", "تاریخچه"], "kidsLessons": ["Çocuk dersleri", "Kinderlessen", "Kids' lessons", "Kinderlektionen", "Leçons pour enfants", "Lecciones para niños", "Lezioni per bambini", "دروس الأطفال", "Уроци за деца", "Лекције за децу", "Lekcje dla dzieci", "Aulas para crianças", "Уроки для детей", "Lecții pentru copii", "درس‌های کودکان", "د ماشومانو درسونه"], "kitchen": ["Mutfak", "Keuken", "Kitchen", "Küche", "Cuisine", "Cocina", "Cucina", "مطبخ", "Кухня", "Кухиња", "Kuchnia", "Cozinha", "Кухня", "Bucătărie", "آشپزخانه", "پخلنځی"], "languages": ["Diller", "Talen", "Languages", "Sprachen", "Langues", "Idiomas", "Lingue", "اللغات", "Езици", "Језици", "Języki", "Idiomas", "Языки", "Limbi", "زبان‌ها", "ژبې"], "lastPair": ["Son dil çifti", "Laatste talenpaar", "Last language pair", "Letztes Sprachenpaar", "Dernière paire de langues", "Último par de idiomas", "Ultima coppia di lingue", "آخر زوج لغات", "Последна езикова двойка", "Последњи пар језика", "Ostatnia para języków", "Último par de idiomas", "Последняя пара языков", "Ultima pereche de limbi", "آخرین جفت زبان", "وروستی ژبې جوړه"], "lessons": ["Dersler", "Lessen", "Lessons", "Lektionen", "Leçons", "Lecciones", "Lezioni", "دروس", "Уроци", "Лекције", "Lekcje", "Aulas", "Уроки", "Lecții", "درس‌ها", "درسونه"], "listenAndWrite": ["Dinle ve yazdığını kontrol et.", "Luister en controleer wat je schreef.", "Listen and check what you wrote.", "Höre und prüfe, was du geschrieben hast.", "Écoute et vérifie ce que tu as écrit.", "Escucha y comprueba lo que escribiste.", "Ascolta e controlla cosa hai scritto.", "استمع وتحقق مما كتبت.", "Слушай и провери написаното.", "Слушај и провери шта си написао.", "Słuchaj i sprawdź, co napisałeś.", "Ouve e verifica o que escreveste.", "Слушай и проверь, что написал.", "Ascultă și verifică ce ai scris.", "گوش کن و نوشته‌ات را بررسی کن.", "واورئ او لیکل مو وګورئ."], "liveTeacher": ["Canlı Öğretmen", "Live leraar", "Live Teacher", "Live-Lehrer", "Professeur en direct", "Profesor en directo", "Insegnante dal vivo", "معلم مباشر", "Учител на живо", "Наставник уживо", "Nauczyciel na żywo", "Professor ao vivo", "Живой учитель", "Profesor live", "معلم زنده", "ژوندی ښوونکی"], "liveTranslation": ["Canlı Çeviri", "Live vertaling", "Live Translation", "Live-Übersetzung", "Traduction en direct", "Traducción en directo", "Traduzione dal vivo", "ترجمة مباشرة", "Превод на живо", "Превод уживо", "Tłumaczenie na żywo", "Tradução ao vivo", "Живой перевод", "Traducere live", "ترجمه زنده", "ژوندۍ ژباړه"], "meetingStart": ["Altyazıyı başlat", "Ondertitels starten", "Start subtitles", "Untertitel starten", "Démarrer les sous-titres", "Iniciar subtítulos", "Avvia sottotitoli", "بدء الترجمة", "Стартирай субтитрите", "Покрени титлове", "Uruchom napisy", "Iniciar legendas", "Запустить субтитры", "Pornește subtitrările", "زیرنویس را شروع کن", "فرعي سرلیکونه پیل کړئ"], "meetingSubtitles": ["Toplantı altyazısı", "Vergaderondertitels", "Meeting subtitles", "Besprechungsuntertitel", "Sous-titres de réunion", "Subtítulos de reunión", "Sottotitoli riunione", "ترجمة الاجتماع", "Субтитри за среща", "Титлови састанка", "Napisy spotkania", "Legendas de reunião", "Субтитры совещания", "Subtitrări ședință", "زیرنویس جلسه", "د غونډې فرعي سرلیکونه"], "miniLesson": ["Mini ders", "Miniles", "Mini lesson", "Minilektion", "Mini-leçon", "Mini lección", "Mini lezione", "درس مصغر", "Мини урок", "Мини лекција", "Mini lekcja", "Mini aula", "Мини-урок", "Mini lecție", "درس کوتاه", "کوچنی درس"], "minutesShort": ["{n} dk", "{n} min", "{n} min", "{n} Min.", "{n} min", "{n} min", "{n} min", "{n} دقيقة", "{n} мин", "{n} мин", "{n} min", "{n} min", "{n} мин", "{n} min", "{n} دقیقه", "{n} دقیقې"], "myGlossary": ["Kendi terimlerim", "Mijn termen", "My terms", "Meine Begriffe", "Mes termes", "Mis términos", "I miei termini", "مصطلحاتي", "Моите термини", "Моји појмови", "Moje terminy", "Meus termos", "Мои термины", "Termenii mei", "اصطلاحات من", "زما اصطلاحات"], "newSentence": ["Yeni cümle", "Nieuwe zin", "New sentence", "Neuer Satz", "Nouvelle phrase", "Nueva frase", "Nuova frase", "جملة جديدة", "Ново изречение", "Нова реченица", "Nowe zdanie", "Nova frase", "Новое предложение", "Propoziție nouă", "جمله جدید", "نوې جمله"], "noResults": ["Sonuç yok.", "Geen resultaten.", "No results.", "Keine Ergebnisse.", "Aucun résultat.", "Sin resultados.", "Nessun risultato.", "لا نتائج.", "Няма резултати.", "Нема резултата.", "Brak wyników.", "Sem resultados.", "Нет результатов.", "Niciun rezultat.", "نتیجه‌ای نیست.", "هیڅ پایله نشته."], "numbersPractice": ["Sayı, fiyat ve saat dinleme", "Getallen, prijzen en tijd luisteren", "Listening: numbers, prices, time", "Hören: Zahlen, Preise, Zeit", "Écoute : nombres, prix, heure", "Escucha: números, precios, hora", "Ascolto: numeri, prezzi, ora", "استماع: أرقام وأسعار ووقت", "Слушане: числа, цени, време", "Слушање: бројеви, цене, време", "Słuchanie: liczby, ceny, czas", "Audição: números, preços, hora", "Слушание: числа, цены, время", "Ascultare: numere, prețuri, oră", "شنیدن: عدد، قیمت و ساعت", "اورېدل: شمېرې، بیې او وخت"], "officialQuota": ["Kesin kota: Google AI Studio", "Exacte quota: Google AI Studio", "Exact quota: Google AI Studio", "Genaues Kontingent: Google AI Studio", "Quota exact : Google AI Studio", "Cuota exacta: Google AI Studio", "Quota esatta: Google AI Studio", "الحصة الدقيقة: Google AI Studio", "Точна квота: Google AI Studio", "Тачна квота: Google AI Studio", "Dokładny limit: Google AI Studio", "Quota exata: Google AI Studio", "Точная квота: Google AI Studio", "Cotă exactă: Google AI Studio", "سهمیه دقیق: Google AI Studio", "کره کوټه: Google AI Studio"], "offlineReady": ["Çevrimdışı çalışır", "Werkt offline", "Works offline", "Funktioniert offline", "Fonctionne hors ligne", "Funciona sin conexión", "Funziona offline", "يعمل دون اتصال", "Работи офлайн", "Ради ван мреже", "Działa offline", "Funciona offline", "Работает офлайн", "Funcționează offline", "آفلاین کار می‌کند", "افلاین کار کوي"], "parentLock": ["Ebeveyn kilidi", "Ouderlijk slot", "Parent lock", "Elternsperre", "Verrou parental", "Bloqueo parental", "Blocco genitori", "قفل الوالدين", "Родителско заключване", "Родитељска брава", "Blokada rodzicielska", "Bloqueio parental", "Родительский замок", "Blocare părinți", "قفل والدین", "د والدینو قلف"], "parentReport": ["Ebeveyn ilerleme raporu", "Voortgangsrapport voor ouders", "Parent progress report", "Fortschrittsbericht für Eltern", "Rapport de progression parents", "Informe de progreso para padres", "Rapporto progressi genitori", "تقرير تقدم الوالدين", "Отчет за напредък за родители", "Извештај о напретку за родитеље", "Raport postępów dla rodziców", "Relatório de progresso dos pais", "Отчёт о прогрессе для родителей", "Raport progres părinți", "گزارش پیشرفت والدین", "د والدینو د پرمختګ راپور"], "play": ["Dinle", "Luister", "Listen", "Anhören", "Écouter", "Escuchar", "Ascolta", "استمع", "Слушай", "Слушај", "Słuchaj", "Ouvir", "Слушать", "Ascultă", "گوش کن", "واورئ"], "privacyNoSave": ["Kaydetmeden konuş", "Spreek zonder op te slaan", "Speak without saving", "Sprechen ohne Speichern", "Parler sans enregistrer", "Hablar sin guardar", "Parla senza salvare", "تحدث دون حفظ", "Говори без запазване", "Говори без чувања", "Mów bez zapisywania", "Falar sem guardar", "Говорить без сохранения", "Vorbește fără salvare", "بدون ذخیره صحبت کن", "له ساتلو پرته خبرې وکړئ"], "recordVoiceNote": ["Sesli not kaydet", "Spraaknotitie opnemen", "Record voice note", "Sprachnotiz aufnehmen", "Enregistrer une note vocale", "Grabar nota de voz", "Registra nota vocale", "سجل ملاحظة صوتية", "Запиши гласова бележка", "Сними гласовну белешку", "Nagraj notatkę głosową", "Gravar nota de voz", "Записать голосовую заметку", "Înregistrează notă vocală", "یادداشت صوتی ثبت کن", "غږیز یادښت ثبت کړئ"], "replay": ["Tekrar dinle", "Opnieuw luisteren", "Listen again", "Nochmal anhören", "Réécouter", "Escuchar de nuevo", "Ascolta di nuovo", "استمع مجددًا", "Слушай отново", "Слушај поново", "Posłuchaj ponownie", "Ouvir novamente", "Послушать снова", "Ascultă din nou", "دوباره گوش کن", "بیا واورئ"], "requestsShort": ["{n} istek", "{n} verzoeken", "{n} requests", "{n} Anfragen", "{n} requêtes", "{n} solicitudes", "{n} richieste", "{n} طلب", "{n} заявки", "{n} захтева", "{n} zapytań", "{n} pedidos", "{n} запросов", "{n} cereri", "{n} درخواست", "{n} غوښتنې"], "restoreData": ["Yedeği geri yükle", "Back-up herstellen", "Restore backup", "Sicherung wiederherstellen", "Restaurer la sauvegarde", "Restaurar copia", "Ripristina backup", "استعادة النسخة الاحتياطية", "Възстанови архива", "Врати резервну копију", "Przywróć kopię", "Restaurar backup", "Восстановить копию", "Restaurează backup", "پشتیبان را برگردان", "بیک اپ بېرته راوړئ"], "resumeWhere": ["Kaldığın yerden devam et", "Ga verder waar je was", "Continue where you left off", "Dort weitermachen, wo du aufgehört hast", "Reprends où tu t'es arrêté", "Continúa donde lo dejaste", "Continua da dove eri", "تابع من حيث توقفت", "Продължи оттам, където спря", "Настави где си стао", "Kontynuuj od miejsca, gdzie skończyłeś", "Continue de onde parou", "Продолжить с того места", "Continuă de unde ai rămas", "از همان‌جا ادامه بده", "له هغه ځایه دوام ورکړئ چې پرېښی مو و"], "saved": ["Kaydedildi.", "Opgeslagen.", "Saved.", "Gespeichert.", "Enregistré.", "Guardado.", "Salvato.", "تم الحفظ.", "Запазено.", "Сачувано.", "Zapisano.", "Guardado.", "Сохранено.", "Salvat.", "ذخیره شد.", "وساتل شو."], "sceneMode": ["Sahne modu", "Scènemodus", "Scene mode", "Szenenmodus", "Mode scène", "Modo escena", "Modalità scena", "وضع المشهد", "Режим сцена", "Режим сцене", "Tryb sceny", "Modo cena", "Режим сцены", "Mod scenă", "حالت صحنه", "د صحنې حالت"], "schoolScene": ["Okul", "School", "School", "Schule", "École", "Escuela", "Scuola", "مدرسة", "Училище", "Школа", "Szkoła", "Escola", "Школа", "Școală", "مکتب", "ښوونځی"], "score": ["Puan: {n}/100", "Score: {n}/100", "Score: {n}/100", "Punkte: {n}/100", "Score : {n}/100", "Puntuación: {n}/100", "Punteggio: {n}/100", "النقاط: {n}/100", "Точки: {n}/100", "Поени: {n}/100", "Wynik: {n}/100", "Pontuação: {n}/100", "Баллы: {n}/100", "Scor: {n}/100", "امتیاز: {n}/100", "نمرې: {n}/100"], "searchAll": ["Kelime, cümle veya geçmiş ara…", "Zoek woord, zin of geschiedenis…", "Search word, sentence or history…", "Wort, Satz oder Verlauf suchen…", "Rechercher un mot, une phrase ou l'historique…", "Buscar palabra, frase o historial…", "Cerca parola, frase o cronologia…", "ابحث عن كلمة أو جملة أو سجل…", "Търси дума, изречение или история…", "Тражи реч, реченицу или историју…", "Szukaj słowa, zdania lub historii…", "Pesquisar palavra, frase ou histórico…", "Поиск слова, предложения или истории…", "Caută cuvânt, propoziție sau istoric…", "جستجوی کلمه، جمله یا تاریخچه…", "کلمه، جمله یا تاریخچه ولټوئ…"], "searchLanguage": ["Dil ara…", "Zoek taal…", "Search language…", "Sprache suchen…", "Rechercher une langue…", "Buscar idioma…", "Cerca lingua…", "ابحث عن لغة…", "Търси език…", "Тражи језик…", "Szukaj języka…", "Pesquisar idioma…", "Поиск языка…", "Caută limba…", "جستجوی زبان…", "ژبه لټول…"], "selectAll": ["Hepsini seç", "Alles selecteren", "Select all", "Alles auswählen", "Tout sélectionner", "Seleccionar todo", "Seleziona tutto", "حدد الكل", "Избери всички", "Изабери све", "Zaznacz wszystko", "Selecionar tudo", "Выбрать всё", "Selectează tot", "همه را انتخاب کن", "ټول وټاکئ"], "sessionUsage": ["Bu oturum", "Deze sessie", "This session", "Diese Sitzung", "Cette session", "Esta sesión", "Questa sessione", "هذه الجلسة", "Тази сесия", "Ова сесија", "Ta sesja", "Esta sessão", "Эта сессия", "Această sesiune", "این جلسه", "دا ناسته"], "setPin": ["PIN belirle", "PIN instellen", "Set PIN", "PIN festlegen", "Définir le PIN", "Establecer PIN", "Imposta PIN", "تعيين PIN", "Задай PIN", "Постави PIN", "Ustaw PIN", "Definir PIN", "Установить PIN", "Setează PIN", "PIN تعیین کن", "PIN وټاکئ"], "shadowHint": ["Cümleyi dinle, aynı anda tekrar et.", "Luister naar de zin, herhaal tegelijk.", "Listen to the sentence, repeat at the same time.", "Höre den Satz, wiederhole gleichzeitig.", "Écoute la phrase, répète en même temps.", "Escucha la frase, repítela al mismo tiempo.", "Ascolta la frase, ripetila insieme.", "استمع إلى الجملة وكررها في نفس الوقت.", "Слушай изречението, повтаряй едновременно.", "Слушај реченицу, понављај истовремено.", "Słuchaj zdania, powtarzaj jednocześnie.", "Ouve a frase, repete ao mesmo tempo.", "Слушай предложение, повторяй одновременно.", "Ascultă propoziția, repetă simultan.", "جمله را گوش کن، هم‌زمان تکرار کن.", "جمله واورئ، په هماغه وخت یې تکرار کړئ."], "shadowing": ["Gölgeleme çalışması", "Schaduwoefening", "Shadowing practice", "Shadowing-Übung", "Exercice d'imitation", "Ejercicio de sombra", "Esercizio shadowing", "تمرين التظليل", "Упражнение сянка", "Вежба праћења", "Ćwiczenie shadowing", "Exercício de shadowing", "Упражнение shadowing", "Exercițiu de shadowing", "تمرین سایه‌خوانی", "سیوري تمرین"], "share": ["Paylaş", "Delen", "Share", "Teilen", "Partager", "Compartir", "Condividi", "مشاركة", "Сподели", "Подели", "Udostępnij", "Compartilhar", "Поделиться", "Partajează", "به اشتراک بگذار", "شریک کړئ"], "showFullScreen": ["Tam ekran göster", "Volledig scherm tonen", "Show full screen", "Vollbild anzeigen", "Afficher en plein écran", "Mostrar pantalla completa", "Mostra a schermo intero", "عرض بملء الشاشة", "Покажи на цял екран", "Прикажи преко целог екрана", "Pokaż na pełnym ekranie", "Mostrar tela cheia", "Показать на весь экран", "Afișează pe tot ecranul", "تمام‌صفحه نشان بده", "بشپړ سکرین وښیه"], "slowReplay": ["Yavaş dinle", "Langzaam luisteren", "Listen slowly", "Langsam anhören", "Écouter lentement", "Escuchar despacio", "Ascolta lentamente", "استمع ببطء", "Слушай бавно", "Слушај споро", "Słuchaj powoli", "Ouvir devagar", "Слушать медленно", "Ascultă încet", "آهسته گوش کن", "ورو واورئ"], "speaker": ["Konuşmacı {n}", "Spreker {n}", "Speaker {n}", "Sprecher {n}", "Intervenant {n}", "Orador {n}", "Relatore {n}", "المتحدث {n}", "Говорител {n}", "Говорник {n}", "Mówca {n}", "Orador {n}", "Спикер {n}", "Vorbitor {n}", "سخنران {n}", "ویناوال {n}"], "speakingGoal": ["Konuşma hedefi (dakika)", "Spreekdoel (minuten)", "Speaking goal (minutes)", "Sprechziel (Minuten)", "Objectif oral (minutes)", "Objetivo oral (minutos)", "Obiettivo orale (minuti)", "هدف التحدث (دقائق)", "Цел за говорене (минути)", "Циљ говора (минути)", "Cel mówienia (minuty)", "Objetivo oral (minutos)", "Цель речи (минуты)", "Obiectiv vorbire (minute)", "هدف صحبت (دقیقه)", "د خبرو موخه (دقیقې)"], "spokenLanguage": ["Konuşulan dil", "Gesproken taal", "Spoken language", "Gesprochene Sprache", "Langue parlée", "Idioma hablado", "Lingua parlata", "اللغة المنطوقة", "Говорен език", "Говорни језик", "Język mówiony", "Idioma falado", "Разговорный язык", "Limba vorbită", "زبان گفتاری", "ویل شوې ژبه"], "start": ["Başla", "Start", "Start", "Starten", "Commencer", "Empezar", "Inizia", "ابدأ", "Започни", "Почни", "Start", "Começar", "Начать", "Începe", "شروع کن", "پیل کړئ"], "stopRecording": ["Kaydı durdur", "Opname stoppen", "Stop recording", "Aufnahme stoppen", "Arrêter l'enregistrement", "Detener grabación", "Ferma registrazione", "أوقف التسجيل", "Спри записа", "Заустави снимање", "Zatrzymaj nagrywanie", "Parar gravação", "Остановить запись", "Oprește înregistrarea", "ثبت را متوقف کن", "ثبت ودروئ"], "storageFull": ["Depolama doldu, bazı veriler saklanamadı.", "Opslag vol, sommige gegevens niet bewaard.", "Storage full, some data could not be saved.", "Speicher voll, einige Daten nicht gespeichert.", "Stockage plein, certaines données non enregistrées.", "Almacenamiento lleno, algunos datos no se guardaron.", "Memoria piena, alcuni dati non salvati.", "التخزين ممتلئ، تعذر حفظ بعض البيانات.", "Паметта е пълна, някои данни не са запазени.", "Складиште пуно, неки подаци нису сачувани.", "Pamięć pełna, niektórych danych nie zapisano.", "Armazenamento cheio, alguns dados não guardados.", "Память заполнена, часть данных не сохранена.", "Stocare plină, unele date nu s-au salvat.", "حافظه پر است، برخی داده‌ها ذخیره نشد.", "زېرمه ډکه ده، ځینې معلومات ونه ساتل شول."], "storyMode": ["Hikâye modu", "Verhalenmodus", "Story mode", "Geschichtenmodus", "Mode histoire", "Modo historia", "Modalità storia", "وضع القصة", "Режим приказка", "Режим приче", "Tryb opowieści", "Modo história", "Режим истории", "Mod poveste", "حالت داستان", "د کیسې حالت"], "streakFreeze": ["Seri dondurma", "Reeks bevriezen", "Streak freeze", "Serie einfrieren", "Gel de série", "Congelar racha", "Congela serie", "تجميد السلسلة", "Замразяване на серия", "Замрзавање низа", "Zamrożenie serii", "Congelar sequência", "Заморозка серии", "Înghețare serie", "فریز کردن زنجیره", "لړۍ کنګل کول"], "swapLanguages": ["Dilleri değiştir", "Talen wisselen", "Swap languages", "Sprachen tauschen", "Inverser les langues", "Intercambiar idiomas", "Scambia lingue", "تبديل اللغات", "Размени езиците", "Замени језике", "Zamień języki", "Trocar idiomas", "Поменять языки", "Inversează limbile", "جابجایی زبان‌ها", "ژبې بدل کړئ"], "syllablePractice": ["Hece hece telaffuz", "Uitspraak per lettergreep", "Syllable-by-syllable pronunciation", "Aussprache Silbe für Silbe", "Prononciation syllabe par syllabe", "Pronunciación por sílabas", "Pronuncia sillaba per sillaba", "النطق مقطعًا مقطعًا", "Произношение по срички", "Изговор слог по слог", "Wymowa sylaba po sylabie", "Pronúncia sílaba a sílaba", "Произношение по слогам", "Pronunție pe silabe", "تلفظ هجا به هجا", "څپه په څپه تلفظ"], "tapObject": ["Nesneye dokun, adını ve cümlesini duy.", "Tik op een voorwerp, hoor naam en zin.", "Tap an object, hear its name and sentence.", "Tippe auf ein Objekt, höre Name und Satz.", "Touche un objet, entends son nom et sa phrase.", "Toca un objeto, escucha su nombre y frase.", "Tocca un oggetto, ascolta nome e frase.", "المس شيئًا واسمع اسمه وجملته.", "Докосни предмет, чуй името и изречението.", "Додирни предмет, чуј име и реченицу.", "Dotknij przedmiotu, usłysz nazwę i zdanie.", "Toca num objeto, ouve nome e frase.", "Коснись предмета, услышь имя и предложение.", "Atinge un obiect, auzi numele și propoziția.", "به یک شیء دست بزن، نام و جمله‌اش را بشنو.", "یو شي ته لاس ورکړئ، نوم او جمله یې واورئ."], "targetLanguage": ["Çevrilecek dil", "Doeltaal", "Target language", "Zielsprache", "Langue cible", "Idioma de destino", "Lingua di destinazione", "لغة الهدف", "Целеви език", "Циљни језик", "Język docelowy", "Idioma de destino", "Язык перевода", "Limba țintă", "زبان مقصد", "موخې ژبه"], "timeUp": ["Bugünkü süre doldu.", "De tijd voor vandaag is op.", "Today's time is up.", "Die Zeit für heute ist um.", "Le temps d'aujourd'hui est écoulé.", "Se acabó el tiempo de hoy.", "Il tempo di oggi è finito.", "انتهى وقت اليوم.", "Времето за днес изтече.", "Време за данас је истекло.", "Dzisiejszy czas minął.", "O tempo de hoje acabou.", "Время на сегодня вышло.", "Timpul de azi s-a terminat.", "وقت امروز تمام شد.", "د نن وخت پای ته ورسېد."], "today": ["Bugün", "Vandaag", "Today", "Heute", "Aujourd'hui", "Hoy", "Oggi", "اليوم", "Днес", "Данас", "Dziś", "Hoje", "Сегодня", "Azi", "امروز", "نن"], "todayPlan": ["Bugünün planı", "Plan voor vandaag", "Today's plan", "Plan für heute", "Plan du jour", "Plan de hoy", "Piano di oggi", "خطة اليوم", "План за днес", "План за данас", "Plan na dziś", "Plano de hoje", "План на сегодня", "Planul de azi", "برنامه امروز", "د نن پلان"], "transcriptNote": ["Konuşma burada görünür.", "Het gesprek verschijnt hier.", "Conversation appears here.", "Gespräch erscheint hier.", "La conversation apparaît ici.", "La conversación aparece aquí.", "La conversazione appare qui.", "تظهر المحادثة هنا.", "Разговорът се появява тук.", "Разговор се појављује овде.", "Rozmowa pojawi się tutaj.", "A conversa aparece aqui.", "Разговор появится здесь.", "Conversația apare aici.", "گفتگو اینجا دیده می‌شود.", "خبرې اترې دلته ښکاري."], "undo": ["Geri al", "Ongedaan maken", "Undo", "Rückgängig", "Annuler", "Deshacer", "Annulla", "تراجع", "Отмени", "Поништи", "Cofnij", "Desfazer", "Отменить", "Anulează", "برگردان", "بېرته واخلئ"], "version": ["Sürüm", "Versie", "Version", "Version", "Version", "Versión", "Versione", "الإصدار", "Версия", "Верзија", "Wersja", "Versão", "Версия", "Versiune", "نسخه", "نسخه"], "voiceNotes": ["Sesli notlar", "Spraaknotities", "Voice notes", "Sprachnotizen", "Notes vocales", "Notas de voz", "Note vocali", "ملاحظات صوتية", "Гласови бележки", "Гласовне белешке", "Notatki głosowe", "Notas de voz", "Голосовые заметки", "Note vocale", "یادداشت‌های صوتی", "غږیز یادښتونه"], "wellDoneName": ["Aferin {name}!", "Goed gedaan {name}!", "Well done {name}!", "Gut gemacht {name}!", "Bravo {name} !", "¡Bien hecho {name}!", "Bravo {name}!", "أحسنت {name}!", "Браво {name}!", "Браво {name}!", "Brawo {name}!", "Muito bem {name}!", "Молодец {name}!", "Bravo {name}!", "آفرین {name}!", "آفرین {name}!"], "whyWrong": ["Neden yanlış?", "Waarom fout?", "Why is it wrong?", "Warum falsch?", "Pourquoi c'est faux ?", "¿Por qué está mal?", "Perché è sbagliato?", "لماذا هو خطأ؟", "Защо е грешно?", "Зашто је погрешно?", "Dlaczego źle?", "Por que está errado?", "Почему неправильно?", "De ce e greșit?", "چرا اشتباه است؟", "ولې غلط دی؟"], "wrongPin": ["PIN yanlış.", "PIN is fout.", "PIN is wrong.", "PIN falsch.", "PIN incorrect.", "PIN incorrecto.", "PIN errato.", "PIN غير صحيح.", "PIN е грешен.", "PIN је погрешан.", "PIN błędny.", "PIN errado.", "PIN неверный.", "PIN greșit.", "PIN اشتباه است.", "PIN غلط دی."], "yesterday": ["Dün", "Gisteren", "Yesterday", "Gestern", "Hier", "Ayer", "Ieri", "أمس", "Вчера", "Јуче", "Wczoraj", "Ontem", "Вчера", "Ieri", "دیروز", "پرون"], "yourAnswer": ["Cevabın", "Jouw antwoord", "Your answer", "Deine Antwort", "Ta réponse", "Tu respuesta", "La tua risposta", "إجابتك", "Твоят отговор", "Твој одговор", "Twoja odpowiedź", "A tua resposta", "Твой ответ", "Răspunsul tău", "پاسخ تو", "ستا ځواب"], "zoo": ["Hayvanat bahçesi", "Dierentuin", "Zoo", "Zoo", "Zoo", "Zoológico", "Zoo", "حديقة حيوانات", "Зоопарк", "Зоолошки врт", "Zoo", "Jardim zoológico", "Зоопарк", "Grădină zoologică", "باغ وحش", "ژوبڼ"], "stopSpeaking": ["Konuşmayı durdur", "Stop met spreken", "Stop speaking", "Sprechen stoppen", "Arrêter de parler", "Dejar de hablar", "Ferma la voce", "إيقاف الكلام", "Спри говоренето", "Заустави говор", "Zatrzymaj mowę", "Parar de falar", "Остановить речь", "Oprește vorbirea", "توقف گفتار", "خبرې بندې کړئ"], "connReady": ["Hazır", "Klaar", "Ready", "Bereit", "Prêt", "Listo", "Pronto", "جاهز", "Готово", "Спремно", "Gotowe", "Pronto", "Готово", "Gata", "آماده", "چمتو"], "connConnecting": ["Bağlanıyor", "Verbinden", "Connecting", "Verbinden", "Connexion", "Conectando", "Connessione", "جارٍ الاتصال", "Свързване", "Повезивање", "Łączenie", "A ligar", "Подключение", "Conectare", "در حال اتصال", "نښلول کېږي"], "connOffline": ["Çevrimdışı", "Offline", "Offline", "Offline", "Hors ligne", "Sin conexión", "Offline", "غير متصل", "Офлайн", "Ван мреже", "Offline", "Offline", "Нет сети", "Offline", "آفلاین", "آفلاین"], "transcriptFontSize": ["Konuşma yazısı boyutu", "Tekstgrootte gesprek", "Conversation text size", "Textgröße Gespräch", "Taille du texte", "Tamaño del texto", "Dimensione testo", "حجم نص المحادثة", "Размер на текста", "Величина текста", "Rozmiar tekstu rozmowy", "Tamanho do texto", "Размер текста разговора", "Mărimea textului", "اندازهٔ متن گفتگو", "د خبرو متن اندازه"], "settingsSearch": ["Ayarlarda ara", "Zoek in instellingen", "Search settings", "Einstellungen suchen", "Rechercher dans les réglages", "Buscar en ajustes", "Cerca nelle impostazioni", "ابحث في الإعدادات", "Търси в настройките", "Претражи подешавања", "Szukaj w ustawieniach", "Pesquisar nas definições", "Поиск в настройках", "Caută în setări", "جستجو در تنظیمات", "په تنظیماتو کې لټون"], "todayWords": ["Bugünün kelimeleri", "Woorden van vandaag", "Today's words", "Wörter von heute", "Mots du jour", "Palabras de hoy", "Parole di oggi", "كلمات اليوم", "Думи за днес", "Речи за данас", "Słowa na dziś", "Palavras de hoje", "Слова на сегодня", "Cuvintele de azi", "واژه‌های امروز", "د نن ورځې ټکي"], "kidsCards": ["Resimli kartlar", "Prentenkaarten", "Picture cards", "Bildkarten", "Cartes illustrées", "Tarjetas con dibujos", "Carte illustrate", "بطاقات مصورة", "Картинки", "Картице са сликама", "Karty z obrazkami", "Cartões ilustrados", "Карточки с картинками", "Carduri ilustrate", "کارت‌های تصویری", "انځوریز کارتونه"], "prevPage": ["Önceki sayfa", "Vorige pagina", "Previous page", "Vorige Seite", "Page précédente", "Página anterior", "Pagina precedente", "الصفحة السابقة", "Предишна страница", "Претходна страна", "Poprzednia strona", "Página anterior", "Предыдущая страница", "Pagina anterioară", "صفحهٔ قبلی", "مخکینۍ پاڼه"], "nextPage": ["Sonraki sayfa", "Volgende pagina", "Next page", "Nächste Seite", "Page suivante", "Página siguiente", "Pagina successiva", "الصفحة التالية", "Следваща страница", "Следећа страна", "Następna strona", "Página seguinte", "Следующая страница", "Pagina următoare", "صفحهٔ بعدی", "راتلونکې پاڼه"], "pageLabel": ["Sayfa {page} / {pages}", "Pagina {page} / {pages}", "Page {page} / {pages}", "Seite {page} / {pages}", "Page {page} / {pages}", "Página {page} / {pages}", "Pagina {page} / {pages}", "صفحة {page} / {pages}", "Страница {page} / {pages}", "Страна {page} / {pages}", "Strona {page} / {pages}", "Página {page} / {pages}", "Страница {page} / {pages}", "Pagina {page} / {pages}", "صفحهٔ {page} / {pages}", "پاڼه {page} / {pages}"], "speakingSpeed": ["Konuşma hızı", "Spreeksnelheid", "Speaking speed", "Sprechgeschwindigkeit", "Vitesse de parole", "Velocidad del habla", "Velocità del parlato", "سرعة الكلام", "Скорост на говорене", "Брзина говора", "Szybkość mowy", "Velocidade da fala", "Скорость речи", "Viteza vorbirii", "سرعت گفتار", "د خبرو سرعت"], "catColors": ["Renkler", "Kleuren", "Colors", "Farben", "Couleurs", "Colores", "Colori", "الألوان", "Цветове", "Боје", "Kolory", "Cores", "Цвета", "Culori", "رنگ‌ها", "رنګونه"], "catNumbers": ["Sayılar", "Getallen", "Numbers", "Zahlen", "Nombres", "Números", "Numeri", "الأرقام", "Числа", "Бројеви", "Liczby", "Números", "Числа", "Numere", "عددها", "شمېرې"], "catAnimals": ["Hayvanlar", "Dieren", "Animals", "Tiere", "Animaux", "Animales", "Animali", "الحيوانات", "Животни", "Животиње", "Zwierzęta", "Animais", "Животные", "Animale", "حیوانات", "څاروي"], "catFruits": ["Meyveler", "Fruit", "Fruits", "Obst", "Fruits", "Frutas", "Frutta", "الفواكه", "Плодове", "Воће", "Owoce", "Frutas", "Фрукты", "Fructe", "میوه‌ها", "مېوې"], "catBody": ["Vücudumuz", "Ons lichaam", "Our body", "Unser Körper", "Notre corps", "Nuestro cuerpo", "Il nostro corpo", "جسمنا", "Нашето тяло", "Наше тело", "Nasze ciało", "O nosso corpo", "Наше тело", "Corpul nostru", "بدن ما", "زموږ بدن"], "catFamily": ["Aile", "Familie", "Family", "Familie", "Famille", "Familia", "Famiglia", "العائلة", "Семейство", "Породица", "Rodzina", "Família", "Семья", "Familie", "خانواده", "کورنۍ"], "catSchool": ["Okul", "School", "School", "Schule", "École", "Escuela", "Scuola", "المدرسة", "Училище", "Школа", "Szkoła", "Escola", "Школа", "Școală", "مکتب", "ښوونځی"], "catFood": ["Yiyecekler", "Eten", "Food", "Essen", "Nourriture", "Comida", "Cibo", "الطعام", "Храна", "Храна", "Jedzenie", "Comida", "Еда", "Mâncare", "غذا", "خواړه"], "catHome": ["Evimiz", "Ons huis", "Our home", "Unser Zuhause", "Notre maison", "Nuestra casa", "La nostra casa", "بيتنا", "Нашият дом", "Наша кућа", "Nasz dom", "A nossa casa", "Наш дом", "Casa noastră", "خانهٔ ما", "زموږ کور"], "catVehicles": ["Taşıtlar", "Voertuigen", "Vehicles", "Fahrzeuge", "Véhicules", "Vehículos", "Veicoli", "المركبات", "Превозни средства", "Возила", "Pojazdy", "Veículos", "Транспорт", "Vehicule", "وسیله‌های نقلیه", "وسایط"], "catWeather": ["Hava durumu", "Het weer", "Weather", "Wetter", "Météo", "El tiempo", "Il tempo", "الطقس", "Времето", "Време", "Pogoda", "O tempo", "Погода", "Vremea", "آب‌وهوا", "هوا"], "catNature": ["Doğa", "De natuur", "Nature", "Natur", "Nature", "Naturaleza", "Natura", "الطبيعة", "Природа", "Природа", "Przyroda", "Natureza", "Природа", "Natură", "طبیعت", "طبیعت"]};
   function v2t(key, params) {
     var row = V2_I18N[key];
     var s = row ? (row[appLangIndex()] || row[0]) : key;
@@ -8451,6 +8546,7 @@
   var _setPhase = setPhase;
   setPhase = function (p, statusText) {
     _setPhase(p, statusText);
+    if (window.__v21OnPhase) { try { window.__v21OnPhase(p); } catch (e) {} }
     if (p === "live") { if (!v2LiveSince) v2LiveSince = Date.now(); }
     if (p === "idle") { v2LiveSince = 0; v2Reconnects = 0; }
     var label = document.getElementById("v2OrbLabel");
@@ -8571,7 +8667,7 @@
       offline: true },
     { id: "kids", icon: "🧒", key: "kidsLessons", panels: ["kidsPanel"], offline: true },
     { id: "history", icon: "🕘", key: "historyPage",
-      panels: ["historyPanel", "convHistoryPanel"] }
+      panels: ["historyPanel", "convHistoryPanel"], offline: true }
   ];
   var v2GroupEls = {};
   v2GroupDefs.forEach(function (g) {
@@ -9545,20 +9641,18 @@
   }
   /* Zengin degisen cocuk alistirmalari */
   var V2_KIDS_CATS = [
-    { cat: "colors", items: [["🔴","kırmızı","rood","red"],["🔵","mavi","blauw","blue"],
-      ["🟢","yeşil","groen","green"],["🟡","sarı","geel","yellow"]] },
-    { cat: "numbers", items: [["1️⃣","bir","een","one"],["2️⃣","iki","twee","two"],
-      ["3️⃣","üç","drie","three"],["4️⃣","dört","vier","four"],["5️⃣","beş","vijf","five"]] },
-    { cat: "animals", items: [["🦁","aslan","de leeuw","lion"],["🐘","fil","de olifant","elephant"],
-      ["🐰","tavşan","het konijn","rabbit"],["🦋","kelebek","de vlinder","butterfly"]] },
-    { cat: "fruits", items: [["🍌","muz","de banaan","banana"],["🍇","üzüm","de druif","grape"],
-      ["🍓","çilek","de aardbei","strawberry"],["🍊","portakal","de sinaasappel","orange"]] },
-    { cat: "body", items: [["👁️","göz","het oog","eye"],["👂","kulak","het oor","ear"],
-      ["👃","burun","de neus","nose"],["✋","el","de hand","hand"]] },
-    { cat: "family", items: [["👩","anne","de moeder","mother"],["👨","baba","de vader","father"],
-      ["👧","kız kardeş","de zus","sister"],["👦","erkek kardeş","de broer","brother"]] },
-    { cat: "school", items: [["✏️","kalem","het potlood","pencil"],["🎒","çanta","de tas","bag"],
-      ["📏","cetvel","de liniaal","ruler"],["🖍️","boya","de verf","paint"]] }
+    { cat: "catColors", items: [["🔴","kırmızı","rood","red"],["🔵","mavi","blauw","blue"],["🟢","yeşil","groen","green"],["🟡","sarı","geel","yellow"],["🟠","turuncu","oranje","orange"],["🟣","mor","paars","purple"],["⚫","siyah","zwart","black"],["⚪","beyaz","wit","white"],["🩷","pembe","roze","pink"],["🟤","kahverengi","bruin","brown"]] },
+    { cat: "catNumbers", items: [["1️⃣","bir","een","one"],["2️⃣","iki","twee","two"],["3️⃣","üç","drie","three"],["4️⃣","dört","vier","four"],["5️⃣","beş","vijf","five"],["6️⃣","altı","zes","six"],["7️⃣","yedi","zeven","seven"],["8️⃣","sekiz","acht","eight"],["9️⃣","dokuz","negen","nine"],["🔟","on","tien","ten"]] },
+    { cat: "catAnimals", items: [["🦁","aslan","de leeuw","lion"],["🐘","fil","de olifant","elephant"],["🐰","tavşan","het konijn","rabbit"],["🦋","kelebek","de vlinder","butterfly"],["🐱","kedi","de kat","cat"],["🐶","köpek","de hond","dog"],["🐴","at","het paard","horse"],["🐮","inek","de koe","cow"],["🐷","domuz","het varken","pig"],["🐵","maymun","de aap","monkey"],["🦒","zürafa","de giraf","giraffe"],["🐧","penguen","de pinguïn","penguin"]] },
+    { cat: "catFruits", items: [["🍌","muz","de banaan","banana"],["🍇","üzüm","de druif","grape"],["🍓","çilek","de aardbei","strawberry"],["🍊","portakal","de sinaasappel","orange"],["🍎","elma","de appel","apple"],["🍐","armut","de peer","pear"],["🍉","karpuz","de watermeloen","watermelon"],["🍋","limon","de citroen","lemon"],["🍒","kiraz","de kers","cherry"],["🥝","kivi","de kiwi","kiwi"]] },
+    { cat: "catBody", items: [["👁️","göz","het oog","eye"],["👂","kulak","het oor","ear"],["👃","burun","de neus","nose"],["✋","el","de hand","hand"],["🦶","ayak","de voet","foot"],["👄","ağız","de mond","mouth"],["🦷","diş","de tand","tooth"],["💇","saç","het haar","hair"],["🦵","bacak","het been","leg"],["🧠","beyin","het brein","brain"]] },
+    { cat: "catFamily", items: [["👩","anne","de moeder","mother"],["👨","baba","de vader","father"],["👧","kız kardeş","de zus","sister"],["👦","erkek kardeş","de broer","brother"],["👵","nine","de oma","grandmother"],["👴","dede","de opa","grandfather"],["👶","bebek","de baby","baby"],["👨‍👩‍👧","aile","de familie","family"]] },
+    { cat: "catSchool", items: [["✏️","kalem","het potlood","pencil"],["🎒","çanta","de tas","bag"],["📏","cetvel","de liniaal","ruler"],["🖍️","boya","de verf","paint"],["📖","kitap","het boek","book"],["📓","defter","het schrift","notebook"],["✂️","makas","de schaar","scissors"],["🪑","sandalye","de stoel","chair"],["🏫","okul","de school","school"],["👩‍🏫","öğretmen","de juf","teacher"]] },
+    { cat: "catFood", items: [["🍞","ekmek","het brood","bread"],["🥛","süt","de melk","milk"],["🥚","yumurta","het ei","egg"],["🧀","peynir","de kaas","cheese"],["🍚","pirinç","de rijst","rice"],["🍲","çorba","de soep","soup"],["🍰","pasta","de taart","cake"],["🍦","dondurma","het ijsje","ice cream"],["☕","kahve","de koffie","coffee"],["🍵","çay","de thee","tea"]] },
+    { cat: "catHome", items: [["🏠","ev","het huis","house"],["🚪","kapı","de deur","door"],["🪟","pencere","het raam","window"],["🛏️","yatak","het bed","bed"],["🛋️","koltuk","de zetel","sofa"],["🍽️","tabak","het bord","plate"],["🥄","kaşık","de lepel","spoon"],["🔑","anahtar","de sleutel","key"],["💡","lamba","de lamp","lamp"],["🛁","banyo","het bad","bath"]] },
+    { cat: "catVehicles", items: [["🚗","araba","de auto","car"],["🚌","otobüs","de bus","bus"],["🚆","tren","de trein","train"],["✈️","uçak","het vliegtuig","airplane"],["🚲","bisiklet","de fiets","bicycle"],["🚢","gemi","het schip","ship"],["🚁","helikopter","de helikopter","helicopter"],["🚑","ambulans","de ambulance","ambulance"],["🚒","itfaiye arabası","de brandweerwagen","fire truck"],["🏍️","motosiklet","de motor","motorcycle"]] },
+    { cat: "catWeather", items: [["☀️","güneş","de zon","sun"],["🌧️","yağmur","de regen","rain"],["❄️","kar","de sneeuw","snow"],["☁️","bulut","de wolk","cloud"],["🌈","gökkuşağı","de regenboog","rainbow"],["⛈️","fırtına","de storm","storm"],["🌙","ay","de maan","moon"],["⭐","yıldız","de ster","star"],["💨","rüzgâr","de wind","wind"],["🌡️","sıcak","warm","hot"]] },
+    { cat: "catNature", items: [["🌳","ağaç","de boom","tree"],["🌸","çiçek","de bloem","flower"],["🌊","deniz","de zee","sea"],["🏔️","dağ","de berg","mountain"],["🌲","çam","de den","pine"],["🍂","yaprak","het blad","leaf"],["🐟","balık","de vis","fish"],["🐦","kuş","de vogel","bird"],["🌍","dünya","de wereld","world"],["🔥","ateş","het vuur","fire"]] }
   ];
   function v2KidsItemWord(item) {
     if (langCode === "nl") return item[2];
@@ -9741,21 +9835,91 @@
   v2Face.appendChild(v2FaceMid);
   v2Face.appendChild(v2FaceBottom.half);
   document.body.appendChild(v2Face);
+  var v2FaceCleared = false;
+  var v2FaceSpokenLang = null;
+  function v2DetectLang(text, src, dst) {
+    var t = " " + String(text || "").toLowerCase() + " ";
+    if (!t.trim()) return null;
+    function script(code) {
+      if (["ar","fa","ps","ur"].indexOf(code) >= 0) return /[\u0600-\u06FF]/;
+      if (["ru","bg","sr","uk"].indexOf(code) >= 0) return /[\u0400-\u04FF]/;
+      if (code === "el") return /[\u0370-\u03FF]/;
+      if (code === "zh") return /[\u4E00-\u9FFF]/;
+      if (code === "ja") return /[\u3040-\u30FF]/;
+      if (code === "ko") return /[\uAC00-\uD7AF]/;
+      if (code === "hi") return /[\u0900-\u097F]/;
+      if (code === "am") return /[\u1200-\u137F]/;
+      return null;
+    }
+    var sr = script(src), dr = script(dst);
+    if (sr && sr.test(t) && !(dr && dr.test(t))) return src;
+    if (dr && dr.test(t) && !(sr && sr.test(t))) return dst;
+    var STOP = {
+      tr: [" bir "," ve "," ben "," sen "," bu "," ne "," çok "," için "," değil "," evet "," hayır "," merhaba "," teşekkür "],
+      nl: [" ik "," het "," een "," van "," dat "," niet "," is "," je "," mijn "," dank "," hallo "," alsjeblieft "],
+      en: [" the "," i "," you "," is "," and "," to "," please "," thank "," hello "," yes "," no "],
+      de: [" ich "," das "," und "," ist "," nicht "," du "," danke "," hallo "," bitte "],
+      fr: [" je "," le "," la "," est "," merci "," bonjour "," vous "," pas "," oui "],
+      es: [" yo "," el "," la "," es "," gracias "," hola "," por "," favor "," sí "],
+      it: [" io "," il "," la "," grazie "," ciao "," per "," favore "," sì "],
+      pl: [" ja "," nie "," dziękuję "," cześć "," proszę "," tak "],
+      pt: [" eu "," o "," a "," obrigado "," olá "," por "," favor "," sim "],
+      ro: [" eu "," mulțumesc "," salut "," vă "," rog "," da "," nu "]
+    };
+    function score(code) {
+      var words = STOP[code] || [], n = 0;
+      words.forEach(function (w) { if (t.indexOf(w) >= 0) n++; });
+      return n;
+    }
+    var ss = score(src), ds = score(dst);
+    if (ss > ds) return src;
+    if (ds > ss) return dst;
+    return null;
+  }
   function v2OpenFace() {
     if (mode !== "interpreter") {
       mode = "interpreter"; activeScenario = null;
       lsSet(LS_MODE, mode); renderMode(); renderScenarios();
     }
+    /* Eski konusma metni acilista gorunmesin */
+    v2FaceCleared = true;
+    v2FaceSpokenLang = null;
     v2Face.hidden = false;
     v2SyncFace();
+    v2FaceBarsLoop();
     if (phase !== "live" && phase !== "connecting") start();
+  }
+  var v2FaceRaf = 0;
+  function v2FaceBarsLoop() {
+    if (v2FaceRaf) return;
+    function tick() {
+      v2FaceRaf = 0;
+      if (v2Face.hidden) return;
+      var level = orbWrap.style.getPropertyValue("--level") || "0";
+      v2FaceTop.orb.style.setProperty("--level", level);
+      v2FaceBottom.orb.style.setProperty("--level", level);
+      v2FaceRaf = requestAnimationFrame(tick);
+    }
+    v2FaceRaf = requestAnimationFrame(tick);
   }
   function v2SyncFace() {
     if (!v2Face || v2Face.hidden) return;
-    var me = partialMe || v2LastTurn.me || "";
-    var other = partialPoncik || v2LastTurn.poncik || "";
-    v2FaceBottom.text.textContent = me || v2t("transcriptNote");
-    v2FaceTop.text.textContent = other || v2t("transcriptNote");
+    var input = partialMe || "";
+    var output = partialPoncik || "";
+    if (!input && !output && !v2FaceCleared) {
+      input = v2LastTurn.me || "";
+      output = v2LastTurn.poncik || "";
+    }
+    if (input || output) v2FaceCleared = false;
+    /* Baloncuklar dile gore: alt = kaynak dil, ust = hedef dil.
+       Konusulan dil algilanir; ceviri obur tarafa gider. */
+    var detected = v2DetectLang(input, v2PairState.src, v2PairState.dst);
+    if (detected) v2FaceSpokenLang = detected;
+    var spoken = v2FaceSpokenLang || v2PairState.src;
+    var srcText = spoken === v2PairState.src ? input : output;
+    var dstText = spoken === v2PairState.src ? output : input;
+    v2FaceBottom.text.textContent = srcText || v2t("transcriptNote");
+    v2FaceTop.text.textContent = dstText || v2t("transcriptNote");
     v2FaceBottom.text.scrollTop = v2FaceBottom.text.scrollHeight;
     v2FaceTop.text.scrollTop = v2FaceTop.text.scrollHeight;
     var live = phase === "live" || phase === "connecting";
@@ -9764,11 +9928,7 @@
       b.setAttribute("aria-pressed", live ? "true" : "false");
     });
     v2FacePair.textContent = langName(v2PairState.src) + " ⇄ " + langName(v2PairState.dst);
-    var level = orbWrap.style.getPropertyValue("--level") || "0";
-    v2FaceTop.orb.style.setProperty("--level", level);
-    v2FaceBottom.orb.style.setProperty("--level", level);
   }
-  setInterval(function () { if (!v2Face.hidden) v2SyncFace(); }, 600);
 
   /* ================= Senkron / dil degisimi ================= */
   function v2HeroLabel(btn, icon, titleKey) {
@@ -9779,6 +9939,7 @@
     btn.appendChild(wrap);
   }
   function v2Sync() {
+    if (window.__v21Sync) { try { window.__v21Sync(); } catch (e) {} }
     window.__v2StorageFullText = v2t("storageFull");
     v2HeroLabel(v2HeroTeacher, "🎓", "liveTeacher");
     v2HeroLabel(v2HeroInterp, "🌍", "liveTranslation");
@@ -9894,6 +10055,236 @@
       v2LastTurn.poncik = v2State.lastTurn.poncik || "";
     }
   })();
+
+  /* ================= v2.1.0 ekleri ================= */
+  /* Baglanti durumu noktasi + ana sayfa dil cifti + bugunun kelimeleri */
+  var v21Status = v2El("div", "v21-status");
+  var v21Dot = v2El("span", "v21-dot");
+  var v21StatusText = v2El("span", "", "");
+  v21Status.appendChild(v21Dot);
+  v21Status.appendChild(v21StatusText);
+  v2Hero.insertBefore(v21Status, v2Hero.firstChild);
+  var v21PairBar = v2El("div", "v21-pairbar");
+  var v21PairLabel = v2El("div", "v21-pair-label", "");
+  var v21PairStart = v2Btn("v21-pair-start", "", function () { v2StartMode("interpreter"); });
+  v21PairBar.appendChild(v21PairLabel);
+  v21PairBar.appendChild(v21PairStart);
+  v2Hero.insertBefore(v21PairBar, v2ResumeRow);
+  var v21Today = v2El("div", "v21-today");
+  var v21TodayTitle = v2El("h3", "", "");
+  var v21TodayRow = v2El("div", "v21-today-row");
+  v21Today.appendChild(v21TodayTitle);
+  v21Today.appendChild(v21TodayRow);
+  v2Hero.insertBefore(v21Today, v2ResumeRow);
+
+  /* Buyuk durdur dugmesi (kure konusurken) */
+  var v21StopBtn = v2Btn("v21-stop", "", function () {
+    stopPlayback();
+    if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+    flushPartials();
+    v21Sync();
+  });
+  v21StopBtn.hidden = true;
+  orbWrap.parentNode.insertBefore(v21StopBtn, orbWrap.nextSibling);
+
+  /* Canli cevirmende acil cumleler */
+  var v21EmergencyQuick = v2El("div", "v21-emergency-quick");
+  v21EmergencyQuick.hidden = true;
+  [["emergencyDoctor", "🩺"], ["emergencyPolice", "🚓"], ["emergencyBreakdown", "🚗"]]
+    .forEach(function (pair) {
+      var b = v2Btn("", "", function () { v2EmergencySay(pair[0]); });
+      b.setAttribute("data-v2-key", pair[0]);
+      b.setAttribute("data-v2-prefix", pair[1] + " ");
+      v21EmergencyQuick.appendChild(b);
+    });
+  v2Toolbar.parentNode.insertBefore(v21EmergencyQuick, v2Toolbar.nextSibling);
+  var v21EmergencyBadge = v2El("span", "v2-offline-badge", "");
+  v21EmergencyBadge.setAttribute("data-v2-key", "offlineReady");
+  v2EmergencyTitle.parentNode.insertBefore(v21EmergencyBadge, v2EmergencyTitle.nextSibling);
+
+  /* Ayarlar: arama + yazi boyutu + konusma hizi kaydiricisi */
+  var v21SettingsSearch = v2El("input", "v2-search v21-settings-search");
+  v21SettingsSearch.type = "search";
+  if (v2SettingsSheet) {
+    var descEl = document.getElementById("settingsDesc");
+    if (descEl && descEl.parentNode === v2SettingsSheet)
+      v2SettingsSheet.insertBefore(v21SettingsSearch, descEl.nextSibling);
+    else v2SettingsSheet.insertBefore(v21SettingsSearch, v2SettingsSheet.firstChild);
+  }
+  v21SettingsSearch.addEventListener("input", function () {
+    var q = v21SettingsSearch.value.trim().toLowerCase();
+    if (!v2SettingsSheet) return;
+    v2SettingsSheet.querySelectorAll(".setting-block").forEach(function (block) {
+      block.hidden = !!q && block.textContent.toLowerCase().indexOf(q) < 0;
+    });
+    v2SettingsSheet.querySelectorAll(".setting-row").forEach(function (row) {
+      if (row.closest && row.closest(".setting-block")) return;
+      row.hidden = !!q && row.textContent.toLowerCase().indexOf(q) < 0;
+    });
+  });
+  var v21FontBlock = v2SettingBlock("transcriptFontSize");
+  var v21FontRow = v2El("div", "v21-slider-row");
+  var v21FontSlider = v2El("input");
+  v21FontSlider.type = "range"; v21FontSlider.min = "14"; v21FontSlider.max = "28"; v21FontSlider.step = "1";
+  v21FontSlider.value = String(v2State.transcriptFont || 17);
+  var v21FontVal = v2El("span", "v21-slider-val", "");
+  v21FontRow.appendChild(v21FontSlider);
+  v21FontRow.appendChild(v21FontVal);
+  v21FontBlock.appendChild(v21FontRow);
+  function v21ApplyFont() {
+    var px = Math.max(14, Math.min(28, parseInt(v21FontSlider.value, 10) || 17));
+    transcriptEl.style.fontSize = px + "px";
+    v2FaceTop.text.style.fontSize = px + "px";
+    v2FaceBottom.text.style.fontSize = px + "px";
+    v21FontVal.textContent = px + "px";
+    v2State.transcriptFont = px; v2Save();
+  }
+  v21FontSlider.addEventListener("input", v21ApplyFont);
+  var v21SpeedBlock = v2SettingBlock("speakingSpeed");
+  var v21SpeedRow = v2El("div", "v21-slider-row");
+  var v21SpeedSlider = v2El("input");
+  v21SpeedSlider.type = "range"; v21SpeedSlider.min = "50"; v21SpeedSlider.max = "120"; v21SpeedSlider.step = "5";
+  v21SpeedSlider.value = String(Math.round((v2State.speakRate || 0.82) * 100));
+  var v21SpeedVal = v2El("span", "v21-slider-val", "");
+  v21SpeedRow.appendChild(v21SpeedSlider);
+  v21SpeedRow.appendChild(v21SpeedVal);
+  v21SpeedBlock.appendChild(v21SpeedRow);
+  function v21ApplySpeed(save) {
+    var rate = Math.max(0.5, Math.min(1.2, (parseInt(v21SpeedSlider.value, 10) || 82) / 100));
+    window.__v2SpeakRate = rate;
+    v21SpeedVal.textContent = rate.toFixed(2) + "x";
+    if (save) {
+      v2State.speakRate = rate; v2Save();
+      speechSpeed = rate < 0.72 ? "slow" : (rate > 0.95 ? "fast" : "normal");
+      lsSet(LS_SPEED, speechSpeed);
+      if (typeof renderSpeed === "function") renderSpeed();
+    }
+  }
+  v21SpeedSlider.addEventListener("input", function () { v21ApplySpeed(true); });
+
+  /* Cocuk resimli kartlari: kategori + sayfa sayfa + dokun dinle */
+  var v21KidsBox = v2El("div", "v2-form");
+  var v21KidsTitle = v2El("h3", "", "");
+  var v21KidsCats = v2El("div", "v21-kids-cats");
+  var v21KidsGrid = v2El("div", "v21-kids-grid");
+  var v21KidsPager = v2El("div", "v21-pager");
+  var v21KidsPrev = v2Btn("", "", function () {
+    if (v21KidsPage > 0) { v21KidsPage--; v21RenderKidsCards(); }
+  });
+  var v21KidsPageLabel = v2El("span", "", "");
+  var v21KidsNext = v2Btn("", "", function () {
+    var pages = Math.ceil(V2_KIDS_CATS[v21KidsCat].items.length / 6);
+    if (v21KidsPage < pages - 1) { v21KidsPage++; v21RenderKidsCards(); }
+  });
+  v21KidsPager.appendChild(v21KidsPrev);
+  v21KidsPager.appendChild(v21KidsPageLabel);
+  v21KidsPager.appendChild(v21KidsNext);
+  v21KidsBox.appendChild(v21KidsTitle);
+  v21KidsBox.appendChild(v21KidsCats);
+  v21KidsBox.appendChild(v21KidsGrid);
+  v21KidsBox.appendChild(v21KidsPager);
+  v2KidsExtra.appendChild(v21KidsBox);
+  var v21KidsCat = 0, v21KidsPage = 0;
+  function v21RenderKidsCards() {
+    v21KidsTitle.textContent = "🃏 " + v2t("kidsCards");
+    v21KidsCats.innerHTML = "";
+    V2_KIDS_CATS.forEach(function (c, i) {
+      var b = v2Btn("", v2t(c.cat), function () {
+        v21KidsCat = i; v21KidsPage = 0; v21RenderKidsCards();
+      });
+      b.setAttribute("aria-pressed", i === v21KidsCat ? "true" : "false");
+      v21KidsCats.appendChild(b);
+    });
+    var items = V2_KIDS_CATS[v21KidsCat].items;
+    var pages = Math.max(1, Math.ceil(items.length / 6));
+    if (v21KidsPage >= pages) v21KidsPage = pages - 1;
+    v21KidsGrid.innerHTML = "";
+    items.slice(v21KidsPage * 6, v21KidsPage * 6 + 6).forEach(function (item) {
+      var word = v2KidsItemWord(item);
+      var card = v2Btn("v21-kids-card", "", function () { speakWord(word, langCode); });
+      card.appendChild(v2El("span", "emo", item[0]));
+      card.appendChild(v2El("strong", "", word));
+      card.appendChild(v2El("small", "", item[1]));
+      v21KidsGrid.appendChild(card);
+    });
+    v21KidsPrev.textContent = "◀ " + v2t("prevPage");
+    v21KidsNext.textContent = v2t("nextPage") + " ▶";
+    v21KidsPrev.disabled = v21KidsPage <= 0;
+    v21KidsNext.disabled = v21KidsPage >= pages - 1;
+    v21KidsPageLabel.textContent = v2t("pageLabel", { page: v21KidsPage + 1, pages: pages });
+  }
+
+  /* Ekran acik tutma (canli ogretmen/cevirmen) + durum */
+  var v21WakeLock = null;
+  function v21Wake(on) {
+    if (on) {
+      if (v21WakeLock || !navigator.wakeLock || !navigator.wakeLock.request) return;
+      navigator.wakeLock.request("screen").then(function (wl) {
+        v21WakeLock = wl;
+        if (wl && wl.addEventListener) wl.addEventListener("release", function () { v21WakeLock = null; });
+      }).catch(function () {});
+    } else if (v21WakeLock) {
+      try { v21WakeLock.release(); } catch (e) {}
+      v21WakeLock = null;
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && (phase === "live" || phase === "connecting"))
+      v21Wake(true);
+  });
+  window.__v21OnPhase = function (p) {
+    v21Wake(p === "live" || p === "connecting");
+    v21SyncStatus();
+  };
+  function v21SyncStatus() {
+    var state = !navigator.onLine ? "offline"
+      : (phase === "connecting" ? "connecting" : "ready");
+    v21Dot.className = "v21-dot" + (state === "ready" ? "" : " " + state);
+    v21StatusText.textContent = state === "offline" ? v2t("connOffline")
+      : state === "connecting" ? v2t("connConnecting") : v2t("connReady");
+    var speaking = playingSources.size > 0 ||
+      (window.speechSynthesis && speechSynthesis.speaking);
+    v21StopBtn.hidden = !(speaking && (phase === "live" || phase === "connecting" || (window.speechSynthesis && speechSynthesis.speaking)));
+  }
+  window.addEventListener("online", v21SyncStatus);
+  window.addEventListener("offline", v21SyncStatus);
+  setInterval(v21SyncStatus, 400);
+
+  /* X dugmeleri */
+  [["settingsCloseX", "closeSettingsBtn"], ["appLangCloseX", "closeAppLangBtn"],
+   ["wordCloseX", "wordCloseBtn"]].forEach(function (pair) {
+    var x = document.getElementById(pair[0]);
+    if (x) x.addEventListener("click", function () {
+      var target = document.getElementById(pair[1]);
+      if (target) target.click();
+    });
+  });
+
+  window.__v21Sync = function () {
+    v21PairLabel.textContent = langName(v2PairState.src) + " ⇄ " + langName(v2PairState.dst);
+    v21PairStart.textContent = "🎙 " + v2t("start");
+    v21TodayTitle.textContent = "🌱 " + v2t("todayWords");
+    v21TodayRow.innerHTML = "";
+    try {
+      var learned = lsGetJSON(LS_LEARNED, {});
+      dailyWords().forEach(function (w) {
+        var key = todayStr() + "|" + langCode + "|" + w[0];
+        var card = v2Btn("v21-word-card" + (learned[key] ? " learned" : ""), "",
+          function () { speakWord(w[0], langCode); });
+        card.appendChild(v2El("strong", "", w[0]));
+        card.appendChild(v2El("small", "", meaningText(w[1])));
+        v21TodayRow.appendChild(card);
+      });
+    } catch (e) {}
+    v21StopBtn.textContent = "⏹ " + v2t("stopSpeaking");
+    v21EmergencyQuick.hidden = mode !== "interpreter";
+    v21SettingsSearch.placeholder = "🔎 " + v2t("settingsSearch");
+    v21ApplyFont();
+    v21ApplySpeed(false);
+    v21RenderKidsCards();
+    v21SyncStatus();
+  };
+
   v2Sync();
 
   /* ---------- başlangıç ---------- */
