@@ -24,7 +24,7 @@ body.dark .tabBar button{background:#1a232e;color:#e8eef4}body.dark .tabBar butt
 .metChoice{display:flex;gap:8px;margin:8px 0}.metChoice button{flex:1;padding:14px;border-radius:999px;background:#e8f2fb;color:#123;border:2px solid #b9c4d0;font-weight:700}.metChoice button.sel{background:#16803c;color:#fff;border-color:#16803c}
 .chipRow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chipRow button{background:#e8f2fb;color:#123;border:1px solid #b9c4d0;border-radius:999px;padding:9px 13px;min-height:0}.chipRow button.sel{background:#0b5cad;color:#fff}
 .item,.pvCard,.shapePick button,.tabBar button{overflow-wrap:anywhere;min-width:0}.shapePick button{overflow:hidden}.pvCard svg{width:100%}#previewBar{max-height:190px;overflow:auto}@media print{body{background:#fff;color:#000}header,#bottomNav,.noprint{display:none!important}main{max-width:none}.card{box-shadow:none;break-inside:avoid}details{border:0}}
-</style></head><body>
+.unitWrap{display:flex;align-items:center;gap:6px}.unitWrap input{flex:1;min-width:0}.unit{font-weight:700;color:#345;flex:none}body.dark .unit{color:#cfe3f2}</style></head><body>
 <header><div id="brandRow"><img id="brandLogo" alt="logo"><span id="brandName"></span><h1 id="ttl">Kapı ve Pencere Offerte</h1></div><div id="previewBar" class="noprint"></div></header>
 <main>
 <div id="alerts"></div>
@@ -68,13 +68,13 @@ body.dark .tabBar button{background:#1a232e;color:#e8eef4}body.dark .tabBar butt
 <label data-t="material"></label><select id="material"><option>PVC</option><option>Aluminium</option><option>Hout / Ahşap</option></select>
 <label data-t="shape"></label><div id="shapePick" class="shapePick"></div><select id="shape" style="display:none" onchange="draw();renderShapePick()"></select>
 <label id="layoutLabel" data-t="layout"></label><div id="layoutPick" class="shapePick"></div><select id="layoutPreset" style="display:none" onchange="applyLayout(this.value)"><option value="">—</option><option value="vastCentreOpenSide">Ortada vast, yanda açılır / Vast midden, openend zij</option><option value="vastSideOpenCentre">Yanda vast, ortada açılır / Vast zij, openend midden</option><option value="vastBothOpenCentre">İki yanda vast, ortada açılır / Vast beide zijden, openend midden</option><option value="vastCentreOpenBoth">Ortada vast, iki yanda açılır / Vast midden, openend beide zijden</option><option value="doorVastLeft">Kapı: solda vast / Deur: vast links</option><option value="doorVastRight">Kapı: sağda vast / Deur: vast rechts</option><option value="doorVastBoth">Kapı: iki yanda vast / Deur: vast beide zijden</option><option value="doorTopGlass">Kapı: üst cam / Deur: bovenlicht</option><option value="vastBothDoubleOpen">İki yanda vast, ortada çift açılır / Vast beide zijden, dubbel openend midden</option><option value="doorDoubleVastBoth">Çift kapı, iki yanda vast / Dubbele deur, vast beide zijden</option></select>
-<div class="row" id="addSecRow"><button onclick="openPick('left')">+ Sola / Links</button><button onclick="openPick('right')">+ Sağa / Rechts</button><button onclick="openPick('top')">+ Üste / Boven</button><button class="sec" onclick="undoSections()" data-t="undo"></button><button class="sec" id="swapBtn" onclick="swapSides()" data-t="swap"></button>
+<div class="row" id="addSecRow"><button onclick="openPick('left')" data-t="addLeft"></button><button onclick="openPick('right')" data-t="addRight"></button><button onclick="openPick('top')" data-t="addTop"></button><button class="sec" onclick="undoSections()" data-t="undo"></button><button class="sec" id="swapBtn" onclick="swapSides()" data-t="swap"></button>
 <label style="margin:0"><input type="checkbox" id="lockTotal" style="width:auto"> <span data-t="lockTotal"></span></label></div>
 <div id="secPick" class="hidden"></div><div id="sectionsBox"></div><div id="totalW" style="font-weight:700"></div>
 </div>
-<div class="tabPanel hidden" id="pOlcu"><div class="grid"><div><label data-t="width"></label><input id="width" type="number" value="1000"></div><div><label data-t="height"></label><input id="height" type="number" value="2100"></div>
-<div><label data-t="qty"></label><input id="qty" type="number" value="1"></div><div id="depthWrap" class="hidden"><label data-t="depth"></label><input id="depth" type="number" value="3000"></div>
-<div><label data-t="wTop"></label><input id="wTop" type="number"></div><div><label data-t="wMid"></label><input id="wMid" type="number"></div><div><label data-t="wBot"></label><input id="wBot" type="number"></div><div><label data-t="mountGap"></label><input id="mountGap" type="number" value="10"></div></div><div id="prodMeasure"></div><div id="warn" class="warn"></div>
+<div class="tabPanel hidden" id="pOlcu"><div class="grid"><div><label data-t="width"></label><div class="unitWrap"><input id="width" type="number" value="1000"><span class="unit">mm</span></div></div><div><label data-t="height"></label><div class="unitWrap"><input id="height" type="number" value="2100"><span class="unit">mm</span></div></div>
+<div><label data-t="qty"></label><input id="qty" type="number" value="1"></div><div id="depthWrap" class="hidden"><label data-t="depth"></label><div class="unitWrap"><input id="depth" type="number" value="3000"><span class="unit">mm</span></div></div>
+<div><label data-t="wTop"></label><div class="unitWrap"><input id="wTop" type="number"><span class="unit">mm</span></div></div><div><label data-t="wMid"></label><div class="unitWrap"><input id="wMid" type="number"><span class="unit">mm</span></div></div><div><label data-t="wBot"></label><div class="unitWrap"><input id="wBot" type="number"><span class="unit">mm</span></div></div><div><label data-t="mountGap"></label><input id="mountGap" type="number" value="10"></div></div><div id="prodMeasure"></div><div id="warn" class="warn"></div>
 <div class="grid" id="openGrid"><div><label data-t="openSide"></label><select id="openSide"><option value="right"></option><option value="left"></option></select></div><div><label data-t="openDir"></label><select id="openDir"><option value="in"></option><option value="out"></option></select></div><div><label data-t="view"></label><select id="view"><option value="inside"></option><option value="outside"></option></select></div></div></div>
 <div class="tabPanel hidden" id="pPanel"><label data-t="panelModel"></label><select id="panelModel" style="display:none" onchange="draw()"><option value="none">Camlı / Glas</option><option value="duz">Panel düz / Vlak</option><option value="kare2">Panel 2 kare / 2 vlakken</option><option value="kare4">Panel 4 kare / 4 vlakken</option><option value="dikey">Panel dikey çizgi / Verticale lijnen</option><option value="campanel">Cam + panel / Glas + paneel</option><option value="elmas">Desenli elmas / Ruitpatroon</option><option value="dalga">Desenli dalga / Golfpatroon</option><option value="geometrik">Desenli geometrik / Geometrisch</option><option value="kare5">5 kare cam / 5 vierkante ramen</option><option value="kavis">Kavis cam inox / Gebogen glas inox</option></select><div id="panelPick" class="shapePick"></div></div>
 <div class="tabPanel hidden" id="pRenk">
@@ -138,7 +138,7 @@ body.dark .tabBar button{background:#1a232e;color:#e8eef4}body.dark .tabBar butt
 <section id="sineklik" class="hidden"><div class="card"><h2 data-t="sineklik"></h2><div id="skPreview" style="text-align:center"></div><div id="skTabBar" class="tabBar"></div><div id="skPanels"></div>
 <div class="grid"><div><label data-t="custName"></label><input id="skName"></div><div><label data-t="phone"></label><input id="skPhone" type="tel"></div><div><label data-t="address"></label><input id="skAddr"></div><div><label data-t="room"></label><input id="skRoom" list="roomList"></div>
 <div><label data-t="sineklikType"></label><select id="skType" onchange="updateRecordPreviews()"></select></div><div><label data-t="skDirection"></label><select id="skDirection" onchange="updateRecordPreviews()"><option value="left">Sola / Naar links</option><option value="right">Sağa / Naar rechts</option><option value="centre">Ortadan / Vanuit midden</option></select></div><div><label data-t="qty"></label><input id="skQty" type="number" value="1"></div>
-<div><label data-t="width"></label><input id="skW" type="number"></div><div><label data-t="height"></label><input id="skH" type="number"></div>
+<div><label data-t="width"></label><div class="unitWrap"><input id="skW" type="number"><span class="unit">mm</span></div></div><div><label data-t="height"></label><div class="unitWrap"><input id="skH" type="number"><span class="unit">mm</span></div></div>
 <div><label data-t="color"></label><input id="skColor" value="Wit / Beyaz"></div><div><label data-t="mesh"></label><select id="skMesh"><option>Standaard</option><option>Pollen / Polen</option><option>Huisdier / Evcil hayvan</option><option>Zonwerend / Güneş</option></select></div>
 <div><label data-t="mountSide"></label><select id="skMount"><option>Binnen / İçten</option><option>Buiten / Dıştan</option></select></div>
 <div><label data-t="measureDate"></label><input id="skDate" type="date"></div><div><label data-t="deliveryDate"></label><input id="skDelivery" type="date"></div>
@@ -156,7 +156,7 @@ body.dark .tabBar button{background:#1a232e;color:#e8eef4}body.dark .tabBar butt
 <div><label data-t="lamel"></label><select id="rlLamel"><option>Aluminium 37mm</option><option>Aluminium 55mm</option><option>PVC 37mm</option><option>PVC 55mm</option></select></div>
 <div><label data-t="color"></label><input id="rlColor" value="Wit / Beyaz"></div>
 <div><label data-t="qty"></label><input id="rlQty" type="number" value="1"></div>
-<div><label data-t="width"></label><input id="rlW" type="number"></div><div><label data-t="height"></label><input id="rlH" type="number"></div>
+<div><label data-t="width"></label><div class="unitWrap"><input id="rlW" type="number"><span class="unit">mm</span></div></div><div><label data-t="height"></label><div class="unitWrap"><input id="rlH" type="number"><span class="unit">mm</span></div></div>
 <div><label data-t="measureDate"></label><input id="rlDate" type="date"></div><div><label data-t="deliveryDate"></label><input id="rlDelivery" type="date"></div>
 <div><label data-t="price"></label><input id="rlPrice" type="number" value="0"></div><div><label data-t="paid"></label><input id="rlPaid" type="number" value="0"></div></div>
 <label data-t="note"></label><textarea id="rlNote"></textarea>
@@ -199,8 +199,8 @@ body.dark .tabBar button{background:#1a232e;color:#e8eef4}body.dark .tabBar butt
 </main>
 <nav id="bottomNav" class="noprint"><button data-nav="home" onclick="show('home')">🏠<br><span data-t="home"></span></button><button data-nav="archive" onclick="show('archive')">📁<br><span data-t="archive"></span></button><button data-nav="sineklik" onclick="show('sineklik')">🦟<br><span data-t="sineklik"></span></button><button data-nav="rolluik" onclick="show('rolluik')">🎚️<br><span data-t="rolluik"></span></button><button data-nav="teams" onclick="show('teams')">👥<br><span data-t="teams"></span></button><button data-nav="settings" onclick="show('settings')">⚙️<br><span data-t="settings"></span></button></nav>
 <script>
-const T={tr:{home:"Ana Sayfa",settings:"Ayarlar / Firma",archive:"Arşiv",sineklik:"Sineklik",teams:"Montaj Ekipleri",service:"Servis / Tamir",stock:"Stok",calendar:"Montaj Takvimi",customer:"Müşteri Bilgisi",custType:"Kişi / Firma",first:"Ad",last:"Soyad / Firma Adı",custName:"Müşteri Adı",address:"Adres",phone:"Telefon",email:"E-posta",buildYear:"Evin Yapım Yılı",offerNo:"Offerte No",status:"Durum",validUntil:"Geçerlilik Bitiş",followUp:"Arama / Takip Tarihi",addPart:"Parça Ekle",parts:"Parçalar",calcPrice:"Fiyat hesapla",discount:"İndirim",discountType:"İndirim Tipi",offerLang:"Offerte Dili",preview:"Offerte Önizleme",pdf:"PDF / Yazdır",emailSend:"E-posta Gönder",save:"Kaydet",production:"Üretim / Cam / Kesim",workOrder:"İş Emri",supplier:"Malzeme Sipariş Listesi",invoice:"Fatura Çıkar",deliveryNote:"Teslim Tutanağı / Garanti",planning:"Montaj Planlama",date:"Tarih",team:"Ekip",sendTeam:"Ekibe WhatsApp Gönder",navi:"Navigasyon",payment:"Kapora / Ödeme",depositPct:"Kapora %",paid:"Alınan €",signature:"İmza",clear:"Temizle",room:"Oda Adı",qty:"Adet",material:"Malzeme",shape:"Şekil",colorGlass:"Renk ve Cam",colorOut:"Dış Renk",colorIn:"İç Renk",color:"Renk",schema:"Şema Kurma (+ ile bölüm ekle)",undo:"Geri Al",lockTotal:"Toplam ölçü kilidi",measures:"Ölçüler (mm)",width:"Genişlik mm",height:"Yükseklik mm",wTop:"Üst Genişlik",wMid:"Orta Genişlik",wBot:"Alt Genişlik",mountGap:"Montaj Payı (toplam mm)",depth:"Derinlik mm",roofAngle:"Çatı Eğimi °",posts:"Direk Sayısı",openSide:"Açılış Yönü",openDir:"İçe / Dışa",view:"Bakış",glassLayers:"Cam Katı",glassType:"Cam Tipi",glassProps:"Cam özellikleri (çoklu seçilebilir)",hardware:"Donanım",handle:"Kol",lock:"Kilit",profile:"Profil Markası / Derinliği",hinge:"Menteşe",mailbox:"Posta Kutusu",pull:"Çekme Kolu",garageWindows:"Üst camlar",extras:"Ekstralar",addSineklik:"Bu parçaya sineklik ekle (sineklik listesine kayıt açılır)",sineklikType:"Sineklik Tipi",addExtra:"Ekstra Ekle",saveTemplate:"Şablon Kaydet",photo:"Fotoğraf",note:"Not",add:"Ekle",cancel:"Vazgeç",company:"Firma",companyName:"Firma Adı",prices:"Fiyatlar (€/m2)",minArea:"En Küçük Alan m2",glass3:"3'lü Cam Farkı €/m2",glass4:"4'lü Cam Farkı €/m2",colorPct:"Özel Renk % Fark",fixedPart:"Parça Başı Sabit € (0=kullanma)",costPct:"Maliyet % (kâr görünümü, offerte'ye girmez)",bulkPct:"Toplu Zam %",bulkApply:"Zam Uygula",validity:"Geçerlilik (gün)",payTerms:"Ödeme Şartı",delivery:"Teslim Tarihi / Süresi",warranty:"Garanti Yazısı",backup:"Yedek Al",restore:"Geri Yükle",progLang:"Program Dili",darkMode:"Karanlık Mod",bigText:"Büyük Yazı",search:"Arama",mesh:"Tül Tipi",glassComp:"Cam Bileşimi (mm)",a4:"A4 Önizleme",layout:"Sayfa Düzeni (A4)",margin:"Kenar Boşluğu mm",fontPt:"Yazı Boyutu pt",orient:"Yön",glassInfo:"Cam Bilgisi",mountSide:"Montaj Tarafı",measureDate:"Ölçü Tarihi",deliveryDate:"Teslim Tarihi",price:"Fiyat €",teamName:"Ekip Adı",teamPhone:"Ekip Telefonu (WhatsApp)",addTeam:"Ekip Ekle",problem:"Sorun",stockName:"Malzeme Adı",minQty:"En Az Miktar (uyarı)",unit:"Birim",panelModel:"Panel Modeli",handleType:"Kapı Kolu Tipi",doorHandle:"Kapı Kolu Kilidi",winHandle:"Pencere Kolu",hingeCount:"Menteşe Sayısı",checklist:"Ölçü Kontrol Listesi",beforeAfter:"Öncesi / Sonrası Fotoğraf",beforePhoto:"Öncesi",afterPhoto:"Sonrası",todayJobs:"Bugünkü İşler",livePrice:"Parça Fiyatı",layout:"Düzen Seçimi",rolluik:"Rolluik",swap:"↔ Yer değiştir",facade:"Cephe",floor:"Kat",roomSel:"Oda",panelColorOut:"Panel rengi dış",panelColorIn:"Panel rengi iç",addRolluik:"Rolluik ekle (met rolluik)",rolluikType:"Rolluik tipi",rolluikMotor:"Motor / Manuel",rolluikColor:"Rolluik rengi",lamel:"Lamel",roofGlass:"Çatı cam sayısı (0=oto)",postPos:"Ayak konumu",zonwering:"Güneşlik (zonwering)",zonMotor:"Güneşlik motoru",zonColor:"Kumaş rengi",previewBar:"Önizleme",pieces:"parça",contactPerson:"Yetkili Kişi",invoiceAddr:"Fatura Adresi (farklıysa)",firmaName:"Firma Adı",surname:"Soyad",btwNo:"BTW Numarası",tabOda:"📍 Oda",tabSema:"🪟 Şema",tabOlcu:"📐 Ölçü",tabPanel:"🚪 Panel",tabRenk:"🎨 Renk",tabCam:"🔲 Cam",tabDonanim:"🔧 Donanım",tabEkstra:"➕ Ekstralar",tabRolluik:"🎚️ Rolluik",tabCati:"🏠 Çatı",tabAyak:"🦵 Ayak",tabGuneslik:"☀️ Güneşlik",tabTip:"🚗 Tip",tabMotor:"⚙️ Motor",tabModel:"🦟 Model",tabDurum:"✔ Durum",tabTeslim:"🚚 Teslim",tabOdeme:"€ Ödeme",newCustomer:"Yeni Müşteri",btwExcl:"BTW hariç",btwIncl:"BTW dahil",skDirection:"Açılış Yönü",sideWall:"Yan Duvar",frontWall:"Ön Duvar",lSide:"L Yönü",afvoer:"Afvoer (oluk çıkışı)",afvoerPos:"Afvoer Yeri",roofShape:"Çatı Tipi",noodRelease:"Acil Açma (noodontgrendeling)",tochtstrip:"Conta (tochtstrip)",garageLock:"Garaj Kilidi"},
-nl:{home:"Home",settings:"Instellingen / Firma",archive:"Archief",sineklik:"Vliegenramen",teams:"Montageploegen",service:"Service / Herstelling",stock:"Voorraad",calendar:"Montagekalender",customer:"Klantgegevens",custType:"Persoon / Firma",first:"Voornaam",last:"Achternaam / Firmanaam",custName:"Klantnaam",address:"Adres",phone:"Telefoon",email:"E-mail",buildYear:"Bouwjaar woning",offerNo:"Offertenummer",status:"Status",validUntil:"Geldig tot",followUp:"Opvolgdatum",addPart:"Onderdeel toevoegen",parts:"Onderdelen",calcPrice:"Prijs berekenen",discount:"Korting",discountType:"Type korting",offerLang:"Taal offerte",preview:"Offerte voorbeeld",pdf:"PDF / Printen",emailSend:"E-mail verzenden",save:"Bewaren",production:"Productie / Glas / Zaaglijst",workOrder:"Werkbon",supplier:"Bestellijst materiaal",invoice:"Factuur maken",deliveryNote:"Leveringsbon / Garantie",planning:"Montageplanning",date:"Datum",team:"Ploeg",sendTeam:"WhatsApp naar ploeg",navi:"Navigatie",payment:"Voorschot / Betaling",depositPct:"Voorschot %",paid:"Ontvangen €",signature:"Handtekening",clear:"Wissen",room:"Ruimte",qty:"Aantal",material:"Materiaal",shape:"Vorm",colorGlass:"Kleur en Glas",colorOut:"Kleur buiten",colorIn:"Kleur binnen",color:"Kleur",schema:"Schema bouwen (+ sectie)",undo:"Ongedaan maken",lockTotal:"Totale maat vergrendelen",measures:"Maten (mm)",width:"Breedte mm",height:"Hoogte mm",wTop:"Breedte boven",wMid:"Breedte midden",wBot:"Breedte onder",mountGap:"Montagespeling totaal mm",depth:"Diepte mm",roofAngle:"Dakhelling °",posts:"Aantal palen",openSide:"Openingsrichting",openDir:"Naar binnen / buiten",view:"Aanzicht",glassLayers:"Glaslagen",glassType:"Glastype",glassProps:"Glaseigenschappen (meerdere mogelijk)",hardware:"Beslag",handle:"Kruk",lock:"Slot",profile:"Profielmerk / diepte",hinge:"Scharnier",mailbox:"Brievenbus",pull:"Trekker",garageWindows:"Bovenramen",extras:"Extra's",addSineklik:"Vliegenraam bij dit onderdeel (registratie wordt aangemaakt)",sineklikType:"Type vliegenraam",addExtra:"Extra toevoegen",saveTemplate:"Als sjabloon bewaren",photo:"Foto",note:"Nota",add:"Toevoegen",cancel:"Annuleren",company:"Firma",companyName:"Firmanaam",prices:"Prijzen (€/m2)",minArea:"Minimum oppervlakte m2",glass3:"Meerprijs 3-voudig €/m2",glass4:"Meerprijs 4-voudig €/m2",colorPct:"Speciale kleur % meer",fixedPart:"Vast per stuk € (0=niet)",costPct:"Kostprijs % (winstweergave, niet op offerte)",bulkPct:"Prijsverhoging %",bulkApply:"Verhoging toepassen",validity:"Geldigheid (dagen)",payTerms:"Betalingsvoorwaarden",delivery:"Leverdatum / termijn",warranty:"Garantietekst",backup:"Back-up",restore:"Herstellen",progLang:"Programmtaal",darkMode:"Donkere modus",bigText:"Grote tekst",search:"Zoeken",mesh:"Gaastype",glassComp:"Glasopbouw (mm)",a4:"A4 Voorbeeld",layout:"Paginaopmaak (A4)",margin:"Marge mm",fontPt:"Lettergrootte pt",orient:"Richting",glassInfo:"Glasinformatie",mountSide:"Montagezijde",measureDate:"Meetdatum",deliveryDate:"Leverdatum",price:"Prijs €",teamName:"Ploegnaam",teamPhone:"Telefoon ploeg (WhatsApp)",addTeam:"Ploeg toevoegen",problem:"Probleem",stockName:"Materiaalnaam",minQty:"Minimum (waarschuwing)",unit:"Eenheid",panelModel:"Paneelmodel",handleType:"Type deurkruk",doorHandle:"Deurkrukslot",winHandle:"Raamkruk",hingeCount:"Aantal scharnieren",checklist:"Meetchecklist",beforeAfter:"Foto voor / na",beforePhoto:"Voor",afterPhoto:"Na",todayJobs:"Werk van vandaag",livePrice:"Prijs onderdeel",layout:"Indeling",rolluik:"Rolluiken",swap:"↔ Wissel kant",facade:"Gevel",floor:"Verdieping",roomSel:"Ruimte",panelColorOut:"Paneelkleur buiten",panelColorIn:"Paneelkleur binnen",addRolluik:"Rolluik toevoegen (met rolluik)",rolluikType:"Type rolluik",rolluikMotor:"Motor / Handmatig",rolluikColor:"Kleur rolluik",lamel:"Lamellen",roofGlass:"Aantal dakglazen (0=auto)",postPos:"Positie palen",zonwering:"Zonwering",zonMotor:"Motor zonwering",zonColor:"Kleur doek",previewBar:"Voorbeeld",pieces:"onderdelen",contactPerson:"Contactpersoon",invoiceAddr:"Factuuradres (indien anders)",firmaName:"Firmanaam",surname:"Achternaam",btwNo:"BTW-nummer",tabOda:"📍 Ruimte",tabSema:"🪟 Schema",tabOlcu:"📐 Maten",tabPanel:"🚪 Paneel",tabRenk:"🎨 Kleur",tabCam:"🔲 Glas",tabDonanim:"🔧 Beslag",tabEkstra:"➕ Extra's",tabRolluik:"🎚️ Rolluik",tabCati:"🏠 Dak",tabAyak:"🦵 Palen",tabGuneslik:"☀️ Zonwering",tabTip:"🚗 Type",tabMotor:"⚙️ Motor",tabModel:"🦟 Model",tabDurum:"✔ Status",tabTeslim:"🚚 Levering",tabOdeme:"€ Betaling",newCustomer:"Nieuwe klant",btwExcl:"Excl. BTW",btwIncl:"Incl. BTW",skDirection:"Openingsrichting",sideWall:"Zijwand",frontWall:"Voorwand",lSide:"L-richting",afvoer:"Afvoer",afvoerPos:"Plaats afvoer",roofShape:"Daktype",noodRelease:"Noodontgrendeling",tochtstrip:"Tochtstrip",garageLock:"Vergrendeling"}};
+const T={tr:{home:"Ana Sayfa",settings:"Ayarlar / Firma",archive:"Arşiv",sineklik:"Sineklik",teams:"Montaj Ekipleri",service:"Servis / Tamir",stock:"Stok",calendar:"Montaj Takvimi",customer:"Müşteri Bilgisi",custType:"Kişi / Firma",first:"Ad",last:"Soyad / Firma Adı",custName:"Müşteri Adı",address:"Adres",phone:"Telefon",email:"E-posta",buildYear:"Evin Yapım Yılı",offerNo:"Offerte No",status:"Durum",validUntil:"Geçerlilik Bitiş",followUp:"Arama / Takip Tarihi",addPart:"Parça Ekle",parts:"Parçalar",calcPrice:"Fiyat hesapla",discount:"İndirim",discountType:"İndirim Tipi",offerLang:"Offerte Dili",preview:"Offerte Önizleme",pdf:"PDF / Yazdır",emailSend:"E-posta Gönder",save:"Kaydet",production:"Üretim / Cam / Kesim",workOrder:"İş Emri",supplier:"Malzeme Sipariş Listesi",invoice:"Fatura Çıkar",deliveryNote:"Teslim Tutanağı / Garanti",planning:"Montaj Planlama",date:"Tarih",team:"Ekip",sendTeam:"Ekibe WhatsApp Gönder",navi:"Navigasyon",payment:"Kapora / Ödeme",depositPct:"Kapora %",paid:"Alınan €",signature:"İmza",clear:"Temizle",room:"Oda Adı",qty:"Adet",material:"Malzeme",shape:"Şekil",colorGlass:"Renk ve Cam",colorOut:"Dış Renk",colorIn:"İç Renk",color:"Renk",schema:"Şema Kurma (+ ile bölüm ekle)",undo:"Geri Al",lockTotal:"Toplam ölçü kilidi",measures:"Ölçüler (mm)",width:"Genişlik mm",height:"Yükseklik mm",wTop:"Üst Genişlik",wMid:"Orta Genişlik",wBot:"Alt Genişlik",mountGap:"Montaj Payı (toplam mm)",depth:"Derinlik mm",roofAngle:"Çatı Eğimi °",posts:"Direk Sayısı",openSide:"Açılış Yönü",openDir:"İçe / Dışa",view:"Bakış",glassLayers:"Cam Katı",glassType:"Cam Tipi",glassProps:"Cam özellikleri (çoklu seçilebilir)",hardware:"Donanım",handle:"Kol",lock:"Kilit",profile:"Profil Markası / Derinliği",hinge:"Menteşe",mailbox:"Posta Kutusu",pull:"Çekme Kolu",garageWindows:"Üst camlar",extras:"Ekstralar",addSineklik:"Bu parçaya sineklik ekle (sineklik listesine kayıt açılır)",sineklikType:"Sineklik Tipi",addExtra:"Ekstra Ekle",saveTemplate:"Şablon Kaydet",photo:"Fotoğraf",note:"Not",add:"Ekle",cancel:"Vazgeç",company:"Firma",companyName:"Firma Adı",prices:"Fiyatlar (€/m2)",minArea:"En Küçük Alan m2",glass3:"3'lü Cam Farkı €/m2",glass4:"4'lü Cam Farkı €/m2",colorPct:"Özel Renk % Fark",fixedPart:"Parça Başı Sabit € (0=kullanma)",costPct:"Maliyet % (kâr görünümü, offerte'ye girmez)",bulkPct:"Toplu Zam %",bulkApply:"Zam Uygula",validity:"Geçerlilik (gün)",payTerms:"Ödeme Şartı",delivery:"Teslim Tarihi / Süresi",warranty:"Garanti Yazısı",backup:"Yedek Al",restore:"Geri Yükle",progLang:"Program Dili",darkMode:"Karanlık Mod",bigText:"Büyük Yazı",search:"Arama",mesh:"Tül Tipi",glassComp:"Cam Bileşimi (mm)",a4:"A4 Önizleme",layout:"Sayfa Düzeni (A4)",margin:"Kenar Boşluğu mm",fontPt:"Yazı Boyutu pt",orient:"Yön",glassInfo:"Cam Bilgisi",mountSide:"Montaj Tarafı",measureDate:"Ölçü Tarihi",deliveryDate:"Teslim Tarihi",price:"Fiyat €",teamName:"Ekip Adı",teamPhone:"Ekip Telefonu (WhatsApp)",addTeam:"Ekip Ekle",problem:"Sorun",stockName:"Malzeme Adı",minQty:"En Az Miktar (uyarı)",unit:"Birim",panelModel:"Panel Modeli",handleType:"Kapı Kolu Tipi",doorHandle:"Kapı Kolu Kilidi",winHandle:"Pencere Kolu",hingeCount:"Menteşe Sayısı",checklist:"Ölçü Kontrol Listesi",beforeAfter:"Öncesi / Sonrası Fotoğraf",beforePhoto:"Öncesi",afterPhoto:"Sonrası",todayJobs:"Bugünkü İşler",livePrice:"Parça Fiyatı",layout:"Düzen Seçimi",rolluik:"Rolluik",swap:"↔ Yer değiştir",facade:"Cephe",floor:"Kat",roomSel:"Oda",panelColorOut:"Panel rengi dış",panelColorIn:"Panel rengi iç",addRolluik:"Rolluik ekle (met rolluik)",rolluikType:"Rolluik tipi",rolluikMotor:"Motor / Manuel",rolluikColor:"Rolluik rengi",lamel:"Lamel",roofGlass:"Çatı cam sayısı (0=oto)",postPos:"Ayak konumu",zonwering:"Güneşlik (zonwering)",zonMotor:"Güneşlik motoru",zonColor:"Kumaş rengi",previewBar:"Önizleme",pieces:"parça",contactPerson:"Yetkili Kişi",invoiceAddr:"Fatura Adresi (farklıysa)",firmaName:"Firma Adı",surname:"Soyad",btwNo:"BTW Numarası",tabOda:"📍 Oda",tabSema:"🪟 Şema",tabOlcu:"📐 Ölçü",tabPanel:"🚪 Panel",tabRenk:"🎨 Renk",tabCam:"🔲 Cam",tabDonanim:"🔧 Donanım",tabEkstra:"➕ Ekstralar",tabRolluik:"🎚️ Rolluik",tabCati:"🏠 Çatı",tabAyak:"🦵 Ayak",tabGuneslik:"☀️ Güneşlik",tabTip:"🚗 Tip",tabMotor:"⚙️ Motor",tabModel:"🦟 Model",tabDurum:"✔ Durum",tabTeslim:"🚚 Teslim",tabOdeme:"€ Ödeme",newCustomer:"Yeni Müşteri",btwExcl:"BTW hariç",btwIncl:"BTW dahil",skDirection:"Açılış Yönü",sideWall:"Yan Duvar",frontWall:"Ön Duvar",lSide:"L Yönü",afvoer:"Afvoer (oluk çıkışı)",afvoerPos:"Afvoer Yeri",roofShape:"Çatı Tipi",noodRelease:"Acil Açma (noodontgrendeling)",tochtstrip:"Conta (tochtstrip)",garageLock:"Garaj Kilidi",addLeft:"+ Sola",addRight:"+ Sağa",addTop:"+ Üste"},
+nl:{home:"Home",settings:"Instellingen / Firma",archive:"Archief",sineklik:"Vliegenramen",teams:"Montageploegen",service:"Service / Herstelling",stock:"Voorraad",calendar:"Montagekalender",customer:"Klantgegevens",custType:"Persoon / Firma",first:"Voornaam",last:"Achternaam / Firmanaam",custName:"Klantnaam",address:"Adres",phone:"Telefoon",email:"E-mail",buildYear:"Bouwjaar woning",offerNo:"Offertenummer",status:"Status",validUntil:"Geldig tot",followUp:"Opvolgdatum",addPart:"Onderdeel toevoegen",parts:"Onderdelen",calcPrice:"Prijs berekenen",discount:"Korting",discountType:"Type korting",offerLang:"Taal offerte",preview:"Offerte voorbeeld",pdf:"PDF / Printen",emailSend:"E-mail verzenden",save:"Bewaren",production:"Productie / Glas / Zaaglijst",workOrder:"Werkbon",supplier:"Bestellijst materiaal",invoice:"Factuur maken",deliveryNote:"Leveringsbon / Garantie",planning:"Montageplanning",date:"Datum",team:"Ploeg",sendTeam:"WhatsApp naar ploeg",navi:"Navigatie",payment:"Voorschot / Betaling",depositPct:"Voorschot %",paid:"Ontvangen €",signature:"Handtekening",clear:"Wissen",room:"Ruimte",qty:"Aantal",material:"Materiaal",shape:"Vorm",colorGlass:"Kleur en Glas",colorOut:"Kleur buiten",colorIn:"Kleur binnen",color:"Kleur",schema:"Schema bouwen (+ sectie)",undo:"Ongedaan maken",lockTotal:"Totale maat vergrendelen",measures:"Maten (mm)",width:"Breedte mm",height:"Hoogte mm",wTop:"Breedte boven",wMid:"Breedte midden",wBot:"Breedte onder",mountGap:"Montagespeling totaal mm",depth:"Diepte mm",roofAngle:"Dakhelling °",posts:"Aantal palen",openSide:"Openingsrichting",openDir:"Naar binnen / buiten",view:"Aanzicht",glassLayers:"Glaslagen",glassType:"Glastype",glassProps:"Glaseigenschappen (meerdere mogelijk)",hardware:"Beslag",handle:"Kruk",lock:"Slot",profile:"Profielmerk / diepte",hinge:"Scharnier",mailbox:"Brievenbus",pull:"Trekker",garageWindows:"Bovenramen",extras:"Extra's",addSineklik:"Vliegenraam bij dit onderdeel (registratie wordt aangemaakt)",sineklikType:"Type vliegenraam",addExtra:"Extra toevoegen",saveTemplate:"Als sjabloon bewaren",photo:"Foto",note:"Nota",add:"Toevoegen",cancel:"Annuleren",company:"Firma",companyName:"Firmanaam",prices:"Prijzen (€/m2)",minArea:"Minimum oppervlakte m2",glass3:"Meerprijs 3-voudig €/m2",glass4:"Meerprijs 4-voudig €/m2",colorPct:"Speciale kleur % meer",fixedPart:"Vast per stuk € (0=niet)",costPct:"Kostprijs % (winstweergave, niet op offerte)",bulkPct:"Prijsverhoging %",bulkApply:"Verhoging toepassen",validity:"Geldigheid (dagen)",payTerms:"Betalingsvoorwaarden",delivery:"Leverdatum / termijn",warranty:"Garantietekst",backup:"Back-up",restore:"Herstellen",progLang:"Programmtaal",darkMode:"Donkere modus",bigText:"Grote tekst",search:"Zoeken",mesh:"Gaastype",glassComp:"Glasopbouw (mm)",a4:"A4 Voorbeeld",layout:"Paginaopmaak (A4)",margin:"Marge mm",fontPt:"Lettergrootte pt",orient:"Richting",glassInfo:"Glasinformatie",mountSide:"Montagezijde",measureDate:"Meetdatum",deliveryDate:"Leverdatum",price:"Prijs €",teamName:"Ploegnaam",teamPhone:"Telefoon ploeg (WhatsApp)",addTeam:"Ploeg toevoegen",problem:"Probleem",stockName:"Materiaalnaam",minQty:"Minimum (waarschuwing)",unit:"Eenheid",panelModel:"Paneelmodel",handleType:"Type deurkruk",doorHandle:"Deurkrukslot",winHandle:"Raamkruk",hingeCount:"Aantal scharnieren",checklist:"Meetchecklist",beforeAfter:"Foto voor / na",beforePhoto:"Voor",afterPhoto:"Na",todayJobs:"Werk van vandaag",livePrice:"Prijs onderdeel",layout:"Indeling",rolluik:"Rolluiken",swap:"↔ Wissel kant",facade:"Gevel",floor:"Verdieping",roomSel:"Ruimte",panelColorOut:"Paneelkleur buiten",panelColorIn:"Paneelkleur binnen",addRolluik:"Rolluik toevoegen (met rolluik)",rolluikType:"Type rolluik",rolluikMotor:"Motor / Handmatig",rolluikColor:"Kleur rolluik",lamel:"Lamellen",roofGlass:"Aantal dakglazen (0=auto)",postPos:"Positie palen",zonwering:"Zonwering",zonMotor:"Motor zonwering",zonColor:"Kleur doek",previewBar:"Voorbeeld",pieces:"onderdelen",contactPerson:"Contactpersoon",invoiceAddr:"Factuuradres (indien anders)",firmaName:"Firmanaam",surname:"Achternaam",btwNo:"BTW-nummer",tabOda:"📍 Ruimte",tabSema:"🪟 Schema",tabOlcu:"📐 Maten",tabPanel:"🚪 Paneel",tabRenk:"🎨 Kleur",tabCam:"🔲 Glas",tabDonanim:"🔧 Beslag",tabEkstra:"➕ Extra's",tabRolluik:"🎚️ Rolluik",tabCati:"🏠 Dak",tabAyak:"🦵 Palen",tabGuneslik:"☀️ Zonwering",tabTip:"🚗 Type",tabMotor:"⚙️ Motor",tabModel:"🦟 Model",tabDurum:"✔ Status",tabTeslim:"🚚 Levering",tabOdeme:"€ Betaling",newCustomer:"Nieuwe klant",btwExcl:"Excl. BTW",btwIncl:"Incl. BTW",skDirection:"Openingsrichting",sideWall:"Zijwand",frontWall:"Voorwand",lSide:"L-richting",afvoer:"Afvoer",afvoerPos:"Plaats afvoer",roofShape:"Daktype",noodRelease:"Noodontgrendeling",tochtstrip:"Tochtstrip",garageLock:"Vergrendeling",addLeft:"+ Links",addRight:"+ Rechts",addTop:"+ Boven"}};
 const O={nl:{offer:"Offerte",invoice:"Factuur",sub:"Subtotaal",disc:"Korting",total:"Totaal incl. BTW",valid:"Geldigheid",pay:"Betalingsvoorwaarden",deliv:"Levering",warr:"Garantie",sign:"Handtekening voor akkoord",room:"Ruimte",glass:"Glas",mat:"mat glas",viewIn:"binnenaanzicht",viewOut:"buitenaanzicht",right:"rechtsdraaiend",left:"linksdraaiend",inw:"naar binnen",outw:"naar buiten",extra:"Extra",mont:"Montage/afwerking",hello:"Beste",msg:"in bijlage vindt u offerte",greet:"Met vriendelijke groeten",deliveryNote:"Leveringsbon",received:"Ontvangen in goede staat",glassInfo:"Glasinformatie",profile:"Profiel",composition:"Glasopbouw",unit:"Alle maten in mm",attest:"BTW-attest 6%: De klant verklaart dat de woning ouder is dan 10 jaar en hoofdzakelijk als privéwoning wordt gebruikt; de werken komen in aanmerking voor het verlaagd BTW-tarief van 6%.",handleInfo:"Beslag"},
 tr:{offer:"Offerte",invoice:"Fatura",sub:"Ara toplam",disc:"İndirim",total:"BTW dahil toplam",valid:"Geçerlilik",pay:"Ödeme şartı",deliv:"Teslim",warr:"Garanti",sign:"Kabul imzası",room:"Oda",glass:"Cam",mat:"mat cam",viewIn:"içten bakış",viewOut:"dıştan bakış",right:"sağdan açılır",left:"soldan açılır",inw:"içe",outw:"dışa",extra:"Ekstra",mont:"Montaj/afwerking",hello:"Merhaba",msg:"numaralı offerteniz ektedir",greet:"Saygılarımızla",deliveryNote:"Teslim Tutanağı",received:"Eksiksiz teslim aldım",glassInfo:"Cam Bilgisi",profile:"Profil",composition:"Cam bileşimi",unit:"Bütün ölçüler mm cinsindendir",attest:"%6 BTW belgesi: Müşteri, evin 10 yıldan eski olduğunu ve esas olarak özel konut olarak kullanıldığını beyan eder; işler %6 indirimli BTW oranına uygundur.",handleInfo:"Donanım"},
 fr:{offer:"Devis",invoice:"Facture",sub:"Sous-total",disc:"Remise",total:"Total TVA incluse",valid:"Validité",pay:"Conditions de paiement",deliv:"Livraison",warr:"Garantie",sign:"Signature pour accord",room:"Pièce",glass:"Vitrage",mat:"verre dépoli",viewIn:"vue intérieure",viewOut:"vue extérieure",right:"ouverture à droite",left:"ouverture à gauche",inw:"vers l'intérieur",outw:"vers l'extérieur",extra:"Extra",mont:"Montage/finition",hello:"Bonjour",msg:"vous trouverez ci-joint le devis",greet:"Cordialement",deliveryNote:"Bon de livraison",received:"Reçu en bon état",glassInfo:"Informations vitrage",profile:"Profilé",composition:"Composition du vitrage",unit:"Toutes les mesures en mm",attest:"Attestation TVA 6% : le client déclare que le logement a plus de 10 ans et est principalement utilisé comme habitation privée ; les travaux bénéficient du taux réduit de TVA de 6%.",handleInfo:"Quincaillerie"}};
@@ -279,7 +279,8 @@ function pushHist(){secHistory.push(JSON.stringify(sections));if(secHistory.leng
 function undoSections(){if(!secHistory.length)return;sections=JSON.parse(secHistory.pop());selSec=-1;draw()}
 function openPick(pos){pickPos=pos;let kinds=[['vast','Vast cam'],['mat','Mat cam'],['kiep','Kiep'],['draai','Draai'],['draai-kiep','Draai-kiep'],['schuif','Schuif / Sürgülü']];if(pos=='top')kinds.push(['oval','Oval / Kemerli üst']);
 $('secPick').innerHTML='<b>'+(lang=='tr'?'Bölüm tipi seç:':'Kies sectietype:')+'</b><br>'+kinds.map(k=>`<button class="sec" onclick="chooseSection('${k[0]}')">${k[1]}</button>`).join('')+`<button class="danger" onclick="$('secPick').classList.add('hidden')">X</button>`;$('secPick').classList.remove('hidden')}
-function chooseSection(kind){pushHist();let s={pos:pickPos,kind:kind=='oval'?'vast':kind,w:pickPos=='top'?sections.filter(x=>x.pos!='top').reduce((a,x)=>a+ +x.w,0)||1000:400,arch:kind=='oval',mat:kind=='mat'};
+function defaultTopH(){return Math.min(320,Math.max(180,Math.round((+$('height').value||2100)*0.22)))}
+function chooseSection(kind){pushHist();let s={pos:pickPos,kind:kind=='oval'?'vast':kind,w:pickPos=='top'?sections.filter(x=>x.pos!='top').reduce((a,x)=>a+ +x.w,0)||1000:400,h:pickPos=='top'?defaultTopH():(+$('height').value||2100),arch:kind=='oval',mat:kind=='mat'};
 if(pickPos=='left'){let i=sections.findIndex(x=>x.pos!='top');sections.splice(i<0?sections.length:i,0,s)}else if(pickPos=='right'){let i=sections.findIndex(x=>x.pos=='top');sections.splice(i<0?sections.length:i,0,s)}else sections.push(s);
 $('secPick').classList.add('hidden');selSec=sections.indexOf(s);draw()}
 function deleteSection(i){let mainSecs=sections.filter(x=>x.pos!='top');if(sections[i].pos!='top'&&mainSecs.length<=1)return;pushHist();let del=sections[i];sections.splice(i,1);
@@ -288,12 +289,22 @@ selSec=-1;draw()}
 function swapSides(){pushHist();let top=sections.filter(x=>x.pos=='top');let rest=sections.filter(x=>x.pos!='top').reverse();
 rest.forEach(x=>{if(x.pos=='left')x.pos='right';else if(x.pos=='right')x.pos='left'});
 sections=rest.concat(top);$('openSide').value=$('openSide').value=='left'?'right':'left';selSec=sections.findIndex(x=>x.pos=='main');draw()}
-function secWInput(i,v){if(v===''||+v<50)return;sections[i].w=+v;draw()}
+function secWInput(i,v){if(v===''||+v<50)return;v=+v;let s=sections[i];
+if(s.pos=='top'){let tops=sections.filter(x=>x.pos=='top');let totW=sections.filter(x=>x.pos!='top').reduce((a,x)=>a+ +x.w,0)||1000;
+if(tops.length<=1){let main=sections.find(x=>x.pos=='main')||sections.find(x=>x.pos!='top');if(main){let nw=+main.w+(v-totW);if(nw<200)return;main.w=nw}s.w=v}
+else{v=Math.min(v,totW-100*(tops.length-1));if(v<100)return;let others=tops.filter(x=>x!==s);let osum=others.reduce((a,x)=>a+ +x.w,0)||1;others.forEach(x=>x.w=Math.max(50,Math.round((totW-v)*x.w/osum)));s.w=v}
+draw();return}
+sections[i].w=v;draw()}
+function secHInput(i,v){if(v===''||+v<50)return;v=+v;let s=sections[i];
+if(s.pos=='top'){sections.filter(x=>x.pos=='top').forEach(x=>x.h=v)}
+else{$('height').value=v;sections.filter(x=>x.pos!='top').forEach(x=>x.h=v)}
+draw()}
+function setSecH(i,v){if(v===''||v===null)return draw();let s=sections[i];v=s.pos=='top'?Math.min(1500,Math.max(100,+v||100)):Math.max(300,+v||300);secHInput(i,v)}
 function syncWidth(v){if(v===''||+v<300)return;let total=sections.filter(x=>x.pos!='top').reduce((a,x)=>a+ +x.w,0);let main=sections.find(x=>x.pos=='main')||sections.find(x=>x.pos!='top');if(!main)return;let nw=+main.w+(+v-total);if(nw<200)return;main.w=nw;draw()}
 function moveSection(i,d){let j=i+d;if(j<0||j>=sections.length)return;pushHist();[sections[i],sections[j]]=[sections[j],sections[i]];selSec=j;draw()}
 function dupSection(i){pushHist();sections.splice(i+1,0,JSON.parse(JSON.stringify(sections[i])));draw()}
 function selectSection(i){selSec=i;draw();let el=$('secItem'+i);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'})}
-function setSecW(i,v){if(v===''||v===null)return draw();v=Math.max(100,+v||100);if($('lockTotal').checked&&sections[i].pos!='top'){let diff=v-sections[i].w;let other=sections.find((s,j)=>j!=i&&s.pos!='top'&&s.w-diff>=200);if(other)other.w-=diff}sections[i].w=v;draw()}
+function setSecW(i,v){if(v===''||v===null)return draw();v=Math.max(100,+v||100);if(sections[i].pos=='top')return secWInput(i,v);if($('lockTotal').checked&&sections[i].pos!='top'){let diff=v-sections[i].w;let other=sections.find((s,j)=>j!=i&&s.pos!='top'&&s.w-diff>=200);if(other)other.w-=diff}sections[i].w=v;draw()}
 let uid=0;
 const GLASS_NAMES={hr:{tr:'HR++',nl:'HR++',fr:'HR++'},mat:{tr:'mat',nl:'mat glas',fr:'vitrage dépoli'},safe:{tr:'güvenlikli',nl:'veiligheidsglas',fr:'vitrage de sécurité'},sound:{tr:'ses yalıtımlı',nl:'akoestisch glas',fr:'vitrage acoustique'},sun:{tr:'güneş kontrol',nl:'zonwerend glas',fr:'vitrage de contrôle solaire'},normal:{tr:'normal',nl:'normaal',fr:'normal'}};
 function glassPropsOf(p){if(p&&Array.isArray(p.glassProps)&&p.glassProps.length)return p.glassProps.slice();return[p&&p.glassType?p.glassType:'normal']}
@@ -315,7 +326,7 @@ function svgFor(p,interactive){uid++;let Wmm=+p.width||1000,Hmm=+p.height||1400;
 let main=secs.filter(s=>s.pos!='top'),top=secs.filter(s=>s.pos=='top');let totW=main.reduce((a,s)=>a+ +s.w,0)||Wmm;
 if(p.type=='veranda')return verandaSVG(p,interactive);
 let sk=shapeKey(p);
-let topH=top.length?Math.min(320,Math.max(180,Hmm*0.22)):0;let rollH=(p.addRolluik&&p.type=='window')?Math.round(Hmm*0.18)+70:0;let vbW=totW+160,vbH=Hmm+topH+rollH+270;let x0=80,y0=60+topH+rollH;
+let topH=top.length?Math.min(1500,Math.max(100,Math.max(...top.map(s=>+s.h||0))||Math.min(320,Math.max(180,Hmm*0.22)))):0;let rollH=(p.addRolluik&&p.type=='window')?Math.round(Hmm*0.18)+70:0;let vbW=totW+160,vbH=Hmm+topH+rollH+270;let x0=80,y0=60+topH+rollH;
 let hingeLeft=(p.openSide=='left')!==(p.view=='outside');
 let resolveCol=(col,ral,fol)=>{let r=String(ral||'').replace(/\D/g,'');let ralMap={'7016':'#383e42','9005':'#0a0a0a','9016':'#f6f6f6','9010':'#f1ece1','9006':'#a5a5a5','9007':'#8f8f8f','7035':'#cbd0cc','7038':'#b5b8b1','7040':'#9da3a6','7043':'#4e5452','6005':'#114232','6009':'#27352a','5010':'#154889','5003':'#1f3454','3005':'#5e2129','8017':'#45322e','8014':'#4c3526','1015':'#e6d2b5','1013':'#eae6ca'};if(ralMap[r])return ralMap[r];let c=(col||'')+' '+(fol||'');if(/Antraciet|Antrasit/.test(c))return'#383e42';if(/Zwart|Siyah/.test(c))return'#111111';if(/Grijs|Gri/.test(c))return'#78909c';if(/Bruin|Kahve|Mahonie|Noten|Golden/.test(c))return'#6d4c41';if(/Crème|Krem|Beige/.test(c))return'#d7ccc8';if(/Groen|Yeşil/.test(c))return'#2e7d32';if(/Blauw|Mavi/.test(c))return'#1565c0';if(/Rood|Kırmızı|Terracotta/.test(c))return'#b3543f';if(/Geel|Sarı/.test(c))return'#e8c33a';return'#f4f6f8'};
 let frameBase=resolveCol(p.view=='outside'?p.colorOut:p.colorIn,p.view=='outside'?p.ralOut:p.ralIn,'');let folieCol=(p.folie&&p.folie!='-')?resolveCol('','',p.folie):null;let frameColor=p.type=='garage'?resolveCol(p.colorOut,p.ralOut,''):(folieCol||frameBase);
@@ -343,9 +354,10 @@ else if(pm=='geometrik'){o+=R(ix,iy,iw,ih,panelFill,10)+R(ix+22,iy+22,iw-44,ih*0
 else if(pm=='kare5'){o+=R(ix,iy,iw,ih,panelFill,10);let sw3=Math.min(iw*0.3,ih*0.11);for(let k2=0;k2<5;k2++)o+=R(ix+iw*0.42,iy+ih*(0.08+k2*0.185),sw3,sw3,glass(s),7,panelLine);let hx3=ix+iw*0.14;o+=`<g class="kare5-pull"><rect x="${hx3-12}" y="${iy+ih*0.1}" width="24" height="${ih*0.8}" rx="12" fill="#cfd6dd" stroke="#37474f" stroke-width="5"/></g>`}
 else if(pm=='kavis'){o+=R(ix,iy,iw,ih,panelFill,10);o+=`<path class="kavis-glas" d="M${ix+iw*0.3} ${iy+ih*0.12} H${ix+iw*0.78} Q${ix+iw*0.55} ${iy+ih*0.5} ${ix+iw*0.78} ${iy+ih*0.88} H${ix+iw*0.3} Z" fill="${glass(s)}" stroke="#cfd6dd" stroke-width="22"/><path d="M${ix+iw*0.68} ${iy+ih*0.2} Q${ix+iw*0.5} ${iy+ih*0.5} ${ix+iw*0.68} ${iy+ih*0.8}" fill="none" stroke="#37474f" stroke-width="6"/>`;let hx4=ix+iw*0.16;o+=`<rect class="kavis-pull" x="${hx4-11}" y="${iy+ih*0.24}" width="22" height="${ih*0.52}" rx="11" fill="#cfd6dd" stroke="#37474f" stroke-width="5"/>`}
 else o+=R(ix,iy,iw,ih*0.55,glass(s),10)+R(ix,iy+ih*0.6,iw,ih*0.4,panelFill,10);
-o+='</g>'}
+o+=`<rect class="panel-frame" x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="${panelLine}" stroke-width="13"/></g>`}
 else if(opts.fullGlass){o+=`<g class="glasdeur">${R(x+fr,y+fr,w-2*fr,h-2*fr,glass(s),10)}</g>`}
 else{let ph=h*0.42;o+=R(x+fr,y+fr,w-2*fr,h-ph-fr-30,glass(s),10);o+=R(x+fr,y+h-ph,w-2*fr,ph-fr,panelFill,10)}
+o+=`<rect class="door-frame" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#123" stroke-width="17"/>`;
 if(opts.handle!==false){let left=opts.hingeLeft!==undefined?opts.hingeLeft:hingeLeft;let hx=opts.handleX!==undefined?opts.handleX:(left?x+w-fr-16:x+fr+16);
 if(p.handleType=='aluPull'||p.handleType=='aluPullLong'){let lh=p.handleType=='aluPullLong'?h*0.55:h*0.34;o+=`<g class="alu-pull"><rect x="${hx-13}" y="${y+h*0.52-lh/2}" width="26" height="${lh}" rx="13" fill="#90a4ae" stroke="#37474f" stroke-width="6"/><rect x="${hx-30}" y="${y+h*0.52-lh/2+26}" width="60" height="20" fill="#37474f"/><rect x="${hx-30}" y="${y+h*0.52+lh/2-46}" width="60" height="20" fill="#37474f"/></g>`}
 else if(p.handleType=='knop')o+=`<circle class="knop" cx="${hx}" cy="${y+h*0.52}" r="34" fill="#123"/>`;
@@ -359,7 +371,7 @@ if(kind=='klepraam')o+=`<path class="opening-line klepraam-lines" data-kind="kle
 else o+=lines(x+fr,y+fr,w-2*fr,h-2*fr,kind,left);
 if(['draai','draai-kiep'].includes(kind))o+=hinges(x,y,w,h,left);
 if(['draai','draai-kiep','kiep','klepraam'].includes(kind)){let topHandle=(kind=='kiep'||kind=='klepraam');let hx=topHandle?x+w/2:(left?x+w-fr-14:x+fr+14);let hy=topHandle?y+fr+18:y+h/2;o+=winHandleDraw(hx,hy,topHandle?1:(left?-1:1))}
-return o}
+o+=`<rect class="window-frame" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#123" stroke-width="17"/>`;return o}
 function mainShape(x,y,w,h,s){let o=`<g class="shape-${sk}">`;
 if(p.type=='door'){
  if(sk=='dubbel'){o+=doorLeaf(x,y,w/2,h,s,{hingeLeft:true,handleX:x+w/2-38,mailbox:false});o+=doorLeaf(x+w/2,y,w/2,h,s,{hingeLeft:false,handleX:x+w/2+38,mailbox:false});o+=`<rect x="${x+w/2-9}" y="${y}" width="18" height="${h}" fill="#123"/>`}
@@ -368,8 +380,8 @@ if(p.type=='door'){
  else if(sk=='vouw'){let n=4;for(let i=0;i<n;i++){let px=x+w*i/n;o+=R(px,y,w/n,h,i%2?'#e8f3fa':'#f4f6f8',12,'#123');o+=R(px+26,y+40,w/n-52,h-150,glass(s),8)}o+=`<path class="vouw-zigzag" d="M${x+20} ${y+h-70} ${[1,2,3].map(i=>`L${x+w*i/n} ${y+h-(i%2?150:70)}`).join(' ')} L${x+w-20} ${y+h-70}" stroke="#d50000" stroke-width="6" fill="none"/>`;o+=handle(x+w-70,y+h*0.52,-1);if(p.doorHandle=='lockable')o+=lockBadge(x+w-70,y+h*0.52+92,'door-keyhole')}
  else if(sk=='glasdeur'){o+=doorLeaf(x,y,w,h,s,{fullGlass:true,handle:false,mailbox:true});let hx=hingeLeft?x+w-90:x+90;o+=`<rect class="pull-handle" x="${hx-11}" y="${y+h*0.3}" width="22" height="${h*0.42}" rx="11" fill="#123"/>`;if(p.doorHandle=='lockable')o+=lockBadge(hx+(hingeLeft?-82:82),y+h*0.52,'door-keyhole');o+=hinges(x,y,w,h,hingeLeft)}
  else if(sk=='paneeldeur'){o+=doorLeaf(x,y,w,h,s,{panel:true,mailbox:true})}
- else if(sk=='zijlicht'){let dw=w*0.68;let vastLeft=p.openSide=='left';let vx=vastLeft?x:x+dw;let dx=vastLeft?x+(w-dw):x;o+=doorLeaf(dx,y,dw,h,s,{mailbox:true});o+=`<g class="zijlicht" data-side="${vastLeft?'left':'right'}">${R(vx,y,w-dw,h,frameColor,14,'#123')}${R(vx+30,y+34,w-dw-60,h-68,glass({mat:glassPropsOf(p).includes('mat')}),10)}</g>`}
- else if(sk=='bovenlicht'){let th=h*0.18;o+=`<g class="bovenlicht">${R(x,y,w,th,frameColor,14,'#123')}${R(x+30,y+26,w-60,th-52,glass(s),9)}</g>`;o+=doorLeaf(x,y+th,w,h-th,s,{mailbox:true})}
+ else if(sk=='zijlicht'){let dw=w*0.68;let vastLeft=p.openSide=='left';let vx=vastLeft?x:x+dw;let dx=vastLeft?x+(w-dw):x;o+=doorLeaf(dx,y,dw,h,s,{mailbox:true});o+=`<g class="zijlicht" data-side="${vastLeft?'left':'right'}">${R(vx,y,w-dw,h,frameColor,16,'#123')}${R(vx+34,y+34,w-dw-68,h-68,glass({mat:glassPropsOf(p).includes('mat')}),10)}</g>`;o+=`<rect class="mullion" x="${(vastLeft?x+(w-dw):x+dw)-18}" y="${y}" width="36" height="${h}" fill="${frameColor}" stroke="#123" stroke-width="8"/><rect class="outer-frame" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#123" stroke-width="20"/>`}
+ else if(sk=='bovenlicht'){let th=h*0.18;o+=`<g class="bovenlicht">${R(x,y,w,th,frameColor,16,'#123')}${R(x+34,y+30,w-68,th-60,glass(s),9)}</g>`;o+=doorLeaf(x,y+th,w,h-th,s,{mailbox:true});o+=`<rect class="transom" x="${x}" y="${y+th-26}" width="${w}" height="52" fill="${frameColor}" stroke="#123" stroke-width="10"/><rect class="outer-frame" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#123" stroke-width="20"/>`}
  else o+=doorLeaf(x,y,w,h,s,{mailbox:true});
  if(sk=='schuif'&&p.doorHandle=='lockable')o+=lockBadge(x+w/2,y+h*0.52,'door-keyhole');
  if(sk!='schuif')o+=`<rect x="${x}" y="${y+h-26}" width="${w}" height="26" fill="#888"/>`;
@@ -391,14 +403,16 @@ else if(p.type=='garage'){
  else if(sk=='dubbel'){o+=R(x+16,y+16,w/2-24,h-32,frameColor,8,panelLine);o+=R(x+w/2+8,y+16,w/2-24,h-32,frameColor,8,panelLine);o+=`<rect x="${x+w/2-9}" y="${y}" width="18" height="${h}" fill="#123"/>`;o+=handle(x+w/2-60,y+h*0.55,-1);o+=handle(x+w/2+60,y+h*0.55,1)}
  if(p.garageWindows)for(let i=0;i<3;i++)o+=R(x+w*(0.14+i*0.3),y+h*0.06,w*0.18,h*0.09,'#cfeaff',6);
  if(sk!='dubbel')o+=`<rect x="${x+w/2-55}" y="${y+h-95}" width="110" height="22" rx="10" fill="#123"/>`;
+ if(hasExtra(p,'loopdeur')){let lw=Math.min(920,Math.max(560,w*0.34)),lx=x+w*0.07,ly=y+h*0.10,lh=h*0.90;o+=`<g class="garage-loopdeur" data-device="loopdeur"><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="${frameColor}" stroke="#111" stroke-width="18"/><rect x="${lx+42}" y="${ly+42}" width="${lw-84}" height="${lh-84}" fill="none" stroke="#111" stroke-width="9" opacity="0.65"/><path d="M${lx+42} ${ly+lh*0.5} H${lx+lw-42}" stroke="#111" stroke-width="7" opacity="0.45"/><rect class="loopdeur-handle" x="${lx+lw-118}" y="${ly+lh*0.52}" width="72" height="24" rx="12" fill="#111"/><circle cx="${lx+lw-92}" cy="${ly+lh*0.52+62}" r="17" fill="#111"/></g>`}
 }
 else o+=windowSash(x,y,w,h,s,s.kind,hingeLeft);
 return o+'</g>'}
-if(top.length){let tw=totW/top.length;top.forEach((s,i)=>{let tx=x0+i*tw,idx=secs.indexOf(s);
-out+=s.arch?`<path d="M${tx} ${y0} A ${tw/2} ${topH} 0 0 1 ${tx+tw} ${y0} Z" fill="${glass(s)}" stroke="#123" stroke-width="14" ${interactive?`onclick="selectSection(${idx})" style="cursor:pointer"`:''}/>`
-:`<g ${interactive?`onclick="selectSection(${idx})" style="cursor:pointer"`:''}><rect x="${tx}" y="${y0-topH}" width="${tw}" height="${topH}" fill="${glass(s)}" stroke="#123" stroke-width="14"/>${lines(tx+20,y0-topH+20,tw-40,topH-40,s.kind,hingeLeft)}</g>`;
+if(top.length){let sumTopW=top.reduce((a,s)=>a+(+s.w||totW/top.length),0)||totW;let tx=x0;top.forEach((s,i)=>{let tw=totW*(+s.w||totW/top.length)/sumTopW,idx=secs.indexOf(s);let frT=Math.min(56,Math.max(30,Math.min(topH*0.18,tw*0.06)));
+out+=s.arch?`<g class="top-section top-arch" ${interactive?`onclick="selectSection(${idx})" style="cursor:pointer"`:''}><path class="top-frame" d="M${tx} ${y0} A ${tw/2} ${topH} 0 0 1 ${tx+tw} ${y0} Z" fill="${frameColor}" stroke="#123" stroke-width="16"/><path class="top-glass" d="M${tx+frT} ${y0} A ${Math.max(10,tw/2-frT)} ${Math.max(10,topH-frT)} 0 0 1 ${tx+tw-frT} ${y0} Z" fill="${glass(s)}" stroke="#456" stroke-width="8"/></g>`
+:`<g class="top-section" ${interactive?`onclick="selectSection(${idx})" style="cursor:pointer"`:''}><rect class="top-frame" x="${tx}" y="${y0-topH}" width="${tw}" height="${topH}" fill="${frameColor}" stroke="#123" stroke-width="16"/><rect class="top-glass" x="${tx+frT}" y="${y0-topH+frT}" width="${Math.max(1,tw-2*frT)}" height="${Math.max(1,topH-2*frT)}" fill="${glass(s)}" stroke="#456" stroke-width="9"/>${lines(tx+frT,y0-topH+frT,tw-2*frT,topH-2*frT,s.kind,hingeLeft)}</g>`;
+out+=`<text class="top-measure" x="${tx+tw/2}" y="${y0-topH-16}" text-anchor="middle" font-size="42" fill="#345">${Math.round(tw)} × ${Math.round(topH)} mm</text>`;
 if(p.type=='window'&&['draai','draai-kiep','kiep','klepraam'].includes(s.kind)){let th=(s.kind=='kiep'||s.kind=='klepraam');out+=winHandleDraw(th?tx+tw/2:(hingeLeft?tx+tw-54:tx+54),th?y0-topH+54:y0-topH/2-30,th?1:(hingeLeft?-1:1))}
-if(interactive)out+=`<g onclick="deleteSection(${idx})" style="cursor:pointer"><circle cx="${tx+tw-6}" cy="${y0-topH+6}" r="34" fill="#c62828"/><text x="${tx+tw-6}" y="${y0-topH+20}" text-anchor="middle" font-size="42" fill="#fff" font-weight="bold">×</text></g>`})}
+if(interactive)out+=`<g onclick="deleteSection(${idx})" style="cursor:pointer"><circle cx="${tx+tw-6}" cy="${y0-topH+6}" r="34" fill="#c62828"/><text x="${tx+tw-6}" y="${y0-topH+20}" text-anchor="middle" font-size="42" fill="#fff" font-weight="bold">×</text></g>`;tx+=tw})}
 let cx=x0;main.forEach(s=>{let sw=+s.w,idx=secs.indexOf(s);
 out+=`<g ${interactive?`onclick="selectSection(${idx})" style="cursor:pointer"`:''}>`;
 if(s.pos=='main')out+=mainShape(cx,y0,sw,Hmm,s);
@@ -408,15 +422,23 @@ out+='</g>';
 if(interactive&&selSec==idx)out+=`<rect x="${cx+6}" y="${y0+6}" width="${sw-12}" height="${Hmm-12}" fill="none" stroke="#ffb300" stroke-width="16" pointer-events="none"/>`;
 if(interactive)out+=`<g onclick="deleteSection(${idx})" style="cursor:pointer"><circle cx="${cx+sw-8}" cy="${y0+8}" r="36" fill="#c62828"/><text x="${cx+sw-8}" y="${y0+23}" text-anchor="middle" font-size="44" fill="#fff" font-weight="bold">×</text></g>`;
 out+=`<text x="${cx+sw/2}" y="${y0+Hmm+58}" text-anchor="middle" font-size="46">${s.w} mm ${s.pos=='main'?sk:(s.mat?'mat':s.kind)}</text>`;cx+=sw});
-if((p.type=='door'||p.type=='garage')&&(hasExtra(p,'elektrischslot')||hasExtra(p,'codepad')||hasExtra(p,'vingerafdruk'))){
-let devs=[];if(hasExtra(p,'elektrischslot'))devs.push('elektrischslot');if(hasExtra(p,'codepad'))devs.push('codepad');if(hasExtra(p,'vingerafdruk'))devs.push('vingerafdruk');
-let gap=28,dw2=Math.max(76,Math.min(120,(totW-200-(devs.length-1)*gap)/devs.length)),dh2=170,rowW=devs.length*dw2+(devs.length-1)*gap;
+if((p.type=='door'||p.type=='window')&&(top.length||main.length>1)){let oy=(top.length&&!top.some(s=>s.arch))?y0-topH:y0;
+out+=`<rect class="outer-frame" x="${x0}" y="${oy}" width="${totW}" height="${y0+Hmm-oy}" fill="none" stroke="#123" stroke-width="22"/>`;
+if(top.length)out+=`<rect class="transom" x="${x0}" y="${y0-27}" width="${totW}" height="54" fill="${frameColor}" stroke="#123" stroke-width="10"/>`;
+let bx=x0;main.slice(0,-1).forEach(s=>{bx+=+s.w;out+=`<rect class="mullion" x="${bx-18}" y="${y0}" width="36" height="${Hmm}" fill="${frameColor}" stroke="#123" stroke-width="8"/>`});
+if(interactive){let sumTopW2=top.reduce((a,s)=>a+(+s.w||totW/Math.max(1,top.length)),0)||totW;let tx2=x0;top.forEach(s=>{let tw2=totW*(+s.w||totW/top.length)/sumTopW2,idx2=secs.indexOf(s);out+=`<g onclick="deleteSection(${idx2})" style="cursor:pointer"><circle cx="${tx2+tw2-6}" cy="${y0-topH+6}" r="34" fill="#c62828"/><text x="${tx2+tw2-6}" y="${y0-topH+20}" text-anchor="middle" font-size="42" fill="#fff" font-weight="bold">×</text></g>`;tx2+=tw2});
+let cx2=x0;main.forEach(s=>{let idx2=secs.indexOf(s);out+=`<g onclick="deleteSection(${idx2})" style="cursor:pointer"><circle cx="${cx2+ +s.w-8}" cy="${y0+8}" r="36" fill="#c62828"/><text x="${cx2+ +s.w-8}" y="${y0+23}" text-anchor="middle" font-size="44" fill="#fff" font-weight="bold">×</text></g>`;cx2+=+s.w})}}
+if((p.type=='door'||p.type=='garage')&&['elektrischslot','codepad','vingerafdruk','afstandsbediening','noodaccu'].some(k=>hasExtra(p,k))){
+let devs=[];['elektrischslot','codepad','vingerafdruk'].forEach(k=>{if(hasExtra(p,k))devs.push(k)});if(p.type=='garage')['afstandsbediening','noodaccu'].forEach(k=>{if(hasExtra(p,k))devs.push(k)});
+let gap=28,dw2=Math.max(62,Math.min(120,(totW-200-(devs.length-1)*gap)/devs.length)),dh2=170,rowW=devs.length*dw2+(devs.length-1)*gap;
 let dx=p.type=='garage'?x0+totW-46-rowW:(hingeLeft?x0+totW-120-rowW:x0+120);dx=Math.max(x0+16,dx);let dy=y0+Hmm*0.42;
 out+=`<g class="access-devices access-${p.type}" data-devices="${devs.join(',')}">`;
 if(p.type=='garage')out+=`<rect class="garage-sidewall" x="${dx-46}" y="${y0}" width="${rowW+92}" height="${Hmm}" fill="#d8c8c0" opacity="0.55" stroke="#8a7a6a" stroke-width="6"/>`;
 devs.forEach((d,i)=>{let xx=dx+i*(dw2+gap),yy=dy,sc=dw2/120;
 if(d=='elektrischslot'){out+=`<g class="access-elektrischslot" data-device="elektrischslot"><rect x="${xx}" y="${yy}" width="${dw2}" height="${dh2}" rx="18" fill="#263238" stroke="#90a4ae" stroke-width="7"/><g class="electric-lock"><path d="M${xx+dw2*0.32} ${yy+66} v-22 a${dw2*0.18} ${dw2*0.18} 0 0 1 ${dw2*0.36} 0 v22" fill="none" stroke="#cfd8dc" stroke-width="${10*sc}"/><rect x="${xx+dw2*0.22}" y="${yy+62}" width="${dw2*0.56}" height="${dh2*0.42}" rx="12" fill="#455a64" stroke="#cfd8dc" stroke-width="6"/><polygon class="lightning" points="${xx+dw2*0.56},${yy+70} ${xx+dw2*0.36},${yy+112} ${xx+dw2*0.5},${yy+112} ${xx+dw2*0.42},${yy+146} ${xx+dw2*0.68},${yy+100} ${xx+dw2*0.53},${yy+100}" fill="#ffd600" stroke="#f9a825" stroke-width="4"/></g></g>`}
 else if(d=='codepad'){out+=`<g class="access-codepad" data-device="codepad"><rect x="${xx}" y="${yy}" width="${dw2}" height="${dh2}" rx="18" fill="#263238" stroke="#90a4ae" stroke-width="7"/><rect x="${xx+18*sc}" y="${yy+16}" width="${dw2-36*sc}" height="34" rx="8" fill="#bfe9fb"/>`+[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${xx+(30+c*30)*sc}" cy="${yy+78+r*34}" r="${10*sc}" fill="#eceff1"/>`).join('')).join('')+`</g>`}
+else if(d=='afstandsbediening'){let cx2=xx+dw2/2;out+=`<g class="access-afstandsbediening" data-device="afstandsbediening"><rect x="${xx}" y="${yy}" width="${dw2}" height="${dh2}" rx="18" fill="#263238" stroke="#90a4ae" stroke-width="7"/><g class="remote-waves" fill="none" stroke="#2ee66b" stroke-width="${Math.max(4,6*sc)}" stroke-linecap="round"><path d="M${cx2-26*sc} ${yy+52} a${30*sc} ${30*sc} 0 0 1 ${52*sc} 0"/><path d="M${cx2-16*sc} ${yy+64} a${18*sc} ${18*sc} 0 0 1 ${32*sc} 0"/></g><circle cx="${cx2}" cy="${yy+72}" r="${6*sc}" fill="#2ee66b"/><rect x="${xx+dw2*0.24}" y="${yy+92}" width="${dw2*0.52}" height="26" rx="13" fill="#eceff1"/><rect x="${xx+dw2*0.24}" y="${yy+130}" width="${dw2*0.52}" height="26" rx="13" fill="#90a4ae"/></g>`}
+else if(d=='noodaccu'){out+=`<g class="access-noodaccu" data-device="noodaccu"><rect x="${xx}" y="${yy}" width="${dw2}" height="${dh2}" rx="18" fill="#263238" stroke="#90a4ae" stroke-width="7"/><g class="battery"><rect x="${xx+dw2*0.18}" y="${yy+42}" width="${dw2*0.56}" height="88" rx="12" fill="none" stroke="#eceff1" stroke-width="${7*sc}"/><rect x="${xx+dw2*0.38}" y="${yy+28}" width="${dw2*0.16}" height="16" fill="#eceff1"/><rect x="${xx+dw2*0.25}" y="${yy+92}" width="${dw2*0.42}" height="30" fill="#2ee66b"/><polygon class="battery-bolt" points="${xx+dw2*0.52},${yy+50} ${xx+dw2*0.36},${yy+92} ${xx+dw2*0.48},${yy+92} ${xx+dw2*0.42},${yy+122} ${xx+dw2*0.64},${yy+80} ${xx+dw2*0.52},${yy+80}" fill="#ffd600" stroke="#f9a825" stroke-width="3"/></g></g>`}
 else{let sq=dw2*0.34,sx=xx+(dw2-sq)/2,rx2=xx+dw2*0.16,rw2=dw2*0.68,ex=xx+dw2*0.23,ew=dw2*0.54,cx2=xx+dw2/2;out+=`<g class="access-fingerprint" data-device="vingerafdruk"><rect x="${xx}" y="${yy}" width="${dw2}" height="${dh2}" rx="16" class="fingerprint-reader" fill="#15181c" stroke="#3a4048" stroke-width="6"/><rect class="fingerprint-green-square" x="${sx}" y="${yy+14}" width="${sq}" height="${sq}" rx="${sq*0.24}" fill="none" stroke="#2ee66b" stroke-width="${Math.max(5,9*sc)}"/><rect class="fingerprint-recess" x="${rx2}" y="${yy+64}" width="${rw2}" height="90" rx="14" fill="#22262c" stroke="#3a4048" stroke-width="4"/><rect class="fingerprint-sensor" x="${ex}" y="${yy+94}" width="${ew}" height="44" fill="#06281a"/><g class="fingerprint-arcs" fill="none" stroke="#2ee6c8" stroke-width="${Math.max(3.5,5*sc)}" stroke-linecap="round"><path d="M${cx2-dw2*0.19} ${yy+124} a${dw2*0.19} 24 0 0 1 ${dw2*0.38} 0 v7"/><path d="M${cx2-dw2*0.19} ${yy+124} v6"/><path d="M${cx2-dw2*0.13} ${yy+128} a${dw2*0.13} 17 0 0 1 ${dw2*0.26} 0 v8"/><path d="M${cx2-dw2*0.13} ${yy+128} v8"/><path d="M${cx2-dw2*0.07} ${yy+130} a${dw2*0.07} 10 0 0 1 ${dw2*0.14} 0 v10"/><path d="M${cx2} ${yy+122} v14"/></g><rect class="fingerprint-green-bar" x="${ex}" y="${yy+130}" width="${ew}" height="8" fill="#2ee66b"/></g>`}});
 out+='</g>'}
 if(p.addRolluik&&p.type=='window'){let rc=resolveCol(p.rolluikColor||'Antraciet RAL 7016','','');let boxH=rollH-16;
@@ -424,8 +446,9 @@ out+=`<g class="rolluik-overlay"><rect class="rolluikkast" x="${x0-14}" y="${y0-
 let lamH=Hmm*0.2;out+=`<rect class="rolluik-lamellen" x="${x0+8}" y="${y0+6}" width="${totW-16}" height="${lamH}" fill="${rc}" opacity="0.92"/>`;
 for(let i2=1;i2<7;i2++)out+=`<path d="M${x0+8} ${y0+6+lamH*i2/7} H${x0+totW-8}" stroke="#ffffff88" stroke-width="7"/>`;
 out+=`<rect class="rolluik-rail" x="${x0-12}" y="${y0}" width="24" height="${Hmm}" fill="${rc}"/><rect class="rolluik-rail" x="${x0+totW-12}" y="${y0}" width="24" height="${Hmm}" fill="${rc}"/></g>`}
-out+=`<g class="dim-arrows" stroke="#1565c0" stroke-width="7" fill="#1565c0"><path d="M${x0} ${y0+Hmm+96} H${x0+totW}"/><path d="M${x0} ${y0+Hmm+96} l44 -16 v32 Z"/><path d="M${x0+totW} ${y0+Hmm+96} l-44 -16 v32 Z"/><path d="M${x0+totW+52} ${y0} V${y0+Hmm}"/><path d="M${x0+totW+52} ${y0} l-16 44 h32 Z"/><path d="M${x0+totW+52} ${y0+Hmm} l-16 -44 h32 Z"/></g><text x="${x0+totW+66}" y="${y0+Hmm/2}" font-size="44" fill="#1565c0" transform="rotate(90 ${x0+totW+66} ${y0+Hmm/2})" text-anchor="middle">${Hmm} mm</text>`;
-out+=`<text x="${vbW/2}" y="${vbH-108}" text-anchor="middle" font-size="48">${totW} x ${Hmm} mm</text>`;if(p.type=='door'||p.type=='window')out+=`<text class="glass-label" x="${vbW/2}" y="${vbH-36}" text-anchor="middle" font-size="44" fill="#345">${glassLabel(p)}</text>`;out+='</svg>';return out}
+let totH=Hmm+topH;
+out+=`<g class="dim-arrows" stroke="#1565c0" stroke-width="7" fill="#1565c0"><path d="M${x0} ${y0+Hmm+96} H${x0+totW}"/><path d="M${x0} ${y0+Hmm+96} l44 -16 v32 Z"/><path d="M${x0+totW} ${y0+Hmm+96} l-44 -16 v32 Z"/><path d="M${x0+totW+52} ${y0-topH} V${y0+Hmm}"/><path d="M${x0+totW+52} ${y0-topH} l-16 44 h32 Z"/><path d="M${x0+totW+52} ${y0+Hmm} l-16 -44 h32 Z"/></g><text x="${x0+totW+66}" y="${y0-topH+totH/2}" font-size="44" fill="#1565c0" transform="rotate(90 ${x0+totW+66} ${y0-topH+totH/2})" text-anchor="middle">${Math.round(totH)} mm</text>`;
+out+=`<text class="total-measure" x="${vbW/2}" y="${vbH-108}" text-anchor="middle" font-size="48">${Math.round(totW)} × ${Math.round(totH)} mm</text>`;if(p.type=='door'||p.type=='window')out+=`<text class="glass-label" x="${vbW/2}" y="${vbH-36}" text-anchor="middle" font-size="44" fill="#345">${glassLabel(p)}</text>`;out+='</svg>';return out}
 function verandaSVG(p,interactive){let W=+p.width||4000,H=+p.height||2500,D=+p.depth||3000,posts=Math.min(12,Math.max(2,Math.round(+p.posts||3))),sk=shapeKey(p);
 let glassCount=+p.roofGlass>0?Math.min(12,Math.max(1,Math.round(+p.roofGlass))):Math.min(8,Math.max(2,Math.round(W/1000)));
 let planH=Math.min(1500,Math.max(700,D*0.55));let vbW=W+200,vbH=planH+H+520;let x0=100,y0=150;
@@ -498,7 +521,7 @@ if(key=='vastCentreOpenBoth')return[{pos:'main',kind:openKind,w:Math.round(total
 if(key=='doorVastLeft')return[vast(total*0.32),{pos:'main',kind:'draai',w:Math.round(total*0.68)}];
 if(key=='doorVastRight')return[{pos:'main',kind:'draai',w:Math.round(total*0.68)},vast(total*0.32)];
 if(key=='doorVastBoth')return[vast(total*0.2),{pos:'main',kind:'draai',w:Math.round(total*0.6)},vast(total*0.2)];
-if(key=='doorTopGlass')return[{pos:'main',kind:'draai',w:total},{pos:'top',kind:'vast',w:total,arch:false}];
+if(key=='doorTopGlass')return[{pos:'main',kind:'draai',w:total},{pos:'top',kind:'vast',w:total,h:320,arch:false}];
 if(key=='vastBothDoubleOpen')return[vast(total*0.2),{pos:'main',kind:'draai-kiep',w:Math.round(total*0.3)},{pos:'right',kind:'draai-kiep',w:Math.round(total*0.3)},vast(total*0.2)];
 if(key=='doorDoubleVastBoth')return[vast(total*0.18),{pos:'main',kind:'draai',w:Math.round(total*0.64)},vast(total*0.18)];
 return[{pos:'main',kind:openKind,w:total}]}
@@ -533,13 +556,13 @@ let o={type:curType,sections:JSON.parse(JSON.stringify(sections)),photo:photoDat
 vals.forEach(v=>o[v]=$(v).value);o.glassProps=[...document.querySelectorAll('.glassProp:checked')].map(e=>e.value);if(!o.glassProps.length)o.glassProps=['normal'];o.glassType=o.glassProps[0];return o}
 function uwFor(p){let uw={'2':1.3,'3':0.9,'4':0.7}[p.glassLayers]||1.3;if(glassPropsOf(p).includes('hr'))uw-=0.2;return Math.max(0.5,uw)}
 function draw(){if($('editor').classList.contains('hidden'))return;let p=current();let noLayout=(curType=='veranda'||curType=='garage');$('layoutLabel').classList.toggle('hidden',noLayout);$('layoutPick').classList.toggle('hidden',noLayout);$('addSecRow').classList.toggle('hidden',noLayout);$('sectionsBox').classList.toggle('hidden',noLayout);$('totalW').classList.toggle('hidden',noLayout);if(noLayout)$('secPick').classList.add('hidden');syncZonChoice();$('svgWrap').innerHTML=svgFor(p,true);
-let ae=document.activeElement;let typingSec=ae&&ae.classList&&ae.classList.contains('secW');
+let ae=document.activeElement;let typingSec=ae&&ae.classList&&(ae.classList.contains('secW')||ae.classList.contains('secH'));
 if(!typingSec)$('sectionsBox').innerHTML=sections.map((s,i)=>`<div class="item ${i==selSec?'secSel':''}" id="secItem${i}"><b>${({main:lang=='tr'?'Ana':'Hoofd',left:lang=='tr'?'Sol':'Links',right:lang=='tr'?'Sağ':'Rechts',top:lang=='tr'?'Üst':'Boven'})[s.pos]||s.pos}</b>
 <select onchange="pushHist();sections[${i}].kind=this.value;sections[${i}].mat=this.value=='mat';draw()">${['vast','mat','kiep','draai','draai-kiep','schuif'].map(k=>`<option ${k==(s.mat?'mat':s.kind)?'selected':''}>${k}</option>`).join('')}</select>
-<label>mm</label><input type=number class="secW" value="${s.w}" oninput="secWInput(${i},this.value)" onchange="setSecW(${i},this.value)">
+<div class="grid"><div><label>${lang=='tr'?'Genişlik':'Breedte'}</label><div class="unitWrap"><input type=number class="secW" value="${s.pos=='top'?Math.round((sections.filter(x=>x.pos!='top').reduce((a,x)=>a+ +x.w,0)||1000)*(+s.w||1000)/(sections.filter(x=>x.pos=='top').reduce((a,x)=>a+(+x.w||1000),0)||1000)):s.w}" oninput="secWInput(${i},this.value)" onchange="setSecW(${i},this.value)"><span class="unit">mm</span></div></div><div><label>${lang=='tr'?'Yükseklik':'Hoogte'}</label><div class="unitWrap"><input type=number class="secH" value="${s.pos=='top'?(+s.h||defaultTopH()):(+$('height').value||s.h||2100)}" oninput="secHInput(${i},this.value)" onchange="setSecH(${i},this.value)"><span class="unit">mm</span></div></div></div>
 ${s.pos=='top'?`<label><input type=checkbox ${s.arch?'checked':''} onchange="pushHist();sections[${i}].arch=this.checked;draw()" style="width:auto"> Boog/Ovaal - Kemerli</label>`:''}
 <button class=sec onclick="moveSection(${i},-1)">←</button><button class=sec onclick="moveSection(${i},1)">→</button><button class=sec onclick="dupSection(${i})">⧉</button><button class=danger onclick="deleteSection(${i})">X</button></div>`).join('');
-let total=sections.filter(s=>s.pos!='top').reduce((a,s)=>a+ +s.w,0);$('totalW').textContent=(lang=='tr'?'Toplam genişlik: ':'Totale breedte: ')+total+' mm';if(curType!='veranda'&&(!ae||ae.id!='width'))$('width').value=total;
+let total=sections.filter(s=>s.pos!='top').reduce((a,s)=>a+ +s.w,0);let topSecH=sections.filter(s=>s.pos=='top').length?Math.max(...sections.filter(s=>s.pos=='top').map(s=>+s.h||defaultTopH())):0;let totalH=(+$('height').value||0)+topSecH;$('totalW').textContent=(lang=='tr'?'Toplam genişlik: ':'Totale breedte: ')+total+' mm · '+(lang=='tr'?'Toplam yükseklik: ':'Totale hoogte: ')+totalH+' mm'+(topSecH?' ('+(+$('height').value||0)+' + '+topSecH+' mm)':'');if(curType!='veranda'&&(!ae||ae.id!='width'))$('width').value=total;
 let arr=[$('wTop').value,$('wMid').value,$('wBot').value].filter(x=>x).map(Number);let prod=(arr.length?Math.min(...arr):total)-(+$('mountGap').value||0);
 $('prodMeasure').textContent=(lang=='tr'?'Üretim ölçüsü genişlik: ':'Productiemaat breedte: ')+prod+' mm';
 $('warn').textContent=(total<300||+$('height').value<300||prod<=0)?(lang=='tr'?'Uyarı: İmkânsız / çok küçük ölçü!':'Waarschuwing: onmogelijke maat!'):'';
@@ -554,7 +577,7 @@ if(p.addSineklik&&isNew){let a=ls('kp_sineklik',[]);a.unshift({id:Date.now(),nam
 if(p.addRolluik&&isNew){let a=ls('kp_rolluik',[]);a.unshift({id:Date.now(),name:custName(),phone:$('phone').value,phoneCC:$('phoneCC').value,addr:$('address').value,room:locationLabel(p,'tr')||p.room,type:'voorzet',motor:p.rolluikMotor||'motor',lamel:'Aluminium 37mm',color:p.rolluikColor||'',qty:p.qty,w:p.width,h:p.height,date:new Date().toISOString().slice(0,10),delivery:'',price:0,paid:0,made:false,delivered:false,madeDate:'',deliveredDate:'',note:(lang=='tr'?'Pencereden eklendi: ':'Via raam: ')+(locationLabel(p,'tr')||'')});setLs('kp_rolluik',a)}
 show('home');renderParts();calc();alerts()}
 function pricePart(p){let s=ls('kp_settings',{});let m2=(s.prices&&s.prices[p.material+'_'+p.type])||450;
-let area=Math.max((p.width/1000)*(p.height/1000),+($('minArea').value||1));
+let effH=(+p.height||0)+((p.sections||[]).filter(s=>s.pos=='top').length?Math.max(...(p.sections||[]).filter(s=>s.pos=='top').map(s=>+s.h||320)):0);let area=Math.max((p.width/1000)*(effH/1000),+($('minArea').value||1));
 let base=+$('fixedPart').value>0?+$('fixedPart').value:area*m2;
 base+=area*(p.glassLayers==3?+$('glass3').value:p.glassLayers==4?+$('glass4').value:0);
 if(!/Wit|Beyaz/.test(p.colorOut))base*=1+(+$('colorPct').value||0)/100;
@@ -779,10 +802,2389 @@ $('sign').addEventListener('pointerdown',e=>{drawing=true;signDirty=true;ctx.beg
 $('sign').addEventListener('pointermove',e=>{if(!drawing)return;let r=$('sign').getBoundingClientRect();ctx.lineWidth=3;ctx.lineTo((e.clientX-r.left)*800/r.width,(e.clientY-r.top)*300/r.height);ctx.stroke()});
 addEventListener('pointerup',()=>drawing=false);
 function clearSign(){ctx.clearRect(0,0,800,300);signDirty=false}
+/* ============================================================================
+   KP PATCH C — proposal only. Do NOT publish without Fahrettin approval.
+   Target: ~/workspace/programlar/kapi-pencere/kapi-pencere-offerte.html
+           (inspected version: 811 lines, 2026-12-19 13:35)
+
+   INTEGRATION (exact):
+   Paste this whole file INSIDE the existing <script>, immediately BEFORE the
+   unique init anchor line:
+       fillSelect('colorOut',colors);
+   i.e. after clearSign() definition, before colour-select filling /
+   setupRecordTabs() / loadSettings();applyLang();restoreDraft();.
+   That way every wrapper is active for the first render/restore.
+   It also works pasted as a second <script> after the main script (init
+   re-renders lists/preview), but the inside-script anchor is preferred.
+   No HTML edits are required. No main-file function is replaced wholesale:
+   originals are kept in kpOrig and wrapped; SVG fixes are clone-normalisation
+   + overlay injection on the original svgFor() output.
+
+   WHAT IT FIXES
+   1. Window shapes vast/draai/kiep/draai-kiep (+klepraam/schuif): shape is
+      authoritative for the MAIN section in svgFor/current (thumbnails in
+      renderShapePick use a draai-kiep sample section for every shape, and
+      mainShape() preferred s.kind over shape, so vast/draai thumbnails and
+      saved parts all drew draai-kiep). Adds missing 'Kiep' shape option and
+      shapeKey() handling (kiep alone previously fell through to 'vast').
+      vast/mat = no opening lines, no handle, no hinges. draai = side
+      triangle + side handle + hinges only. kiep = bottom-apex triangle +
+      top handle only, no hinges. draai-kiep = both triangles + side handle
+      + hinges. Section-type dropdown changes sync the shape select back.
+      dubbel/verdeeld/boog/rond/driehoek keep main-section opening kind;
+      forced draai-kiep in original dubbel/verdeeld/boog is hidden/redrawn
+      when kind is vast/mat/draai/kiep.
+   2. Door main-section type changes schema: original mainShape() ignored
+      s.kind for doors. Overlay: vast/mat removes handle/hinges/lock badge
+      (panel + panel-frame stay), kiep/draai-kiep draw opening triangles +
+      correct handle, schuif draws arrows/track, draai = normal door leaf.
+   3. met rolluik / met zonwering / sineklik: ONE price path. Flag checkbox
+      and the matching extra checkbox/price are kept in sync; current() and
+      pricePart() canonicalise legacy parts (flag-only gets the extra price,
+      extra-only sets the flag, duplicates collapse to one). offerHTML()
+      strips the canonical extra from the Extras list because the
+      'met rolluik' / '+ sineklik' / verandaInfo 'met zonwering' line already
+      states it — price is still counted exactly once via rolluikPrice /
+      zonweringPrice / sineklikPrice. Defaults: rolluik 220, zonwering 650,
+      sineklik 90 (existing extraDefs prices); a user-edited extra price,
+      including 0, is preserved. Sineklik/rolluik production records created
+      from a part keep price 0 on purpose (price lives in the offerte);
+      the record note now says so. Adding sineklik/rolluik while EDITING a
+      part now also creates the record (original only did so for new parts).
+   4. Veranda: frame colour (colorOut/ralOut; front view is an outside view)
+      now recolours posts/beams/gutter/plat-dak edge + data-frame-color;
+      LED strip (bay-centre dots), heater (verwarming) and sineklik door
+      (vliegenraamdeur) extras are drawn in the front view.
+   5. Garage: motor unit + rail drawn (manual = chain/handle badge, no
+      motor), standard remotes drawn as one remote icon x garageRemote
+      (distinct from the 'extra afstandsbediening' access device). Top
+      glass + loopdeur no longer overlap: original top windows are
+      suppressed in the clone and redrawn in the free zone right of the
+      loopdeur. Access-device row (son3 extras) is untouched and the
+      motor/remote badges sit above it.
+   6. Sineklik/rolluik records can be edited: Edit button per record loads
+      the form, save updates in place preserving id/made/delivered/dates/
+      phoneCC, Cancel abandons. Save resets the form (customer prefill only).
+   7. New part / new customer do not inherit old values: newPart wrapper
+      resets colour/folie/openSide/openDir/view/depth/roofAngle/goot/
+      mountGap/lockTotal/handle/lock/dorpelH/rooster/mailbox/rolluik+zon
+      motor+colour/sineklik type/custom-extra inputs/photo input and sets a
+      sane default shape per type (window = Draai-kiep, matching its default
+      main section; original defaulted shape to Vast with a draai-kiep
+      section). newCustomer wrapper also clears discountType/depPct/
+      priceOn/planTeam/checklist/draft/editor state and both record forms
+      (prefillCust only fills empty fields, so old customer data otherwise
+      leaked into sineklik/rolluik forms).
+   8. Layout names match geometry: vastCentreOpenSide is actually
+      open-left + vast-right, vastSideOpenCentre is vast-left + open-right;
+      renamed in layoutDefs + hidden select (keys unchanged for saved
+      layoutPreset values). layoutSections() now sets pos left/centre/right
+      truthfully (original labelled every vast 'right', even leftmost);
+      centre label is translated in draw(). applyLayout() sets shape to
+      match the layout (window Draai-kiep; door Enkel/Dubbel) so the
+      shape-authoritative svgFor cannot fight the layout sections.
+
+   PRESERVED INVARIANTS (tested):
+   - Garage son3 extras elektrischslot/codepad/vingerafdruk/
+     afstandsbediening/noodaccu + loopdeur still drawn (access-devices).
+   - Panel model + .panel-frame and top section + .top-frame/.top-glass
+     still drawn; door overlay only adds lines / hides handle+hinges.
+   - Section width/height mm: no section w/h is altered by normalisation;
+     section labels and top measure text remain.
+   - Saved data shape: parts keep existing fields; only additive
+     rolluikPrice/zonweringPrice/sineklikPrice and canonical extras/flags.
+
+   RISKS / NOTES FOR INTEGRATOR:
+   - Overlay geometry replicates svgFor/verandaSVG constants (x0=80,
+     y0=60+topH+rollH, veranda planH/fy). If those change, update kpGeom /
+     kpVerandaOverlay together.
+   - Hiding forced opening symbols uses an inline <style> inside the SVG
+     scoped by a unique class; fine for inline HTML/print, but if SVG is
+     ever exported as a standalone file the style travels with it (good),
+     while display:none groups remain in the markup (data only).
+   - Door kiep/draai-kiep are symbol overlays on the door leaf; a real
+     tilt door is unusual — it exists because the section dropdown offers
+     those kinds for doors. Removing kiep/draai-kiep from the door section
+     dropdown would be an alternative product decision.
+   - Canonical migration runs on parts[] at init and on restoreDraft/
+     loadOffer; archive entries are migrated when opened, not in bulk.
+   - Record edit buttons are appended after original render by replicating
+     the search/filter predicate to map visible rows to storage indices;
+     if renderSineklik/renderRolluik filtering changes, update kpVisibleIdx.
+   ============================================================================ */
+(function(){
+if(window.__kpPatchC)return;window.__kpPatchC=true;
+var kpUid=0,kpInNewPart=false,kpEditSkId=null,kpEditRlId=null,kpSkDirty=false,kpRlDirty=false;
+var kpOrig={svgFor:svgFor,shapeKey:shapeKey,layoutSections:layoutSections,pickShape:pickShape,
+ applyLayout:applyLayout,newPart:newPart,editPart:editPart,current:current,pricePart:pricePart,
+ offerHTML:offerHTML,supplierList:supplierList,savePart:savePart,newCustomer:newCustomer,
+ show:show,draw:draw,renderExtras:renderExtras,setRolluikChoice:setRolluikChoice,
+ setZonChoice:setZonChoice,restoreDraft:restoreDraft,loadOffer:loadOffer,
+ renderSineklik:renderSineklik,renderRolluik:renderRolluik,saveSineklik:saveSineklik,
+ saveRolluik:saveRolluik};
+function kpClone(o){return JSON.parse(JSON.stringify(o||{}))}
+function kpEl(id){return document.getElementById(id)}
+function kpSet(id,v){var e=kpEl(id);if(e)e.value=v}
+function kpTr(){return (typeof lang!='undefined'&&lang=='tr')}
+
+/* ---------- canonical met-rolluik / zonwering / sineklik pricing ---------- */
+var KP_CANON={
+ rolluik:{flag:'addRolluik',priceField:'rolluikPrice',def:220,name:'Rolluik',types:['window']},
+ zonwering:{flag:'addZonwering',priceField:'zonweringPrice',def:650,name:'Zonwering / Güneşlik',types:['veranda']},
+ sineklik:{flag:'addSineklik',priceField:'sineklikPrice',def:90,name:'Vliegenraam / Sineklik',types:['door','window']}};
+function kpCanonical(p,stripCanon){
+ var q=kpClone(p);q.extras=Array.isArray(q.extras)?q.extras:[];
+ var seen={},dedup=[];
+ q.extras.forEach(function(e){var k=extraKey(e)||('name:'+((e&&e.name)||e));
+  if(seen[k])return;seen[k]=1;dedup.push(e)});
+ q.extras=dedup;
+ Object.keys(KP_CANON).forEach(function(key){var c=KP_CANON[key];
+  if(c.types.indexOf(q.type)<0)return;
+  var found=q.extras.filter(function(e){return extraKey(e)==key});
+  var on=!!q[c.flag]||found.length>0;
+  var price=found.length?(+found[0].price||0):
+    (q[c.priceField]!==undefined&&q[c.priceField]!==''?(+q[c.priceField]||0):c.def);
+  q.extras=q.extras.filter(function(e){return extraKey(e)!=key});
+  q[c.flag]=on;
+  if(on){q[c.priceField]=price;
+   if(!stripCanon)q.extras.push({key:key,name:c.name,price:price})}
+ });
+ return q}
+function kpCanonPrice(p,key){var q=kpCanonical(p);var c=KP_CANON[key];
+ return q[c.flag]?(+q[c.priceField]||0):0}
+function kpSyncExtraFromFlags(){
+ Object.keys(KP_CANON).forEach(function(key){var c=KP_CANON[key];
+  var box=document.querySelector('.extra[data-key="'+key+'"]');
+  var flag=kpEl(c.flag);if(box&&flag)box.checked=!!flag.checked});
+ if(kpEl('addRolluik'))syncRolluikChoice();
+ if(kpEl('addZonwering'))syncZonChoice()}
+function kpSyncFlagFromExtra(key){var c=KP_CANON[key];if(!c)return;
+ var box=document.querySelector('.extra[data-key="'+key+'"]');
+ var flag=kpEl(c.flag);if(box&&flag)flag.checked=!!box.checked;
+ if(kpEl('addRolluik'))syncRolluikChoice();
+ if(kpEl('addZonwering'))syncZonChoice()}
+
+/* ---------- shape / main-section synchronisation ---------- */
+shapeKey=function(p){var sh=((p&&p.shape)||'').toLowerCase();
+ if(p&&p.type=='window'){
+  if(/draai-kiep/.test(sh))return'draai-kiep';
+  if(/klepraam/.test(sh))return'klepraam';
+  if(/kiep/.test(sh))return'kiep';
+  if(/dubbel/.test(sh))return'dubbel';
+  if(/schuif/.test(sh))return'schuif';
+  if(/boog/.test(sh))return'boog';
+  if(/rond/.test(sh))return'rond';
+  if(/driehoek/.test(sh))return'driehoek';
+  if(/verdeeld/.test(sh))return'verdeeld';
+  if(/draai/.test(sh))return'draai';
+  if(/mat/.test(sh))return'mat';
+  return'vast'}
+ return kpOrig.shapeKey(p)};
+var KP_SIMPLE_WIN=['vast','mat','draai','kiep','draai-kiep','klepraam','schuif'];
+function kpMainSec(q){if(!q.sections||!q.sections.length)
+  q.sections=[{pos:'main',kind:q.type=='door'?'draai':q.type=='window'?'draai-kiep':'vast',
+   w:+q.width||1000}];
+ return q.sections.find(function(s){return s.pos=='main'})||
+        q.sections.find(function(s){return s.pos!='top'})||q.sections[0]}
+function kpSyncPartMainKind(q){
+ (q.sections||[]).forEach(function(s){
+  if(s.kind=='mat'){s.kind='vast';s.mat=true}});
+ var main=kpMainSec(q),sk=shapeKey(q);
+ if(q.type=='window'&&KP_SIMPLE_WIN.indexOf(sk)>=0){
+  if(sk=='mat'){main.kind='vast';main.mat=true}
+  else if(sk=='vast'){main.kind='vast'} /* keep main.mat: mat glass, vast opening */
+  else{main.kind=sk;main.mat=false}}
+ if(q.type=='door'&&!main.kind)main.kind='draai';
+ return main}
+function kpSyncMainKindFromShape(sh){
+ var main=sections.find(function(s){return s.pos=='main'})||
+          sections.find(function(s){return s.pos!='top'});
+ if(!main)return;
+ var sk=shapeKey({type:curType,shape:sh});
+ if(curType=='window'&&KP_SIMPLE_WIN.indexOf(sk)>=0){
+  if(sk=='mat'){main.kind='mat';main.mat=true}
+  else if(sk=='vast'){main.kind=main.mat?'mat':'vast'}
+  else{main.kind=sk;main.mat=false}}
+ else if(curType=='door'){
+  main.kind=(sk=='schuif')?'schuif':'draai';main.mat=false}}
+pickShape=function(sh){kpOrig.pickShape(sh);kpSyncMainKindFromShape(sh);draw()};
+
+/* ---------- colour resolution (mirrors svgFor resolveCol) ---------- */
+function kpResolveCol(col,ral,fol){
+ var r=String(ral||'').replace(/\D/g,'');
+ var ralMap={'7016':'#383e42','9005':'#0a0a0a','9016':'#f6f6f6','9010':'#f1ece1',
+  '9006':'#a5a5a5','9007':'#8f8f8f','7035':'#cbd0cc','7038':'#b5b8b1','7040':'#9da3a6',
+  '7043':'#4e5452','6005':'#114232','6009':'#27352a','5010':'#154889','5003':'#1f3454',
+  '3005':'#5e2129','8017':'#45322e','8014':'#4c3526','1015':'#e6d2b5','1013':'#eae6ca'};
+ if(ralMap[r])return ralMap[r];
+ var c=(col||'')+' '+(fol||'');
+ if(/Antraciet|Antrasit/.test(c))return'#383e42';
+ if(/Zwart|Siyah/.test(c))return'#111111';
+ if(/Grijs|Gri/.test(c))return'#78909c';
+ if(/Bruin|Kahve|Mahonie|Noten|Golden/.test(c))return'#6d4c41';
+ if(/Crème|Krem|Beige/.test(c))return'#d7ccc8';
+ if(/Groen|Yeşil/.test(c))return'#2e7d32';
+ if(/Blauw|Mavi/.test(c))return'#1565c0';
+ if(/Rood|Kırmızı|Terracotta/.test(c))return'#b3543f';
+ if(/Geel|Sarı/.test(c))return'#e8c33a';
+ return'#f4f6f8'}
+
+/* ---------- SVG post-processing helpers ---------- */
+function kpGeom(q){
+ var Wmm=+q.width||1000,Hmm=+q.height||1400;
+ var secs=q.sections&&q.sections.length?q.sections:[{pos:'main',kind:'vast',w:Wmm}];
+ var main=secs.filter(function(s){return s.pos!='top'});
+ var top=secs.filter(function(s){return s.pos=='top'});
+ var totW=main.reduce(function(a,s){return a+ +s.w},0)||Wmm;
+ var topH=top.length?Math.min(1500,Math.max(100,
+   Math.max.apply(null,top.map(function(s){return +s.h||0}))||
+   Math.min(320,Math.max(180,Hmm*0.22)))):0;
+ var rollH=(q.addRolluik&&q.type=='window')?Math.round(Hmm*0.18)+70:0;
+ var x0=80,y0=60+topH+rollH,mx=x0,mainSec=null,mainW=totW;
+ for(var i=0;i<main.length;i++){if(main[i].pos=='main'||!mainSec&&i==main.length-1){
+   if(main[i].pos=='main'){mainSec=main[i];mainW=+main[i].w;break}}
+  mx+=+main[i].w}
+ if(!mainSec){mainSec=main[0];mx=x0;mainW=+main[0].w}
+ return{Wmm:Wmm,Hmm:Hmm,secs:secs,main:main,top:top,totW:totW,topH:topH,
+  rollH:rollH,x0:x0,y0:y0,mainX:mx,mainW:mainW,mainSec:mainSec,
+  hingeLeft:(q.openSide=='left')!==(q.view=='outside')}}
+function kpSvgTag(svg,attrs,hideSelectors){
+ kpUid++;var cls='kp-svg-'+kpUid;
+ svg=svg.replace('<svg ','<svg class="'+cls+'" data-kp-patch="c" '+(attrs||'')+' ');
+ if(hideSelectors&&hideSelectors.length){
+  var rules=hideSelectors.map(function(s){return '.'+cls+' '+s}).join(',')+
+   '{display:none}';
+  svg=svg.replace(/<svg[^>]*>/,function(m){return m+'<style>'+rules+'</style>'})}
+ return svg}
+function kpInsert(svg,chunk){
+ var markers=['<g class="access-devices','<g class="rolluik-overlay',
+  '<g class="dim-arrows','</svg>'];
+ for(var i=0;i<markers.length;i++){var idx=svg.indexOf(markers[i]);
+  if(idx>=0)return svg.slice(0,idx)+chunk+svg.slice(idx)}
+ return svg+chunk}
+function kpWinHandle(hx,hy,dir,lockable){
+ var o='<g class="win-handle kp-win-handle"><rect x="'+(dir>0?hx:hx-96)+
+  '" y="'+(hy-11)+'" width="96" height="22" rx="11" fill="#123"/>'+
+  '<circle cx="'+hx+'" cy="'+hy+'" r="25" fill="#123" stroke="#fff" stroke-width="6"/>';
+ if(lockable)o+='<g class="window-keyhole lockable-handle" data-lockable="1">'+
+  '<circle cx="'+hx+'" cy="'+(hy+82)+'" r="46" fill="#ffd600" stroke="#123" stroke-width="9"/>'+
+  '<circle cx="'+hx+'" cy="'+(hy+68)+'" r="14" fill="#123"/>'+
+  '<path d="M'+(hx-12)+' '+(hy+78)+' H'+(hx+12)+' L'+(hx+19)+' '+(hy+113)+
+  ' H'+(hx-19)+' Z" fill="#123"/></g>';
+ return o+'</g>'}
+function kpStripDoorHandle(svg){
+ return svg.replace(/<circle cx="[^"]+" cy="[^"]+" r="20" fill="#123"\/><rect x="[^"]+" y="[^"]+" width="95" height="18" rx="9" fill="#123"\/>/g,'')}
+
+/* ---------- door main-section overlay ---------- */
+function kpDoorOverlay(q,svg,g,sk){
+ var main=g.mainSec;
+ var kind=(main.mat&&main.kind=='vast')?'mat':(main.kind||'draai');
+ var attrs='data-main-kind="'+kind+'"';
+ if(kind=='draai')return kpSvgTag(svg,attrs,[]);
+ var hide=['.alu-pull','.knop','.pull-handle','.door-keyhole','.kare5-pull','.kavis-pull'];
+ if(kind=='vast'||kind=='mat')hide.push('[data-hinge]');
+ svg=kpStripDoorHandle(svg);
+ svg=kpSvgTag(svg,attrs,hide);
+ if(kind=='vast'||kind=='mat')return svg;
+ var lx=g.mainX,ly=g.y0,lw=g.mainW,lh=g.Hmm;
+ if(sk=='zijlicht'){var dw=lw*0.68;lx=(q.openSide=='left')?lx+(lw-dw):lx;lw=dw}
+ if(sk=='bovenlicht'){var th=lh*0.18;ly+=th;lh-=th}
+ var fr=Math.min(70,Math.max(30,lw*0.08)),chunk='';
+ if(kind=='schuif'&&sk!='schuif'){
+  var ay=ly+lh/2;
+  chunk='<g class="kp-door-schuif" data-main-kind="schuif">'+
+   '<path class="schuif-arrow" d="M'+(lx+lw*0.08)+' '+ay+' H'+(lx+lw*0.42)+
+   ' M'+(lx+lw*0.36)+' '+(ay-34)+' L'+(lx+lw*0.42)+' '+ay+' L'+(lx+lw*0.36)+' '+(ay+34)+
+   '" stroke="#d50000" stroke-width="6" fill="none"/>'+
+   '<path class="schuif-arrow" d="M'+(lx+lw*0.92)+' '+ay+' H'+(lx+lw*0.58)+
+   ' M'+(lx+lw*0.64)+' '+(ay-34)+' L'+(lx+lw*0.58)+' '+ay+' L'+(lx+lw*0.64)+' '+(ay+34)+
+   '" stroke="#d50000" stroke-width="6" fill="none"/>'+
+   '<rect x="'+lx+'" y="'+(ly+lh-30)+'" width="'+lw+'" height="14" fill="#666"/>'+
+   '<rect x="'+lx+'" y="'+(ly+12)+'" width="'+lw+'" height="14" fill="#666"/></g>';
+ }else if(kind=='kiep'||kind=='draai-kiep'){
+  chunk='<g class="kp-door-opening" data-main-kind="'+kind+'">'+
+   lines(lx+fr,ly+fr,lw-2*fr,lh-2*fr,kind,g.hingeLeft);
+  if(kind=='kiep')chunk+=kpWinHandle(lx+lw/2,ly+fr+18,1,q.doorHandle=='lockable');
+  else chunk+=kpWinHandle(g.hingeLeft?lx+lw-fr-16:lx+fr+16,ly+lh/2,
+    g.hingeLeft?-1:1,q.doorHandle=='lockable');
+  chunk+='</g>'}
+ return chunk?kpInsert(svg,chunk):svg}
+
+/* ---------- window composite-shape overlay ---------- */
+function kpWindowOverlay(q,svg,g,sk){
+ var main=g.mainSec;
+ var kind=(main.mat&&main.kind=='vast')?'mat':(main.kind||'draai-kiep');
+ var attrs='data-main-kind="'+kind+'"';
+ if(['vast','mat','draai','kiep','draai-kiep','klepraam','schuif'].indexOf(sk)>=0)
+  return kpSvgTag(svg,attrs,[]);
+ if((sk=='dubbel'||sk=='verdeeld')&&(kind=='vast'||kind=='mat'))
+  return kpSvgTag(svg,attrs,['.opening-line','.win-handle','[data-hinge]']);
+ if(sk=='boog'){
+  if(kind=='vast'||kind=='mat')
+   return kpSvgTag(svg,attrs,['.opening-line','.win-handle','[data-hinge]']);
+  if(kind=='draai'||kind=='kiep'){
+   svg=kpSvgTag(svg,attrs,['.opening-line','.win-handle']);
+   var ah=Math.min(g.Hmm*0.34,g.mainW*0.5);
+   var x=g.mainX+60,y=g.y0+ah+30,w=g.mainW-120,h=g.Hmm-ah-90;
+   var chunk='<g class="kp-boog-opening" data-main-kind="'+kind+'">'+
+    lines(x,y,w,h,kind,g.hingeLeft)+
+    (kind=='kiep'?kpWinHandle(x+w/2,y+24,1,q.winHandle=='lockable')
+                 :kpWinHandle(g.hingeLeft?x+w-20:x+20,y+h/2,
+                    g.hingeLeft?-1:1,q.winHandle=='lockable'))+'</g>';
+   return kpInsert(svg,chunk)}}
+ if((sk=='rond'||sk=='driehoek')&&
+    ['draai','kiep','draai-kiep'].indexOf(kind)>=0){
+  svg=kpSvgTag(svg,attrs,[]);
+  var inset=sk=='rond'?0.22:0.24;
+  var x2=g.mainX+g.mainW*inset,y2=g.y0+g.Hmm*(sk=='rond'?0.22:0.34);
+  var w2=g.mainW*(1-2*inset),h2=g.Hmm*(sk=='rond'?0.56:0.52);
+  var chunk2='<g class="kp-shape-opening" data-main-kind="'+kind+'">'+
+   lines(x2,y2,w2,h2,kind,g.hingeLeft)+
+   (kind=='kiep'?kpWinHandle(x2+w2/2,y2+24,1,q.winHandle=='lockable')
+                :kpWinHandle(g.hingeLeft?x2+w2-20:x2+20,y2+h2/2,
+                   g.hingeLeft?-1:1,q.winHandle=='lockable'))+'</g>';
+  return kpInsert(svg,chunk2)}
+ return kpSvgTag(svg,attrs,[])}
+
+/* ---------- garage motor / remote / top-glass overlay ---------- */
+function kpGarageOverlay(p,q,svg,g){
+ svg=kpSvgTag(svg,'data-main-kind="garage" data-garage-motor="'+
+  (q.garageMotor=='manual'?'manual':'motor')+'" data-garage-remote="'+
+  (q.garageRemote===undefined?2:+q.garageRemote||0)+'"',[]);
+ var x=g.x0,y=g.y0,w=g.totW,h=g.Hmm,chunk='';
+ var hasLoop=hasExtra(q,'loopdeur');
+ var loopW=Math.min(920,Math.max(560,w*0.34)),loopX=x+w*0.07,loopEnd=loopX+loopW;
+ if(p.garageWindows&&hasLoop){
+  var zx=loopEnd+50,zw=x+w-40-zx;
+  if(zw<360){zx=loopEnd+30;zw=x+w-24-zx}
+  var winW=Math.max(120,(zw-2*50)/3);
+  chunk+='<g class="kp-garage-topglass" data-topglass="shifted">';
+  for(var i=0;i<3;i++)
+   chunk+='<rect class="garage-top-window" x="'+(zx+i*(winW+50))+'" y="'+(y+h*0.06)+
+    '" width="'+winW+'" height="'+(h*0.09)+'" fill="#cfeaff" stroke="#456" stroke-width="6"/>';
+  chunk+='</g>'}
+ var rowY=y+h*0.19,badgeW=230,badgeX=x+w-badgeW-36;
+ if(q.garageMotor=='manual'){
+  chunk+='<g class="kp-garage-manual" data-device="garage-manual">'+
+   '<path d="M'+(x+w/2-26)+' '+y+' V'+(rowY+150)+' M'+(x+w/2+26)+' '+y+' V'+(rowY+150)+
+   '" stroke="#37474f" stroke-width="7" stroke-dasharray="14 10"/>'+
+   '<rect x="'+(x+w/2-70)+'" y="'+(rowY+150)+'" width="140" height="30" rx="15" fill="#123"/>'+
+   '<text x="'+(x+w/2)+'" y="'+(rowY+245)+'" text-anchor="middle" font-size="42" '+
+   'font-weight="bold" fill="#123">'+(kpTr()?'MANUEL':'HANDMATIG')+'</text></g>';
+ }else{
+  var mw=Math.min(480,Math.max(300,w*0.2)),mx=x+w/2-mw/2;
+  if(hasLoop&&mx<loopEnd+20)mx=loopEnd+20;
+  if(mx+mw>badgeX-20)mx=badgeX-20-mw;
+  chunk+='<g class="kp-garage-motor" data-device="garage-motor">'+
+   '<rect x="'+(mx+mw/2-18)+'" y="'+y+'" width="36" height="'+(rowY-y)+'" fill="#607d8b"/>'+
+   '<rect x="'+mx+'" y="'+rowY+'" width="'+mw+'" height="150" rx="26" fill="#263238" '+
+   'stroke="#90a4ae" stroke-width="8"/>'+
+   '<circle cx="'+(mx+mw/2)+'" cy="'+(rowY+58)+'" r="34" fill="none" stroke="#2ee66b" stroke-width="9"/>'+
+   '<text x="'+(mx+mw/2)+'" y="'+(rowY+132)+'" text-anchor="middle" font-size="44" '+
+   'font-weight="bold" fill="#fff">MOTOR</text></g>';
+  var n=q.garageRemote===undefined?2:(+q.garageRemote||0);
+  chunk+='<g class="kp-garage-remote" data-device="garage-remote-standard" data-count="'+n+'">'+
+   '<rect x="'+badgeX+'" y="'+rowY+'" width="'+badgeW+'" height="150" rx="24" fill="#263238" '+
+   'stroke="#90a4ae" stroke-width="8"/>'+
+   '<path d="M'+(badgeX+52)+' '+(rowY+52)+' a34 34 0 0 1 48 0 M'+(badgeX+64)+' '+(rowY+66)+
+   ' a20 20 0 0 1 24 0" fill="none" stroke="#2ee66b" stroke-width="7" stroke-linecap="round"/>'+
+   '<rect x="'+(badgeX+38)+'" y="'+(rowY+88)+'" width="76" height="30" rx="15" fill="#eceff1"/>'+
+   '<text x="'+(badgeX+162)+'" y="'+(rowY+98)+'" text-anchor="middle" font-size="58" '+
+   'font-weight="bold" fill="#fff">×'+n+'</text></g>'}
+ return kpInsert(svg,chunk)}
+
+/* ---------- veranda colour + LED / heater / sineklik-door overlay ---------- */
+function kpVerandaOverlay(q,svg){
+ var W=+q.width||4000,H=+q.height||2500,D=+q.depth||3000;
+ var posts=Math.min(12,Math.max(2,Math.round(+q.posts||3)));
+ var glassCount=+q.roofGlass>0?Math.min(12,Math.max(1,Math.round(+q.roofGlass)))
+   :Math.min(8,Math.max(2,Math.round(W/1000)));
+ var planH=Math.min(1500,Math.max(700,D*0.55));
+ var x0=100,y0=150,fy=y0+planH+330;
+ /* front view is an outside view: always outside colour (view select is
+    hidden for veranda and defaults to 'inside', which hid colour changes) */
+ var frame=kpResolveCol(q.colorOut||q.colorIn,q.ralOut||q.ralIn,'');
+ svg=svg.split('#37474f').join(frame).split('#9fb6c4').join(frame);
+ svg=kpSvgTag(svg,'data-frame-color="'+frame+'" data-main-kind="veranda"',[]);
+ var postXs=[];
+ for(var i=0;i<posts;i++){var f=posts==1?0.5:i/(posts-1),gg=f;
+  if(q.postPos=='left'&&i>0&&i<posts-1)gg=Math.pow(f,1.5);
+  else if(q.postPos=='right'&&i>0&&i<posts-1)gg=1-Math.pow(1-f,1.5);
+  else if(q.postPos=='centre'&&i>0&&i<posts-1)gg=0.5+(f-0.5)*0.55;
+  postXs.push(x0+W*gg)}
+ var chunk='<g class="kp-veranda-frame" data-frame-color="'+frame+'">'+
+  '<rect x="'+x0+'" y="'+(y0+110)+'" width="'+W+'" height="'+planH+'" fill="none" '+
+  'stroke="'+frame+'" stroke-width="20"/>'+
+  '<rect x="'+x0+'" y="'+(fy+250)+'" width="'+W+'" height="56" fill="'+frame+
+  '" stroke="#456" stroke-width="5"/>';
+ postXs.forEach(function(px){
+  chunk+='<rect class="veranda-post kp-veranda-post" x="'+(px-30)+'" y="'+(fy+306)+
+   '" width="60" height="'+(H-306)+'" fill="'+frame+'" stroke="#456" stroke-width="5"/>'});
+ chunk+='</g>';
+ var frontTop=fy+320,frontH=H-350;
+ if(hasExtra(q,'led')){
+  chunk+='<g class="kp-veranda-led" data-device="led">'+
+   '<rect x="'+(x0+50)+'" y="'+(frontTop+58)+'" width="'+(W-100)+'" height="16" fill="#8a6d00"/>';
+  for(var b=0;b<postXs.length-1;b++){
+   var cx=(postXs[b]+postXs[b+1])/2;
+   chunk+='<circle class="led-dot" cx="'+cx+'" cy="'+(frontTop+66)+'" r="30" '+
+    'fill="#ffd600" stroke="#f9a825" stroke-width="7"/>'}
+  chunk+='<text x="'+(x0+W/2)+'" y="'+(frontTop+150)+'" text-anchor="middle" '+
+   'font-size="46" font-weight="bold" fill="#8a6d00">LED</text></g>'}
+ if(hasExtra(q,'verwarming')){
+  var hx=x0+W*0.06,hw=Math.min(720,Math.max(460,W*0.18)),hy=frontTop+210;
+  chunk+='<g class="kp-veranda-heater" data-device="verwarming">'+
+   '<path d="M'+(hx+hw*0.25)+' '+(hy-24)+' q34 -44 0 -88 M'+(hx+hw*0.5)+' '+(hy-24)+
+   ' q34 -44 0 -88 M'+(hx+hw*0.75)+' '+(hy-24)+' q34 -44 0 -88" fill="none" '+
+   'stroke="#e65100" stroke-width="10" stroke-linecap="round"/>'+
+   '<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="180" rx="24" fill="#fff" '+
+   'stroke="#e65100" stroke-width="10"/>';
+  for(var fn=1;fn<6;fn++)
+   chunk+='<path d="M'+(hx+hw*fn/6)+' '+(hy+24)+' V'+(hy+156)+
+    '" stroke="#ffab91" stroke-width="9"/>';
+  chunk+='<text x="'+(hx+hw/2)+'" y="'+(hy+248)+'" text-anchor="middle" font-size="46" '+
+   'font-weight="bold" fill="#bf360c">'+(kpTr()?'Isıtıcı':'Verwarming')+'</text></g>'}
+ if(hasExtra(q,'vliegenraamdeur')){
+  kpUid++;var pid='kpMesh'+kpUid;
+  var dw=Math.min(920,Math.max(620,W*0.2)),dx=x0+W-dw-70,dy=frontTop+110;
+  var dh=Math.max(700,frontH-150);
+  chunk+='<defs><pattern id="'+pid+'" width="26" height="26" patternUnits="userSpaceOnUse">'+
+   '<path d="M26 0 H0 V26" fill="none" stroke="#8fb3c7" stroke-width="3"/></pattern></defs>'+
+   '<g class="kp-veranda-sineklik-door" data-device="vliegenraamdeur">'+
+   '<rect x="'+dx+'" y="'+dy+'" width="'+dw+'" height="'+dh+'" fill="url(#'+pid+')" '+
+   'stroke="'+frame+'" stroke-width="20"/>'+
+   '<rect x="'+dx+'" y="'+dy+'" width="'+dw+'" height="'+dh+'" fill="#cfeaff" opacity="0.22"/>'+
+   '<rect class="sineklik-door-handle" x="'+(dx+44)+'" y="'+(dy+dh*0.5)+'" width="96" '+
+   'height="26" rx="13" fill="#123"/>'+
+   '<text x="'+(dx+dw/2)+'" y="'+(dy+84)+'" text-anchor="middle" font-size="46" '+
+   'font-weight="bold" fill="#123">'+(kpTr()?'Sineklik kapısı':'Vliegenraamdeur')+
+   '</text></g>'}
+ return kpInsert(svg,chunk)}
+
+/* ---------- svgFor wrapper: every schema surface goes through here ---------- */
+svgFor=function(p,interactive){
+ if(!p)return kpOrig.svgFor(p,interactive);
+ var q=kpCanonical(p);kpSyncPartMainKind(q);
+ var sk=shapeKey(q);
+ if(q.type=='garage'&&q.garageWindows&&hasExtra(q,'loopdeur'))
+  q.garageWindows=false; /* redrawn shifted in kpGarageOverlay */
+ var svg=kpOrig.svgFor(q,interactive);
+ var g=kpGeom(q);
+ if(q.type=='veranda')return kpVerandaOverlay(q,svg);
+ if(q.type=='garage')return kpGarageOverlay(p,q,svg,g);
+ if(q.type=='door')return kpDoorOverlay(q,svg,g,sk);
+ if(q.type=='window')return kpWindowOverlay(q,svg,g,sk);
+ return kpSvgTag(svg,'data-main-kind="'+(g.mainSec.kind||'')+'"',[])};
+
+/* ---------- layout names + truthful section positions ---------- */
+layoutSections=function(key,total,openKind){
+ var secs=kpOrig.layoutSections(key,total,openKind);
+ var nonTop=secs.filter(function(s){return s.pos!='top'});
+ nonTop.forEach(function(s,i){
+  if(s.pos=='main')return;
+  s.pos=(i==0)?'left':(i==nonTop.length-1)?'right':'centre'});
+ return secs};
+applyLayout=function(key){
+ kpOrig.applyLayout(key);if(!key)return;
+ if(curType=='window')kpSet('shape','Draai-kiep');
+ if(curType=='door')kpSet('shape',key=='doorDoubleVastBoth'?
+   'Dubbel / Çift kanat':'Enkel / Tek kanat');
+ draw()};
+
+/* ---------- single price path ---------- */
+current=function(){
+ var q=kpCanonical(kpOrig.current());kpSyncPartMainKind(q);return q};
+pricePart=function(p){return kpOrig.pricePart(kpCanonical(p))};
+offerHTML=function(docType){
+ var saved=parts;
+ parts=saved.map(function(p){return kpCanonical(p,true)});
+ try{return kpOrig.offerHTML(docType)}finally{parts=saved}};
+supplierList=function(){
+ var saved=parts;
+ parts=saved.map(function(p){return kpCanonical(p)});
+ try{return kpOrig.supplierList()}finally{parts=saved}};
+function kpRecordFromPart(p,key){
+ var room=locationLabel(p,'tr')||p.room||'';
+ if(key=='sineklik')return{id:Date.now()+1,name:custName(),phone:kpEl('phone').value,
+  phoneCC:kpEl('phoneCC').value,addr:kpEl('address').value,room:room,
+  type:p.sineklikType,direction:p.sineklikDirection||'right',qty:p.qty,
+  w:p.width,h:p.height,color:p.colorOut,mesh:'Standaard',mount:'Binnen / İçten',
+  date:new Date().toISOString().slice(0,10),delivery:'',price:0,paid:0,
+  made:false,delivered:false,madeDate:'',deliveredDate:'',
+  note:(kpTr()?'Parçadan eklendi: ':'Via onderdeel: ')+types[p.type][0]+' '+
+   (p.room||'')+' · '+(kpTr()?'fiyat offerte içinde €':'prijs in offerte €')+
+   kpCanonPrice(p,'sineklik')};
+ return{id:Date.now()+2,name:custName(),phone:kpEl('phone').value,
+  phoneCC:kpEl('phoneCC').value,addr:kpEl('address').value,room:room,
+  type:'voorzet',motor:p.rolluikMotor||'motor',lamel:'Aluminium 37mm',
+  color:p.rolluikColor||'',qty:p.qty,w:p.width,h:p.height,
+  date:new Date().toISOString().slice(0,10),delivery:'',price:0,paid:0,
+  made:false,delivered:false,madeDate:'',deliveredDate:'',
+  note:(kpTr()?'Pencereden eklendi: ':'Via raam: ')+room+' · '+
+   (kpTr()?'fiyat offerte içinde €':'prijs in offerte €')+kpCanonPrice(p,'rolluik')}}
+savePart=function(){
+ var wasEdit=editIdx>=0,old=wasEdit?kpCanonical(parts[editIdx]):null;
+ var p=current();
+ kpOrig.savePart(); /* creates records itself only for brand-new parts */
+ [['sineklik','kp_sineklik','addSineklik'],
+  ['rolluik','kp_rolluik','addRolluik']].forEach(function(cfg){
+  var key=cfg[0],store=cfg[1],flag=cfg[2];
+  if(!p[flag])return;
+  var a=ls(store,[]);
+  if(wasEdit&&old&&!old[flag]){
+   a.unshift(kpRecordFromPart(p,key));setLs(store,a)}
+  else if(!wasEdit&&a.length&&
+      String(a[0].note||'').indexOf('offerte')<0){
+   a[0].note=(a[0].note||'')+' · '+
+    (kpTr()?'fiyat offerte içinde €':'prijs in offerte €')+kpCanonPrice(p,key);
+   if(key=='sineklik'&&!a[0].phoneCC)a[0].phoneCC=kpEl('phoneCC').value;
+   setLs(store,a)}})};
+
+/* ---------- new part / edit part: no inherited values ---------- */
+function kpResetPartFields(t){
+ [['colorOut','Wit / Beyaz'],['colorIn','Wit / Beyaz'],['folie','-'],
+  ['openSide','right'],['openDir','in'],['view','inside'],['depth','3000'],
+  ['roofAngle','5'],['goot',''],['mountGap','10'],['handle','Standaard kruk'],
+  ['lock','3-puntssluiting'],['dorpelH','20'],['rooster','-'],['mailbox','-'],
+  ['rolluikMotor','motor'],['rolluikColor','Wit / Beyaz'],
+  ['zonMotor','motor'],['zonColor','Grijs / Gri'],
+  ['partSineklikDirection','right'],['newExtraName',''],['newExtraPrice',''],
+  ['photo','']].forEach(function(kv){kpSet(kv[0],kv[1])});
+ var lt=kpEl('lockTotal');if(lt)lt.checked=false;
+ var skType=kpEl('partSineklikType');
+ if(skType&&skType.options.length)skType.selectedIndex=0;
+ var want={door:'Enkel',window:'Draai-kiep',veranda:'Plat dak',garage:'Sectionaal'}[t];
+ var sh=(shapes[t]||[]).find(function(s){return s.indexOf(want)==0});
+ if(sh)kpSet('shape',sh);
+ kpSyncMainKindFromShape(kpEl('shape')?kpEl('shape').value:'');
+ kpSyncExtraFromFlags()}
+newPart=function(t){
+ kpInNewPart=true;
+ try{kpOrig.newPart(t)}finally{kpInNewPart=false}
+ kpResetPartFields(t);draw()};
+editPart=function(i){
+ kpOrig.editPart(i);
+ var p=parts[i];if(!p)return;
+ if(p.type=='window'&&KP_SIMPLE_WIN.indexOf(shapeKey(p))>=0)
+  kpSyncMainKindFromShape(p.shape);
+ kpSyncExtraFromFlags();draw()};
+renderExtras=function(){
+ var prev=kpInNewPart?[]:[].map.call(
+  document.querySelectorAll('.extra'),function(e){
+   var pi=[].find.call(document.querySelectorAll('.extraPrice'),
+    function(x){return x.dataset.name==e.dataset.name});
+   return{key:e.dataset.key,name:e.dataset.name,checked:e.checked,
+    price:pi?pi.value:null}});
+ kpOrig.renderExtras();
+ prev.forEach(function(pr){
+  var box=[].find.call(document.querySelectorAll('.extra'),function(e){
+   return (pr.key&&e.dataset.key==pr.key)||e.dataset.name==pr.name});
+  if(box)box.checked=pr.checked;
+  var pi=[].find.call(document.querySelectorAll('.extraPrice'),function(x){
+   return x.dataset.name==pr.name});
+  if(pi&&pr.price!==null)pi.value=pr.price});
+ kpSyncExtraFromFlags()};
+setRolluikChoice=function(v){kpOrig.setRolluikChoice(v);
+ kpSyncExtraFromFlags();draw()};
+setZonChoice=function(v){kpOrig.setZonChoice(v);
+ kpSyncExtraFromFlags();draw()};
+draw=function(){
+ kpOrig.draw();
+ var box=kpEl('sectionsBox');
+ if(box)box.innerHTML=box.innerHTML.replace(/>centre</g,
+  '>'+(kpTr()?'Ortada':'Midden')+'<')};
+
+/* ---------- new customer: no inherited values ---------- */
+function kpResetRecordForm(which,prefill){
+ var today=new Date().toISOString().slice(0,10);
+ if(which=='sk'){
+  [['skName',''],['skPhone',''],['skAddr',''],['skRoom',''],['skQty','1'],
+   ['skW',''],['skH',''],['skColor','Wit / Beyaz'],['skMesh','Standaard'],
+   ['skMount','Binnen / İçten'],['skDate',today],['skDelivery',''],
+   ['skPrice','0'],['skPaid','0'],['skNote',''],['skDirection','left']]
+   .forEach(function(kv){kpSet(kv[0],kv[1])});
+  var st=kpEl('skType');if(st&&st.options.length)st.selectedIndex=0;
+  kpSkDirty=false;
+ }else{
+  [['rlName',''],['rlPhone',''],['rlAddr',''],['rlRoom',''],['rlType','voorzet'],
+   ['rlMotor','motor'],['rlLamel','Aluminium 37mm'],['rlColor','Wit / Beyaz'],
+   ['rlQty','1'],['rlW',''],['rlH',''],['rlDate',today],['rlDelivery',''],
+   ['rlPrice','0'],['rlPaid','0'],['rlNote','']]
+   .forEach(function(kv){kpSet(kv[0],kv[1])});
+  kpRlDirty=false}
+ if(prefill!==false)prefillCust(which);
+ updateRecordPreviews()}
+newCustomer=function(){
+ kpOrig.newCustomer();
+ kpSet('discountType','pct');kpSet('depPct','30');kpSet('planTeam','');
+ kpSet('search','');kpSet('archFilter','');
+ var po=kpEl('priceOn');if(po)po.checked=true;
+ ['beforePhoto','afterPhoto','photo'].forEach(function(id){kpSet(id,'')});
+ setLs('kp_checklist',{});renderChecklist({});
+ try{localStorage.removeItem('kp_draft')}catch(e){}
+ if(typeof draftTimer!='undefined'&&draftTimer)clearTimeout(draftTimer);
+ sections=[];secHistory=[];selSec=-1;editIdx=-1;curType='window';photoData='';
+ kpEditSkId=null;kpEditRlId=null;
+ kpResetRecordForm('sk',false);kpResetRecordForm('rl',false);
+ kpRecordButtons();
+ custTypeUI();renderParts();calc()};
+show=function(id){
+ kpOrig.show(id);
+ if(id=='sineklik'&&kpEditSkId===null&&!kpSkDirty)kpResetRecordForm('sk');
+ if(id=='rolluik'&&kpEditRlId===null&&!kpRlDirty)kpResetRecordForm('rl');
+ if(id=='sineklik')renderSineklik();
+ if(id=='rolluik')renderRolluik()};
+restoreDraft=function(){
+ var r=kpOrig.restoreDraft();
+ parts=(parts||[]).map(function(p){return kpCanonical(p)});
+ saveLS();renderParts();calc();return r};
+loadOffer=function(i){
+ kpOrig.loadOffer(i);
+ parts=(parts||[]).map(function(p){return kpCanonical(p)});
+ saveLS();renderParts();calc()};
+
+/* ---------- sineklik / rolluik edit ---------- */
+function kpVisibleIdx(store,searchId,filterId){
+ var q=(kpEl(searchId).value||'').toLowerCase(),f=kpEl(filterId).value;
+ return ls(store,[]).map(function(s,i){return{s:s,i:i}}).filter(function(x){
+  var s=x.s;
+  if(q&&!JSON.stringify(s).toLowerCase().includes(q)){
+   if(store!='kp_rolluik')return false;
+   var qd=q.replace(/\D/g,'');
+   if(!(qd.length>=4&&(normalizePhone(s.phone||'',s.phoneCC||'+32').includes(qd)||
+       String(s.phone||'').replace(/\D/g,'').includes(qd))))return false}
+  if(f=='notmade')return!s.made;
+  if(f=='made')return s.made;
+  if(f=='notdelivered')return!s.delivered;
+  if(f=='delivered')return s.delivered;
+  if(f=='unpaid')return s.price>s.paid;
+  return true}).map(function(x){return x.i})}
+function kpSaveBtn(which){
+ return document.querySelector('#'+(which=='sk'?'sineklik':'rolluik')+
+  ' button[onclick^="save'+(which=='sk'?'Sineklik':'Rolluik')+'"]')}
+function kpRecordButtons(){
+ [['sk',kpEditSkId],['rl',kpEditRlId]].forEach(function(cfg){
+  var which=cfg[0],editing=cfg[1]!==null,btn=kpSaveBtn(which);
+  if(!btn)return;
+  btn.textContent=editing?(kpTr()?'Kaydet':'Bewaren'):T[lang].add;
+  var cancel=kpEl('kpCancel'+which);
+  if(!cancel){
+   cancel=document.createElement('button');
+   cancel.type='button';cancel.id='kpCancel'+which;cancel.className='sec';
+   cancel.textContent=kpTr()?'Vazgeç':'Annuleren';
+   cancel.onclick=function(){window['kpCancelEdit'+
+     (which=='sk'?'Sineklik':'Rolluik')]()};
+   btn.parentNode.insertBefore(cancel,btn.nextSibling)}
+  cancel.classList.toggle('hidden',!editing)})}
+function kpAddEditButtons(which){
+ var list=kpEl(which=='sk'?'skList':'rlList');if(!list)return;
+ var idx=kpVisibleIdx(which=='sk'?'kp_sineklik':'kp_rolluik',
+   which=='sk'?'skSearch':'rlSearch',which=='sk'?'skFilter':'rlFilter');
+ [].forEach.call(list.querySelectorAll('.item'),function(item,n){
+  if(item.querySelector('.kp-edit-btn'))return;
+  var b=document.createElement('button');
+  b.type='button';b.className='sec kp-edit-btn';
+  b.textContent='✎ '+(kpTr()?'Düzenle':'Bewerken');
+  b.setAttribute('onclick','kpEdit'+(which=='sk'?'Sineklik':'Rolluik')+
+   '('+idx[n]+')');
+  item.appendChild(b)});
+ kpRecordButtons()}
+renderSineklik=function(){kpOrig.renderSineklik();kpAddEditButtons('sk')};
+renderRolluik=function(){kpOrig.renderRolluik();kpAddEditButtons('rl')};
+window.kpEditSineklik=function(i){
+ var a=ls('kp_sineklik',[]),s=a[i];if(!s)return;
+ if(!s.id){s.id=Date.now();a[i]=s;setLs('kp_sineklik',a)}
+ kpEditSkId=s.id;kpSkDirty=true;show('sineklik');
+ [['skName',s.name],['skPhone',s.phone],['skAddr',s.addr],['skRoom',s.room],
+  ['skType',s.type],['skDirection',s.direction||'right'],['skQty',s.qty||1],
+  ['skW',s.w||''],['skH',s.h||''],['skColor',s.color||'Wit / Beyaz'],
+  ['skMesh',s.mesh||'Standaard'],['skMount',s.mount||'Binnen / İçten'],
+  ['skDate',s.date||''],['skDelivery',s.delivery||''],
+  ['skPrice',s.price||0],['skPaid',s.paid||0],['skNote',s.note||'']]
+  .forEach(function(kv){kpSet(kv[0],kv[1]===undefined?'':kv[1])});
+ updateRecordPreviews();kpRecordButtons();window.scrollTo(0,0)};
+window.kpEditRolluik=function(i){
+ var a=ls('kp_rolluik',[]),s=a[i];if(!s)return;
+ if(!s.id){s.id=Date.now();a[i]=s;setLs('kp_rolluik',a)}
+ kpEditRlId=s.id;kpRlDirty=true;show('rolluik');
+ [['rlName',s.name],['rlPhone',s.phone],['rlAddr',s.addr],['rlRoom',s.room],
+  ['rlType',s.type||'voorzet'],['rlMotor',s.motor||'motor'],
+  ['rlLamel',s.lamel||'Aluminium 37mm'],['rlColor',s.color||'Wit / Beyaz'],
+  ['rlQty',s.qty||1],['rlW',s.w||''],['rlH',s.h||''],
+  ['rlDate',s.date||''],['rlDelivery',s.delivery||''],
+  ['rlPrice',s.price||0],['rlPaid',s.paid||0],['rlNote',s.note||'']]
+  .forEach(function(kv){kpSet(kv[0],kv[1]===undefined?'':kv[1])});
+ updateRecordPreviews();kpRecordButtons();window.scrollTo(0,0)};
+window.kpCancelEditSineklik=function(){
+ kpEditSkId=null;kpResetRecordForm('sk');kpRecordButtons()};
+window.kpCancelEditRolluik=function(){
+ kpEditRlId=null;kpResetRecordForm('rl');kpRecordButtons()};
+saveSineklik=function(){
+ if(kpEditSkId!==null){
+  var a=ls('kp_sineklik',[]);
+  var i=a.findIndex(function(s){return s.id==kpEditSkId});
+  if(i>=0){var old=a[i];
+   a[i]=Object.assign({},old,{name:kpEl('skName').value||custName(),
+    phone:kpEl('skPhone').value||kpEl('phone').value,addr:kpEl('skAddr').value,
+    room:kpEl('skRoom').value,type:kpEl('skType').value,
+    direction:kpEl('skDirection').value,qty:+kpEl('skQty').value||1,
+    w:+kpEl('skW').value||0,h:+kpEl('skH').value||0,color:kpEl('skColor').value,
+    mesh:kpEl('skMesh').value,mount:kpEl('skMount').value,
+    date:kpEl('skDate').value||old.date,delivery:kpEl('skDelivery').value,
+    price:+kpEl('skPrice').value||0,paid:+kpEl('skPaid').value||0,
+    note:kpEl('skNote').value});
+   /* id, phoneCC, made/delivered + dates preserved from old record */
+   setLs('kp_sineklik',a)}
+  kpEditSkId=null;kpResetRecordForm('sk');renderSineklik();alerts();
+  kpRecordButtons();return}
+ kpOrig.saveSineklik();kpResetRecordForm('sk');kpRecordButtons()};
+saveRolluik=function(){
+ if(kpEditRlId!==null){
+  var a=ls('kp_rolluik',[]);
+  var i=a.findIndex(function(s){return s.id==kpEditRlId});
+  if(i>=0){var old=a[i];
+   a[i]=Object.assign({},old,{name:kpEl('rlName').value||custName(),
+    phone:kpEl('rlPhone').value||kpEl('phone').value,addr:kpEl('rlAddr').value,
+    room:kpEl('rlRoom').value,type:kpEl('rlType').value,
+    motor:kpEl('rlMotor').value,lamel:kpEl('rlLamel').value,
+    color:kpEl('rlColor').value,qty:+kpEl('rlQty').value||1,
+    w:+kpEl('rlW').value||0,h:+kpEl('rlH').value||0,
+    date:kpEl('rlDate').value||old.date,delivery:kpEl('rlDelivery').value,
+    price:+kpEl('rlPrice').value||0,paid:+kpEl('rlPaid').value||0,
+    note:kpEl('rlNote').value});
+   setLs('kp_rolluik',a)}
+  kpEditRlId=null;kpResetRecordForm('rl');renderRolluik();alerts();
+  kpRecordButtons();return}
+ kpOrig.saveRolluik();kpResetRecordForm('rl');kpRecordButtons()};
+
+/* ---------- event synchronisation (inline handlers run first, then these) -- */
+document.addEventListener('change',function(e){
+ var t=e.target;if(!t||!t.id&&!t.classList)return;
+ if(t.id=='addRolluik'||t.id=='addZonwering'||t.id=='addSineklik'){
+  kpSyncExtraFromFlags();draw();return}
+ if(t.classList&&t.classList.contains('extra')&&KP_CANON[t.dataset.key]){
+  kpSyncFlagFromExtra(t.dataset.key);draw();return}
+ if(t.id=='shape'){kpSyncMainKindFromShape(t.value);draw();return}
+ /* inline onchange draw() rebuilds #sectionsBox, detaching this select:
+    identify it by its secItemN ancestor id, not by #sectionsBox ancestry */
+ if(t.tagName=='SELECT'&&t.closest&&t.closest('.item')&&
+    /^secItem\d+$/.test(t.closest('.item').id)){
+  var item=t.closest('.item');
+  var idx=item?+String(item.id).replace('secItem',''):-1;
+  var sec=sections[idx];
+  if(sec&&sec.pos=='main'&&curType=='window'){
+   var map={vast:'Vast / Sabit',mat:'Vast / Sabit',draai:'Draai / Tek açılır',
+    kiep:'Kiep / Kiep (devrilir)','draai-kiep':'Draai-kiep',
+    schuif:'Schuif / Sürgülü'};
+   if(map[t.value])kpSet('shape',map[t.value])}
+  if(sec&&sec.pos=='main'&&curType=='door'&&t.value=='schuif')
+   kpSet('shape','Schuif / Sürgülü');
+  draw()}});
+document.addEventListener('input',function(e){
+ var id=e.target&&e.target.id||'';
+ if(/^sk/.test(id)&&id!='skSearch'&&id!='skFilter')kpSkDirty=true;
+ if(/^rl/.test(id)&&id!='rlSearch'&&id!='rlFilter')kpRlDirty=true});
+
+/* ---------- init: Kiep shape, layout names, CSS, migration, re-render ----- */
+(function kpInit(){
+ if(shapes.window&&!shapes.window.some(function(s){return /^Kiep/.test(s)})){
+  var at=shapes.window.findIndex(function(s){return /^Draai-kiep/.test(s)});
+  shapes.window.splice(at<0?shapes.window.length:at,0,'Kiep / Kiep (devrilir)')}
+ var rename={vastCentreOpenSide:['Solda açılır, sağda vast','Openend links, vast rechts'],
+             vastSideOpenCentre:['Solda vast, sağda açılır','Vast links, openend rechts']};
+ layoutDefs.forEach(function(d){if(rename[d[0]]){d[1]=rename[d[0]][0];d[2]=rename[d[0]][1]}});
+ var lp=kpEl('layoutPreset');
+ if(lp)[].forEach.call(lp.options,function(o){
+  if(rename[o.value])o.textContent=rename[o.value][0]+' / '+rename[o.value][1]});
+ var st=document.createElement('style');st.id='kp-patch-c-style';
+ st.textContent='.kp-edit-btn{margin:5px 3px}'+
+  '.shapePick svg .total-measure,.shapePick svg .glass-label{font-weight:600}';
+ document.head.appendChild(st);
+ var before=JSON.stringify(parts||[]);
+ parts=(parts||[]).map(function(p){return kpCanonical(p)});
+ if(JSON.stringify(parts)!=before)saveLS();
+ kpRecordButtons();
+ if(kpEl('partsList'))renderParts();
+ if(kpEl('skList'))renderSineklik();
+ if(kpEl('rlList'))renderRolluik();
+ if(kpEl('previewBar'))renderPreview();
+})();
+})();
+
 fillSelect('colorOut',colors);fillSelect('colorIn',colors);fillSelect('panelColorOut',['Aynı / Zelfde',...colors]);fillSelect('panelColorIn',['Aynı / Zelfde',...colors]);fillSelect('rolluikColor',colors);fillSelect('zonColor',['Grijs / Gri','Beige / Krem','Antraciet RAL 7016','Wit / Beyaz','Blauw / Mavi','Groen / Yeşil','Terracotta / Kırmızı','Geel / Sarı']);$('rlDate').value=new Date().toISOString().slice(0,10);
 $('offerNo').value=newOfferNo();let vd=new Date();vd.setDate(vd.getDate()+30);$('validUntil').value=vd.toISOString().slice(0,10);
 $('skDate').value=new Date().toISOString().slice(0,10);
 setupRecordTabs('skTabBar','skPanels',[['oda',T[lang].tabOda,['skName','skPhone','skAddr','skRoom']],['model',T[lang].tabModel,['skType','skDirection','skMesh','skMount']],['olcu',T[lang].tabOlcu,['skQty','skW','skH']],['renk',T[lang].tabRenk,['skColor']],['durum',T[lang].tabDurum,['skNote']],['teslim',T[lang].tabTeslim,['skDate','skDelivery']],['odeme',T[lang].tabOdeme,['skPrice','skPaid']]]);
 setupRecordTabs('rlTabBar','rlPanels',[['oda',T[lang].tabOda,['rlName','rlPhone','rlAddr','rlRoom']],['tip',T[lang].tabTip,['rlType','rlLamel']],['olcu',T[lang].tabOlcu,['rlQty','rlW','rlH']],['renk',T[lang].tabRenk,['rlColor']],['motor',T[lang].tabMotor,['rlMotor']],['durum',T[lang].tabDurum,['rlNote']],['teslim',T[lang].tabTeslim,['rlDate','rlDelivery']],['odeme',T[lang].tabOdeme,['rlPrice','rlPaid']]]);
+/* ============================================================================
+   KP PATCH A — kapi-pencere-offerte.html icin oneri yamasi (ana dosya degismez)
+   ----------------------------------------------------------------------------
+   ENTEGRASYON (kesin):
+   1) Once ana dosyanin yedegini al.
+   2) Bu blogun TAMAMINI, mevcut <script> icinde, son satirdaki
+        loadSettings();applyLang();restoreDraft();updateRecordPreviews();
+      satirinin HEMEN ONUNE yapistir. Ayri <script> olarak sona EKLEME:
+      ilk restoreDraft() eski mantikla calisirsa editordeki kayitsiz parca ve
+      imza o acilista geri gelmez (kp_parts eski taslakla ezilmis olabilir).
+   3) HTML/CSS degisikligi gerekmez; stil #kpPatchStyle ile enjekte edilir.
+      Fonksiyonlar silinmez, global baglar sarmalanir/yeniden baglanir;
+      inline onclick="savePart()" vb. yeni baglari gorur.
+   4) Yeni localStorage anahtarlari: kp_offerSeqByYear, kp_invoiceSeqByYear.
+      kp_draft / kp_archive kayitlarina ek alanlar: signData, invoiceFor,
+      (yalniz taslakta) editor:{curType,editIdx,part}, kpV:2.
+      Eski kayitlar bu alanlarsiz da okunur.
+   5) Geri alma: blogu silmek yeterli; ek alanlar/anahtarlar zararsiz kalir.
+   ============================================================================ */
+(function(){
+'use strict';
+if(window.__kpPatchInstalled)return; window.__kpPatchInstalled=true;
+
+/* ---------- kucuk yardimcilar ---------- */
+var kpOrig={};
+['saveLS','autosaveDraft','restoreDraft','snapshot','current','pricePart','totals','calc',
+ 'renderPreview','renderParts','renderArchive','renderExtras','offerHTML','makeOffer','a4Preview',
+ 'printOffer','invoice','deliveryNote','production','workOrder','supplierList','rlOffer','qrLabel',
+ 'newOfferNo','saveOffer','newCustomer','loadOffer','repeatOffer','delOffer','clearSign','show',
+ 'savePart','copyPart','newPart','editPart','draw','secWInput','setSecW','secHInput','setSecH',
+ 'syncWidth','chooseSection','deleteSection','dupSection','moveSection','swapSides','undoSections',
+ 'applyLayout','addExtra','saveTemplate','saveSineklik','saveRolluik','skPay','rlPay','addStock',
+ 'saveSettings','custTypeUI'].forEach(function(n){kpOrig[n]=window[n];});
+
+function kpNum(v,d){var n=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(n)?n:(d||0);}
+function kpClamp(v,lo,hi){v=kpNum(v,lo);return Math.min(hi,Math.max(lo,v));}
+function kpInt(v,lo,hi){return Math.round(kpClamp(v,lo,hi));}
+function kpMsg(tr,nl){return (typeof lang!=='undefined'&&lang=='tr')?tr:nl;}
+function kpYear(){return new Date().getFullYear();}
+function kpClone(o){return JSON.parse(JSON.stringify(o||null));}
+
+/* ---------- stil: print yalniz belge + fiyat-kapali gizleme ---------- */
+var kpStyle=document.createElement('style'); kpStyle.id='kpPatchStyle';
+kpStyle.textContent=[
+ 'body.kp-price-off #payInfo,body.kp-price-off #templates,body.kp-price-off .extraPrice,',
+ 'body.kp-price-off #newExtraPrice,body.kp-price-off .kpExtraEuro{display:none!important}',
+ '@media print{',
+ ' body{padding-bottom:0!important;background:#fff!important;color:#000!important}',
+ ' header,#bottomNav,#previewBar,#alerts{display:none!important}',
+ ' main{max-width:none!important;margin:0!important;padding:0!important;background:#fff!important}',
+ ' body.kp-printing main>section:not(#home){display:none!important}',
+ ' body.kp-printing #home{display:block!important}',
+ ' body.kp-printing #home>*:not(#offerOut){display:none!important}',
+ ' body.kp-printing #offerOut{display:block!important;border:0!important;box-shadow:none!important;',
+ '   margin:0!important;padding:0!important;background:#fff!important;color:#000!important}',
+ ' .kpPrintDoc{color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
+ ' .kpPrintDoc .item{break-inside:avoid;page-break-inside:avoid}',
+ ' .kpPrintDoc img,.kpPrintDoc svg{max-width:100%!important}',
+ ' .kpPrintDoc tr{break-inside:avoid}',
+ '}'
+].join('');
+document.head.appendChild(kpStyle);
+
+/* ---------- BTW (BE) format + checksum ---------- */
+function kpFormatBtw(v){
+  if(v==null)return null;
+  var s=String(v).trim().toUpperCase().replace(/[\s.\-]/g,'');
+  if(!s)return '';
+  if(s.indexOf('BE')===0)s=s.slice(2);
+  if(!/^\d+$/.test(s))return null;
+  if(s.length===9)s='0'+s;                       /* eski 9 haneli */
+  if(s.length!==10||!(s[0]==='0'||s[0]==='1'))return null;
+  var check=97-(parseInt(s.slice(0,8),10)%97);
+  if(check!==parseInt(s.slice(8,10),10))return null;
+  return 'BE '+s.slice(0,4)+'.'+s.slice(4,7)+'.'+s.slice(7,10);
+}
+function kpBtwFieldOk(id,required){
+  var el=$(id); if(!el)return true;
+  var raw=el.value.trim(); if(!raw)return !required;
+  var f=kpFormatBtw(raw);
+  el.style.outline=f?'':'3px solid #c62828';
+  el.title=f?'':kpMsg('BTW formati hatali. Ornek: BE 0123.456.749',
+                       'BTW-formaat ongeldig. Voorbeeld: BE 0123.456.749');
+  if(f)el.value=f;
+  return !!f;
+}
+function kpBtwAlert(){
+  alert(kpMsg('BTW numarasi hatali. Dogru format: BE 0123.456.749 (10 hane). Duzeltip tekrar dene.',
+              'BTW-nummer ongeldig. Juist formaat: BE 0123.456.749 (10 cijfers). Corrigeer en probeer opnieuw.'));
+}
+
+/* ---------- parca/olcu normalizasyonu ---------- */
+function kpSectionTotal(secs){return (secs||[]).filter(function(s){return s.pos!='top';})
+  .reduce(function(a,s){return a+kpNum(s.w,0);},0);}
+function kpFixTopSum(secs,total){
+  var tops=(secs||[]).filter(function(s){return s.pos=='top';});
+  if(!tops.length||!(total>0))return;
+  var sum=tops.reduce(function(a,s){return a+kpNum(s.w,0);},0)||total;
+  tops.forEach(function(s){s.w=Math.max(10,Math.round(total*kpNum(s.w,total/tops.length)/sum));});
+  var diff=total-tops.reduce(function(a,s){return a+s.w;},0);
+  var big=tops.reduce(function(a,s){return s.w>a.w?s:a;},tops[0]);
+  big.w=Math.max(10,big.w+diff);
+}
+function kpNormalizeSections(secs,height){
+  if(!Array.isArray(secs))return secs;
+  secs.forEach(function(s){
+    s.w=kpInt(s.w,10,20000);
+    if(s.pos=='top')s.h=kpInt(s.h||320,100,1500);
+    else if(height)s.h=kpInt(height,300,10000);
+  });
+  var total=kpSectionTotal(secs);
+  if(total>0)kpFixTopSum(secs,total);
+  return secs;
+}
+function kpSanitizePart(p){
+  if(!p||typeof p!=='object')return p;
+  p.qty=kpInt(p.qty==null?1:p.qty,1,9999);
+  p.hingeCount=kpInt(p.hingeCount==null?3:p.hingeCount,2,10);
+  p.garageRemote=kpInt(p.garageRemote==null?0:p.garageRemote,0,10);
+  p.posts=kpInt(p.posts==null?0:p.posts,0,50);
+  p.height=kpInt(p.height,300,10000);
+  if(Array.isArray(p.sections)&&p.sections.length){
+    kpNormalizeSections(p.sections,p.height);
+    var total=kpSectionTotal(p.sections);
+    if(p.type=='veranda'){
+      p.width=kpInt(p.width,300,30000);
+      var main=p.sections.find(function(s){return s.pos!='top';});
+      if(main)main.w=p.width;
+    }else if(total>0)p.width=Math.round(total);   /* bolum toplami esastir */
+  }else p.width=kpInt(p.width,300,30000);
+  ['wTop','wMid','wBot','depth','dorpelH'].forEach(function(k){
+    if(p[k]!==''&&p[k]!=null)p[k]=String(kpInt(p[k],0,30000));});
+  if(p.mountGap!==''&&p.mountGap!=null)p.mountGap=String(kpInt(p.mountGap,0,200));
+  if(p.roofAngle!==''&&p.roofAngle!=null)p.roofAngle=String(kpClamp(p.roofAngle,0,60));
+  (p.extras||[]).forEach(function(e){if(e&&typeof e==='object')
+    e.price=Math.round(kpClamp(e.price,0,1e9)*100)/100;});
+  return p;
+}
+function kpSanitizeParts(){if(Array.isArray(parts))parts.forEach(kpSanitizePart);}
+
+/* ---------- sayaclar: silme/yil/repeat cakismasi yok ---------- */
+function kpSeqMap(key){try{return JSON.parse(localStorage[key]||'{}')||{};}catch(e){return{};}}
+function kpBumpSeq(key,year,seq){
+  var m=kpSeqMap(key); if(seq>(+m[year]||0)){m[year]=seq;localStorage[key]=JSON.stringify(m);}
+  return +m[year]||0;
+}
+function kpOfferSuffix(no,year){
+  var m=String(no||'').match(/^(\d{4})-(\d+)$/);
+  return (m&&+m[1]===year)?+m[2]:0;
+}
+function kpInvoiceSuffix(no,year){
+  var m=String(no||'').match(/^FACT-(\d{4})-(\d+)$/);
+  return (m&&+m[1]===year)?+m[2]:0;
+}
+function kpSeedCounters(){
+  var arch=[]; try{arch=ls('kp_archive',[])||[];}catch(e){}
+  arch.forEach(function(o){
+    var y1=String(o.offerNo||'').match(/^(\d{4})-/), y2=String(o.invoiceNo||'').match(/^FACT-(\d{4})-/);
+    if(y1)kpBumpSeq('kp_offerSeqByYear',+y1[1],kpOfferSuffix(o.offerNo,+y1[1]));
+    if(y2)kpBumpSeq('kp_invoiceSeqByYear',+y2[1],kpInvoiceSuffix(o.invoiceNo,+y2[1]));
+  });
+  var d=null; try{d=ls('kp_draft',null);}catch(e){}
+  if(d){
+    if(kpOfferSuffix(d.offerNo,kpYear()))kpBumpSeq('kp_offerSeqByYear',kpYear(),kpOfferSuffix(d.offerNo,kpYear()));
+    if(kpInvoiceSuffix(d.invoiceNo,kpYear()))kpBumpSeq('kp_invoiceSeqByYear',kpYear(),kpInvoiceSuffix(d.invoiceNo,kpYear()));
+  }
+  /* eski tek sayac: bu yila tasi (geri gitmek cakisma yaratir, ileri gitmek yalniz bosluk) */
+  var legacy=+localStorage.kp_invoiceSeq||0;
+  if(legacy)kpBumpSeq('kp_invoiceSeqByYear',kpYear(),legacy);
+  /* kayitli firma fiyatlari negatifse bir kez temizle */
+  try{var s=ls('kp_settings',null);
+    if(s&&s.prices){var changed=false;
+      Object.keys(s.prices).forEach(function(k){var v=kpClamp(s.prices[k],0,1e9);
+        if(v!==+s.prices[k]){s.prices[k]=v;changed=true;}});
+      if(changed)setLs('kp_settings',s);}
+  }catch(e){}
+}
+newOfferNo=function(){
+  var y=kpYear(); kpSeedCounters();
+  var cur=$('offerNo')?kpOfferSuffix($('offerNo').value,y):0;
+  var seq=Math.max(kpSeqMap('kp_offerSeqByYear')[y]||0,cur)+1;
+  kpBumpSeq('kp_offerSeqByYear',y,seq);            /* hemen rezerve et */
+  return y+'-'+String(seq).padStart(3,'0');
+};
+function kpNextInvoiceNo(){
+  var y=kpYear(); kpSeedCounters();
+  var seq=Math.max(kpSeqMap('kp_invoiceSeqByYear')[y]||0,
+                   kpInvoiceSuffix(invoiceNo,y))+1;
+  kpBumpSeq('kp_invoiceSeqByYear',y,seq);
+  localStorage.kp_invoiceSeq=Math.max(+localStorage.kp_invoiceSeq||0,seq);
+  return 'FACT-'+y+'-'+String(seq).padStart(3,'0');
+}
+function kpInvoiceOwner(){return String($('offerNo').value||'')+'|'+custName().toLowerCase();}
+var kpInvoiceFor='';
+
+/* ---------- imza: musteri kaydiyla saklanir, tasinmaz ---------- */
+var kpSignData='', kpSignCanvasFresh=false; /* canvas'ta kullanici cizimi var mi */
+function kpCaptureSign(){
+  if(!signDirty||!kpSignCanvasFresh)return kpSignData; /* geri yuklenen imzayi bos canvas ezmesin */
+  try{var d=$('sign').toDataURL(); if(d&&d.length>100)kpSignData=d;}catch(e){}
+  return kpSignData;
+}
+function kpSetSign(data){
+  kpSignData=data||''; kpSignCanvasFresh=false;
+  kpOrig.clearSign();                              /* canvas + signDirty=false */
+  if(!kpSignData)return;
+  signDirty=true;                                  /* offerHTML imzayi eklesin */
+  try{
+    var img=new Image();
+    img.onload=function(){try{ctx.clearRect(0,0,800,300);ctx.drawImage(img,0,0,800,300);}catch(e){}};
+    img.src=kpSignData;
+  }catch(e){}
+}
+clearSign=function(){kpSignData='';kpSignCanvasFresh=false;kpOrig.clearSign();};
+if($('sign'))$('sign').addEventListener('pointerdown',function(){
+  kpSignCanvasFresh=true;});
+document.addEventListener('pointerup',function(){
+  if(signDirty&&kpSignCanvasFresh){kpCaptureSign();autosaveDraft();}
+},true);
+
+/* ---------- fiyat kapali gorunurlugu ---------- */
+function kpApplyPriceVisibility(){
+  var on=!$('priceOn')||$('priceOn').checked;
+  document.body.classList.toggle('kp-price-off',!on);
+  document.querySelectorAll('.extraPrice').forEach(function(e){
+    var prev=e.previousSibling;
+    if(prev&&prev.nodeType===3&&/€/.test(prev.textContent)){
+      var sp=document.createElement('span');sp.className='kpExtraEuro';
+      sp.textContent=prev.textContent;prev.parentNode.replaceChild(sp,prev);
+    }
+  });
+  ['depPct','paid'].forEach(function(id){
+    var el=$(id); if(!el)return;
+    var grid=el.closest('.grid'); if(grid)grid.style.display=on?'':'none';
+  });
+  if(!on&&$('payInfo'))$('payInfo').textContent='';
+  document.querySelectorAll('button[onclick="invoice()"]').forEach(function(b){
+    b.disabled=!on; b.style.opacity=on?'':'0.45';
+    b.title=on?'':kpMsg('Fiyat kapaliyken fatura cikarilamaz','Factuur niet mogelijk zonder prijs');
+  });
+  return on;
+}
+
+/* ---------- taslak: kayip/dirilis yok ---------- */
+var kpDraftTimer=null, kpDraftHold=false, kpRestoring=false;
+function kpEditorState(){
+  if(!$('editor')||$('editor').classList.contains('hidden'))return null;
+  try{return{curType:curType,editIdx:editIdx,part:kpSanitizePart(kpOrig.current())};}
+  catch(e){return null;}
+}
+function kpWriteDraft(){
+  if(kpDraftHold||kpRestoring)return false;
+  var s=snapshot();
+  s.kpV=2; s.editor=kpEditorState();
+  try{localStorage.kp_draft=JSON.stringify(s);return true;}
+  catch(e){
+    /* kota: once fotograflari birak, parcalari asla birakma */
+    try{
+      s.beforeData='';s.afterData='';
+      if(s.editor&&s.editor.part)s.editor.part.photo='';
+      localStorage.kp_draft=JSON.stringify(s);return true;
+    }catch(e2){
+      try{(s.parts||[]).forEach(function(p){p.photo='';});
+        s.signData='';                             /* son care: parcalar imzadan once */
+        localStorage.kp_draft=JSON.stringify(s);return true;}
+      catch(e3){return false;}
+    }
+  }
+}
+function kpFlushDraft(){
+  clearTimeout(kpDraftTimer); kpDraftTimer=null;
+  try{clearTimeout(draftTimer);}catch(e){}
+  return kpWriteDraft();
+}
+autosaveDraft=function(){
+  if(kpDraftHold||kpRestoring)return;
+  clearTimeout(kpDraftTimer);
+  kpDraftTimer=setTimeout(function(){kpDraftTimer=null;kpWriteDraft();},400);
+};
+window.addEventListener('pagehide',kpFlushDraft);
+window.addEventListener('beforeunload',kpFlushDraft);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')kpFlushDraft();});
+document.addEventListener('input',function(){
+  kpDraftHold=false; kpPrintHTML='';               /* duzenleme sonrasi eski belge basilmaz */
+},true);
+
+saveLS=function(){kpOrig.saveLS();kpPrintHTML='';autosaveDraft();}; /* sil/kopyala/kaydet taslagi da gunceller */
+
+snapshot=function(){
+  var o=kpOrig.snapshot();
+  o.parts=kpClone(parts); kpSanitizeParts(); o.parts=kpClone(parts);
+  o.signData=kpCaptureSign()||kpSignData||'';
+  o.invoiceFor=invoiceNo?(kpInvoiceFor||kpInvoiceOwner()):'';
+  o.priceOn=$('priceOn').checked;
+  return o;
+};
+
+function kpApplyPartToEditor(p,idx){
+  kpSanitizePart(p);
+  kpOrig.newPart(p.type);                          /* alanlari/ekstralari kurar */
+  editIdx=idx; curType=p.type;
+  sections=kpClone(p.sections||[]); selSec=-1;
+  Object.keys(p).forEach(function(k){
+    if($(k)&&typeof p[k]!='object')$(k).value=p[k];});
+  $('garageWindows').checked=!!p.garageWindows;
+  $('addSineklik').checked=!!p.addSineklik;
+  $('addRolluik').checked=!!p.addRolluik;
+  $('addZonwering').checked=!!p.addZonwering;
+  if(p.sineklikType)$('partSineklikType').value=p.sineklikType;
+  $('partSineklikDirection').value=p.sineklikDirection||'right';
+  syncZonChoice(); setGlassChips(p);
+  document.querySelectorAll('.extra').forEach(function(e){
+    var m=(p.extras||[]).find(function(x){
+      return (x.key&&e.dataset.key&&x.key===e.dataset.key)||
+             x.name===e.dataset.name||extraKey(x)===e.dataset.key;});
+    e.checked=!!m;
+    if(m){var pi=[].slice.call(document.querySelectorAll('.extraPrice'))
+      .find(function(x){return x.dataset.name===e.dataset.name;});
+      if(pi)pi.value=kpClamp(m.price,0,1e9);}
+  });
+  applyTypeUI();
+  document.querySelectorAll('.mont').forEach(function(e){
+    e.checked=(p.montage||[]).includes(e.value);});
+  photoData=p.photo||''; $('photoPrev').src=photoData;
+  openTab(defaultTab(p.type)); syncRolluikChoice(); kpApplyPriceVisibility(); draw();
+}
+
+restoreDraft=function(){
+  var d=null; try{d=ls('kp_draft',null);}catch(e){}
+  if(!d||((!d.parts||!d.parts.length)&&!d.first&&!d.last&&!d.editor))return false;
+  if(!Array.isArray(d.parts)){
+    /* taslakta parca alani yoksa kp_parts'taki parcalari EZME */
+    d.parts=kpClone(parts);
+    try{localStorage.kp_draft=JSON.stringify(d);}catch(e){}
+  }
+  d.parts.forEach(kpSanitizePart);
+  kpRestoring=true;
+  var ok=false;
+  try{ok=kpOrig.restoreDraft();}finally{kpRestoring=false;}
+  if(!ok)return false;
+  kpDraftHold=false;
+  kpSanitizeParts(); saveLS();
+  kpSetSign(d.signData||'');                       /* imza bu musterininki ya da bos */
+  kpInvoiceFor=d.invoiceFor||(invoiceNo?kpInvoiceOwner():'');
+  if(kpOfferSuffix($('offerNo').value,kpYear()))
+    kpBumpSeq('kp_offerSeqByYear',kpYear(),kpOfferSuffix($('offerNo').value,kpYear()));
+  if(kpInvoiceSuffix(invoiceNo,kpYear()))
+    kpBumpSeq('kp_invoiceSeqByYear',kpYear(),kpInvoiceSuffix(invoiceNo,kpYear()));
+  if(d.editor&&d.editor.part){
+    var idx=(typeof d.editor.editIdx==='number'&&d.editor.editIdx>=0&&
+             d.editor.editIdx<parts.length)?d.editor.editIdx:-1;
+    kpApplyPartToEditor(d.editor.part,idx);        /* kayitsiz/duzenlenen parca geri gelir */
+  }
+  kpApplyPriceVisibility(); calc();
+  return true;
+};
+
+/* ---------- current / fiyat / toplamlar / onizleme ---------- */
+current=function(){return kpSanitizePart(kpOrig.current());};
+
+var kpPriceInputs={minArea:[0,100],glass3:[0,1e9],glass4:[0,1e9],colorPct:[0,100],
+  fixedPart:[0,1e9],costPct:[0,100],montagePrice:[0,1e9]};
+function kpWithClampedPriceInputs(fn){
+  var saved={};
+  Object.keys(kpPriceInputs).forEach(function(id){
+    var el=$(id); if(!el)return; saved[id]=el.value;
+    el.value=kpClamp(el.value,kpPriceInputs[id][0],kpPriceInputs[id][1]);
+  });
+  try{return fn();}
+  finally{Object.keys(saved).forEach(function(id){if($(id))$(id).value=saved[id];});}
+}
+pricePart=function(p){
+  var c=kpSanitizePart(kpClone(p)||{});
+  var v=kpWithClampedPriceInputs(function(){return kpOrig.pricePart(c);});
+  return Math.max(0,kpNum(v,0));
+};
+function kpTotalsFor(list){
+  var sub=(list||[]).reduce(function(a,p){return a+pricePart(p);},0);
+  var raw=kpClamp($('discount').value,0,1e12);
+  var disc=$('discountType').value=='pct'
+    ? sub*kpClamp(raw,0,100)/100
+    : Math.min(sub,raw);
+  disc=Math.min(sub,Math.max(0,disc));
+  var net=Math.max(0,sub-disc);
+  var rate=(+$('btw').value===21)?21:6;            /* select disi deger 6'ya duser */
+  var btw=net*rate/100;
+  return{sub:sub,disc:disc,net:net,btw:btw,total:net+btw,rate:rate};
+}
+totals=function(){return kpTotalsFor(parts);};
+
+calc=function(){
+  kpOrig.calc();                                   /* totals() artik clamp'li */
+  var on=kpApplyPriceVisibility();
+  if(on&&$('payInfo')){
+    var t=totals(), dep=t.total*kpClamp($('depPct').value,0,100)/100;
+    var paid=kpClamp($('paid').value,0,1e12);
+    $('payInfo').textContent='Voorschot/Kapora €'+dep.toFixed(2)+
+      ' | Betaald/Alinan €'+paid.toFixed(2)+
+      ' | Rest/Kalan €'+(t.total-paid).toFixed(2);
+  }
+};
+
+renderPreview=function(){
+  var el=$('previewBar'); if(!el)return;
+  var editing=$('editor')&&!$('editor').classList.contains('hidden');
+  var list=parts.map(function(p){return{p:p,cur:false};});
+  if(editing&&sections.length){
+    try{
+      var cur=current();
+      if(editIdx>=0&&editIdx<list.length)list[editIdx]={p:cur,cur:true};
+      else if(editIdx<0)list.push({p:cur,cur:true});
+    }catch(e){}
+  }
+  var pieces=list.reduce(function(a,x){return a+kpInt(x.p.qty,1,9999);},0);
+  var t=kpTotalsFor(list.map(function(x){return x.p;})); /* indirim duzenlenene de uygulanir */
+  el.innerHTML='<div class="pvTop"><span>'+T[lang].previewBar+': '+
+    esc(custName()=='offerte'?'—':custName())+' '+esc($('offerNo').value||'')+
+    '</span><span>'+pieces+' '+T[lang].pieces+
+    ($('priceOn').checked?' · '+T[lang].btwExcl+' €'+t.net.toFixed(2)+
+      ' · '+T[lang].btwIncl+' €'+t.total.toFixed(2):'')+'</span></div>'+
+    (list.length?'<div id="previewCards">'+list.map(function(x){
+      return '<div class="pvCard">'+svgFor(x.p)+
+        (x.p.addSineklik?sineklikSVG({type:x.p.sineklikType,direction:x.p.sineklikDirection}):'')+
+        (x.p.addRolluik&&x.p.type!='window'?rolluikSVG({color:x.p.rolluikColor}):'')+
+        '<div>'+(x.cur?'✎ ':'')+esc(locationLabel(x.p)||types[x.p.type][lang=='tr'?0:1])+
+        '<br>'+x.p.width+'x'+x.p.height+'mm x'+x.p.qty+'<br>'+glassLabel(x.p)+'</div></div>';
+    }).join('')+'</div>':'');
+};
+
+renderParts=function(){kpSanitizeParts();kpOrig.renderParts();kpApplyPriceVisibility();};
+renderArchive=function(){
+  kpOrig.renderArchive();
+  if(!$('priceOn').checked&&$('archiveList'))
+    $('archiveList').innerHTML=$('archiveList').innerHTML.replace(/ · €-?[\d.,]+/g,'');
+};
+renderExtras=function(){kpOrig.renderExtras();kpApplyPriceVisibility();};
+
+/* ---------- offerte HTML / A4 / print ---------- */
+offerHTML=function(docType){
+  kpSanitizeParts();
+  var html=kpOrig.offerHTML(docType);
+  var s={}; try{s=ls('kp_settings',{})||{};}catch(e){}
+  [s.coBtw,$('custBtw')?$('custBtw').value:''].forEach(function(raw){
+    var f=kpFormatBtw(raw||'');
+    if(f&&raw&&f!==raw)html=html.split(esc(raw)).join(f);
+  });
+  var sign=kpCaptureSign()||kpSignData;
+  if(sign){
+    var re=/(<p>[^<]*<\/p><img src=")[^"]*(" style="max-width:300px">)/;
+    if(re.test(html))html=html.replace(re,'$1'+sign+'$2');
+    else{
+      var l=$('offerLang').value, label=(O[l]&&O[l].sign)||'Handtekening voor akkoord';
+      html=html.replace(/<\/div>\s*$/,'<p>'+esc(label)+'</p><img src="'+sign+
+        '" style="max-width:300px"></div>');
+    }
+  }
+  return html;
+};
+function kpA4(){
+  var m=kpClamp($('pageMargin').value,0,30); if(!m&&$('pageMargin').value==='')m=12;
+  var f=kpClamp($('pageFont').value,8,16);   if($('pageFont').value==='')f=11;
+  var orient=$('pageOrient').value=='landscape'?'landscape':'portrait';
+  $('pageMargin').value=m; $('pageFont').value=f; $('pageOrient').value=orient;
+  var st=document.getElementById('pageStyle');
+  if(!st){st=document.createElement('style');st.id='pageStyle';document.head.appendChild(st);}
+  st.textContent='@page{size:A4 '+orient+';margin:'+m+'mm}';
+  return{margin:m,font:f,orient:orient};
+}
+var kpPrintHTML='', kpPrintTitle='', kpPrintRestore=null, kpPrintTimer=null;
+function kpArmPrint(html,title){kpPrintHTML=html||'';kpPrintTitle=title||document.title;}
+function kpPrintDocHTML(html){
+  var a=kpA4();
+  return '<div class="kpPrintDoc" style="font-size:'+a.font+'pt">'+html+'</div>';
+}
+function kpBeginPrint(){
+  if(!kpPrintHTML)return false;
+  if(!kpPrintRestore)kpPrintRestore={html:$('offerOut').innerHTML,title:document.title};
+  $('offerOut').innerHTML=kpPrintDocHTML(kpPrintHTML);
+  document.body.classList.add('kp-printing');
+  if(kpPrintTitle)document.title=kpPrintTitle;
+  return true;
+}
+function kpEndPrint(){
+  document.body.classList.remove('kp-printing');
+  if(kpPrintRestore){
+    $('offerOut').innerHTML=kpPrintRestore.html;
+    document.title=kpPrintRestore.title;
+    kpPrintRestore=null;
+  }
+  clearTimeout(kpPrintTimer); kpPrintTimer=null;
+}
+window.addEventListener('beforeprint',function(){
+  if(!kpPrintHTML&&$('offerOut')&&$('offerOut').textContent.trim())
+    kpArmPrint($('offerOut').innerHTML,document.title);
+  kpBeginPrint();
+});
+window.addEventListener('afterprint',kpEndPrint);
+function kpDoPrint(html,title){
+  kpArmPrint(html,title); kpBeginPrint();
+  setTimeout(function(){
+    window.print();
+    clearTimeout(kpPrintTimer);
+    kpPrintTimer=setTimeout(kpEndPrint,30000);    /* afterprint gelmezse */
+  },300);
+}
+makeOffer=function(){
+  kpOrig.makeOffer();
+  kpArmPrint(offerHTML('offer'),custName());
+};
+a4Preview=function(){
+  kpA4(); kpOrig.a4Preview(); kpA4();
+  kpArmPrint(offerHTML('offer'),custName());
+};
+printOffer=function(){
+  var html=offerHTML('offer');
+  kpDoPrint(html,custName()+' '+($('offerNo').value||''));
+};
+deliveryNote=function(){
+  kpDoPrint(offerHTML('delivery'),custName()+' leveringsbon');
+};
+invoice=function(){
+  if(!$('priceOn').checked){
+    kpApplyPriceVisibility();
+    alert(kpMsg('Fiyat kapali. Fatura icin once "Fiyat hesapla"yi ac.',
+                'Prijs staat uit. Zet eerst "Prijs berekenen" aan voor een factuur.'));
+    return;                                        /* FACT sayaci tuketilmez */
+  }
+  if($('custType').value=='company'&&!kpBtwFieldOk('custBtw',false)){kpBtwAlert();return;}
+  var s={}; try{s=ls('kp_settings',{})||{};}catch(e){}
+  if(s.coBtw&&!kpFormatBtw(s.coBtw)){kpBtwAlert();return;}
+  if(!invoiceNo||(kpInvoiceFor&&kpInvoiceFor!==kpInvoiceOwner())){
+    invoiceNo=kpNextInvoiceNo();                   /* baska musterinin numarasi tasinmaz */
+    kpInvoiceFor=kpInvoiceOwner();
+    autosaveDraft();
+  }else if(!kpInvoiceFor)kpInvoiceFor=kpInvoiceOwner();
+  var old=$('offerNo').value; $('offerNo').value=invoiceNo;
+  var html;
+  try{html=offerHTML('invoice');}finally{$('offerNo').value=old;}
+  kpDoPrint(html,custName()+' '+invoiceNo);
+};
+['production','workOrder','supplierList','rlOffer','qrLabel'].forEach(function(n){
+  window[n]=function(){
+    var r=kpOrig[n].apply(null,arguments);
+    if($('offerOut'))kpArmPrint($('offerOut').innerHTML,document.title);
+    return r;
+  };
+});
+
+/* ---------- kaydet / yeni / ac / tekrar / sil ---------- */
+saveOffer=function(){
+  if(custName()=='offerte'){kpOrig.saveOffer();return;} /* eski uyari */
+  if($('custType').value=='company'&&!kpBtwFieldOk('custBtw',false)){kpBtwAlert();return;}
+  kpSanitizeParts();
+  var arch=[]; try{arch=ls('kp_archive',[])||[];}catch(e){}
+  var clash=arch.find(function(o){
+    return o.offerNo===$('offerNo').value&&o.name!==custName();});
+  if(clash){
+    $('offerNo').value=newOfferNo();
+    alert(kpMsg('Bu offerte numarasi baska musteride vardi, yeni numara verildi: '+$('offerNo').value,
+                'Dit offertenummer bestond al bij een andere klant, nieuw nummer: '+$('offerNo').value));
+  }
+  kpDraftHold=true;                                /* bekleyen taslak diriltemez */
+  clearTimeout(kpDraftTimer); kpDraftTimer=null;
+  try{clearTimeout(draftTimer);}catch(e){}
+  kpOrig.saveOffer();                              /* icinde newCustomer (sarmali) */
+  kpDraftHold=true;
+  try{localStorage.removeItem('kp_draft');}catch(e){}
+  kpSeedCounters();
+};
+newCustomer=function(){
+  kpDraftHold=true;
+  clearTimeout(kpDraftTimer); kpDraftTimer=null;
+  kpOrig.newCustomer();                            /* clearSign sarmali: imza da gider */
+  kpSignData=''; kpInvoiceFor=''; invoiceNo='';
+  try{localStorage.removeItem('kp_draft');}catch(e){}
+  kpDraftHold=true;                                /* ilk gercek girdiye kadar taslak yok */
+  kpApplyPriceVisibility(); calc();
+};
+loadOffer=function(i){
+  var o=null; try{o=(ls('kp_archive',[])||[])[i];}catch(e){}
+  if(!o)return;
+  kpDraftHold=false;
+  kpOrig.loadOffer(i);
+  kpSanitizeParts(); saveLS();
+  kpSetSign(o.signData||'');                       /* yoksa onceki imza silinir */
+  kpInvoiceFor=o.invoiceFor||(invoiceNo?kpInvoiceOwner():'');
+  kpApplyPriceVisibility(); calc(); autosaveDraft();
+};
+repeatOffer=function(i){
+  kpOrig.repeatOffer(i);                           /* loadOffer sarmali + yeni numara */
+  invoiceNo=''; kpInvoiceFor='';                   /* FACT numarasi tekrar kullanilmaz */
+  kpSetSign('');                                   /* imza yeni offerteye tasinmaz */
+  kpApplyPriceVisibility(); calc(); autosaveDraft();
+};
+delOffer=function(i){
+  var o=null; try{o=(ls('kp_archive',[])||[])[i];}catch(e){}
+  var before=0; try{before=(ls('kp_archive',[])||[]).length;}catch(e){}
+  kpOrig.delOffer(i);
+  var after=0; try{after=(ls('kp_archive',[])||[]).length;}catch(e){}
+  if(o&&after<before&&o.offerNo===$('offerNo').value&&o.name===custName()){
+    kpDraftHold=true;
+    try{localStorage.removeItem('kp_draft');}catch(e){}
+  }
+  kpSeedCounters();                                /* sayac geri gitmez */
+};
+custTypeUI=function(){kpOrig.custTypeUI();kpApplyPriceVisibility();};
+
+/* ---------- parca kaydet/kopyala/editor acilis ---------- */
+savePart=function(){
+  kpDraftHold=false;
+  var p=current();
+  if(p.width<300||p.height<300){
+    alert(kpMsg('Olcu cok kucuk (en az 300x300 mm). Duzeltip tekrar kaydet.',
+                'Maat te klein (min. 300x300 mm). Corrigeer en bewaar opnieuw.'));
+    return;
+  }
+  $('width').value=p.width; $('height').value=p.height;
+  $('qty').value=p.qty; $('hingeCount').value=p.hingeCount;
+  kpOrig.savePart();
+  autosaveDraft();                                 /* editor kapandi: taslakta editor=null */
+};
+copyPart=function(i){
+  kpOrig.copyPart(i);
+  if(parts.length)kpSanitizePart(parts[parts.length-1]);
+  saveLS(); renderParts();
+};
+newPart=function(t){kpDraftHold=false;kpOrig.newPart(t);kpApplyPriceVisibility();autosaveDraft();};
+editPart=function(i){
+  kpDraftHold=false;
+  if(parts[i])kpSanitizePart(parts[i]);
+  kpOrig.editPart(i); kpApplyPriceVisibility(); autosaveDraft();
+};
+show=function(id){
+  kpOrig.show(id);
+  kpApplyPriceVisibility();
+  autosaveDraft();                                 /* editor'dan cikis = vazgecme taslaga islenir */
+};
+draw=function(){kpOrig.draw();kpApplyPriceVisibility();
+  if($('editor')&&!$('editor').classList.contains('hidden'))autosaveDraft();};
+
+/* ---------- olcu / toplam kilidi ---------- */
+var kpSecBase=null;
+document.addEventListener('focusin',function(e){
+  if(e.target&&e.target.classList&&e.target.classList.contains('secW')){
+    var m=String(e.target.getAttribute('oninput')||'').match(/secWInput\((\d+)/);
+    kpSecBase={i:m?+m[1]:-1,widths:sections.map(function(s){return +s.w||0;}),
+               total:kpSectionTotal(sections)};
+  }
+},true);
+function kpSecBaseFor(i){
+  if(!kpSecBase||kpSecBase.i!==i||kpSecBase.widths.length!==sections.length)
+    kpSecBase={i:i,widths:sections.map(function(s){return +s.w||0;}),
+               total:kpSectionTotal(sections)};
+  return kpSecBase;
+}
+function kpLocked(){var el=$('lockTotal');return !!(el&&el.checked);}
+function kpApplySecW(i,v,final){
+  var s=sections[i]; if(!s)return;
+  v=kpNum(v,NaN);
+  if(!isFinite(v)||v<50){if(final)draw();return;}  /* yazarken bos/kucuk: dokunma */
+  v=Math.round(v);
+  var base=kpSecBaseFor(i);
+  if(s.pos=='top'){
+    var tops=sections.filter(function(x){return x.pos=='top';});
+    if(tops.length<=1){
+      if(kpLocked()){if(final)draw();return;}     /* ust genislik = toplam, kilitli */
+      syncWidth(v); return;
+    }
+    var total=kpSectionTotal(sections);
+    v=kpInt(v,100,Math.max(100,total-100*(tops.length-1)));
+    var others=tops.filter(function(x){return x!==s;});
+    var osum=others.reduce(function(a,x){
+      return a+(base.widths[sections.indexOf(x)]||x.w);},0)||1;
+    others.forEach(function(x){
+      x.w=Math.max(50,Math.round((total-v)*(base.widths[sections.indexOf(x)]||x.w)/osum));});
+    s.w=v; kpFixTopSum(sections,total);
+  }else if(kpLocked()){
+    var nonTop=sections.filter(function(x){return x.pos!='top';});
+    if(nonTop.length<=1){s.w=base.total||s.w;}     /* tek bolum: toplam degisemez */
+    else{
+      v=kpInt(v,100,Math.max(100,base.total-100*(nonTop.length-1)));
+      var rest=base.total-v;
+      var others2=nonTop.filter(function(x){return x!==s;});
+      var osum2=others2.reduce(function(a,x){
+        return a+(base.widths[sections.indexOf(x)]||x.w);},0)||1;
+      others2.forEach(function(x){
+        x.w=Math.max(100,Math.round(rest*(base.widths[sections.indexOf(x)]||x.w)/osum2));});
+      s.w=v;
+      /* yuvarlama artigini en buyuk diger bolume ver: toplam birebir kilitli */
+      var diff=base.total-kpSectionTotal(sections);
+      var big=others2.reduce(function(a,x){return x.w>a.w?x:a;},others2[0]);
+      if(big)big.w=Math.max(100,big.w+diff);
+    }
+    kpFixTopSum(sections,kpSectionTotal(sections));
+  }else{
+    s.w=Math.max(final?100:50,v);
+    kpFixTopSum(sections,kpSectionTotal(sections));
+  }
+  draw();
+}
+secWInput=function(i,v){kpApplySecW(i,v,false);};
+setSecW=function(i,v){
+  if(v===''||v===null){kpSecBase=null;draw();return;}
+  kpApplySecW(i,Math.max(100,kpNum(v,100)),true);
+  kpSecBase=null; draw(); autosaveDraft();
+};
+secHInput=function(i,v){
+  if(v===''||kpNum(v,0)<50)return;
+  var s=sections[i]; if(!s)return;
+  if(s.pos=='top')sections.filter(function(x){return x.pos=='top';})
+    .forEach(function(x){x.h=kpInt(v,100,1500);});
+  else if(kpNum(v,0)>=300){
+    $('height').value=kpInt(v,300,10000);
+    sections.filter(function(x){return x.pos!='top';})
+      .forEach(function(x){x.h=+$('height').value;});
+  }else return;
+  draw();
+};
+setSecH=function(i,v){
+  if(v===''||v===null){draw();return;}
+  var s=sections[i]; if(!s)return;
+  secHInput(i,s.pos=='top'?kpInt(v,100,1500):kpInt(v,300,10000));
+  draw(); autosaveDraft();
+};
+syncWidth=function(v){
+  if(v===''||kpNum(v,0)<300)return;                /* yazarken kucuk deger: bekle */
+  if(curType=='veranda'){
+    $('width').value=kpInt(v,300,30000);
+    var main=sections.find(function(s){return s.pos!='top';});
+    if(main)main.w=+$('width').value;
+    draw(); return;
+  }
+  var total=kpSectionTotal(sections);
+  if(kpLocked()){draw();return;}                   /* kilitli toplam degistirilemez */
+  var nonTop=sections.filter(function(s){return s.pos!='top';});
+  var main2=sections.find(function(s){return s.pos=='main';})||nonTop[0];
+  if(!main2)return;
+  var want=kpInt(v,Math.max(300,100*nonTop.length),30000);
+  main2.w=Math.max(100,+main2.w+(want-total));
+  kpFixTopSum(sections,kpSectionTotal(sections));
+  draw();
+};
+function kpRestoreLockedTotal(prevTotal,protectedSec){
+  if(!kpLocked()||!(prevTotal>0))return;
+  var guard=0;
+  while(kpSectionTotal(sections)>prevTotal&&guard++<50){
+    var cand=sections.filter(function(s){
+      return s.pos!='top'&&s!==protectedSec&&s.w>100;})
+      .sort(function(a,b){return b.w-a.w;})[0];
+    if(!cand)break;
+    cand.w=Math.max(100,cand.w-(kpSectionTotal(sections)-prevTotal));
+  }
+  if(kpSectionTotal(sections)>prevTotal&&protectedSec&&protectedSec.pos!='top')
+    protectedSec.w=Math.max(100,protectedSec.w-(kpSectionTotal(sections)-prevTotal));
+  kpFixTopSum(sections,kpSectionTotal(sections));
+}
+chooseSection=function(kind){
+  var prev=kpSectionTotal(sections), before=sections.slice();
+  kpOrig.chooseSection(kind);
+  var added=sections.find(function(s){return before.indexOf(s)<0;});
+  kpRestoreLockedTotal(prev,added);
+  kpNormalizeSections(sections,+$('height').value||0);
+  draw(); autosaveDraft();
+};
+deleteSection=function(i){
+  kpOrig.deleteSection(i);                         /* genislik ana bolume doner */
+  kpNormalizeSections(sections,+$('height').value||0);
+  draw(); autosaveDraft();
+};
+dupSection=function(i){
+  var prev=kpSectionTotal(sections), before=sections.slice();
+  kpOrig.dupSection(i);
+  var added=sections.find(function(s){return before.indexOf(s)<0;});
+  kpRestoreLockedTotal(prev,added);
+  kpNormalizeSections(sections,+$('height').value||0);
+  draw(); autosaveDraft();
+};
+moveSection=function(i,d){
+  var j=i+d;
+  if(j<0||j>=sections.length)return;
+  if((sections[i].pos=='top')!==(sections[j].pos=='top'))return; /* ust/ana karisma */
+  kpOrig.moveSection(i,d); autosaveDraft();
+};
+swapSides=function(){kpOrig.swapSides();
+  kpNormalizeSections(sections,+$('height').value||0);draw();autosaveDraft();};
+undoSections=function(){kpOrig.undoSections();
+  kpNormalizeSections(sections,+$('height').value||0);draw();autosaveDraft();};
+applyLayout=function(key){
+  var prev=kpSectionTotal(sections);
+  kpOrig.applyLayout(key);
+  kpNormalizeSections(sections,+$('height').value||0);
+  var total=kpSectionTotal(sections);
+  if(prev>0&&total>0&&total!==prev){               /* yuvarlama farki ana bolume */
+    var main=sections.find(function(s){return s.pos=='main';})||
+             sections.find(function(s){return s.pos!='top';});
+    if(main&&main.w+(prev-total)>=100){main.w+=(prev-total);
+      kpFixTopSum(sections,kpSectionTotal(sections));}
+  }
+  draw(); autosaveDraft();
+};
+
+/* ---------- diger kayitlar: negatif adet/fiyat ---------- */
+function kpClampField(id,lo,hi,def){
+  var el=$(id); if(!el)return;
+  el.value=(el.value===''&&def!=null)?def:kpClamp(el.value,lo,hi);
+}
+addExtra=function(){
+  if(!$('newExtraName').value.trim()){
+    alert(kpMsg('Once ekstra adi yaz.','Vul eerst een extra-naam in.'));return;}
+  kpClampField('newExtraPrice',0,1e9,0); kpOrig.addExtra(); kpApplyPriceVisibility();
+};
+saveTemplate=function(){
+  if(!$('newExtraName').value.trim()){
+    alert(kpMsg('Once sablon adi yaz.','Vul eerst een sjabloonnaam in.'));return;}
+  kpClampField('newExtraPrice',0,1e9,0); kpOrig.saveTemplate();
+};
+saveSineklik=function(){
+  kpClampField('skQty',1,9999,1); kpClampField('skW',0,30000,0);
+  kpClampField('skH',0,30000,0); kpClampField('skPrice',0,1e9,0);
+  kpClampField('skPaid',0,1e9,0); kpOrig.saveSineklik();
+};
+saveRolluik=function(){
+  kpClampField('rlQty',1,9999,1); kpClampField('rlW',0,30000,0);
+  kpClampField('rlH',0,30000,0); kpClampField('rlPrice',0,1e9,0);
+  kpClampField('rlPaid',0,1e9,0); kpOrig.saveRolluik();
+};
+function kpPayFix(key,i){
+  var a=ls(key,[]); if(!a[i])return;
+  var v=prompt(lang=='tr'?'Alinan toplam €':'Ontvangen totaal €',a[i].paid);
+  if(v!==null){a[i].paid=kpClamp(v,0,1e12);setLs(key,a);
+    if(key=='kp_sineklik')renderSineklik();else renderRolluik();}
+}
+skPay=function(i){kpPayFix('kp_sineklik',i);};
+rlPay=function(i){kpPayFix('kp_rolluik',i);};
+addStock=function(){
+  kpClampField('stQty',0,1e9,0); kpClampField('stMin',0,1e9,0);
+  kpOrig.addStock();
+};
+saveSettings=function(){
+  if($('coBtw').value.trim()&&!kpBtwFieldOk('coBtw',false)){kpBtwAlert();return;}
+  document.querySelectorAll('.priceIn').forEach(function(e){
+    e.value=kpClamp(e.value,0,1e9);});
+  Object.keys(kpPriceInputs).forEach(function(id){
+    kpClampField(id,kpPriceInputs[id][0],kpPriceInputs[id][1]);});
+  kpClampField('pageMargin',0,30,12); kpClampField('pageFont',8,16,11);
+  kpClampField('logoSize',0,200,80); kpClampField('validity',0,3650,30);
+  kpOrig.saveSettings();
+};
+
+/* ---------- alan bazli finalize dogrulama (change) ---------- */
+var kpFieldRules={
+  qty:[1,9999,1],skQty:[1,9999,1],rlQty:[1,9999,1],hingeCount:[2,10,3],
+  garageRemote:[0,10,0],posts:[0,50,0],discount:[0,1e12,0],depPct:[0,100,0],
+  paid:[0,1e12,0],skPrice:[0,1e9,0],skPaid:[0,1e9,0],rlPrice:[0,1e9,0],
+  rlPaid:[0,1e9,0],newExtraPrice:[0,1e9,0],height:[300,10000,null],
+  depth:[0,30000,0],roofAngle:[0,60,0],mountGap:[0,200,0],dorpelH:[0,1000,0],
+  wTop:[0,30000,null],wMid:[0,30000,null],wBot:[0,30000,null],
+  pageMargin:[0,30,12],pageFont:[8,16,11],logoSize:[0,200,80],
+  stQty:[0,1e9,0],stMin:[0,1e9,0],skW:[0,30000,0],skH:[0,30000,0],
+  rlW:[0,30000,0],rlH:[0,30000,0]
+};
+Object.keys(kpPriceInputs).forEach(function(id){
+  kpFieldRules[id]=[kpPriceInputs[id][0],kpPriceInputs[id][1],null];});
+document.addEventListener('change',function(e){
+  var el=e.target; if(!el||!el.id)return;
+  if(el.id==='priceOn'){kpApplyPriceVisibility();calc();renderParts();
+    if($('archive')&&!$('archive').classList.contains('hidden'))renderArchive();
+    autosaveDraft();return;}
+  if(el.id==='custBtw'||el.id==='coBtw'){kpBtwFieldOk(el.id,false);return;}
+  if(el.id==='discountType'||el.id==='btw'){calc();return;}
+  if(el.id==='width'){
+    if(kpLocked()||kpNum(el.value,0)<300){
+      el.value=Math.round(kpSectionTotal(sections))||el.value;
+    }else{syncWidth(el.value);el.value=Math.round(kpSectionTotal(sections));}
+    draw();autosaveDraft();return;
+  }
+  if(el.id==='height'){
+    el.value=kpInt(el.value,300,10000);
+    sections.filter(function(s){return s.pos!='top';})
+      .forEach(function(s){s.h=+el.value;});
+    draw();autosaveDraft();return;
+  }
+  var r=kpFieldRules[el.id];
+  if(r){
+    if(el.value===''&&r[2]==null){/* bos birakilabilir */}
+    else el.value=(el.id==='qty'||el.id==='skQty'||el.id==='rlQty'||
+                   el.id==='hingeCount'||el.id==='garageRemote'||el.id==='posts')
+      ?kpInt(el.value,r[0],r[1]):kpClamp(el.value,r[0],r[1]);
+    if(el.id==='discount'&&$('discountType').value=='pct')
+      el.value=kpClamp(el.value,0,100);
+    calc();
+    if(!$('editor').classList.contains('hidden'))draw();
+  }
+  if(el.classList&&el.classList.contains('extraPrice')){
+    el.value=kpClamp(el.value,0,1e9); draw();
+  }
+  if(el.classList&&el.classList.contains('priceIn'))
+    el.value=kpClamp(el.value,0,1e9);
+},true);
+
+/* ---------- baslangic ---------- */
+kpSeedCounters();
+(function(){
+  /* init satiri henuz calismadi: taslak yoksa ve ekrandaki numara arsivde
+     baska musterideyse cakismayan numara ver (restoreDraft taslagi ezecek) */
+  var hasDraft=false;
+  try{var d=ls('kp_draft',null);
+    hasDraft=!!(d&&((d.parts&&d.parts.length)||d.first||d.last||d.editor));}catch(e){}
+  if(!hasDraft&&$('offerNo')&&$('offerNo').value){
+    var arch=[]; try{arch=ls('kp_archive',[])||[];}catch(e){}
+    if(arch.some(function(o){return o.offerNo===$('offerNo').value;}))
+      $('offerNo').value=newOfferNo();
+    else if(kpOfferSuffix($('offerNo').value,kpYear()))
+      kpBumpSeq('kp_offerSeqByYear',kpYear(),kpOfferSuffix($('offerNo').value,kpYear()));
+  }
+  [['qty',1,9999],['skQty',1,9999],['rlQty',1,9999],['hingeCount',2,10],
+   ['discount',0,null],['depPct',0,100],['paid',0,null],['skPrice',0,null],
+   ['rlPrice',0,null],['newExtraPrice',0,null],['pageMargin',0,30],
+   ['pageFont',8,16]].forEach(function(a){
+    var el=$(a[0]); if(!el)return;
+    el.min=a[1]; if(a[2]!=null)el.max=a[2];
+  });
+  kpApplyPriceVisibility();
+})();
+
+window.__kpPatch={formatBtw:kpFormatBtw,totalsFor:kpTotalsFor,
+  sanitizePart:kpSanitizePart,flushDraft:kpFlushDraft,applyA4:kpA4,
+  applyPriceVisibility:kpApplyPriceVisibility,setSign:kpSetSign,
+  getSign:function(){return kpSignData;},
+  getInvoiceFor:function(){return kpInvoiceFor;}};
+})();
+
 loadSettings();applyLang();restoreDraft();updateRecordPreviews();
+</script><script>
+/* ============================================================================
+   KP PATCH B — kapi-pencere-offerte.html  (proposal, NOT yet integrated)
+   ----------------------------------------------------------------------------
+   INTEGRATION (exact):
+     Paste this whole file as a SECOND classic <script> immediately AFTER the
+     existing main script closing tag and before the body closing tag:
+         ...existing app... [main script close]
+         [script open] ...this file... [script close]
+       </body></html>
+     It must run after the app init (fillSelect/setupRecordTabs/loadSettings/
+     applyLang/restoreDraft at the end of the main script) and must NOT be
+     type="module": it reads/writes the app's lexical globals (T, tabDefs,
+     extraDefs, montageDefs, sections, curType, lang, pickPos, ...) and
+     reassigns global function bindings (current, draw, offerHTML, ...) that
+     the app's inline onclick handlers and internal calls resolve at call time.
+     If merging into the main script instead, paste it after the init lines
+     (after `loadSettings();applyLang();restoreDraft();updateRecordPreviews();`).
+     Do not paste it before init. Loading it twice is guarded (no-op).
+   No main-file edit and no publishing were done for this proposal.
+
+   COVERS (Fahrettin notes):
+     1. Hazir RAL colour list + "Diger / Andere" manual entry as the LAST
+        option in every colour field: colorOut/colorIn (shared by kapi,
+        pencere, veranda, garaj), panelColorOut/panelColorIn (kapi panel),
+        rolluikColor (pencere rolluik), zonColor (guneslik kumas),
+        skColor (sineklik record), rlColor (rolluik record).
+        The old free RAL text inputs (ralOut/ralIn/panelRalOut/panelRalIn)
+        are hidden; the RAL code now lives in the selected colour string.
+     2. Rolluik motor: met afstandsbediening / zonder afstandsbediening /
+        manuel + remote count (pencere part AND standalone rolluik record).
+     3. Garage motor remote count: multi (0-10), 0 when manuel.
+     4. "Tip" tab renamed "Model", car icon removed (garaj tab + rolluik
+        record tab). Internal tab key stays 'tip' (defaultTab/openTab safe).
+     5. Section adding: choose kind first (vast/kiep/draai/draai-kiep/mat/
+        schuif), then +Sola/+Sağa/+Üste adds it immediately. Layout presets
+        no longer replace the main schema (preview/hint only, see KP_LAYOUT).
+     6. Pencere extras: birlestirme L profili + U profili — drawn in schema,
+        named in offerte (NL/TR/FR), priced via the normal extras price row.
+     7. Afwerking as its own tab/section for kapi/pencere/garaj/veranda:
+        ic (binnen) + dis (buiten) separately selectable, "Hepsini sec"
+        button, each priced separately, shown in offerte (NL/TR/FR).
+        Old Afwerking entries are removed from the Montage checklist so
+        nothing is charged twice; legacy saved parts are migrated on edit.
+
+   ASSUMPTIONS / PRICES (change in KP_PRICES below before publishing):
+     - No price existed in the app for L/U profiel or afwerking ic/dis, so
+       editable defaults are proposed: L €45, U €65, afwerking ic €120,
+       afwerking dis €120 per part (x qty). Afwerking prices are editable
+       per part in the panel; L/U prices editable in the extras row.
+     - Remote counts are recorded + printed, NOT priced (the note only asked
+       for counts; existing "Extra afstandsbediening €45" garage extra stays
+       available for charging extra remotes).
+     - Old rolluik motor value 'motor' is read as "met afstandsbediening"
+       with remote count 1. Old colour strings that are not in the RAL list
+       are preserved verbatim under "Diger" (manual), never silently changed.
+   ============================================================================ */
+(function(){
+'use strict';
+if(window.KP_PATCH_B)return;
+
+/* ---------------- constants (integrator: adjust prices here) ------------- */
+var KP_PRICES={lprofiel:45,uprofiel:65,afwerkingIn:120,afwerkingOut:120};
+var KP_OTHER='__diger__';
+var KP_MOTOR_MET='motor-met-afstandsbediening';
+var KP_MOTOR_ZONDER='motor-zonder-afstandsbediening';
+var KP_MOTOR_MANUAL='manual';
+/* [RAL code, NL name, TR name, approx hex for schema drawing] */
+var KP_RAL=[
+ ['9016','Wit','Beyaz','#f6f6f6'],['9010','Zuiver wit','Saf beyaz','#f1ece1'],
+ ['9001','Crème','Krem','#e9dfce'],['1013','Parelwit','İnci beyazı','#eae6ca'],
+ ['1015','Beige','Krem','#e6d2b5'],['7035','Lichtgrijs','Açık gri','#cbd0cc'],
+ ['7038','Agaatgrijs','Akik grisi','#b5b8b1'],['7040','Venstergrijs','Pencere grisi','#9da3a6'],
+ ['9006','Aluminiumgrijs','Alüminyum grisi','#a5a5a5'],['9007','Grijs aluminium','Gri alüminyum','#8f8f8f'],
+ ['7016','Antraciet','Antrasit','#383e42'],['7024','Grafietgrijs','Grafit grisi','#474a50'],
+ ['7039','Kwartsgrijs','Kuvars grisi','#6c6960'],['6005','Mosgroen','Yosun yeşili','#114232'],
+ ['6009','Dennengroen','Çam yeşili','#27352a'],['5010','Gentiaanblauw','Jentiyan mavisi','#154889'],
+ ['5003','Saffierblauw','Safir mavisi','#1f3454'],['3005','Wijnrood','Şarap kırmızısı','#5e2129'],
+ ['8017','Chocoladebruin','Çikolata kahvesi','#45322e'],['8014','Sepiabruin','Sepya kahvesi','#4c3526'],
+ ['9005','Zwart','Siyah','#0a0a0a']];
+function kpRalLabel(r){return 'RAL '+r[0]+' '+r[1]+' / '+r[2]}
+var KP_LEGACY_COLOR={'Wit / Beyaz':'RAL 9016 Wit / Beyaz',
+ 'Antraciet RAL 7016':'RAL 7016 Antraciet / Antrasit',
+ 'Zwart RAL 9005':'RAL 9005 Zwart / Siyah',
+ 'Crème / Krem':'RAL 9001 Crème / Krem','Beige / Krem':'RAL 1015 Beige / Krem'};
+
+/* ---------------- labels TR / NL (UI) + FR (offerte) ---------------------- */
+var KP_L={
+ tr:{other:'Diğer (elle yaz)',manualPh:'Renk / RAL elle yaz (örn. RAL 7022)',
+  secTitle:'1) Bölüm tipi seç → 2) +Sola / +Sağa / +Üste bas',
+  layoutHint:'Düzen örneği şemanızı değiştirmez. Bölüm tipini seçip +Sola/+Sağa/+Üste ile ekleyin.',
+  motorMet:'Motor met afstandsbediening / Kumandalı motor',
+  motorZonder:'Motor zonder afstandsbediening / Kumandasız motor',
+  motorManual:'Manuel / Handmatig',remoteCount:'Kumanda sayısı / Afstandsbedieningen',
+  afwTab:'Afwerking / Bitirme',afwIn:'İç afwerking (binnen)',afwOut:'Dış afwerking (buiten)',
+  afwAll:'Hepsini seç',afwPrice:'Fiyat € (parça başına)',
+  lprofiel:'Birleştirme L profili',uprofiel:'Birleştirme U profili'},
+ nl:{other:'Andere (handmatig)',manualPh:'Kleur / RAL handmatig (bv. RAL 7022)',
+  secTitle:'1) Kies sectietype → 2) druk +Links / +Rechts / +Boven',
+  layoutHint:'Layoutvoorbeeld wijzigt uw schema niet. Kies een sectietype en voeg toe met +Links/+Rechts/+Boven.',
+  motorMet:'Motor met afstandsbediening / Kumandalı motor',
+  motorZonder:'Motor zonder afstandsbediening / Kumandasız motor',
+  motorManual:'Handmatig / Manuel',remoteCount:'Afstandsbedieningen (aantal) / Kumanda sayısı',
+  afwTab:'Afwerking',afwIn:'Afwerking binnen (iç)',afwOut:'Afwerking buiten (dış)',
+  afwAll:'Alles selecteren',afwPrice:'Prijs € (per onderdeel)',
+  lprofiel:'Koppelprofiel L',uprofiel:'Koppelprofiel U'},
+ fr:{lprofiel:'Profilé de jonction L',uprofiel:'Profilé de jonction U'}};
+function kpLang(){return (typeof lang!=='undefined'&&lang=='nl')?'nl':'tr'}
+function kpT(k){return KP_L[kpLang()][k]||k}
+function kpEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function kpEl(id){return document.getElementById(id)}
+function kpClampRemote(v,def){var n=Math.round(+v);if(!isFinite(n))n=def;
+ return Math.min(10,Math.max(0,n))}
+
+/* motor label for offerte / messages (l = 'tr'|'nl'|'fr') */
+function kpNormMotor(v){if(v==KP_MOTOR_MANUAL||v=='manual')return KP_MOTOR_MANUAL;
+ if(v==KP_MOTOR_ZONDER)return KP_MOTOR_ZONDER;return KP_MOTOR_MET}
+function kpMotorLabel(v,l,remote){
+ var m=kpNormMotor(v),n=kpClampRemote(remote,m==KP_MOTOR_MET?1:0);
+ if(m==KP_MOTOR_MANUAL)return l=='tr'?'manuel':l=='fr'?'manuel':'handmatig';
+ if(m==KP_MOTOR_ZONDER)return l=='tr'?'kumandasız motor':
+   l=='fr'?'moteur sans télécommande':'motor zonder afstandsbediening';
+ var base=l=='tr'?'kumandalı motor':l=='fr'?'moteur avec télécommande':
+   'motor met afstandsbediening';
+ var unit=l=='tr'?'kumanda':l=='fr'?'télécommande(s)':'afstandsbediening(en)';
+ return base+' ('+n+' '+unit+')'}
+
+/* ---------------- capture originals before overriding --------------------- */
+var O_={current:current,draw:draw,newPart:newPart,editPart:editPart,
+ applyLang:applyLang,renderExtras:renderExtras,pricePart:pricePart,
+ offerHTML:offerHTML,svgFor:svgFor,savePart:savePart,
+ saveSineklik:saveSineklik,saveRolluik:saveRolluik,rlOffer:rlOffer,
+ rlMsg:rlMsg,sineklikSVG:sineklikSVG,rolluikSVG:rolluikSVG,
+ updateRecordPreviews:updateRecordPreviews,extraKey:extraKey,
+ chooseSection:chooseSection,applyLayout:applyLayout};
+
+/* ---------------- CSS (integrator may move into <style>) ------------------ */
+var kpStyle=document.createElement('style');
+kpStyle.textContent=
+ '.kpManual{margin-top:6px}.kpSecKinds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}'+
+ '.kpSecKinds button{background:#e8f2fb;color:#123;border:2px solid #b9c4d0;border-radius:999px;'+
+ 'padding:10px 14px;min-height:44px;font-weight:700}'+
+ '.kpSecKinds button.sel{background:#16803c;color:#fff;border-color:#16803c}'+
+ 'body.dark .kpSecKinds button{background:#2a3948;color:#e8eef4}'+
+ '.kpHint{border:2px dashed #ffb300;border-radius:10px;padding:8px;margin:6px 0;font-weight:600}'+
+ '.kpAfwRow{display:flex;align-items:center;gap:8px;margin:8px 0}'+
+ '.kpAfwRow input[type=checkbox]{width:auto;transform:scale(1.4)}'+
+ '.kpAfwRow .kpAfwName{flex:1;font-weight:700}'+
+ '.kpAfwRow input[type=number]{width:110px;flex:none}';
+document.head.appendChild(kpStyle);
+
+/* ================= 1. RAL colour fields =================================== */
+/* colorOut/colorIn are shared by door/window/veranda/garage editor;
+   panel* = door panel; rolluikColor = window rolluik; zonColor = veranda
+   guneslik kumas; skColor/rlColor = standalone sineklik/rolluik records. */
+var KP_COLOR_FIELDS=[
+ {id:'colorOut'},{id:'colorIn'},
+ {id:'panelColorOut',same:true},{id:'panelColorIn',same:true},
+ {id:'rolluikColor'},{id:'zonColor'},{id:'skColor'},{id:'rlColor'}];
+
+function kpColorOptions(same){
+ var opts=same?['Aynı / Zelfde']:[];
+ KP_RAL.forEach(function(r){opts.push(kpRalLabel(r))});
+ return opts}
+function kpBuildColorField(f){
+ var el=kpEl(f.id);if(!el)return;
+ if(el.tagName!=='SELECT'){ /* skColor / rlColor were free-text inputs */
+  var sel=document.createElement('select');sel.id=f.id;
+  sel.className=el.className;el.parentNode.replaceChild(sel,el);el=sel}
+ var prev=el.value;
+ el.innerHTML=kpColorOptions(f.same).map(function(o){
+   return '<option value="'+kpEsc(o)+'">'+kpEsc(o)+'</option>'}).join('')+
+  '<option value="'+KP_OTHER+'">'+kpEsc(kpT('other'))+'</option>'; /* Diger LAST */
+ if(!kpEl(f.id+'Manual')){
+  var man=document.createElement('input');
+  man.id=f.id+'Manual';man.className='kpManual hidden';
+  man.placeholder=kpT('manualPh');man.setAttribute('autocomplete','off');
+  el.parentNode.insertBefore(man,el.nextSibling);
+  man.addEventListener('input',function(){kpColorChanged(f.id)})}
+ el.addEventListener('change',function(){kpColorChanged(f.id)});
+ kpSetColor(f.id,prev||kpColorOptions(f.same)[0])}
+function kpSetColor(id,value){
+ var el=kpEl(id);if(!el)return;
+ var v=String(value==null?'':value).trim();
+ if(KP_LEGACY_COLOR[v])v=KP_LEGACY_COLOR[v];
+ var codes=v.match(/RAL\s*(\d{4})/i);
+ if(codes&&!/RAL\s*\d{4}\s+\S/.test(v)){ /* bare "RAL 7016" -> ready option */
+  var hit=KP_RAL.filter(function(r){return r[0]==codes[1]})[0];
+  if(hit)v=kpRalLabel(hit)}
+ var known=[].some.call(el.options,function(o){return o.value===v});
+ if(known&&v!==KP_OTHER){el.value=v}
+ else if(v){el.value=KP_OTHER;var m=kpEl(id+'Manual');if(m)m.value=v}
+ else{el.selectedIndex=0}
+ kpSyncColor(id)}
+function kpSyncColor(id){
+ var el=kpEl(id),m=kpEl(id+'Manual');if(!el||!m)return;
+ m.classList.toggle('hidden',el.value!==KP_OTHER);
+ m.placeholder=kpT('manualPh')}
+function kpColorValue(id){
+ var el=kpEl(id);if(!el)return'';
+ if(el.value===KP_OTHER){var m=kpEl(id+'Manual');
+  return (m&&m.value.trim())||kpT('other')}
+ return el.value}
+function kpColorChanged(id){
+ kpSyncColor(id);
+ if(id=='skColor'||id=='rlColor'){updateRecordPreviews();return}
+ if(typeof draw==='function'&&kpEl('editor')&&
+    !kpEl('editor').classList.contains('hidden'))draw()}
+window.kpColorChanged=kpColorChanged;
+function kpHexForColor(v){
+ var s=String(v||''),m=s.match(/RAL\s*(\d{4})/i);
+ if(m){var hit=KP_RAL.filter(function(r){return r[0]==m[1]})[0];
+  if(hit)return hit[3]}
+ if(/Antraciet|Antrasit/i.test(s))return'#383e42';
+ if(/Zwart|Siyah/i.test(s))return'#111111';
+ if(/Grijs|Gri/i.test(s))return'#78909c';
+ if(/Bruin|Kahve/i.test(s))return'#6d4c41';
+ if(/Crème|Krem|Beige/i.test(s))return'#d7ccc8';
+ if(/Groen|Yeşil/i.test(s))return'#2e7d32';
+ if(/Blauw|Mavi/i.test(s))return'#1565c0';
+ if(/Rood|Kırmızı|Terracotta/i.test(s))return'#b3543f';
+ if(/Geel|Sarı/i.test(s))return'#e8c33a';
+ return'#f4f6f8'}
+/* hide now-redundant free RAL inputs (code is in the colour selection) */
+['ralOut','ralIn','panelRalOut','panelRalIn'].forEach(function(id){
+ var el=kpEl(id);if(el){el.value='';
+  var cell=el.closest('.grid > div')||el.parentNode;
+  if(cell)cell.classList.add('hidden')}});
+KP_COLOR_FIELDS.forEach(kpBuildColorField);
+
+/* ================= 2/3. Motor + remote count fields ======================= */
+function kpBuildMotorSelect(id){
+ var el=kpEl(id);if(!el)return;
+ var prev=kpNormMotor(el.value);
+ el.innerHTML=
+  '<option value="'+KP_MOTOR_MET+'">'+kpEsc(kpT('motorMet'))+'</option>'+
+  '<option value="'+KP_MOTOR_ZONDER+'">'+kpEsc(kpT('motorZonder'))+'</option>'+
+  '<option value="'+KP_MOTOR_MANUAL+'">'+kpEsc(kpT('motorManual'))+'</option>';
+ el.value=prev;
+ el.addEventListener('change',function(){kpMotorChanged(id)})}
+function kpInsertRemoteField(afterId,newId,def){
+ if(kpEl(newId))return;
+ var anchor=kpEl(afterId);if(!anchor)return;
+ var cell=anchor.closest('.grid > div')||anchor.parentNode;
+ var wrap=document.createElement('div');wrap.id=newId+'Wrap';
+ wrap.innerHTML='<label data-kp-remote-label>'+kpEsc(kpT('remoteCount'))+
+  '</label><input id="'+newId+'" type="number" min="0" max="10" step="1" value="'+def+'">';
+ cell.parentNode.insertBefore(wrap,cell.nextSibling);
+ kpEl(newId).addEventListener('input',function(){
+  if(kpEl('editor')&&!kpEl('editor').classList.contains('hidden'))draw()})}
+function kpSyncRemote(motorId,remoteId){
+ var m=kpEl(motorId),w=kpEl(remoteId+'Wrap'),r=kpEl(remoteId);
+ if(!m||!w||!r)return;
+ var met=kpNormMotor(m.value)===KP_MOTOR_MET;
+ w.classList.toggle('hidden',!met);
+ if(met&&kpClampRemote(r.value,0)===0)r.value=1}
+function kpMotorChanged(id){
+ if(id=='rolluikMotor')kpSyncRemote('rolluikMotor','rolluikRemote');
+ if(id=='rlMotor')kpSyncRemote('rlMotor','rlRemote');
+ if(id=='garageMotor')kpSyncGarageRemote();
+ if(kpEl('editor')&&!kpEl('editor').classList.contains('hidden'))draw()}
+window.kpMotorChanged=kpMotorChanged;
+function kpSyncGarageRemote(){
+ var m=kpEl('garageMotor'),r=kpEl('garageRemote');if(!m||!r)return;
+ r.min=0;r.max=10;r.step=1;
+ var manual=m.value=='manual';
+ r.disabled=manual;
+ var cell=r.closest('.grid > div')||r.parentNode;
+ if(cell)cell.classList.toggle('hidden',manual);
+ if(!manual&&kpClampRemote(r.value,0)===0&&r.value==='')r.value=2}
+kpBuildMotorSelect('rolluikMotor');          /* pencere part */
+kpInsertRemoteField('rolluikMotor','rolluikRemote',1);
+kpBuildMotorSelect('rlMotor');               /* standalone rolluik record */
+kpInsertRemoteField('rlMotor','rlRemote',1);
+(function(){var g=kpEl('garageMotor');
+ if(g)g.addEventListener('change',function(){kpMotorChanged('garageMotor')});
+ var r=kpEl('garageRemote');
+ if(r){r.min=0;r.max=10;r.step=1;
+  var lab=r.parentNode.querySelector('label');
+  if(lab)lab.textContent=kpT('remoteCount')}})();
+kpSyncRemote('rolluikMotor','rolluikRemote');
+kpSyncRemote('rlMotor','rlRemote');kpSyncGarageRemote();
+
+/* ================= 4. "Tip" -> "Model" (no car icon) ====================== */
+T.tr.tabTip='Model';T.nl.tabTip='Model';
+T.tr.tabAfwerking='🧱 '+KP_L.tr.afwTab;T.nl.tabAfwerking='🧱 '+KP_L.nl.afwTab;
+/* internal keys unchanged ('tip'), so defaultTab('garage')/openTab keep working */
+
+/* ================= 7. Afwerking separate section ========================== */
+/* remove old afwerking rows from Montage checklist (avoid double charging) */
+[montageDefs].concat(Object.values(montageByType)).forEach(function(arr){
+ for(var i=arr.length-1;i>=0;i--)
+  if(/^Afwerking (binnen|buiten)/.test(arr[i]))arr.splice(i,1)});
+/* add tab before Ekstralar for every type (kapi/pencere/garaj/veranda) */
+Object.keys(tabDefs).forEach(function(t){
+ if(tabDefs[t].some(function(d){return d[0]=='afwerking'}))return;
+ var idx=tabDefs[t].findIndex(function(d){return d[0]=='ekstra'});
+ tabDefs[t].splice(idx<0?tabDefs[t].length:idx,0,
+  ['afwerking','tabAfwerking',['pAfwerking']])});
+/* build panel inside #editor, before the save/cancel buttons */
+(function(){
+ if(kpEl('pAfwerking'))return;
+ var panel=document.createElement('div');
+ panel.className='tabPanel hidden';panel.id='pAfwerking';
+ panel.innerHTML=
+  '<div class="kpAfwRow"><input type="checkbox" id="afwIn">'+
+   '<span class="kpAfwName" data-kp-afw="afwIn"></span>'+
+   '<span>€</span><input type="number" id="afwInPrice" min="0" step="1" value="'+KP_PRICES.afwerkingIn+'"></div>'+
+  '<div class="kpAfwRow"><input type="checkbox" id="afwOut">'+
+   '<span class="kpAfwName" data-kp-afw="afwOut"></span>'+
+   '<span>€</span><input type="number" id="afwOutPrice" min="0" step="1" value="'+KP_PRICES.afwerkingOut+'"></div>'+
+  '<button type="button" class="sec" id="afwAllBtn" onclick="kpAfwAll()"></button>'+
+  '<div data-kp-afw="afwPrice" style="font-weight:600;margin-top:4px"></div>';
+ var saveBtn=document.querySelector('#editor button.green');
+ if(saveBtn&&saveBtn.parentNode)saveBtn.parentNode.insertBefore(panel,saveBtn);
+ else kpEl('editor').appendChild(panel);
+ ['afwIn','afwOut','afwInPrice','afwOutPrice'].forEach(function(id){
+  kpEl(id).addEventListener('input',function(){
+   if(!kpEl('editor').classList.contains('hidden'))draw()})})})();
+function kpAfwAll(){kpEl('afwIn').checked=true;kpEl('afwOut').checked=true;
+ if(!kpEl('editor').classList.contains('hidden'))draw()}
+window.kpAfwAll=kpAfwAll;
+function kpAfwerkingFromUI(){
+ return {in:!!kpEl('afwIn').checked,out:!!kpEl('afwOut').checked,
+  inPrice:+kpEl('afwInPrice').value||0,outPrice:+kpEl('afwOutPrice').value||0}}
+function kpSetAfwerking(a){
+ a=a||{};
+ kpEl('afwIn').checked=!!a.in;kpEl('afwOut').checked=!!a.out;
+ kpEl('afwInPrice').value=(a.inPrice!=null?a.inPrice:KP_PRICES.afwerkingIn);
+ kpEl('afwOutPrice').value=(a.outPrice!=null?a.outPrice:KP_PRICES.afwerkingOut)}
+/* merge new field + legacy montage strings (old saved parts) */
+function kpAfwerkingOf(p){
+ var a=(p&&p.afwerking)||{},mont=(p&&p.montage)||[];
+ var legacyIn=mont.some(function(m){return /^Afwerking binnen/.test(m)});
+ var legacyOut=mont.some(function(m){return /^Afwerking buiten/.test(m)});
+ return {in:!!a.in||legacyIn,out:!!a.out||legacyOut,
+  inPrice:a.inPrice!=null?+a.inPrice||0:null,
+  outPrice:a.outPrice!=null?+a.outPrice||0:null,
+  legacy:(legacyIn||legacyOut)&&!p.afwerking}}
+function kpAfwerkingPrice(p){ /* only NEW priced afwerking; legacy stays in montage price */
+ var a=p&&p.afwerking;if(!a)return 0;
+ return (a.in?+a.inPrice||0:0)+(a.out?+a.outPrice||0:0)}
+function kpAfwerkingLine(p,l){
+ var a=kpAfwerkingOf(p);if(!a.in&&!a.out)return'';
+ var names={tr:['iç afwerking (binnen)','dış afwerking (buiten)'],
+  nl:['afwerking binnen','afwerking buiten'],
+  fr:['finition intérieure','finition extérieure']}[l]||[];
+ var head=l=='tr'?'Afwerking (bitirme)':l=='fr'?'Finition':'Afwerking';
+ var bits=[];
+ if(a.in)bits.push(names[0]+(a.inPrice!=null?' €'+a.inPrice.toFixed(2):''));
+ if(a.out)bits.push(names[1]+(a.outPrice!=null?' €'+a.outPrice.toFixed(2):''));
+ var incl=a.legacy?(l=='tr'?' (montaj fiyatına dahil)':
+   l=='fr'?' (inclus dans la pose)':' (inbegrepen in montageprijs)'):'';
+ return head+': '+bits.join(', ')+incl}
+
+/* ================= 6. Pencere L / U profiel extras ======================== */
+/* extraDefs feeds window extras (door picks only indices 0 and 2, so these
+   stay pencere-only). Price row is editable like every other extra. */
+if(!extraDefs.some(function(e){return e[0]=='lprofiel'}))
+ extraDefs.push(['lprofiel','Koppelprofiel L / Birleştirme L profili',KP_PRICES.lprofiel]);
+if(!extraDefs.some(function(e){return e[0]=='uprofiel'}))
+ extraDefs.push(['uprofiel','Koppelprofiel U / Birleştirme U profili',KP_PRICES.uprofiel]);
+extraLabels.lprofiel={nl:KP_L.nl.lprofiel,tr:KP_L.tr.lprofiel,fr:KP_L.fr.lprofiel};
+extraLabels.uprofiel={nl:KP_L.nl.uprofiel,tr:KP_L.tr.uprofiel,fr:KP_L.fr.uprofiel};
+extraKey=function(e){
+ var n=((e&&e.name)||e||'').toString().toLowerCase();
+ if(e&&e.key)return e.key;
+ if(/(^|[^a-z])l[-\s]?(profiel|profili)/.test(n))return'lprofiel';
+ if(/(^|[^a-z])u[-\s]?(profiel|profili)/.test(n))return'uprofiel';
+ return O_.extraKey(e)};
+
+/* ================= 5. Section adding: kind first, then +side ============== */
+var KP_SEC_KINDS=[['vast','Vast'],['kiep','Kiep'],['draai','Draai'],
+ ['draai-kiep','Draai-kiep'],['mat','Mat'],['schuif','Schuif']];
+var kpSecKind='vast';
+function kpPickSecKind(kind){kpSecKind=kind;kpRenderSecPicker()}
+window.kpPickSecKind=kpPickSecKind;
+function kpRenderSecPicker(){
+ var box=kpEl('secPick');if(!box)return;
+ if(curType=='veranda'||curType=='garage'){box.classList.add('hidden');return}
+ box.classList.remove('hidden');
+ box.innerHTML='<b>'+kpEsc(kpT('secTitle'))+'</b><div class="kpSecKinds">'+
+  KP_SEC_KINDS.map(function(k){
+   return '<button type="button" data-kp-kind="'+k[0]+'" class="'+
+    (kpSecKind==k[0]?'sel':'')+'" onclick="kpPickSecKind(\''+k[0]+'\')">'+k[1]+'</button>'
+  }).join('')+'</div>'}
+/* +Sola/+Sağa/+Üste now add the pre-chosen kind immediately (was: open menu) */
+openPick=function(pos){pickPos=pos;chooseSection(kpSecKind)};
+chooseSection=function(kind){O_.chooseSection(kind);kpRenderSecPicker()};
+/* layout presets must NOT replace the main schema: preview/hint only.
+   (KP_LAYOUT: if Fahrettin later wants "preset adds side sections around the
+    existing main", implement it here behind an explicit confirm — never
+    silently overwrite `sections`.) */
+applyLayout=function(key){
+ if(!key)return;
+ if(kpEl('layoutPreset'))kpEl('layoutPreset').value=key;
+ var hint=kpEl('kpLayoutHint');
+ if(!hint){hint=document.createElement('div');hint.id='kpLayoutHint';
+  hint.className='kpHint';
+  var lp=kpEl('layoutPick');
+  if(lp&&lp.parentNode)lp.parentNode.insertBefore(hint,lp.nextSibling)}
+ hint.textContent=kpT('layoutHint');hint.classList.remove('hidden');
+ if(typeof renderLayoutPick==='function')renderLayoutPick()};
+
+/* ================= wrappers: current / price / drawing ==================== */
+current=function(){
+ var o=O_.current();
+ /* resolved colours (Diger manual text, never the sentinel) */
+ o.colorOut=kpColorValue('colorOut');o.colorIn=kpColorValue('colorIn');
+ o.panelColorOut=kpColorValue('panelColorOut');
+ o.panelColorIn=kpColorValue('panelColorIn');
+ o.rolluikColor=kpColorValue('rolluikColor');
+ o.zonColor=kpColorValue('zonColor');
+ o.ralOut='';o.ralIn='';o.panelRalOut='';o.panelRalIn='';
+ /* rolluik motor + remote count */
+ o.rolluikMotor=kpNormMotor(kpEl('rolluikMotor').value);
+ o.rolluikRemote=o.rolluikMotor===KP_MOTOR_MET?
+  kpClampRemote(kpEl('rolluikRemote').value,1):0;
+ /* garage remote count (multi; 0 when manuel) */
+ o.garageRemote=o.garageMotor=='manual'?0:
+  kpClampRemote(kpEl('garageRemote').value,2);
+ /* afwerking + strip legacy montage afwerking (now its own section) */
+ o.afwerking=kpAfwerkingFromUI();
+ o.montage=(o.montage||[]).filter(function(m){
+  return !/^Afwerking (binnen|buiten)/.test(m)});
+ return o};
+
+pricePart=function(p){
+ var base=O_.pricePart(p); /* extras (incl. L/U profiel) already inside */
+ return base+kpAfwerkingPrice(p)*(+p.qty||1)};
+
+svgFor=function(p,interactive){
+ var q=p;
+ if(p&&(p.colorOut||p.colorIn)){ /* exact RAL hex via ral fields on a clone */
+  q=JSON.parse(JSON.stringify(p));
+  var code=function(v){var m=String(v||'').match(/RAL\s*(\d{4})/i);
+   return m?'RAL '+m[1]:''};
+  if(!q.ralOut)q.ralOut=code(q.colorOut);
+  if(!q.ralIn)q.ralIn=code(q.colorIn);
+  if(!q.panelRalOut)q.panelRalOut=code(q.panelColorOut);
+  if(!q.panelRalIn)q.panelRalIn=code(q.panelColorIn)}
+ var out=O_.svgFor(q,interactive);
+ /* draw birlestirme L/U profiel on pencere schema */
+ if(p&&p.type=='window'&&typeof hasExtra==='function'){
+  var profs=['lprofiel','uprofiel'].filter(function(k){return hasExtra(p,k)});
+  var vb=out.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if(profs.length&&vb){
+   var W=+vb[1],H=+vb[2],g='';
+   profs.forEach(function(k,i){
+    var x=W-150-i*86,y=90,h=Math.max(200,H-330),letter=k=='lprofiel'?'L':'U';
+    var section=k=='lprofiel'
+     ?'<path d="M'+(x+14)+' '+(y+16)+' V'+(y+58)+' H'+(x+48)+'" fill="none" stroke="#fff" stroke-width="13"/>'
+     :'<path d="M'+(x+13)+' '+(y+14)+' V'+(y+58)+' H'+(x+49)+' V'+(y+14)+'" fill="none" stroke="#fff" stroke-width="13"/>';
+    g+='<g class="kp-profile kp-'+k+'" data-kp-profile="'+k+'">'+
+     '<rect x="'+x+'" y="'+y+'" width="62" height="'+h+'" fill="#37474f" stroke="#111" stroke-width="7"/>'+
+     section+
+     '<text x="'+(x+31)+'" y="'+(y+h-18)+'" text-anchor="middle" font-size="42" font-weight="bold" fill="#fff">'+letter+'</text></g>'});
+   out=out.replace(/<\/svg>\s*$/,g+'</svg>')}}
+ return out};
+
+sineklikSVG=function(s){
+ var out=O_.sineklikSVG(s);
+ if(s&&s.color)out=out.replace('stroke="#123" stroke-width="7"',
+  'stroke="'+kpHexForColor(s.color)+'" stroke-width="7"');
+ return out};
+rolluikSVG=function(s){
+ var out=O_.rolluikSVG(s);
+ if(s&&s.color){var hex=kpHexForColor(s.color);
+  out=out.replace(/fill="#(e8edf1|383e42|78909c|111)"/g,'fill="'+hex+'"')}
+ return out};
+updateRecordPreviews=function(){
+ if(kpEl('skPreview'))kpEl('skPreview').innerHTML=sineklikSVG(
+  {type:kpEl('skType').value,
+   direction:kpEl('skDirection')?kpEl('skDirection').value:'right',
+   color:kpColorValue('skColor')});
+ if(kpEl('rlPreview'))kpEl('rlPreview').innerHTML=
+  rolluikSVG({color:kpColorValue('rlColor')})};
+
+/* ================= wrapper: offerte ======================================= */
+function kpProfileLine(p,l){
+ if(!p||p.type!='window')return'';
+ var bits=['lprofiel','uprofiel'].filter(function(k){
+   return typeof hasExtra==='function'&&hasExtra(p,k)}).map(function(k){
+   var e=(p.extras||[]).filter(function(x){return extraKey(x)==k})[0];
+   var name=(extraLabels[k]&&(extraLabels[k][l]||extraLabels[k].nl))||k;
+   return name+(e&&e.price!=null?' €'+(+e.price).toFixed(2):'')});
+ return bits.join(', ')}
+offerHTML=function(docType){
+ var html=O_.offerHTML(docType);
+ var l=kpEl('offerLang').value;
+ /* rolluik motor wording + remote count (replace original segment) */
+ parts.forEach(function(p){
+  if(p.type=='window'&&p.addRolluik){
+   var oldTxt=p.rolluikMotor=='manual'?
+     (l=='tr'?'manuel':l=='fr'?'manuel':'handmatig'):'motor';
+   var oldSeg='met rolluik ('+oldTxt+', '+esc(p.rolluikColor||'')+')';
+   var head=l=='fr'?'volet roulant':'met rolluik';
+   var newSeg=head+' ('+kpMotorLabel(p.rolluikMotor,l,p.rolluikRemote)+
+     ', '+esc(p.rolluikColor||'')+')';
+   html=html.replace(oldSeg,newSeg)}
+  if(p.type=='garage'){
+   var oldG='motor: '+(p.garageMotor=='manual'?
+     (l=='tr'?'manuel':l=='fr'?'manuel':'handmatig'):'motor')+
+     ' x'+esc(p.garageRemote||0);
+   var newG=p.garageMotor=='manual'
+     ?'motor: '+(l=='tr'?'manuel':l=='fr'?'manuel':'handmatig')
+     :'motor: '+kpMotorLabel(KP_MOTOR_MET,l,
+        kpClampRemote(p.garageRemote,2));
+   html=html.replace(oldG,newG)}});
+ /* per-part afwerking + L/U profiel lines, inserted in each part block */
+ var chunks=html.split('<div class=item>');
+ if(chunks.length>1){
+  parts.forEach(function(p,i){
+   var lines=[kpAfwerkingLine(p,l),kpProfileLine(p,l)]
+    .filter(Boolean).map(kpEsc).join('<br>');
+   if(lines&&chunks[i+1])
+    chunks[i+1]=chunks[i+1].replace('</p>','<br>'+lines+'</p>')});
+  html=chunks.join('<div class=item>')}
+ return html};
+
+/* ================= wrappers: lifecycle ==================================== */
+function kpRelabel(){
+ KP_COLOR_FIELDS.forEach(function(f){
+  var el=kpEl(f.id);if(!el)return;
+  [].forEach.call(el.options,function(o){
+   if(o.value===KP_OTHER)o.textContent=kpT('other')});
+  kpSyncColor(f.id)});
+ [['rolluikMotor'],['rlMotor']].forEach(function(x){
+  var el=kpEl(x[0]);if(!el)return;
+  var v=el.value;
+  el.options[0].textContent=kpT('motorMet');
+  el.options[1].textContent=kpT('motorZonder');
+  el.options[2].textContent=kpT('motorManual');el.value=v});
+ document.querySelectorAll('[data-kp-remote-label]').forEach(function(el){
+  el.textContent=kpT('remoteCount')});
+ document.querySelectorAll('[data-kp-afw]').forEach(function(el){
+  el.textContent=kpT(el.dataset.kpAfw)});
+ if(kpEl('afwAllBtn'))kpEl('afwAllBtn').textContent=kpT('afwAll');
+ /* rolluik record tab button was labelled at init from old tabTip */
+ document.querySelectorAll('#rlTabBar button[data-rtab="tip"]')
+  .forEach(function(b){b.textContent='Model'});
+ var hint=kpEl('kpLayoutHint');
+ if(hint&&!hint.classList.contains('hidden'))hint.textContent=kpT('layoutHint');
+ kpRenderSecPicker()}
+
+applyLang=function(){O_.applyLang();kpRelabel();updateRecordPreviews()};
+
+draw=function(){O_.draw();kpRenderSecPicker();
+ kpSyncRemote('rolluikMotor','rolluikRemote');kpSyncGarageRemote()};
+
+renderExtras=function(){O_.renderExtras();
+ /* belt-and-braces: strip any legacy afwerking montage rows */
+ document.querySelectorAll('#montage label').forEach(function(lab){
+  if(/^Afwerking (binnen|buiten)/.test(lab.textContent.trim()))
+   lab.remove()})};
+
+newPart=function(t){
+ O_.newPart(t);
+ kpSetColor('colorOut','RAL 9016 Wit / Beyaz');
+ kpSetColor('colorIn','RAL 9016 Wit / Beyaz');
+ kpSetColor('panelColorOut','Aynı / Zelfde');
+ kpSetColor('panelColorIn','Aynı / Zelfde');
+ kpSetColor('rolluikColor','RAL 9016 Wit / Beyaz');
+ kpSetColor('zonColor','RAL 7040 Venstergrijs / Pencere grisi');
+ kpEl('rolluikMotor').value=KP_MOTOR_MET;kpEl('rolluikRemote').value=1;
+ kpEl('garageMotor').value='motor';kpEl('garageRemote').value=2;
+ kpSetAfwerking(null);
+ kpSecKind=t=='door'?'draai':t=='window'?'draai-kiep':'vast';
+ kpRelabel();draw()};
+
+editPart=function(i){
+ var p=parts[i];O_.editPart(i);if(!p)return;
+ kpSetColor('colorOut',p.colorOut);kpSetColor('colorIn',p.colorIn);
+ kpSetColor('panelColorOut',p.panelColorOut||'Aynı / Zelfde');
+ kpSetColor('panelColorIn',p.panelColorIn||'Aynı / Zelfde');
+ kpSetColor('rolluikColor',p.rolluikColor);
+ kpSetColor('zonColor',p.zonColor);
+ ['ralOut','ralIn','panelRalOut','panelRalIn'].forEach(function(id){
+  if(kpEl(id))kpEl(id).value=''});
+ kpEl('rolluikMotor').value=kpNormMotor(p.rolluikMotor);
+ kpEl('rolluikRemote').value=p.rolluikRemote!=null?p.rolluikRemote:1;
+ kpEl('garageRemote').value=p.garageRemote!=null?p.garageRemote:2;
+ var afw=kpAfwerkingOf(p);
+ kpSetAfwerking({in:afw.in,out:afw.out,
+  inPrice:afw.inPrice!=null?afw.inPrice:KP_PRICES.afwerkingIn,
+  outPrice:afw.outPrice!=null?afw.outPrice:KP_PRICES.afwerkingOut});
+ kpRelabel();draw()};
+
+savePart=function(){
+ var isNew=editIdx<0;
+ var remote=kpNormMotor(kpEl('rolluikMotor').value)===KP_MOTOR_MET?
+  kpClampRemote(kpEl('rolluikRemote').value,1):0;
+ var motor=kpNormMotor(kpEl('rolluikMotor').value);
+ O_.savePart(); /* current() wrapper stores resolved colour/motor/afwerking */
+ if(isNew){ /* fix auto-created rolluik record: motor value + remote count */
+  var a=ls('kp_rolluik',[]);
+  if(a.length&&a[0]&&a[0].motor!==undefined){
+   a[0].motor=motor;a[0].remoteCount=remote;setLs('kp_rolluik',a);
+   if(typeof renderRolluik==='function')renderRolluik()}}};
+
+saveSineklik=function(){O_.saveSineklik();
+ var a=ls('kp_sineklik',[]);
+ if(a.length){a[0].color=kpColorValue('skColor');
+  setLs('kp_sineklik',a);renderSineklik()}};
+saveRolluik=function(){O_.saveRolluik();
+ var a=ls('kp_rolluik',[]);
+ if(a.length){a[0].color=kpColorValue('rlColor');
+  a[0].motor=kpNormMotor(kpEl('rlMotor').value);
+  a[0].remoteCount=a[0].motor===KP_MOTOR_MET?
+   kpClampRemote(kpEl('rlRemote').value,1):0;
+  setLs('kp_rolluik',a);renderRolluik()}};
+rlMsg=function(s){
+ var msg=O_.rlMsg(s);
+ return msg.replace(s.motor=='manual'?'handmatig/manuel':'motor',
+  kpMotorLabel(s.motor,kpLang(),s.remoteCount))};
+rlOffer=function(i){O_.rlOffer(i);
+ var s=ls('kp_rolluik',[])[i];if(!s)return;
+ var out=kpEl('offerOut');
+ out.innerHTML=out.innerHTML.replace(
+  s.motor=='manual'?'handmatig':'motor',
+  kpEsc(kpMotorLabel(s.motor,kpLang(),s.remoteCount)))};
+
+/* ================= init + export for tests/integration ==================== */
+kpRelabel();
+if(typeof renderTabBar==='function')renderTabBar();
+updateRecordPreviews();
+if(kpEl('editor')&&!kpEl('editor').classList.contains('hidden'))draw();
+window.KP_PATCH_B={prices:KP_PRICES,ral:KP_RAL,labels:KP_L,
+ otherValue:KP_OTHER,motorMet:KP_MOTOR_MET,motorZonder:KP_MOTOR_ZONDER,
+ motorManual:KP_MOTOR_MANUAL,colorFields:KP_COLOR_FIELDS.map(function(f){return f.id}),
+ colorValue:kpColorValue,setColor:kpSetColor,motorLabel:kpMotorLabel,
+ normMotor:kpNormMotor,afwerkingOf:kpAfwerkingOf,
+ afwerkingLine:kpAfwerkingLine,pickSecKind:kpPickSecKind,
+ getSecKind:function(){return kpSecKind}};
+})();
+
 </script></body></html>
