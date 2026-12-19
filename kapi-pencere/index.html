@@ -4070,4 +4070,400 @@ window.KP_PATCH_E={reminders:reminders,renderBell:renderBell,
  topLine:topLine,isHef:isHef,hefShape:HEF};
 })();
 </script>
+<script>
+/* KP PATCH F batch3 23 items. Local build only; DO NOT publish without approval. */
+(function(){
+'use strict'; if(window.KP_PATCH_F)return;
+var ORIGF={};['applyLang','show','draw','current','newPart','editPart','svgFor','rolluikSVG','offerHTML','renderArchive','renderMontage','renderService','renderSineklik','renderRolluik','snapshot','loadOffer','newCustomer','repeatOffer','invoice','saveSettings','loadSettings','backup','restore','calc','alerts','saveSineklik','saveRolluik','addService','renderCalendar','navi'].forEach(function(n){ORIGF[n]=window[n]});
+function el(id){return document.getElementById(id)}
+function lng(){return (typeof lang!=='undefined'&&lang=='nl')?'nl':'tr'}
+function L(a,b){return lng()=='tr'?a:b}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function eur(v){return '€'+(+v||0).toFixed(2)}
+function today(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function toast(m){if(window.kpToast)kpToast(m);else alert(m)}
+var K={
+tr:{remaining:'Kalan',archiveEmpty:'Arşiv boş. Önce Ana Sayfa’dan müşteriyi ve parçaları girip Kaydet’e bas.',goHome:'Ana Sayfa’ya git',jobSave:'İş Dosyasını Kaydet',jobEdit:'Düzenle',jobLocked:'İş Dosyası kaydedildi (kilitli)',total:'Toplam',received:'Alınan',emailMine:'E-postama gönder',emailOfferDoc:'Offerteyi e-postama gönder',emailInvoiceDoc:'Faturayı e-postama gönder',emailJobDoc:'İş dosyasını e-postama gönder',ownEmail:'Kendi e-postam',onedrive:'OneDrive yedek',odClient:'OneDrive / Microsoft uygulama kimliği (Client ID)',odFolder:'OneDrive klasörü',odConnect:'OneDrive’a giriş yap',odBackup:'OneDrive’a yedekle',odRestore:'OneDrive’dan geri yükle',odShare:'Paylaş / dosya ile yedekle',odFileRestore:'Dosyadan geri yükle',odSetup:'OneDrive kurulumu',odStatus:'OneDrive durumu',priceTemplates:'Fiyat şablonları',templateName:'Şablon adı',templateSave:'Şablonu kaydet',templateApply:'Şablonu uygula',templateDelete:'Şablonu sil',profitOwner:'Sadece sana: maliyet / kâr (offerte’ye yazılmaz)',todayJobs:'Bugünkü işler',noToday:'Bugün iş yok',handleColor:'Kol rengi',roosterSection:'Rooster hangi bölüme?',street:'Sokak',houseNo:'Numara',postcode:'Posta kodu',city:'Şehir',custNote:'Müşteri notu (anahtar yeri vb.)',waTemplates:'WhatsApp hazır mesajlar',waOffer:'Offerte hazır',waMontage:'Montaj tarihi',waPayment:'Ödeme hatırlatma',waDone:'İş bitti / teşekkür',nextInvoice:'Sonraki fatura numarası sırası',installApp:'Uygulamayı yükle / ana ekrana ekle',navi:'Navigasyon',addressParts:'Adres (sokak / numara / posta kodu / şehir)',remote:'kumanda',rooster:'Rooster',jobFile:'İş Dosyası'},
+nl:{remaining:'Rest',archiveEmpty:'Archief is leeg. Vul eerst klant en onderdelen in op Home en tik op Bewaren.',goHome:'Naar Home',jobSave:'Werkdossier bewaren',jobEdit:'Bewerken',jobLocked:'Werkdossier bewaard (vergrendeld)',total:'Totaal',received:'Ontvangen',emailMine:'Naar mijn e-mail sturen',emailOfferDoc:'Offerte naar mijn e-mail',emailInvoiceDoc:'Factuur naar mijn e-mail',emailJobDoc:'Werkdossier naar mijn e-mail',ownEmail:'Mijn e-mailadres',onedrive:'OneDrive back-up',odClient:'OneDrive / Microsoft app-id (Client ID)',odFolder:'OneDrive-map',odConnect:'Aanmelden bij OneDrive',odBackup:'Back-up naar OneDrive',odRestore:'Herstellen uit OneDrive',odShare:'Delen / back-up als bestand',odFileRestore:'Herstellen uit bestand',odSetup:'OneDrive instellen',odStatus:'OneDrive-status',priceTemplates:'Prijssjablonen',templateName:'Sjabloonnaam',templateSave:'Sjabloon bewaren',templateApply:'Sjabloon toepassen',templateDelete:'Sjabloon verwijderen',profitOwner:'Alleen voor jou: kost / winst (niet in offerte)',todayJobs:'Werk van vandaag',noToday:'Geen werk vandaag',handleColor:'Kleur kruk',roosterSection:'Rooster op welk deel?',street:'Straat',houseNo:'Nummer',postcode:'Postcode',city:'Gemeente',custNote:'Klantnotitie (sleutelplaats enz.)',waTemplates:'WhatsApp-sjablonen',waOffer:'Offerte klaar',waMontage:'Montagedatum',waPayment:'Betalingsherinnering',waDone:'Werk klaar / bedankt',nextInvoice:'Volgend factuurnummer (volgnummer)',installApp:'App installeren / aan startscherm toevoegen',navi:'Navigatie',addressParts:'Adres (straat / nummer / postcode / gemeente)',remote:'afstandsbediening',rooster:'Rooster',jobFile:'Werkdossier'}};
+Object.keys(K.tr).forEach(function(k){T.tr[k]=K.tr[k];T.nl[k]=K.nl[k]});
+try{var ok={handleColor:{nl:'Kleur kruk',tr:'Kol rengi',fr:'Couleur de la poignée'},roosterSection:{nl:'Ventilatierooster op',tr:'Rooster bölümü',fr:'Grille de ventilation sur'},remote:{nl:'afstandsbediening(en)',tr:'kumanda',fr:'télécommande(s)'},custNote:{nl:'Klantnotitie',tr:'Müşteri notu',fr:'Note client'}};
+Object.keys(ok).forEach(function(k){['nl','tr','fr'].forEach(function(l){OFFER_FIX(l,k,ok[k][l])})});}catch(e){}
+function OFFER_FIX(l,k,v){if(typeof O!=='undefined'&&O[l])O[l][k]=v}
+/* CSS ghost + PC/Android */
+var st=document.createElement('style');st.id='kpPatchFStyle';st.textContent=[
+'*{text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;transition:none!important;animation:none!important;will-change:auto!important}',
+'html,body,main{background:#eef2f6}body.dark,body.dark main{background:#10161d}',
+'header,#previewBar,#bottomNav{transform:none!important;-webkit-transform:none!important;box-shadow:none!important;opacity:1!important}',
+'header{background:#0b5cad}#previewBar{background:#0a4f96}#bottomNav{background:#0b5cad;border-top:2px solid #084a87}',
+'.card,.item,.tabPanel,details.card{background:#fff;box-shadow:none!important;opacity:1!important}body.dark .card,body.dark .item,body.dark .tabPanel,body.dark details.card{background:#1a232e}',
+'#svgWrap{background:#f8fbff}body.dark #svgWrap{background:#121a22}#svgWrap svg,.item svg{background:#fff}',
+'.kpRemain{font-weight:800;font-size:18px;padding:10px;border-radius:10px;background:#e8f5e9;color:#14532d;margin-top:8px}body.dark .kpRemain{background:#17351f;color:#c8f7c5}',
+'.kpAddrGrid{display:grid;grid-template-columns:2fr 1fr;gap:8px}.kpAddrGrid .wide{grid-column:1/-1}',
+'.kpToday{border:2px solid #16803c;border-radius:12px;padding:10px;margin:10px 0;background:#f1fbf3}body.dark .kpToday{background:#14251a}',
+'.kpJobBtn{font-weight:800!important;background:#16803c!important;color:#fff!important}',
+'@media(min-width:900px){main{max-width:1280px;padding:18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tabBar{grid-template-columns:repeat(6,minmax(0,1fr))!important}#archiveList,#mtList,#skList,#rlList{display:grid;grid-template-columns:1fr 1fr;gap:10px}#priceTable{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}#svgWrap svg{max-height:520px}header{padding-left:max(18px,calc((100vw - 1280px)/2));padding-right:max(18px,calc((100vw - 1280px)/2))}}',
+'@media(max-width:640px){.kpAddrGrid{grid-template-columns:1fr 1fr}}',
+'@media print{#profitBox,.kpToday,.kpNoPrint{display:none!important}}'
+].join('\n');document.head.appendChild(st);
+/* PWA metas/manifest (SW cannot be inlined in single HTML) */
+(function(){function meta(n,c){if(!document.querySelector('meta[name="'+n+'"]')){var m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}}
+meta('mobile-web-app-capable','yes');meta('apple-mobile-web-app-capable','yes');meta('apple-mobile-web-app-title','Offerte');meta('theme-color','#0b5cad');
+try{var icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230b5cad'/%3E%3Crect x='110' y='90' width='130' height='330' fill='%23cfeaff'/%3E%3Crect x='270' y='90' width='130' height='330' fill='%23fff'/%3E%3C/svg%3E";
+var man={name:'Kapı Pencere Offerte',short_name:'Offerte',start_url:location.pathname,scope:location.pathname.replace(/[^/]*$/,''),display:'standalone',background_color:'#0b5cad',theme_color:'#0b5cad',icons:[{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
+var link=document.createElement('link');link.rel='manifest';link.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(link);}catch(e){}
+window.__kpInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__kpInstallPrompt=e;var b=el('kpInstallBtn');if(b)b.classList.remove('hidden')});
+})();
+/* 19 number select-all everywhere */
+function isNumInput(t){return t&&t.tagName=='INPUT'&&(t.type=='number'||t.dataset.kpNum||t.getAttribute('inputmode')=='decimal'||t.getAttribute('inputmode')=='numeric'||/^(width|height|qty|discount|paid|depPct|hingeCount|garageRemote|rolluikRemote|rlRemote|skPrice|skPaid|rlPrice|rlPaid|skQty|rlQty|skW|skH|rlW|rlH|posts|roofGlass|depth|mountGap|dorpelH|buildYear)$/.test(t.id||'')||t.classList.contains('secW')||t.classList.contains('secH')||t.classList.contains('extraPrice')||t.classList.contains('priceIn'))}
+document.addEventListener('focusin',function(e){var t=e.target;if(!isNumInput(t))return;if(t.type=='number'){t.type='text';t.setAttribute('inputmode','decimal');t.dataset.kpNum='1'}t.dataset.kpSelectPending='1';try{t.select()}catch(_){}setTimeout(function(){if(document.activeElement===t){try{t.select()}catch(_){}}},40)},true);
+document.addEventListener('beforeinput',function(e){var t=e.target;if(isNumInput(t)&&t.dataset.kpSelectPending=='1'&&e.inputType&&e.inputType.indexOf('insert')===0&&t.value&&t.selectionStart===t.selectionEnd){t.value=''}if(isNumInput(t))t.dataset.kpSelectPending='0'},true);
+document.addEventListener('focusout',function(e){if(isNumInput(e.target))e.target.dataset.kpSelectPending='0'},true);
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.querySelectorAll)n.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.setAttribute('inputmode','decimal');i.dataset.kpNum='1'})})})}).observe(document.body,{childList:true,subtree:true});
+/* 20 unified address fields */
+var ADDR=[['address','addr'],['planAddr','planAddr'],['mtAddr','mtAddr'],['svAddr','svAddr'],['skAddr','skAddr'],['rlAddr','rlAddr'],['coAddr','coAddr'],['invoiceAddr','invoiceAddr']];
+function addrIds(base){return{street:base+'Street',no:base+'No',postcode:base+'Postcode',city:base+'City'}}
+function parseAddr(v){v=String(v||'').trim();var out={street:'',no:'',postcode:'',city:''};if(!v)return out;
+var m=v.match(/^(.*?)[,\s]+(\d{4})\s+([^,]+)$/);var left=v;
+if(m){left=m[1].replace(/,$/,'').trim();out.postcode=m[2];out.city=m[3].trim()}
+var n=left.match(/^(.*?)\s+(\d+[A-Za-z]?(?:\/\d+)?)$/);
+if(n){out.street=n[1].replace(/,$/,'').trim();out.no=n[2]}else out.street=left.replace(/,$/,'').trim();return out}
+function composeAddr(base){var ids=addrIds(base);if(!el(ids.street))return el(base)?el(base).value:'';
+var street=(el(ids.street).value||'').trim(),no=(el(ids.no).value||'').trim(),pc=(el(ids.postcode).value||'').trim(),city=(el(ids.city).value||'').trim();
+var a=[street,no].filter(Boolean).join(' ');var b=[pc,city].filter(Boolean).join(' ');return[a,b].filter(Boolean).join(', ')}
+function syncAddr(base,fromParts){var main=el(base=='addr'?'address':base);if(!main)return;var ids=addrIds(base);if(!el(ids.street))return;
+if(fromParts){main.value=composeAddr(base)}else{var p=parseAddr(main.value);el(ids.street).value=p.street;el(ids.no).value=p.no;el(ids.postcode).value=p.postcode;el(ids.city).value=p.city}}
+function ensureAddressFields(){ADDR.forEach(function(pair){var mainId=pair[0],base=pair[1],main=el(mainId);if(!main||el(base+'Street'))return;
+var wrap=document.createElement('div');wrap.className='kpAddrWrap';wrap.dataset.base=base;
+wrap.innerHTML='<div class="kpAddrGrid">'+
+'<div><label data-t="street"></label><input id="'+base+'Street" autocomplete="street-address"></div>'+
+'<div><label data-t="houseNo"></label><input id="'+base+'No"></div>'+
+'<div><label data-t="postcode"></label><input id="'+base+'Postcode" inputmode="numeric" maxlength="4"></div>'+
+'<div><label data-t="city"></label><input id="'+base+'City"></div></div>';
+main.parentNode.insertBefore(wrap,main.nextSibling);main.readOnly=true;main.title=L('Adres yukarıdaki alanlardan oluşur','Adres wordt samengesteld uit de velden hierboven');
+var ids=addrIds(base);Object.keys(ids).forEach(function(k){el(ids[k]).addEventListener('input',function(){syncAddr(base,true);if(base=='addr'&&el('planAddr')&&!composeAddr('planAddr')){/* keep plan separate */}try{autosaveDraft()}catch(e){}})});
+syncAddr(base,false);});
+document.querySelectorAll('[data-t]').forEach(function(e){if(T[lng()][e.dataset.t])e.textContent=T[lng()][e.dataset.t]})}
+function addrObj(base){var ids=addrIds(base);return{street:el(ids.street)?el(ids.street).value:'',no:el(ids.no)?el(ids.no).value:'',postcode:el(ids.postcode)?el(ids.postcode).value:'',city:el(ids.city)?el(ids.city).value:'',full:composeAddr(base)}}
+function setAddrObj(base,obj,full){ensureAddressFields();var ids=addrIds(base);if(obj&&typeof obj=='object'){el(ids.street).value=obj.street||'';el(ids.no).value=obj.no||'';el(ids.postcode).value=obj.postcode||'';el(ids.city).value=obj.city||'';syncAddr(base,true)}else if(full!=null){var mid=base=='addr'?'address':base;if(el(mid))el(mid).value=full;syncAddr(base,false)}}
+function mapsDir(addr){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr||'')}
+window.kpNaviAddr=function(addr){if(!addr){alert(L('Önce adres gir','Vul eerst een adres in'));return}window.open(mapsDir(addr),'_blank')};
+navi=function(){ensureAddressFields();var a=composeAddr('planAddr')||composeAddr('addr');kpNaviAddr(a)};
+/* 23 customer note + 6 email mine buttons */
+function ensureCustomerNote(){if(el('custNote'))return;var email=el('email');if(!email)return;var d=document.createElement('div');
+d.innerHTML='<label data-t="custNote"></label><textarea id="custNote" rows="2" placeholder="'+esc(L('Örn. anahtar komşuda, zil çalışmıyor','Bv. sleutel bij buren, bel werkt niet'))+'"></textarea>';
+var grid=email.closest('.grid');if(grid&&grid.parentNode)grid.parentNode.insertBefore(d,grid.nextSibling);else email.parentNode.appendChild(d)}
+function ensureEmailMine(){if(el('kpEmailMine'))return;var btn=document.querySelector('button[onclick="emailOffer()"]');if(!btn)return;
+var d=document.createElement('details');d.id='kpEmailMine';d.className='kpNoPrint';d.innerHTML='<summary style="font-weight:800;padding:10px 4px">✉ <span data-t="emailMine"></span></summary>'+
+'<button type="button" class="sec" onclick="kpEmailMine(\'offer\')" data-t="emailOfferDoc"></button>'+
+'<button type="button" class="sec" onclick="kpEmailMine(\'invoice\')" data-t="emailInvoiceDoc"></button>'+
+'<button type="button" class="sec" onclick="kpEmailMine(\'job\')" data-t="emailJobDoc"></button>';
+btn.parentNode.insertBefore(d,btn.nextSibling)}
+function ownEmail(){var s=ls('kp_settings',{});return (el('ownEmail')&&el('ownEmail').value.trim())||s.ownEmail||s.coEmail||(el('coEmail')?el('coEmail').value.trim():'')}
+function docSummary(kind,rec){var o=rec||null;var name=o?o.name:custName();var no=o?o.offerNo:(el('offerNo')?el('offerNo').value:'');
+var total=o?recordTotal(o):(typeof totals=='function'?totals().total:0);var paid=o?(+o.paid||0):(+((el('paid')||{}).value)||0);
+var lines=[(kind=='invoice'?L('Fatura','Factuur'):kind=='job'?L('İş Dosyası','Werkdossier'):L('Offerte','Offerte'))+' '+no,name,
+(o?o.address:composeAddr('addr'))||'',(o?o.phone:(el('phone')?el('phone').value:''))||'',
+L('Toplam','Totaal')+': '+eur(total)+' · '+L('Alınan','Ontvangen')+': '+eur(paid)+' · '+L('Kalan','Rest')+': '+eur(Math.max(0,total-paid))];
+if(kind=='invoice'&&(o&&o.invoiceNo||typeof invoiceNo!=='undefined'&&invoiceNo))lines.push(L('Fatura no','Factuurnummer')+': '+(o?o.invoiceNo:invoiceNo));
+var note=o?o.custNote:(el('custNote')?el('custNote').value:'');if(note)lines.push(L('Müşteri notu','Klantnotitie')+': '+note);
+var ps=o?o.parts:(typeof parts!=='undefined'?parts:[]);(ps||[]).forEach(function(p){lines.push('- '+(p.type||'')+' '+(p.room||'')+' '+(p.width||'')+'x'+(p.height||'')+'mm x'+(p.qty||1))});
+if(kind=='job'&&o&&o.jobStatus)lines.push(L('Durum','Status')+': '+Object.keys(o.jobStatus).filter(function(k){return o.jobStatus[k]}).join(', '));
+lines.push('',L('PDF eki: programda PDF/Yazdır ile kaydedip e-postaya ekle.','PDF-bijlage: bewaar via PDF/Printen en voeg toe aan de e-mail.'));return lines.filter(function(x){return x!==''||true}).join('\n')}
+window.kpEmailMine=function(kind,idx){var rec=(idx!=null)?ls('kp_archive',[])[idx]:null;var to=ownEmail();
+if(!to){alert(L('Önce Ayarlar’da kendi e-postanı gir','Vul eerst je eigen e-mail in bij Instellingen'));show('settings');return}
+if(kind=='invoice'&&!rec&&typeof invoice=='function'&&!(typeof invoiceNo!=='undefined'&&invoiceNo)){try{invoice()}catch(e){}}
+var subj=docSummary(kind,rec).split('\n')[0]+' - '+(rec?rec.name:custName());
+window.location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(docSummary(kind,rec))};
+/* 1 remaining live */
+function ensureRemaining(){[['skPrice','skPaid','skRemaining'],['rlPrice','rlPaid','rlRemaining']].forEach(function(x){
+if(el(x[2])||!el(x[0]))return;var d=document.createElement('div');d.id=x[2];d.className='kpRemain';d.setAttribute('aria-live','polite');
+var paid=el(x[1]);var cell=paid?paid.parentNode:null;if(cell)cell.appendChild(d);else el(x[0]).parentNode.appendChild(d);
+[x[0],x[1]].forEach(function(id){if(el(id))el(id).addEventListener('input',updateRemaining)});});updateRemaining()}
+function updateRemaining(){[['skPrice','skPaid','skRemaining'],['rlPrice','rlPaid','rlRemaining']].forEach(function(x){
+if(!el(x[2]))return;var rem=(+((el(x[0])||{}).value)||0)-(+((el(x[1])||{}).value)||0);
+el(x[2]).textContent=T[lng()].remaining+': '+eur(rem);el(x[2]).style.color=rem<0?'#b71c1c':''})}
+document.addEventListener('input',function(e){if(['skPrice','skPaid','rlPrice','rlPaid'].indexOf(e.target.id)>=0)updateRemaining()});
+/* Settings: own email, OneDrive, price templates, invoice seq, install */
+function backupData(){var data={};Object.keys(localStorage).filter(function(k){return k.indexOf('kp_')===0}).forEach(function(k){data[k]=localStorage[k]});return data}
+function backupName(){return 'backup-offerte-'+today()+'.json'}
+function downloadBackup(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backupData())],{type:'application/json'}));a.download=backupName();a.click();localStorage.kp_backupDay=new Date().toDateString();if(typeof alerts=='function')alerts()}
+function restoreData(obj){if(!obj||typeof obj!=='object')throw new Error('bad');var keys=Object.keys(obj).filter(function(k){return k.indexOf('kp_')===0});if(!keys.length)throw new Error('empty');
+if(!confirm(L('Yedek geri yüklensin mi? Mevcut kayıtlar değişir.','Back-up herstellen? Huidige gegevens worden vervangen.')))return false;
+keys.forEach(function(k){localStorage[k]=obj[k]});location.reload();return true}
+window.kpShareBackup=async function(){var file;try{file=new File([JSON.stringify(backupData())],backupName(),{type:'application/json'})}catch(e){}
+if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Offerte backup'});localStorage.kp_backupDay=new Date().toDateString();alerts();return}catch(e){if(e&&e.name=='AbortError')return}}
+downloadBackup();toast(L('Yedek dosyası indirildi; OneDrive klasörüne kaydet.','Back-upbestand gedownload; bewaar in je OneDrive-map.'))};
+window.kpRestoreFile=function(input){var f=input.files&&input.files[0];if(!f)return;f.text().then(function(t){restoreData(JSON.parse(t))}).catch(function(){alert(L('Dosya okunamadı','Bestand kon niet worden gelezen'))})};
+var msalApp=null,msalAccount=null;
+function odSettings(){var s=ls('kp_settings',{});return{clientId:(el('odClientId')&&el('odClientId').value.trim())||s.odClientId||'',folder:(el('odFolder')&&el('odFolder').value.trim())||s.odFolder||'Offerte Backup'}}
+function odStatus(m){if(el('odStatus'))el('odStatus').textContent=m}
+function loadMsal(){return new Promise(function(res,rej){if(window.msal)return res(window.msal);
+var s=document.createElement('script');s.src='https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js';s.onload=function(){res(window.msal)};s.onerror=rej;document.head.appendChild(s)})}
+async function odToken(interactive){var cfg=odSettings();if(!cfg.clientId)throw new Error('client');
+var msal=await loadMsal();
+if(!msalApp||msalApp.__cid!==cfg.clientId){msalApp=new msal.PublicClientApplication({auth:{clientId:cfg.clientId,authority:'https://login.microsoftonline.com/consumers',redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});msalApp.__cid=cfg.clientId;await msalApp.initialize()}
+var accounts=msalApp.getAllAccounts();msalAccount=accounts[0]||null;
+var req={scopes:['Files.ReadWrite','User.Read'],account:msalAccount||undefined};
+try{if(msalAccount){var r=await msalApp.acquireTokenSilent(req);return r.accessToken}}catch(e){}
+if(!interactive)throw new Error('login');
+var r2=await msalApp.acquireTokenPopup({scopes:req.scopes,prompt:'select_account'});msalAccount=r2.account;return r2.accessToken}
+async function graph(path,opts,interactive){var tok=await odToken(interactive);opts=opts||{};opts.headers=Object.assign({},opts.headers||{},{Authorization:'Bearer '+tok});
+var r=await fetch('https://graph.microsoft.com/v1.0'+path,opts);if(!r.ok)throw new Error('Graph '+r.status+' '+(await r.text()).slice(0,180));return r}
+window.kpOneDriveConnect=async function(){try{odStatus(L('Giriş açılıyor…','Aanmelden…'));await odToken(true);odStatus(L('OneDrive bağlı: ','OneDrive verbonden: ')+((msalAccount&&msalAccount.username)||''));await kpOneDriveFolders()}catch(e){odStatus(L('Giriş olmadı. Client ID ve Azure yönlendirme adresini kontrol et. ','Aanmelden mislukt. Controleer Client ID en Azure redirect. ')+(e.message||e));alert(el('odStatus').textContent)}};
+window.kpOneDriveFolders=async function(){try{var r=await graph('/me/drive/root/children?$select=name,folder&$top=100',{},false);var j=await r.json();
+var sel=el('odFolderSelect');if(sel){sel.innerHTML=(j.value||[]).filter(function(x){return x.folder}).map(function(x){return '<option>'+esc(x.name)+'</option>'}).join('');if(sel.options.length&&!el('odFolder').value)el('odFolder').value=sel.value}
+odStatus(L('Klasörler listelendi, birini seç veya adını yaz.','Mappen geladen, kies er een of typ de naam.'))}catch(e){odStatus(L('Klasör listesi için önce giriş yap.','Meld eerst aan voor de mappenlijst.'))}};
+window.kpOneDriveBackup=async function(){try{var cfg=odSettings();if(!cfg.clientId){await kpShareBackup();return}
+odStatus(L('OneDrive’a yükleniyor…','Uploaden naar OneDrive…'));
+var path='/me/drive/root:/'+encodeURIComponent(cfg.folder)+'/'+encodeURIComponent(backupName())+':/content';
+await graph(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(backupData())},true);
+localStorage.kp_backupDay=new Date().toDateString();alerts();odStatus(L('Yedek OneDrive’a kaydedildi: ','Back-up bewaard in OneDrive: ')+cfg.folder+'/'+backupName());toast(el('odStatus').textContent)
+}catch(e){odStatus(L('OneDrive yedeği olmadı, paylaş/dosya yedeği açılıyor. ','OneDrive back-up mislukt, delen/bestand wordt geopend. ')+(e.message||e));await kpShareBackup()}};
+window.kpOneDriveRestore=async function(){try{var cfg=odSettings();if(!cfg.clientId){if(el('odRestoreFile'))el('odRestoreFile').click();return}
+odStatus(L('OneDrive’dan yedek aranıyor…','Back-up zoeken in OneDrive…'));
+var r=await graph('/me/drive/root:/'+encodeURIComponent(cfg.folder)+':/children?$select=name,lastModifiedDateTime&$top=100',{},true);var j=await r.json();
+var files=(j.value||[]).filter(function(x){return /backup-offerte.*\.json$/i.test(x.name)}).sort(function(a,b){return String(b.lastModifiedDateTime).localeCompare(String(a.lastModifiedDateTime))});
+if(!files.length)throw new Error(L('Klasörde yedek yok','Geen back-up in map'));
+var name=files[0].name;if(files.length>1){var pick=prompt(L('Hangi yedek? Numara yaz:\n','Welke back-up? Typ nummer:\n')+files.map(function(f,i){return(i+1)+'. '+f.name}).join('\n'),'1');var idx=Math.max(0,Math.min(files.length-1,(+pick||1)-1));name=files[idx].name}
+var rr=await graph('/me/drive/root:/'+encodeURIComponent(cfg.folder)+'/'+encodeURIComponent(name)+':/content',{},true);
+restoreData(await rr.json());
+}catch(e){odStatus(L('OneDrive geri yükleme olmadı. ','Herstellen uit OneDrive mislukt. ')+(e.message||e));alert(el('odStatus').textContent)}};
+function ensureSettingsExtras(){var sec=el('settings');if(!sec||el('kpSettingsExtras'))return;var card=sec.querySelector('.card')||sec;
+var d=document.createElement('div');d.id='kpSettingsExtras';d.className='kpNoPrint';
+d.innerHTML='<h3 data-t="ownEmail"></h3><input id="ownEmail" type="email" autocomplete="email">'+
+'<h3 data-t="priceTemplates"></h3><div class="grid"><div><label data-t="templateName"></label><input id="priceTemplateName"></div>'+
+'<div><label data-t="priceTemplates"></label><select id="priceTemplateSel"></select></div></div>'+
+'<button type="button" class="sec" onclick="kpPriceTemplateSave()" data-t="templateSave"></button>'+
+'<button type="button" class="sec" onclick="kpPriceTemplateApply()" data-t="templateApply"></button>'+
+'<button type="button" class="danger" onclick="kpPriceTemplateDelete()" data-t="templateDelete"></button>'+
+'<h3 data-t="onedrive"></h3><label data-t="odClient"></label><input id="odClientId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">'+
+'<label data-t="odFolder"></label><input id="odFolder" value="Offerte Backup"><select id="odFolderSelect" onchange="document.getElementById(\'odFolder\').value=this.value"></select>'+
+'<div class="row"><button type="button" class="sec" onclick="kpOneDriveConnect()" data-t="odConnect"></button>'+
+'<button type="button" class="green" onclick="kpOneDriveBackup()" data-t="odBackup"></button>'+
+'<button type="button" class="sec" onclick="kpOneDriveRestore()" data-t="odRestore"></button></div>'+
+'<div class="row"><button type="button" class="sec" onclick="kpShareBackup()" data-t="odShare"></button>'+
+'<label class="badge" style="padding:12px;cursor:pointer"><span data-t="odFileRestore"></span><input id="odRestoreFile" type="file" accept=".json,application/json" style="display:none" onchange="kpRestoreFile(this)"></label></div>'+
+'<div id="odStatus" class="badge" style="display:block;padding:10px"></div>'+
+'<details><summary data-t="odSetup" style="font-weight:800;padding:10px 4px"></summary><div id="odSetupText"></div></details>'+
+'<h3 data-t="nextInvoice"></h3><input id="invoiceSeq" type="number" min="0" step="1">'+
+'<button type="button" id="kpInstallBtn" class="sec hidden" onclick="kpInstallApp()" data-t="installApp"></button>';
+card.appendChild(d);
+var s=ls('kp_settings',{});if(el('ownEmail'))el('ownEmail').value=s.ownEmail||s.coEmail||'';if(el('odClientId'))el('odClientId').value=s.odClientId||'';if(el('odFolder'))el('odFolder').value=s.odFolder||'Offerte Backup';
+if(el('invoiceSeq'))el('invoiceSeq').value=+localStorage.kp_invoiceSeq||0;
+if(el('odSetupText'))el('odSetupText').innerHTML=esc(L(
+'Bir kere kurulum: Microsoft Azure > App registrations > New registration. Desteklenen hesap: kişisel Microsoft hesapları. Platform: Single-page application (SPA). Redirect URI: '+location.origin+location.pathname+' . API izinleri: Microsoft Graph Files.ReadWrite + User.Read. Application (client) ID’yi yukarı yapıştır, Ayarları Kaydet, sonra OneDrive’a giriş yap ve klasörü seç. Client ID olmadan paylaş/dosya yedeği çalışır; girişli otomatik OneDrive çalışmaz.',
+'Eenmalige setup: Microsoft Azure > App registrations > New registration. Accounts: persoonlijke Microsoft-accounts. Platform: Single-page application (SPA). Redirect URI: '+location.origin+location.pathname+' . API-rechten: Microsoft Graph Files.ReadWrite + User.Read. Plak Application (client) ID hierboven, bewaar instellingen, meld aan bij OneDrive en kies de map. Zonder Client ID werkt delen/bestand; automatisch OneDrive niet.'));
+renderPriceTemplates();
+document.querySelectorAll('#kpSettingsExtras [data-t]').forEach(function(e){e.textContent=T[lng()][e.dataset.t]||e.dataset.t})}
+window.kpInstallApp=async function(){if(window.__kpInstallPrompt){window.__kpInstallPrompt.prompt();await window.__kpInstallPrompt.userChoice;window.__kpInstallPrompt=null}else alert(L('Tarayıcı menüsünden Ana ekrana ekle / Uygulamayı yükle seç.','Kies in browsermenu Toevoegen aan startscherm / App installeren.'))};
+function priceTemplateData(){var prices={};document.querySelectorAll('.priceIn').forEach(function(e){prices[e.dataset.k]=+e.value||0});
+var vals={};['minArea','glass3','glass4','colorPct','fixedPart','costPct','montageMethod','montagePrice'].forEach(function(k){if(el(k))vals[k]=el(k).value});return{prices:prices,vals:vals}}
+function renderPriceTemplates(){var sel=el('priceTemplateSel');if(!sel)return;var a=ls('kp_priceTemplates',[]);sel.innerHTML=a.map(function(t,i){return '<option value="'+i+'">'+esc(t.name)+'</option>'}).join('')}
+window.kpPriceTemplateSave=function(){var name=(el('priceTemplateName').value||'').trim()||('Şablon '+(ls('kp_priceTemplates',[]).length+1));
+var a=ls('kp_priceTemplates',[]);var i=a.findIndex(function(t){return t.name.toLowerCase()==name.toLowerCase()});var rec=Object.assign({name:name},priceTemplateData());
+if(i>=0)a[i]=rec;else a.push(rec);setLs('kp_priceTemplates',a);renderPriceTemplates();toast(L('Fiyat şablonu kaydedildi','Prijssjabloon bewaard'))};
+window.kpPriceTemplateApply=function(){var a=ls('kp_priceTemplates',[]);var t=a[+el('priceTemplateSel').value];if(!t)return;
+document.querySelectorAll('.priceIn').forEach(function(e){if(t.prices&&t.prices[e.dataset.k]!=null)e.value=t.prices[e.dataset.k]});
+Object.keys(t.vals||{}).forEach(function(k){if(el(k))el(k).value=t.vals[k]});if(typeof calc=='function')calc();toast(L('Fiyat şablonu uygulandı; kalıcı olması için Kaydet’e bas.','Prijssjabloon toegepast; tik Bewaren om te behouden.'))};
+window.kpPriceTemplateDelete=function(){var a=ls('kp_priceTemplates',[]);var i=+el('priceTemplateSel').value;if(!a[i])return;if(!confirm(L('Şablon silinsin mi?','Sjabloon verwijderen?')))return;a.splice(i,1);setLs('kp_priceTemplates',a);renderPriceTemplates()};
+saveSettings=function(){ORIGF.saveSettings();var s=ls('kp_settings',{});ensureSettingsExtras();
+s.ownEmail=el('ownEmail')?el('ownEmail').value.trim():s.ownEmail;s.odClientId=el('odClientId')?el('odClientId').value.trim():'';s.odFolder=el('odFolder')?el('odFolder').value.trim():'Offerte Backup';setLs('kp_settings',s);
+if(el('invoiceSeq'))localStorage.kp_invoiceSeq=Math.max(0,Math.round(+el('invoiceSeq').value||0))};
+loadSettings=function(){ORIGF.loadSettings();ensureSettingsExtras();var s=ls('kp_settings',{});
+if(el('ownEmail'))el('ownEmail').value=s.ownEmail||s.coEmail||'';if(el('odClientId'))el('odClientId').value=s.odClientId||'';if(el('odFolder'))el('odFolder').value=s.odFolder||'Offerte Backup';
+if(el('invoiceSeq'))el('invoiceSeq').value=+localStorage.kp_invoiceSeq||0;syncAddr('coAddr',false)};
+backup=function(){downloadBackup()};
+restore=function(){var f=el('restoreFile')&&el('restoreFile').files[0];if(!f){toast(L('Önce yedek dosyası seç','Kies eerst een back-upbestand'));return}kpRestoreFile(el('restoreFile'))};
+/* 13 profit owner-only detailed */
+calc=function(){ORIGF.calc();var box=el('profitBox');if(!box||!el('priceOn')||!el('priceOn').checked)return;
+try{var t=totals();var pct=+((el('costPct')||{}).value)||0;var cost=t.net*pct/100;var profit=t.net-cost;var margin=t.net?profit/t.net*100:0;
+box.innerHTML='<details class="kpNoPrint" open><summary style="font-weight:800">🔒 '+esc(T[lng()].profitOwner)+'</summary><p>'+L('Maliyet','Kost')+' '+eur(cost)+' · '+L('Kâr','Winst')+' <b>'+eur(profit)+'</b> · '+L('Marj','Marge')+' %'+margin.toFixed(1)+' · '+L('Maliyet oranı','Kostpercentage')+' %'+pct+'</p></details>'}catch(e){}};
+/* 11 today jobs */
+function todayJobs(){var d=today(),out=[];
+ls('kp_montage',[]).forEach(function(m,i){if(m.date==d)out.push({kind:'montage',i:i,name:m.name,addr:m.addr,phone:m.phone,info:m.job})});
+ls('kp_archive',[]).forEach(function(o,i){if(o.planDate==d)out.push({kind:'archive',i:i,name:o.name,addr:o.planAddr||o.address,phone:o.phone,info:o.offerNo})});
+ls('kp_service',[]).forEach(function(s,i){if(s.date==d&&!s.done)out.push({kind:'service',i:i,name:s.name,addr:s.addr,phone:s.phone,info:s.problem})});
+ls('kp_sineklik',[]).forEach(function(s,i){if(s.delivery==d&&!s.delivered)out.push({kind:'sineklik',i:i,name:s.name,addr:s.addr,phone:s.phone,info:'Sineklik '+(s.room||'')})});
+ls('kp_rolluik',[]).forEach(function(s,i){if(s.delivery==d&&!s.delivered)out.push({kind:'rolluik',i:i,name:s.name,addr:s.addr,phone:s.phone,info:'Rolluik '+(s.room||'')})});return out}
+function renderToday(){var sec=document.querySelector('section#montage');if(!sec)return;var box=el('kpTodayJobs');
+if(!box){box=document.createElement('div');box.id='kpTodayJobs';box.className='kpToday';var card=sec.querySelector('.card');var h=card?card.querySelector('h2'):null;
+if(h&&h.nextSibling)card.insertBefore(box,h.nextSibling);else if(card)card.insertBefore(box,card.firstChild)}
+var jobs=todayJobs();box.innerHTML='<h3>📅 '+esc(T[lng()].todayJobs)+' ('+today()+')</h3>'+
+(jobs.length?jobs.map(function(j){return '<div class="item"><b>'+esc(j.name||'')+'</b> '+esc(j.info||'')+'<br>'+esc(j.addr||'')+' '+esc(j.phone||'')+
+'<br>'+(j.addr?'<button type="button" class="sec" onclick="kpNaviAddr(\''+esc(j.addr).replace(/'/g,'\\\'')+'\')">'+esc(T[lng()].navi)+'</button>':'')+
+(j.phone?'<button type="button" class="sec" onclick="window.open(\'https://wa.me/\'+normalizePhone(\''+esc(j.phone).replace(/'/g,'')+'\',\'+32\'),\'_blank\')">WhatsApp</button>':'')+'</div>'}).join('')
+:'<div>'+esc(T[lng()].noToday)+'</div>')}
+renderMontage=function(){ensureAddressFields();ORIGF.renderMontage();renderToday();
+document.querySelectorAll('#mtList .item').forEach(function(it){var b=it.querySelector('button');})};
+/* 2/3/4/10/23 archive */
+function recordTotal(o){if(!o)return 0;if(+o.total>0)return +o.total;
+try{var sub=(o.parts||[]).reduce(function(a,p){return a+pricePart(p)},0);var disc=o.discountType=='eur'?(+o.discount||0):sub*(+o.discount||0)/100;
+var net=Math.max(0,sub-disc);return net*(1+(+o.btw||0)/100)}catch(e){return +o.total||0}}
+function waTemplate(kind,o){var total=recordTotal(o),rem=Math.max(0,total-(+o.paid||0));var nl='',tr='';
+if(kind=='offer'){nl='Beste '+o.name+', uw offerte '+(o.offerNo||'')+' is klaar. Totaal: '+eur(total)+'. Laat gerust weten als u vragen heeft. Met vriendelijke groeten';
+tr='Merhaba '+o.name+', '+(o.offerNo||'')+' numaralı offerteniz hazır. Toplam: '+eur(total)+'. Sorunuz olursa yazın. Saygılarımızla'}
+else if(kind=='montage'){nl='Beste '+o.name+', herinnering: montage op '+(o.planDate||'-')+' op '+(o.planAddr||o.address||'')+'. Gelieve toegang vrij te maken. Met vriendelijke groeten';
+tr='Merhaba '+o.name+', hatırlatma: montaj '+(o.planDate||'-')+' tarihinde '+(o.planAddr||o.address||'')+' adresinde. Lütfen çalışma alanını boşaltın. Saygılarımızla'}
+else if(kind=='payment'){nl='Beste '+o.name+', herinnering: voor offerte '+(o.offerNo||'')+' staat nog '+eur(rem)+' open'+(o.payDue?' (vervaldatum '+o.payDue+')':'')+'. Gelieve tijdig te betalen. Met vriendelijke groeten';
+tr='Merhaba '+o.name+', hatırlatma: '+(o.offerNo||'')+' numaralı offerte için kalan '+eur(rem)+(o.payDue?' (son ödeme '+o.payDue+')':'')+'. Zamanında ödemenizi rica ederiz. Saygılarımızla'}
+else{nl='Beste '+o.name+', het werk is klaar. Bedankt voor uw vertrouwen. Bij vragen kunt u ons altijd contacteren. Met vriendelijke groeten';
+tr='Merhaba '+o.name+', iş tamamlandı. Güveniniz için teşekkürler. Sorunuz olursa bize yazabilirsiniz. Saygılarımızla'}
+return nl+'\n---\n'+tr}
+window.kpWaTemplate=function(i,kind){var o=ls('kp_archive',[])[i];if(!o)return;
+window.open('https://wa.me/'+normalizePhone(o.phone||'',o.phoneCC||'+32')+'?text='+encodeURIComponent(waTemplate(kind,o)),'_blank')};
+window.kpJobSave=function(i){var a=ls('kp_archive',[]);if(!a[i])return;a[i].jobLocked=true;a[i].jobSavedAt=new Date().toISOString();setLs('kp_archive',a);renderArchive();var b=el('kpJob'+i);if(b)b.classList.remove('hidden');toast(T[lng()].jobLocked)};
+window.kpJobEdit=function(i){var a=ls('kp_archive',[]);if(!a[i])return;a[i].jobLocked=false;setLs('kp_archive',a);renderArchive();var b=el('kpJob'+i);if(b)b.classList.remove('hidden')};
+renderArchive=function(){ORIGF.renderArchive();var list=el('archiveList');if(!list)return;var a=ls('kp_archive',[]);
+var items=list.querySelectorAll(':scope > .item');
+if(!a.length||!items.length){list.innerHTML='<div class="item"><b>'+esc(T[lng()].archiveEmpty)+'</b><br><button type="button" class="green" onclick="show(\'home\')">'+esc(T[lng()].goHome)+'</button></div>';return}
+items.forEach(function(it){var txt=it.textContent;var idx=a.findIndex(function(o){return txt.indexOf(o.offerNo)>=0&&txt.indexOf(o.name)>=0});if(idx<0)return;var o=a[idx];
+var total=recordTotal(o),paid=+o.paid||0,rem=Math.max(0,total-paid);
+var extra=it.lastElementChild;if(extra&&extra.querySelector&&extra.firstElementChild&&/Toplam|Totaal/.test(extra.firstElementChild.textContent)){
+extra.firstElementChild.innerHTML=esc(T[lng()].total)+' '+eur(total)+' · '+esc(T[lng()].received)+' '+eur(paid)+' · <b>'+esc(T[lng()].remaining)+' '+eur(rem)+'</b>'+(o.payDue?' · '+L('Son ödeme','Vervaldatum')+' '+esc(o.payDue):'')+(o.invoiceNo?' · '+L('Fatura','Factuur')+' '+esc(o.invoiceNo):'')}
+it.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()==T[lng()].jobFile||/İş Dosyası|Werkdossier/.test(b.textContent)){b.classList.add('kpJobBtn');b.textContent='📁 '+T[lng()].jobFile}});
+if(!it.querySelector('.kpArchExtra')){var d=document.createElement('div');d.className='kpArchExtra';
+d.innerHTML=(o.custNote?'<div class="badge" style="display:block;padding:9px;margin:6px 0">📌 '+esc(T[lng()].custNote)+': '+esc(o.custNote)+'</div>':'')+
+'<details class="kpNoPrint"><summary style="font-weight:800;padding:8px 4px">💬 '+esc(T[lng()].waTemplates)+'</summary>'+
+[['offer','waOffer'],['montage','waMontage'],['payment','waPayment'],['done','waDone']].map(function(x){return '<button type="button" class="sec" onclick="kpWaTemplate('+idx+',\''+x[0]+'\')">'+esc(T[lng()][x[1]])+'</button>'}).join('')+'</details>'+
+'<button type="button" class="sec" onclick="kpEmailMine(\'job\','+idx+')">✉ '+esc(T[lng()].emailJobDoc)+'</button>'+
+((o.planAddr||o.address)?'<button type="button" class="sec" onclick="kpNaviAddr(\''+esc(o.planAddr||o.address).replace(/'/g,'\\\'')+'\')">'+esc(T[lng()].navi)+'</button>':'');
+it.appendChild(d)}
+var box=el('kpJob'+idx);if(box&&!box.querySelector('.kpJobControls')){var c=document.createElement('div');c.className='kpJobControls';
+c.innerHTML='<div class="badge '+(o.jobLocked?'green':'orange')+'" style="display:block;padding:9px;margin:6px 0">'+(o.jobLocked?esc(T[lng()].jobLocked):L('Düzenlenebilir','Bewerkbaar'))+'</div>'+
+(o.custNote?'<div>📌 '+esc(T[lng()].custNote)+': '+esc(o.custNote)+'</div>':'')+
+'<button type="button" class="green" onclick="kpJobSave('+idx+')" '+(o.jobLocked?'style="display:none"':'')+'>'+esc(T[lng()].jobSave)+'</button>'+
+'<button type="button" class="sec" onclick="kpJobEdit('+idx+')" '+(o.jobLocked?'':'style="display:none"')+'>'+esc(T[lng()].jobEdit)+'</button>';
+box.insertBefore(c,box.firstChild)}
+if(box&&o.jobLocked){box.querySelectorAll('input,textarea,select').forEach(function(x){x.disabled=true});
+box.querySelectorAll('button.danger').forEach(function(b){b.disabled=true;b.style.opacity=.45})}
+})};
+/* snapshot/load/new/invoice */
+snapshot=function(){ensureAddressFields();ensureCustomerNote();var o=ORIGF.snapshot();
+o.address=composeAddr('addr');o.addrParts=addrObj('addr');o.planAddr=composeAddr('planAddr')||o.address;o.planAddrParts=addrObj('planAddr');
+o.invoiceAddr=composeAddr('invoiceAddr');o.invoiceAddrParts=addrObj('invoiceAddr');
+o.custNote=el('custNote')?el('custNote').value:'';o.total=(typeof totals=='function'?totals().total:o.total);o.paid=+((el('paid')||{}).value)||0;
+var old=ls('kp_archive',[]).find(function(x){return x.offerNo==o.offerNo&&x.name==o.name});
+if(old){o.jobStatus=window.__kpJobStatus&&Object.keys(window.__kpJobStatus).length?window.__kpJobStatus:(old.jobStatus||o.jobStatus);
+o.jobPhotos=window.__kpJobPhotos&&(window.__kpJobPhotos.before.length||window.__kpJobPhotos.after.length)?window.__kpJobPhotos:(old.jobPhotos||o.jobPhotos);
+o.jobLocked=!!old.jobLocked}return o};
+loadOffer=function(i){var rec=ls('kp_archive',[])[i];ORIGF.loadOffer(i);ensureAddressFields();ensureCustomerNote();
+if(rec){setAddrObj('addr',rec.addrParts,rec.address||'');setAddrObj('planAddr',rec.planAddrParts,rec.planAddr||rec.address||'');setAddrObj('invoiceAddr',rec.invoiceAddrParts,rec.invoiceAddr||'');
+if(el('custNote'))el('custNote').value=rec.custNote||''}};
+newCustomer=function(){ORIGF.newCustomer();ensureAddressFields();ensureCustomerNote();
+['addr','planAddr','invoiceAddr'].forEach(function(b){setAddrObj(b,{street:'',no:'',postcode:'',city:''})});
+if(el('custNote'))el('custNote').value='';try{invoiceNo=''}catch(e){}};
+repeatOffer=function(i){ORIGF.repeatOffer(i);try{invoiceNo=''}catch(e){}var rec=ls('kp_archive',[])[i];if(rec&&el('custNote'))el('custNote').value=rec.custNote||''};
+invoice=function(){var before=(typeof invoiceNo!=='undefined'?invoiceNo:'');ORIGF.invoice();
+var no=(typeof invoiceNo!=='undefined'?invoiceNo:'');
+if(no&&no!==before){var a=ls('kp_archive',[]);var idx=a.findIndex(function(o){return o.offerNo==(el('offerNo')?el('offerNo').value:'')&&o.name==custName()});
+if(idx>=0){a[idx].invoiceNo=no;setLs('kp_archive',a)}if(el('invoiceSeq'))el('invoiceSeq').value=+localStorage.kp_invoiceSeq||0}
+return no};
+/* structured address in other records + service nav */
+function attachAddr(key,base){var a=ls(key,[]);if(a[0]){a[0].addr=composeAddr(base)||a[0].addr;a[0].addrParts=addrObj(base);setLs(key,a)}}
+saveSineklik=function(){ensureAddressFields();syncAddr('skAddr',true);ORIGF.saveSineklik();attachAddr('kp_sineklik','skAddr');renderSineklik()};
+saveRolluik=function(){ensureAddressFields();syncAddr('rlAddr',true);ORIGF.saveRolluik();attachAddr('kp_rolluik','rlAddr');renderRolluik()};
+addService=function(){ensureAddressFields();syncAddr('svAddr',true);ORIGF.addService();attachAddr('kp_service','svAddr');renderService();alerts()};
+renderService=function(){ORIGF.renderService();var a=ls('kp_service',[]);document.querySelectorAll('#svList > .item').forEach(function(it,i){var s=a[i];if(s&&s.addr&&!it.querySelector('.kpSvcNav')){var b=document.createElement('button');b.className='sec kpSvcNav';b.textContent=T[lng()].navi;b.onclick=function(){kpNaviAddr(s.addr)};it.appendChild(b)}})};
+renderCalendar=function(){ORIGF.renderCalendar();document.querySelectorAll('#calList a[href*="maps/search"]').forEach(function(a){try{var u=new URL(a.href);var q=u.searchParams.get('query')||'';a.href=mapsDir(q.replace(/^[^\wÀ-ÿ]+/,'').replace(/^\S+\s+/,'').trim()||q)}catch(e){}})};
+var origMontageSave=window.kpMontageSave;
+if(origMontageSave)window.kpMontageSave=function(){ensureAddressFields();syncAddr('mtAddr',true);origMontageSave();var a=ls('kp_montage',[]);if(a[0]){a[0].addr=composeAddr('mtAddr')||a[0].addr;a[0].addrParts=addrObj('mtAddr');setLs('kp_montage',a)}renderMontage()};
+var origMontageNavi=window.kpMontageNavi;
+if(origMontageNavi)window.kpMontageNavi=function(i){var m=ls('kp_montage',[])[i];if(m)kpNaviAddr(m.addr)};
+/* 17 handle colour + 18 rooster section */
+var HANDLE_COLORS=[['Wit / Beyaz','#f6f6f6'],['Antraciet RAL 7016 / Antrasit','#383e42'],['Zwart / Siyah','#111111'],['Zilver / Gümüş inox','#c0c8ce'],['Goud / Altın','#c9a227'],['Bruin / Kahverengi','#6d4c41']];
+function handleHex(v){var f=HANDLE_COLORS.find(function(c){return c[0]==v});if(f)return f[1];
+if(/7016|Antra|Antrasit/i.test(v||''))return'#383e42';if(/Zwart|Siyah/i.test(v||''))return'#111111';
+if(/Zilver|Gümüş|inox/i.test(v||''))return'#c0c8ce';if(/Goud|Altın/i.test(v||''))return'#c9a227';return'#f6f6f6'}
+function ensureHardwareFields(){var panel=el('pDonanim');if(!panel)return;
+if(!el('handleColor')){var grid=panel.querySelector('.grid')||panel;var d=document.createElement('div');d.className='hw hw-door hw-window';
+d.innerHTML='<label data-t="handleColor"></label><select id="handleColor" onchange="draw()">'+HANDLE_COLORS.map(function(c){return '<option>'+esc(c[0])+'</option>'}).join('')+'</select>';grid.appendChild(d)}
+if(!el('roosterSection')){var r=el('rooster');if(r){var d2=document.createElement('div');d2.className='hw hw-window';
+d2.innerHTML='<label data-t="roosterSection"></label><select id="roosterSection" onchange="draw()"></select>';r.closest('.hw').parentNode.insertBefore(d2,r.closest('.hw').nextSibling)}}
+document.querySelectorAll('#pDonanim [data-t]').forEach(function(e){if(T[lng()][e.dataset.t])e.textContent=T[lng()][e.dataset.t]});
+populateRoosterSections()}
+function sectionLabel(s,i){var pos={main:L('Ana','Hoofd'),left:L('Sol','Links'),right:L('Sağ','Rechts'),top:L('Üst','Boven')}[s.pos]||s.pos;
+return pos+' '+(s.mat?'mat':s.kind||'vast')+' '+(Math.round(+s.w||0))+'mm'}
+function populateRoosterSections(){var sel=el('roosterSection');if(!sel||typeof sections==='undefined')return;var v=sel.value;
+sel.innerHTML=(sections||[]).map(function(s,i){return '<option value="'+i+'">'+esc(sectionLabel(s,i))+'</option>'}).join('');
+if(v!==''&&sel.querySelector('option[value="'+v+'"]'))sel.value=v}
+current=function(){ensureHardwareFields();var p=ORIGF.current();p.handleColor=el('handleColor')?el('handleColor').value:HANDLE_COLORS[0][0];
+p.roosterSection=el('roosterSection')?el('roosterSection').value:'0';
+var s=(typeof sections!=='undefined'&&sections)?sections[+p.roosterSection]:null;p.roosterSectionLabel=s?sectionLabel(s,+p.roosterSection):'';return p};
+newPart=function(t){ORIGF.newPart(t);ensureHardwareFields();if(el('handleColor'))el('handleColor').value=HANDLE_COLORS[0][0];if(el('roosterSection'))el('roosterSection').value='0';populateRoosterSections()};
+editPart=function(i){var p=(typeof parts!=='undefined'?parts[i]:null);ORIGF.editPart(i);ensureHardwareFields();
+if(el('handleColor'))el('handleColor').value=(p&&p.handleColor)||HANDLE_COLORS[0][0];
+populateRoosterSections();if(el('roosterSection')&&p&&p.roosterSection!=null)el('roosterSection').value=String(p.roosterSection);draw()};
+draw=function(){ensureHardwareFields();populateRoosterSections();ORIGF.draw();populateRoosterSections()};
+/* 15 contrast + 16 remote + handle/rooster drawing */
+function luminance(hex){hex=String(hex||'').replace('#','');if(hex.length==3)hex=hex.split('').map(function(c){return c+c}).join('');
+if(hex.length!=6)return 1;var r=parseInt(hex.slice(0,2),16)/255,g=parseInt(hex.slice(2,4),16)/255,b=parseInt(hex.slice(4,6),16)/255;
+return .2126*r+.7152*g+.0722*b}
+function contrastFix(svg){return svg.replace(/(<rect class="rolluikkast"[^>]*fill=")(#[0-9a-fA-F]{3,6})("[^>]*>\s*<text[^>]*fill=")(#[0-9a-fA-F]{3,6}|#fff|#123)(")/g,
+function(m,a,fill,b,old,c){return a+fill+b+(luminance(fill)>.55?'#123':'#ffffff')+c})}
+function remoteCount(p){if(!p)return 0;
+if(p.type=='window'&&p.addRolluik){if(p.rolluikMotor=='manual'||/zonder/.test(p.rolluikMotor||''))return 0;return Math.max(0,Math.round(+p.rolluikRemote||1))}
+if(p.type=='garage'){if(p.garageMotor=='manual')return 0;return Math.max(0,Math.round(p.garageRemote==null?2:+p.garageRemote||0))}return 0}
+function remoteOverlay(p,svg){var n=remoteCount(p);if(!n||svg.indexOf('kp-remote-xn')>=0)return svg;
+var vb=(svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)||[]);var W=+vb[1]||1200,H=+vb[2]||1400;
+var x=W-190,y=90;var chunk='<g class="kp-remote-xn" data-remote-count="'+n+'" pointer-events="none">'+
+'<rect x="'+x+'" y="'+y+'" width="92" height="168" rx="24" fill="#263238" stroke="#90a4ae" stroke-width="7"/>'+
+'<path d="M'+(x+24)+' '+(y+48)+' a32 32 0 0 1 44 0 M'+(x+34)+' '+(y+62)+' a20 20 0 0 1 24 0" fill="none" stroke="#2ee66b" stroke-width="7" stroke-linecap="round"/>'+
+'<circle cx="'+(x+46)+'" cy="'+(y+76)+'" r="8" fill="#2ee66b"/><rect x="'+(x+20)+'" y="'+(y+96)+'" width="52" height="24" rx="12" fill="#eceff1"/><rect x="'+(x+20)+'" y="'+(y+130)+'" width="52" height="24" rx="12" fill="#90a4ae"/>'+
+'<text x="'+(x+104)+'" y="'+(y+112)+'" font-size="58" font-weight="bold" fill="#123">x'+n+'</text></g>';
+return svg.replace('</svg>',chunk+'</svg>')}
+function handleRecolor(p,svg){if(!p||(p.type!='door'&&p.type!='window'))return svg;var hex=handleHex(p.handleColor);
+var protectedChunks=[];svg=svg.replace(/<g class="[^"]*lockable-handle"[\s\S]*?<\/g>/g,function(m){protectedChunks.push(m);return '\u0001'+(protectedChunks.length-1)+'\u0002'});
+svg=svg.replace(/(<(?:rect|circle|path)[^>]*?)fill="#123"/g,'$1fill="'+hex+'" data-handle-color="'+esc(p.handleColor||HANDLE_COLORS[0][0])+'"');
+svg=svg.replace(/\u0001(\d+)\u0002/g,function(m,i){return protectedChunks[+i]});return svg}
+function roosterOverlay(p,svg){if(!p||p.type!='window'||!p.rooster||p.rooster=='-')return svg;
+var secs=(p.sections&&p.sections.length)?p.sections:[{pos:'main',kind:'vast',w:+p.width||1000}];
+var idx=Math.max(0,Math.min(secs.length-1,+p.roosterSection||0));var sel=secs[idx];
+var cols=secs.filter(function(s){return s.pos!='top'});var tops=secs.filter(function(s){return s.pos=='top'});
+var totW=cols.reduce(function(a,s){return a+(+s.w||0)},0)||+p.width||1000;var H=+p.height||1400;
+var topH=tops.length?Math.min(1500,Math.max(100,Math.max.apply(null,tops.map(function(s){return +s.h||0}))||320)):0;
+var rollH=p.addRolluik?Math.round(H*.18)+70:0;var x0=80,y0=60+topH+rollH,x=x0,w=+sel.w||totW,y=y0;
+if(sel.pos=='top'){var before=tops.slice(0,tops.indexOf(sel)).reduce(function(a,s){return a+(+s.w||0)},0);
+var sum=tops.reduce(function(a,s){return a+(+s.w||0)},0)||totW;x=x0+totW*before/sum;w=totW*(+sel.w||0)/sum;y=y0-topH}
+else{var bi=cols.indexOf(sel);x=x0+cols.slice(0,bi).reduce(function(a,s){return a+(+s.w||0)},0)}
+var rw=Math.max(180,w*.72),rx=x+(w-rw)/2,ry=y+42;
+var slats='';for(var i=0;i<4;i++)slats+='<rect x="'+(rx+18)+'" y="'+(ry+16+i*24)+'" width="'+(rw-36)+'" height="12" rx="6" fill="#546e7a"/>';
+var chunk='<g class="kp-rooster" data-rooster-section="'+idx+'" data-rooster-label="'+esc(p.roosterSectionLabel||sectionLabel(sel,idx))+'" pointer-events="none">'+
+'<rect x="'+rx+'" y="'+ry+'" width="'+rw+'" height="116" rx="14" fill="#eceff1" stroke="#123" stroke-width="9"/>'+slats+
+'<text x="'+(x+w/2)+'" y="'+(ry+152)+'" text-anchor="middle" font-size="38" font-weight="bold" fill="#123">rooster</text></g>';
+return svg.replace('</svg>',chunk+'</svg>')}
+svgFor=function(p,interactive){var out=ORIGF.svgFor(p,interactive);out=handleRecolor(p,out);out=roosterOverlay(p,out);out=contrastFix(out);out=remoteOverlay(p,out);return out};
+rolluikSVG=function(s){var out=ORIGF.rolluikSVG(s);out=contrastFix(out);
+var n=0;if(s&&s.motor!='manual'&&!/zonder/.test(s.motor||''))n=Math.max(0,Math.round(s.remoteCount==null?1:+s.remoteCount||0));
+if(n&&out.indexOf('kp-remote-xn')<0)out=out.replace('</svg>','<g class="kp-remote-xn" data-remote-count="'+n+'"><rect x="178" y="52" width="26" height="48" rx="7" fill="#263238"/><circle cx="191" cy="68" r="4" fill="#2ee66b"/><text x="191" y="122" text-anchor="middle" font-size="17" font-weight="bold" fill="#123">x'+n+'</text></g></svg>');
+return out};
+/* offerte lines handle/rooster/remote, profit never included */
+offerHTML=function(docType){var html=ORIGF.offerHTML(docType);var l=el('offerLang')?el('offerLang').value:'nl';
+var chunks=html.split('<div class=item>');
+if(chunks.length>1&&typeof parts!=='undefined'){parts.forEach(function(p,i){if(!chunks[i+1])return;var lines=[];
+if(p.type=='door'||p.type=='window')lines.push(((O[l]&&O[l].handleColor)||'Kleur kruk')+': '+(p.handleColor||HANDLE_COLORS[0][0]));
+if(p.type=='window'&&p.rooster&&p.rooster!='-')lines.push(((O[l]&&O[l].roosterSection)||'Rooster')+': '+(p.roosterSectionLabel||sectionLabel((p.sections||[])[+p.roosterSection||0]||{pos:'main',kind:'vast',w:p.width},+p.roosterSection||0)));
+var n=remoteCount(p);if(n)lines.push('x'+n+' '+((O[l]&&O[l].remote)||'afstandsbediening(en)'));
+if(lines.length)chunks[i+1]=chunks[i+1].replace('</p>','<br>'+lines.map(esc).join('<br>')+'</p>')});html=chunks.join('<div class=item>')}
+html=html.replace(/<details[^>]*>[\s\S]*?(?:Sadece sana|Alleen voor jou)[\s\S]*?<\/details>/g,'');
+return html};
+/* lifecycle */
+applyLang=function(){ORIGF.applyLang();ensureAddressFields();ensureCustomerNote();ensureEmailMine();ensureSettingsExtras();ensureRemaining();ensureHardwareFields();
+document.querySelectorAll('[data-t]').forEach(function(e){if(T[lng()][e.dataset.t])e.textContent=T[lng()][e.dataset.t]});
+updateRemaining();renderToday();if(el('archive')&&!el('archive').classList.contains('hidden'))renderArchive()};
+show=function(id){ORIGF.show(id);ensureAddressFields();ensureSettingsExtras();
+if(id=='montage')renderToday();if(id=='archive')renderArchive();if(id=='settings')renderPriceTemplates();updateRemaining()};
+alerts=function(){var r=ORIGF.alerts();return r};
+/* init */
+ensureAddressFields();ensureCustomerNote();ensureEmailMine();ensureSettingsExtras();ensureRemaining();ensureHardwareFields();
+if(el('coAddr'))syncAddr('coAddr',false);
+document.querySelectorAll('[data-t]').forEach(function(e){if(T[lng()][e.dataset.t])e.textContent=T[lng()][e.dataset.t]});
+updateRemaining();renderToday();
+if(el('archiveList'))renderArchive();
+if(typeof alerts=='function')alerts();
+window.KP_PATCH_F={recordTotal:recordTotal,waTemplate:waTemplate,composeAddr:composeAddr,parseAddr:parseAddr,mapsDir:mapsDir,
+remoteCount:remoteCount,handleHex:handleHex,contrastFix:contrastFix,todayJobs:todayJobs,backupData:backupData,odSettings:odSettings,
+updateRemaining:updateRemaining,docSummary:docSummary};
+})();
+</script>
+
 </body></html>
