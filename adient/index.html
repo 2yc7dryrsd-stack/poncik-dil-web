@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00465B">
+<meta name="application-name" content="Adient">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adient">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Adient Koltuk Hesaplayıcı</title>
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2300465B'/%3E%3Cpath d='M18 84 L44 40 M56 30 L78 12' stroke='%23BFD732' stroke-width='9' stroke-linecap='round'/%3E%3Ctext x='50' y='66' font-family='Arial' font-size='34' font-weight='900' font-style='italic' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6f5;--card:#ffffff;--ink:#102a33;--muted:#616265;--teal:#074F71;--dark:#00465B;--lime:#BFD732;--line:#d8e0e2;--warn-bg:#fff3d6;--warn-ink:#7a5200;--bad:#b3261e;--good:#2e7d32;--radius:18px;--pad:16px;--btn:56px}
+body.night{--bg:#06222e;--card:#0b3342;--ink:#eef6f8;--muted:#b9cdd3;--line:#1d4c5e;--warn-bg:#4a3a10;--warn-ink:#ffe1a0}
+body.large{font-size:19px;--pad:20px;--btn:68px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:18px 14px 110px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.logo{width:190px;max-width:52vw;height:auto;display:block}
+.logo text{fill:var(--dark);font-family:Arial,Helvetica,sans-serif;font-weight:900;font-style:italic}
+body.night .logo text{fill:#fff}
+.clock{text-align:right;flex:none}.clock small{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+.clock b{font-size:clamp(28px,7vw,40px);font-variant-numeric:tabular-nums}
+.clock span{display:block;color:var(--muted);font-weight:700;font-size:14px;margin-top:2px}
+h1{font-size:clamp(28px,7vw,40px);margin:10px 0 4px;letter-spacing:-.02em}
+h2{font-size:21px;margin:26px 0 12px}h3{font-size:17px;margin:20px 0 10px}
+.sub{color:var(--muted);line-height:1.45}
+.langrow{display:flex;gap:8px;margin-top:10px}
+.langrow button{flex:0 0 auto;padding:10px 18px;border-radius:99px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font:inherit;font-weight:800;cursor:pointer;min-height:46px}
+body.night .langrow button{color:var(--ink)}
+.langrow button.sel{background:var(--dark);color:#fff;border-color:var(--dark)}
+.shifts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 6px}
+.shift{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:left;cursor:pointer;min-height:104px;color:var(--ink);font:inherit;width:100%}
+.shift b{display:block;font-size:18px;line-height:1.15}.shift span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.shift time{display:block;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}
+.shift.sel{background:var(--dark);border-color:var(--dark);color:#fff}.shift.sel span{color:#cfe3ea}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:var(--pad);text-align:left;cursor:pointer;color:var(--ink);font:inherit;width:100%;min-height:96px}
+.mode b{display:block;font-size:18px}.mode span{display:block;color:var(--muted);font-size:14px;margin-top:5px;line-height:1.35}
+.mode.sel{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime) inset}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:20px;align-items:end}
+.field{margin-top:16px}label{font-weight:700;display:block;margin-bottom:8px}label small{color:var(--muted);font-weight:600}
+input,select,textarea{width:100%;padding:15px;font-size:20px;font-weight:700;border:2px solid var(--teal);border-radius:15px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums;font-family:inherit}
+textarea{font-size:16px;font-weight:600;min-height:74px}
+input[type=time]{text-align:center}
+.slexrow{display:grid;grid-template-columns:64px 1fr 64px;gap:8px}
+.slexrow button{font-size:28px;font-weight:900;border:none;border-radius:15px;background:var(--teal);color:#fff;cursor:pointer;min-height:60px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btnrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+button.btn{padding:14px 10px;font-size:16px;font-weight:800;border-radius:15px;cursor:pointer;min-height:var(--btn);font:inherit;background:var(--card);border:2px solid var(--teal);color:var(--teal)}
+body.night button.btn{color:var(--ink)}
+button.btn.primary{background:var(--dark);border-color:var(--dark);color:#fff}
+button.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+button.btn.danger{border-color:var(--bad);color:var(--bad)}
+button.btn.on{background:var(--lime);border-color:var(--lime);color:var(--dark)}
+.big{margin-top:24px;background:var(--dark);color:#fff;border-radius:24px;padding:24px;box-shadow:0 14px 30px rgba(0,70,91,.25)}
+.big small{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;color:#cfe3ea;text-transform:uppercase}
+.big .num{font-size:clamp(46px,14vw,78px);font-weight:900;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
+.big .sub2{color:#cfe3ea;font-weight:600;margin-top:8px;line-height:1.5}
+.progress{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+.progress b{font-size:26px}.bar{height:16px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .4s}
+.warn{display:none;margin-top:16px;background:var(--warn-bg);color:var(--warn-ink);border:2px solid #ecd28a;border-radius:15px;padding:15px;font-weight:700;line-height:1.45}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.info{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:15px}
+.info small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.info b{display:block;font-size:23px;margin-top:6px;line-height:1.2;font-variant-numeric:tabular-nums}
+.info span{display:block;color:var(--muted);font-size:14px;margin-top:4px;line-height:1.4}
+.info.badcard{border-color:#e3a49e}.geride{color:var(--bad)}.ileride{color:var(--good)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;margin-top:12px;font-variant-numeric:tabular-nums}
+th{background:var(--dark);color:#fff;padding:11px 2px;font-size:12px;line-height:1.25;overflow-wrap:break-word}td{padding:10px 2px;text-align:center;border-top:1px solid var(--line);font-size:14px;overflow-wrap:break-word}
+td.saat{font-weight:700;white-space:nowrap;font-size:12.5px;letter-spacing:-.02em}td.son{font-weight:900;font-size:16px;color:var(--teal)}body.night td.son{color:var(--lime)}
+tr.aktif td{background:rgba(191,215,50,.22)}tr.mola td{color:var(--muted);font-size:13px;font-weight:700;padding:8px 4px}
+td input.duz{width:100%;max-width:54px;padding:8px 2px;font-size:16px;border:2px solid var(--line);border-radius:11px;text-align:center}
+.probplus{position:relative;width:38px;height:42px;border-radius:12px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
+body.night .probplus{color:var(--lime);border-color:var(--lime)}
+.probcount{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;font-weight:900;line-height:20px}
+.shiftstatus{margin-top:10px;background:var(--card);border:2px solid var(--lime);border-radius:15px;padding:13px 15px;font-weight:800;font-size:17px;text-align:center}
+.phraserow{display:grid;grid-template-columns:1fr 56px;gap:8px;align-items:end}
+.phraserow button{height:56px;border-radius:15px;border:2px solid var(--teal);background:var(--lime);color:var(--dark);font-size:26px;font-weight:900;cursor:pointer}
+.probbox{max-height:92vh;overflow-y:auto;text-align:left}
+.probbox input,.probbox select,.probbox textarea{font-size:17px;padding:12px}
+.dayproblems{margin-top:10px;background:var(--bg);border:2px solid var(--line);border-radius:15px;padding:12px 14px}
+.dayproblems h4{margin:12px 0 6px;font-size:15px}.dayproblems h4:first-child{margin-top:0}
+.dayproblems .pline{color:var(--ink);font-size:14px;line-height:1.5;padding:6px 0;border-top:1px solid var(--line)}
+td input.duz.dolu{border-color:var(--lime)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:var(--pad);margin-top:14px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:15px;padding:13px 15px;margin-top:10px}
+.item b{display:block}.item span{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}
+.item .acts{flex:none;display:flex;gap:6px}.item .acts button{border:2px solid var(--line);background:none;color:var(--ink);border-radius:11px;font-size:17px;padding:9px 11px;cursor:pointer;min-height:46px}
+.seg{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.seg button{padding:11px 15px;border-radius:99px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+body.night .seg button{color:var(--ink)}.seg button.sel{background:var(--dark);color:#fff;border-color:var(--dark)}
+.chart{margin-top:14px}.crow{display:grid;grid-template-columns:86px 1fr 64px;gap:9px;align-items:center;margin-top:9px;font-size:14px;font-weight:700}
+.ctrack{position:relative;height:24px;background:var(--line);border-radius:8px;overflow:visible}
+.cfill{height:100%;background:var(--teal);border-radius:8px;min-width:2px}
+.cmark{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--bad);border-radius:2px}
+pre.report{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:var(--pad);font-family:inherit;font-size:16px;line-height:1.55}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.setrow:first-child{border-top:none}.setrow b{display:block}.setrow span{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.4}
+.setrow select,.setrow input{width:auto;min-width:128px;font-size:17px;padding:11px}
+.switch{flex:none;width:66px;height:40px;border-radius:99px;border:2px solid var(--line);background:var(--line);position:relative;cursor:pointer}
+.switch i{position:absolute;top:3px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on{background:var(--lime);border-color:var(--lime)}.switch.on i{left:28px}
+.blkrow{display:grid;grid-template-columns:1fr 1fr 84px;gap:8px;margin-top:9px}.blkrow input{font-size:16px;padding:11px 7px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50}
+nav.tabs button{border:none;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:13px;padding:9px 2px;border-radius:13px;cursor:pointer;min-height:56px}
+nav.tabs button .ico{display:block;font-size:21px;margin-bottom:2px}
+nav.tabs button.sel{background:var(--dark);color:#fff}
+section.tab{display:none}section.tab.sel{display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,30,40,.82);z-index:80;padding:20px;align-items:center;justify-content:center}
+.modal.open{display:flex}.modal .box{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:520px;width:100%}
+video{width:100%;border-radius:14px;background:#000}
+.note{color:var(--muted);font-size:14px;line-height:1.55;margin-top:16px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.shift b{font-size:15px}.shift time{font-size:13px}.shift span{font-size:12px}td{padding:9px 1px;font-size:13px}th{padding:10px 1px;font-size:11px}td.saat{font-size:11.5px}td.son{font-size:14px}.probplus{width:34px;height:40px}.btnrow3{grid-template-columns:1fr 1fr 1fr}.crow{grid-template-columns:70px 1fr 54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <svg class="logo" viewBox="0 0 230 52" role="img" aria-label="ADIENT">
+        <path d="M4 50 L26 29" stroke="#BFD732" stroke-width="7" stroke-linecap="round"/>
+        <path d="M48 17 L64 2" stroke="#BFD732" stroke-width="7" stroke-linecap="round"/>
+        <text x="30" y="40" font-size="36" letter-spacing="2">ADIENT</text>
+      </svg>
+      <div class="langrow" id="langrow"></div>
+    </div>
+    <div class="clock"><small id="clock-label"></small><b id="saat">--:--:--</b><span id="countdown"></span></div>
+  </div>
+  <div id="tab-calc" class="tabwrap"></div>
+  <div id="tab-down" class="tabwrap"></div>
+  <div id="tab-hist" class="tabwrap"></div>
+  <div id="tab-report" class="tabwrap"></div>
+  <div id="tab-set" class="tabwrap"></div>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div class="modal" id="scan-modal"><div class="box">
+  <h2 id="scan-title" style="margin-top:0"></h2>
+  <video id="scan-video" playsinline muted></video>
+  <p class="note" id="scan-msg"></p>
+  <button type="button" class="btn primary" id="scan-close" style="width:100%"></button>
+</div></div>
+<div class="modal" id="prob-modal"><div class="box probbox" id="prob-box"></div></div>
+<input type="file" id="import-file" accept="application/json" style="display:none">
+<script>
+"use strict";
+/*PURE-START*/
+const I18N={
+tr:{title:"Son koltuk numarası",clock:"SAAT",tabCalc:"Hesap",tabDown:"Duruşlar",tabHist:"Geçmiş",tabReport:"Rapor",tabSet:"Ayarlar",
+shiftEarly:"Erken vardiya",shiftLate:"Geç vardiya",shiftNight:"Gece vardiyası",
+whichSlex:"Yazdığın SLEX numarası hangisi?",currentSeat:"Şu anki koltuk",currentSeatSub:"Elindeki koltuğun numarası, şu anki saate göre",
+firstSeat:"Vardiyanın ilk koltuğu",firstSeatSub:"{time} saatinde başlayan ilk koltuğun numarası",
+slex:"SLEX numarası",seatTime:"Bu koltuğun saati",now:"Şimdi",scan:"Barkod oku",voiceIn:"Ses ile yaz",speakOut:"Son numarayı dinle",
+missing:"Şu ana kadar eksik koltuk",missingHint:"varsa yaz, yoksa boş bırak",target:"Günlük hedef",targetHint:"normalde 500; bloklar ona göre bölünür",
+profile:"Hat / model profili",noProfile:"Profil yok",defective:"Hatalı koltuk",note:"Vardiya notu",notePh:"Sonraki vardiyaya veya ekip liderine not",
+user:"Kullanıcı adı",overtime:"Fazla mesai",overtimeSub:"Şu an fazla mesai yoksa kapalı bırak",extraMin:"Ek süre (dakika)",
+warnTime:"Koltuğun saatini gir veya Şimdi düğmesine bas.",warnBreak:"Girdiğin saat ({time}) molada: {from}–{to} arası mola. Koltuğun üretildiği çalışma saatini gir.",
+warnOutside:"Girdiğin saat ({time}) bu vardiyanın dışında ({from}–{to}). Vardiyayı veya saati kontrol et.",
+blockEnd:"{time} — bu bloğun son koltuğu",blockRange:"Blok {from}–{to} · ilk koltuk {first} · vardiyanın son koltuğu {last}",
+shiftLast:"{time} — vardiyanın son koltuğu",enterSlex:"SLEX numarasını yaz, son koltuğu söyleyeyim.",
+firstTotal:"Vardiyanın ilk koltuğu {first} · toplam {total} koltuk",
+status:"Durum",behind:"{n} koltuk geride",onTarget:"Hedefinde",autoCalc:"Eksik girilmedi, otomatik hesap",missingCalc:"Girilen eksik + duruş kaybına göre",
+estimate:"Vardiya sonu tahmini",estimateSub:"Bu hızla son numara yaklaşık {n}",blockRemaining:"Bu blokta kalan",blockEndsIn:"Bloğun bitmesine {t}",
+shiftRemaining:"Vardiyada kalan",workLeft:"Çalışma süresi {t} (molalar hariç)",takt:"Takt süresi",taktSub:"Hedef {target} koltuk · saatte yaklaşık {n} koltuk",
+arrival:"Hedefe varış",arrivalSub:"Normal hızla vardiya bitiminden {t} erken",speed:"Gerekli hız",speedBad:"Hız yetmiyor",speedOk:"Hız yeterli",
+needPace:"Kalan için {n} sn/koltuk gerekli, şu an {m} sn/koltuk",okPace:"Şu an {m} sn/koltuk, kalan için {n} sn/koltuk yeterli",
+nextBreak:"Sonraki mola",breakIn:"{t} sonra",breakAt:"Saat {time} molası başlıyor",onBreak:"Şu an mola",workStarts:"Çalışma {time} başlıyor",
+shiftEndIn:"Vardiya sonu",notStarted:"Vardiya başlamadı",startsAt:"Başlangıç {time}",shiftDone:"Vardiya bitti",
+progress:"Hedef ilerlemesi",progressSub:"{done} / {total} koltuk · hedefe {left} koltuk kaldı",produced:"Yapılan",
+blockTable:"Blok blok hedef",colTime:"Çalışma saati",colSeats:"Koltuk",colFirst:"İlk No",colLast:"Son No",colCorr:"Düzeltme −/+",colProblem:"Sorun / Arıza",addProblem:"Sorun / arıza ekle",probStart:"Başlangıç saati",probWhat:"Sorun ne oldu?",probPhrase:"Hazır cümle seç",probNoPhrase:"Hazır cümle yok (kendim yazacağım)",probSource:"Kimden / neyden kaynaklı?",probSourceDetail:"İsim / bölüm (varsa)",probResolved:"Ne zaman düzeldi?",probAuto:"Süre ve eksik koltuk kendiliğinden hesaplanır.",probPreview:"{min} dakika · {n} eksik koltuk",phraseAdd:"Kendi hazır cümlemi ekle",phraseTr:"Türkçe cümle",phraseNl:"Felemenkçe cümle (isteğe bağlı)",phraseNlHint:"Boş bırakırsan Felemenkçe raporda Türkçe görünür",phraseSave:"Cümleyi kaydet",srcNone:"Belirtilmedi",srcMaintenance:"Bakım",srcMaterial:"Malzeme",srcQuality:"Kalite",srcTeam:"Ekip",srcPlanning:"Planlama",srcOther:"Diğer",statusStartsIn:"Vardiya başlamasına {t} kaldı · Başlangıç {time}",statusBreakIn:"Pauzeye {t} kaldı · Pauze {time}",statusBreakEndsIn:"Şu an pauze · Bitmesine {t} kaldı · Çalışma {time} başlıyor",statusShiftEndsIn:"Vardiyanın bitmesine {t} kaldı · Bitiş {time}",statusEnded:"Vardiya bitti · Bitiş {time}",repProblems:"Sorunlar / arızalar",repSource:"Kaynak",dayProblems:"O günün sorunları / arızaları",noProblems:"O gün sorun/arıza kaydı yok.",showProblems:"Sorunlar",minUnit:"dk",hourUnit:"sa",breakRow:"Mola {from} - {to} · {n} dakika",
+resetCorr:"Düzeltmeleri sıfırla",saveToday:"Bugünü kaydet",saved:"Kaydedildi",blockCheck:"Blok sonu kontrolü",copy:"Sonucu kopyala",whatsapp:"WhatsApp'ta paylaş",copied:"Kopyalandı",enterFirst:"Önce SLEX numarasını yaz, hesap çıksın.",
+downTitle:"Arızalar / Eksik Koltuk",downSub:"Duruşu sebebi ve dakikasıyla kaydet; eksik koltuk takt süresinden hesaplanır ve hesaba eklenir.",
+reason:"Sebep",minutes:"Kaç dakika durdu",explanation:"Açıklama",addDown:"Duruş ekle",editDown:"Duruşu düzenle",save:"Kaydet",cancel:"Vazgeç",
+downList:"Duruş kayıtları",noDown:"Henüz duruş kaydı yok.",totalMin:"Toplam duruş",totalMissing:"Toplam eksik koltuk",day:"Günlük",week:"Haftalık",month:"Aylık",
+byReason:"Sebebe göre",missingSeats:"eksik koltuk",downToday:"Bugünkü duruş kaybı",downFeeds:"Manuel eksik + duruş kaybı birlikte hesaba girer.",
+rBreakdown:"Arıza",rMaterial:"Malzeme bekleme",rChangeover:"Model değişimi",rQuality:"Kalite",rStaff:"Personel eksikliği",rPlanned:"Planlı duruş (bakım/toplantı)",rOther:"Diğer",
+histTitle:"Geçmiş",noHist:"Henüz kayıt yok. Vardiya sonunda otomatik kaydedilir veya Bugünü kaydet düğmesine bas.",
+editRec:"Kaydı düzenle",recDate:"Tarih",recShift:"Vardiya",recTarget:"Hedef",recTotal:"Toplam koltuk",recFirst:"İlk numara",recLast:"Son numara",
+recMissing:"Eksik",recDefective:"Hatalı",recNote:"Not",delete:"Sil",confirmDelete:"Bu kayıt silinsin mi?",edit:"Düzenle",
+chartTitle:"Grafik",instant:"Anlık",daily:"Günlük",weekly:"Haftalık",monthly:"Aylık",targetLine:"Kırmızı çizgi: hedef",
+weeklySummary:"Haftalık özet",weekTotal:"Hafta toplamı",weekAvg:"Günlük ortalama",weekMissing:"Hafta toplam eksik",noData:"Grafik için henüz veri yok.",
+reportTitle:"Ekip liderine rapor",reportNL:"Felemenkçe rapor",reportTR:"Türkçe rapor",shareReport:"Raporu paylaş",
+setTitle:"Ayarlar",language:"Dil",night:"Gece modu",nightAuto:"Otomatik",nightOn:"Açık",nightOff:"Kapalı",large:"Büyük düğme modu",largeSub:"Eldivenle rahat basmak için",
+vibrate:"Titreşim uyarıları",vibrateSub:"Mola öncesi, blok sonu, hedef ve rapor hatırlatması",vibMin:"Moladan kaç dakika önce titresin",
+wakelock:"Ekran açık kalsın",wakelockSub:"Hesap açıkken ekran kapanmasın",autosave:"Otomatik kayıt",autosaveSub:"Vardiya sonunda geçmişe kendiliğinden yazsın",
+autosaveMin:"Vardiya bitiminden kaç dakika önce kaydetsin",defShift:"Açılış vardiyası",defShiftAuto:"Saate göre otomatik",defTarget:"Varsayılan günlük hedef",
+userName:"Kullanıcı adı",blocksEdit:"Blok saatleri ve adetleri",blocksShift:"Düzenlenecek vardiya",resetBlocks:"Eski haline dön",blocksSaved:"Bloklar kaydedildi",
+speech:"Sesli okuma",speechSub:"Son numarayı sesli söyleme",speechLang:"Okuma dili",speechRate:"Konuşma hızı",reportLang:"Paylaşılacak rapor dili",
+reasonsEdit:"Duruş sebepleri",newReason:"Yeni sebep",addReason:"Sebep ekle",data:"Veriler",backup:"Yedek al",restore:"Yedeği geri yükle",csv:"Geçmişi CSV indir",
+clearHist:"Geçmişi temizle",confirmClear:"Bütün geçmiş kayıtları silinsin mi?",helpTitle:"Nasıl kullanılır?",
+helpText:"Vardiyayı seç, SLEX numarasını ve saatini yaz. Eksik koltuk veya duruş varsa gir; program blokların ve vardiyanın son koltuk numarasını söyler. Blok sonu kontrolünde gerçek son numarayı yazarsan düzeltme kendiliğinden yapılır. Kayıtlar bu telefonda saklanır; uygulama kapansa bile geçmişten düzeltilebilir.",
+homeTitle:"Ana ekrana ekleme",homeText:"Önce dosyayı telefonuna indir/kaydet. Muse uygulamasının içindeki dosya görüntüsünden ana ekrana eklenemez.\n\nAndroid (Chrome):\n1) İndirdiğin dosyayı Chrome ile aç.\n2) Sağ üstteki ⋮ menüsüne bas.\n3) 'Ana ekrana ekle' seç, adı Adient bırakıp Ekle de.\n\niPhone (Safari):\n1) Dosyayı Safari ile aç.\n2) Paylaş düğmesine bas.\n3) 'Ana Ekrana Ekle' seç, Ekle de.\n\nTek dosya olduğu için tam uygulama gibi kurulmaz; ana ekran kısayolu dosyayı açar ve internetsiz çalışır. Dosyayı silersen kısayol çalışmaz; yeni sürümde kısayolu yeniden eklemek gerekebilir.",
+profiles:"Hat / model profilleri",profileName:"Profil adı",profileTarget:"Profil hedefi",addProfile:"Profil ekle",
+scanTitle:"Barkod oku",scanMsg:"SLEX etiketindeki barkodu kameraya göster.",scanUnsupported:"Bu telefonda/tarayıcıda barkod okuma desteklenmiyor. Numarayı elle yaz.",
+scanDenied:"Kamera açılamadı veya izin verilmedi. Numarayı elle yaz.",scanFound:"Okunan numara: {n}",close:"Kapat",
+voiceUnsupported:"Bu telefonda/tarayıcıda sesle giriş desteklenmiyor. Numarayı elle yaz.",voiceListening:"Dinliyorum, SLEX numarasını söyle…",
+voiceHeard:"Duyulan: {t}",voiceFail:"Numara anlaşılamadı, tekrar dene veya elle yaz.",speechUnsupported:"Bu telefonda sesli okuma desteklenmiyor.",
+blockCheckPrompt:"{from}–{to} bloğunun gerçek son koltuk numarasını yaz:",blockCheckDone:"Düzeltme yazıldı: {n}",
+repHello:"Merhaba, vardiya raporu:",repShift:"Vardiya",repTarget:"Hedef",repProduced:"Yapılan",repMissing:"Eksik koltuk",repDefective:"Hatalı koltuk",
+repDown:"Duruş",repLast:"Son koltuk numarası",repNote:"Not",repUser:"Kullanıcı",repOvertime:"Fazla mesai",none:"yok",
+seats:"koltuk",secPerSeat:"sn / koltuk",importOk:"Yedek geri yüklendi",importFail:"Yedek dosyası okunamadı",csvDone:"CSV indirildi",backupDone:"Yedek indirildi",
+total:"Toplam",average:"Ortalama",overtimeSeats:"Fazla mesai koltuğu",newEnd:"Yeni bitiş"},
+nl:{title:"Laatste zetelnummer",clock:"TIJD",tabCalc:"Berekening",tabDown:"Stilstanden",tabHist:"Historiek",tabReport:"Rapport",tabSet:"Instellingen",
+shiftEarly:"Vroege ploeg",shiftLate:"Late ploeg",shiftNight:"Nachtploeg",
+whichSlex:"Welk SLEX-nummer heb je ingevoerd?",currentSeat:"Huidige zetel",currentSeatSub:"Nummer van de zetel in je handen, volgens de huidige tijd",
+firstSeat:"Eerste zetel van de ploeg",firstSeatSub:"Nummer van de eerste zetel die om {time} start",
+slex:"SLEX-nummer",seatTime:"Tijd van deze zetel",now:"Nu",scan:"Barcode scannen",voiceIn:"Nummer inspreken",speakOut:"Laatste nummer horen",
+missing:"Ontbrekende zetels tot nu toe",missingHint:"invullen indien van toepassing, anders leeg laten",target:"Dagdoel",targetHint:"normaal 500; blokken worden evenredig verdeeld",
+profile:"Lijn- / modelprofiel",noProfile:"Geen profiel",defective:"Defecte zetels",note:"Ploegnotitie",notePh:"Notitie voor de volgende ploeg of teamleider",
+user:"Gebruikersnaam",overtime:"Overuren",overtimeSub:"Laat uit als er momenteel geen overuren zijn",extraMin:"Extra tijd (minuten)",
+warnTime:"Voer de tijd van de zetel in of druk op Nu.",warnBreak:"De ingevoerde tijd ({time}) valt in de pauze: {from}–{to}. Voer de werktijd in waarin de zetel gemaakt werd.",
+warnOutside:"De ingevoerde tijd ({time}) valt buiten deze ploeg ({from}–{to}). Controleer ploeg of tijd.",
+blockEnd:"{time} — laatste zetel van dit blok",blockRange:"Blok {from}–{to} · eerste zetel {first} · laatste zetel van de ploeg {last}",
+shiftLast:"{time} — laatste zetel van de ploeg",enterSlex:"Voer het SLEX-nummer in, dan geef ik de laatste zetel.",
+firstTotal:"Eerste zetel van de ploeg {first} · totaal {total} zetels",
+status:"Status",behind:"{n} zetels achter",onTarget:"Op schema",autoCalc:"Geen tekort ingevoerd, automatische berekening",missingCalc:"Op basis van ingevoerd tekort + stilstandverlies",
+estimate:"Schatting einde ploeg",estimateSub:"Aan dit tempo laatste nummer ongeveer {n}",blockRemaining:"Resterend in dit blok",blockEndsIn:"Blok eindigt over {t}",
+shiftRemaining:"Resterend in de ploeg",workLeft:"Werktijd {t} (pauzes niet inbegrepen)",takt:"Takttijd",taktSub:"Doel {target} zetels · ongeveer {n} zetels per uur",
+arrival:"Doel bereikt om",arrivalSub:"Aan normaal tempo {t} vóór einde ploeg",speed:"Benodigd tempo",speedBad:"Tempo te laag",speedOk:"Tempo voldoende",
+needPace:"Voor de rest is {n} sec/zetel nodig, nu {m} sec/zetel",okPace:"Nu {m} sec/zetel, voor de rest volstaat {n} sec/zetel",
+nextBreak:"Volgende pauze",breakIn:"over {t}",breakAt:"Pauze begint om {time}",onBreak:"Nu pauze",workStarts:"Werk start om {time}",
+shiftEndIn:"Einde ploeg",notStarted:"Ploeg nog niet gestart",startsAt:"Start {time}",shiftDone:"Ploeg afgelopen",
+progress:"Voortgang doel",progressSub:"{done} / {total} zetels · nog {left} zetels tot het doel",produced:"Gemaakt",
+blockTable:"Doel per blok",colTime:"Werktijd",colSeats:"Zetels",colFirst:"Eerste nr.",colLast:"Laatste nr.",colCorr:"Correctie −/+",colProblem:"Probleem / Storing",addProblem:"Probleem / storing toevoegen",probStart:"Starttijd",probWhat:"Wat was het probleem?",probPhrase:"Kies een kant-en-klare zin",probNoPhrase:"Geen kant-en-klare zin (zelf schrijven)",probSource:"Door wie / wat veroorzaakt?",probSourceDetail:"Naam / afdeling (indien van toepassing)",probResolved:"Wanneer opgelost?",probAuto:"Duur en ontbrekende zetels worden automatisch berekend.",probPreview:"{min} minuten · {n} ontbrekende zetels",phraseAdd:"Eigen kant-en-klare zin toevoegen",phraseTr:"Zin in het Turks",phraseNl:"Zin in het Nederlands (optioneel)",phraseNlHint:"Leeg laten: in het Nederlandse rapport verschijnt de Turkse tekst",phraseSave:"Zin opslaan",srcNone:"Niet vermeld",srcMaintenance:"Onderhoud",srcMaterial:"Materiaal",srcQuality:"Kwaliteit",srcTeam:"Team",srcPlanning:"Planning",srcOther:"Andere",statusStartsIn:"Ploeg start over {t} · Start {time}",statusBreakIn:"Pauze over {t} · Pauze {time}",statusBreakEndsIn:"Nu pauze · Eindigt over {t} · Werk start om {time}",statusShiftEndsIn:"Ploeg eindigt over {t} · Einde {time}",statusEnded:"Ploeg afgelopen · Einde {time}",repProblems:"Problemen / storingen",repSource:"Oorzaak",dayProblems:"Problemen / storingen van die dag",noProblems:"Geen problemen/storingen geregistreerd die dag.",showProblems:"Problemen",minUnit:"min",hourUnit:"u",breakRow:"Pauze {from} - {to} · {n} minuten",
+resetCorr:"Correcties resetten",saveToday:"Vandaag opslaan",saved:"Opgeslagen",blockCheck:"Controle einde blok",copy:"Resultaat kopiëren",whatsapp:"Delen via WhatsApp",copied:"Gekopieerd",enterFirst:"Voer eerst het SLEX-nummer in zodat de berekening verschijnt.",
+downTitle:"Stilstanden / Ontbrekende zetels",downSub:"Registreer de stilstand met reden en minuten; ontbrekende zetels worden uit de takttijd berekend en meegeteld.",
+reason:"Reden",minutes:"Hoeveel minuten stilstand",explanation:"Uitleg",addDown:"Stilstand toevoegen",editDown:"Stilstand bewerken",save:"Opslaan",cancel:"Annuleren",
+downList:"Stilstandregistraties",noDown:"Nog geen stilstanden geregistreerd.",totalMin:"Totale stilstand",totalMissing:"Totaal ontbrekende zetels",day:"Dagelijks",week:"Wekelijks",month:"Maandelijks",
+byReason:"Per reden",missingSeats:"ontbrekende zetels",downToday:"Stilstandverlies vandaag",downFeeds:"Handmatig tekort + stilstandverlies tellen samen mee.",
+rBreakdown:"Storing",rMaterial:"Wachten op materiaal",rChangeover:"Modelwissel",rQuality:"Kwaliteit",rStaff:"Personeelstekort",rPlanned:"Geplande stop (onderhoud/vergadering)",rOther:"Andere",
+histTitle:"Historiek",noHist:"Nog geen registraties. Aan het einde van de ploeg wordt automatisch opgeslagen, of druk op Vandaag opslaan.",
+editRec:"Registratie bewerken",recDate:"Datum",recShift:"Ploeg",recTarget:"Doel",recTotal:"Totaal zetels",recFirst:"Eerste nummer",recLast:"Laatste nummer",
+recMissing:"Ontbrekend",recDefective:"Defect",recNote:"Notitie",delete:"Verwijderen",confirmDelete:"Deze registratie verwijderen?",edit:"Bewerken",
+chartTitle:"Grafiek",instant:"Momentopname",daily:"Dagelijks",weekly:"Wekelijks",monthly:"Maandelijks",targetLine:"Rode lijn: doel",
+weeklySummary:"Weekoverzicht",weekTotal:"Totaal deze week",weekAvg:"Daggemiddelde",weekMissing:"Totaal ontbrekend deze week",noData:"Nog geen gegevens voor de grafiek.",
+reportTitle:"Rapport voor teamleider",reportNL:"Rapport in het Nederlands",reportTR:"Rapport in het Turks",shareReport:"Rapport delen",
+setTitle:"Instellingen",language:"Taal",night:"Nachtmodus",nightAuto:"Automatisch",nightOn:"Aan",nightOff:"Uit",large:"Grote knoppen",largeSub:"Handig met handschoenen",
+vibrate:"Trilwaarschuwingen",vibrateSub:"Vóór pauze, einde blok, doel en rapportherinnering",vibMin:"Hoeveel minuten vóór de pauze trillen",
+wakelock:"Scherm aan houden",wakelockSub:"Scherm gaat niet uit terwijl de berekening open is",autosave:"Automatisch opslaan",autosaveSub:"Aan het einde van de ploeg automatisch in de historiek schrijven",
+autosaveMin:"Hoeveel minuten vóór einde ploeg opslaan",defShift:"Ploeg bij openen",defShiftAuto:"Automatisch volgens tijd",defTarget:"Standaard dagdoel",
+userName:"Gebruikersnaam",blocksEdit:"Bloktijden en aantallen",blocksShift:"Te bewerken ploeg",resetBlocks:"Terug naar standaard",blocksSaved:"Blokken opgeslagen",
+speech:"Voorlezen",speechSub:"Laatste nummer hardop zeggen",speechLang:"Voorleestaal",speechRate:"Spreeksnelheid",reportLang:"Taal van gedeeld rapport",
+reasonsEdit:"Redenen voor stilstand",newReason:"Nieuwe reden",addReason:"Reden toevoegen",data:"Gegevens",backup:"Back-up maken",restore:"Back-up terugzetten",csv:"Historiek als CSV downloaden",
+clearHist:"Historiek wissen",confirmClear:"Alle historiekregistraties verwijderen?",helpTitle:"Hoe gebruik je dit?",
+helpText:"Kies de ploeg en voer SLEX-nummer en tijd in. Voer ontbrekende zetels of stilstanden in; het programma geeft het laatste zetelnummer per blok en van de ploeg. Bij de controle einde blok schrijf je het echte laatste nummer en wordt de correctie automatisch gemaakt. Registraties blijven op deze telefoon bewaard en kunnen ook na het sluiten in de historiek worden aangepast.",
+homeTitle:"Toevoegen aan startscherm",homeText:"Download/bewaar het bestand eerst op je telefoon. Vanuit de bestandsweergave in de Muse-app kan het niet aan het startscherm worden toegevoegd.\n\nAndroid (Chrome):\n1) Open het gedownloade bestand met Chrome.\n2) Tik rechtsboven op het menu ⋮.\n3) Kies 'Toevoegen aan startscherm', laat de naam Adient staan en tik op Toevoegen.\n\niPhone (Safari):\n1) Open het bestand met Safari.\n2) Tik op de deelknop.\n3) Kies 'Zet op beginscherm' en tik op Voeg toe.\n\nOmdat het één bestand is, installeert het niet als volledige app; de snelkoppeling opent het bestand en werkt offline. Als je het bestand verwijdert, werkt de snelkoppeling niet meer; bij een nieuwe versie moet je de snelkoppeling opnieuw toevoegen.",
+profiles:"Lijn- / modelprofielen",profileName:"Profielnaam",profileTarget:"Profieldoel",addProfile:"Profiel toevoegen",
+scanTitle:"Barcode scannen",scanMsg:"Houd de barcode op het SLEX-label voor de camera.",scanUnsupported:"Barcode scannen wordt op deze telefoon/browser niet ondersteund. Voer het nummer handmatig in.",
+scanDenied:"Camera kon niet worden geopend of geen toestemming. Voer het nummer handmatig in.",scanFound:"Gescand nummer: {n}",close:"Sluiten",
+voiceUnsupported:"Spraakinvoer wordt op deze telefoon/browser niet ondersteund. Voer het nummer handmatig in.",voiceListening:"Ik luister, zeg het SLEX-nummer…",
+voiceHeard:"Gehoord: {t}",voiceFail:"Nummer niet begrepen, probeer opnieuw of voer handmatig in.",speechUnsupported:"Voorlezen wordt op deze telefoon niet ondersteund.",
+blockCheckPrompt:"Voer het echte laatste zetelnummer van blok {from}–{to} in:",blockCheckDone:"Correctie geschreven: {n}",
+repHello:"Hallo, ploegrapport:",repShift:"Ploeg",repTarget:"Doel",repProduced:"Gemaakt",repMissing:"Ontbrekende zetels",repDefective:"Defecte zetels",
+repDown:"Stilstand",repLast:"Laatste zetelnummer",repNote:"Notitie",repUser:"Gebruiker",repOvertime:"Overuren",none:"geen",
+seats:"zetels",secPerSeat:"sec / zetel",importOk:"Back-up teruggezet",importFail:"Back-upbestand kon niet worden gelezen",csvDone:"CSV gedownload",backupDone:"Back-up gedownload",
+total:"Totaal",average:"Gemiddelde",overtimeSeats:"Overurenzetels",newEnd:"Nieuw einde"}};
+
+function dk(s){const p=String(s).split(":");return (+p[0])*60+(+p[1]);}
+function dkGece(s){let m=dk(s);if(m<720)m+=1440;return m;}
+function fmt(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+function sureFmt(dakika){return sureFmtL(dakika,"tr");}
+function sureFmtL(dakika,lang){dakika=Math.max(0,Math.round(dakika));const s=Math.floor(dakika/60),d=dakika%60;
+ const hu=lang==="nl"?"u":"sa",mu=lang==="nl"?"min":"dk";return s>0?s+" "+hu+" "+d+" "+mu:d+" "+mu;}
+const BUILTIN_PHRASES=[
+ ["robot","Robot arızası","Robotstoring"],
+ ["machine","Makine durdu","Machine stilgevallen"],
+ ["nomaterial","Malzeme yok","Geen materiaal"],
+ ["parts","Parça bekliyoruz","Wachten op onderdelen"],
+ ["qualityp","Kalite sorunu","Kwaliteitsprobleem"],
+ ["maintwait","Bakım bekleniyor","Wachten op onderhoud"]];
+function phraseFor(id,lang){const p=BUILTIN_PHRASES.find(x=>x[0]===id);return p?(lang==="nl"?p[2]:p[1]):"";}
+function entryPhraseText(entry,lang){
+ if(!entry)return "";
+ if(entry.cumleId&&phraseFor(entry.cumleId,lang))return phraseFor(entry.cumleId,lang);
+ if(entry.cumleTr||entry.cumleNl)return lang==="nl"?(entry.cumleNl||entry.cumleTr||""):(entry.cumleTr||entry.cumleNl||"");
+ return entry.aciklama||"";
+}
+function problemDuration(startStr,endStr,fallbackMin){
+ if(startStr&&endStr){let d=dk(endStr)-dk(startStr);if(d<0)d+=1440;if(d>0)return d;}
+ return Math.max(0,parseInt(fallbackMin,10)||0);
+}
+function formatDowntimeLine(entry,lang,reasonText,sourceText){
+ const mu=lang==="nl"?"min":"dk";
+ const miss=lang==="nl"?"ontbrekende zetels":"eksik koltuk";
+ const srcLabel=lang==="nl"?"Oorzaak":"Kaynak";
+ const parts=[];
+ if(entry.baslangic)parts.push(entry.baslangic+(entry.bitis?"–"+entry.bitis:""));
+ const desc=entryPhraseText(entry,lang);if(desc)parts.push(desc);
+ if(reasonText)parts.push(reasonText);
+ if(sourceText)parts.push(srcLabel+": "+sourceText+(entry.kaynakDetay?" ("+entry.kaynakDetay+")":""));
+ parts.push((+entry.dakika||0)+" "+mu);
+ parts.push((+entry.eksik||0)+" "+miss);
+ return "- "+parts.join(" · ");
+}
+const DEFAULT_SHIFTS={
+ vroege:{ad:"Vroege ploeg",ico:"🌅",bloklar:[["05:15","06:30",90],["06:38","07:45",80],["07:59","09:15",91],["09:23","10:30",80],["10:49","12:00",85],["12:08","13:10",74]]},
+ late:{ad:"Late ploeg",ico:"☀️",bloklar:[["13:15","14:30",90],["14:38","15:45",80],["15:59","17:15",91],["17:23","18:30",80],["18:49","20:00",85],["20:08","21:10",74]]},
+ nacht:{ad:"Nacht ploeg",ico:"🌙",bloklar:[["21:15","22:25",84],["22:33","23:45",86],["00:04","01:05",73],["01:13","02:30",92],["02:44","03:50",79],["03:58","05:10",86]]}};
+function shiftBlocks(v,override){
+ const raw=(override&&override[v])?override[v]:DEFAULT_SHIFTS[v].bloklar;
+ return raw.map(b=>{let s=dk(b[0]),e=dk(b[1]);if(v==="nacht"){if(s<720)s+=1440;if(e<720)e+=1440;}if(e<=s)e+=1440;return[s,e,+b[2]];});
+}
+function shiftRange(blocks){return{bas:blocks[0][0],bit:blocks[blocks.length-1][1]};}
+function blokBul(blocks,m){for(let i=0;i<blocks.length;i++)if(m>=blocks[i][0]&&m<blocks[i][1])return i;return -1;}
+function molaBul(blocks,m){for(let i=0;i<blocks.length-1;i++)if(m>=blocks[i][1]&&m<blocks[i+1][0])return i;return -1;}
+function hedefAdetler(blocks,hedef){
+ const normal=blocks.reduce((a,b)=>a+b[2],0);
+ if(!hedef||hedef===normal)return blocks.map(b=>b[2]);
+ const pay=blocks.map(b=>hedef*b[2]/normal),adet=pay.map(x=>Math.floor(x));
+ let kalan=hedef-adet.reduce((a,b)=>a+b,0);
+ const sira=pay.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]);
+ for(let k=0;k<sira.length&&kalan>0;k++){adet[sira[k][1]]++;kalan--;}
+ return adet;
+}
+function calismaToplam(blocks){return blocks.reduce((a,b)=>a+(b[1]-b[0]),0);}
+function taktSaniye(blocks,hedef){return calismaToplam(blocks)*60/Math.max(1,hedef);}
+function overtimeSeats(blocks,hedef,minutes){if(!minutes||minutes<=0)return 0;return Math.round(minutes*60/taktSaniye(blocks,hedef));}
+function downtimeMissing(blocks,hedef,minutes){if(!minutes||minutes<=0)return 0;return Math.round(minutes*60/taktSaniye(blocks,hedef));}
+function kalanCalisma(blocks,m){let t=0;for(const b of blocks)if(m<b[1])t+=b[1]-Math.max(m,b[0]);return t;}
+function gecenCalisma(blocks,m){let t=0;for(const b of blocks)if(m>b[0])t+=Math.min(m,b[1])-b[0];return t;}
+function sonrakiMola(blocks,m){
+ const r=shiftRange(blocks);
+ if(m<r.bas)return{tip:"baslamadi",kalan:r.bas-m,saat:fmt(r.bas)};
+ if(m>=r.bit)return{tip:"bitti",kalan:0,saat:fmt(r.bit)};
+ const mi=molaBul(blocks,m);if(mi>=0)return{tip:"molada",kalan:blocks[mi+1][0]-m,saat:fmt(blocks[mi+1][0])};
+ const bi=blokBul(blocks,m);
+ if(bi>=0&&bi<blocks.length-1)return{tip:"mola",kalan:blocks[bi][1]-m,saat:fmt(blocks[bi][1])};
+ return{tip:"vardiya-sonu",kalan:r.bit-m,saat:fmt(r.bit)};
+}
+function varisSaati(blocks,toplam){
+ const r=shiftRange(blocks),cal=calismaToplam(blocks),normal=blocks.reduce((a,b)=>a+b[2],0);
+ if(toplam>=normal)return{saatDk:r.bit,erkenDk:0};
+ let gerek=cal*toplam/normal;
+ for(const b of blocks){const sure=b[1]-b[0];if(gerek<=sure){const s=b[0]+gerek;return{saatDk:s,erkenDk:Math.round(r.bit-s)};}gerek-=sure;}
+ return{saatDk:r.bit,erkenDk:0};
+}
+function ilkNumaraBul(blocks,simdikiNo,m,duz,hedef){
+ const i=blokBul(blocks,m);if(i<0)return null;
+ const temel=hedefAdetler(blocks,hedef),b=blocks[i];
+ const adet=Math.max(1,temel[i]+(duz[i]||0)),hiz=adet/(b[1]-b[0]);
+ let sira=Math.min(adet-1,Math.floor((m-b[0])*hiz));
+ let onceki=0;for(let k=0;k<i;k++)onceki+=Math.max(0,temel[k]+(duz[k]||0));
+ return{ilkNo:simdikiNo-sira-onceki,blok:i,sira:sira,onceki:onceki};
+}
+function hesapla(g){
+ const blocks=g.blocks,eksik=Math.max(0,g.eksik||0);
+ const hedef=(g.hedef>=1&&g.hedef<=2000)?Math.round(g.hedef):500;
+ const temel=hedefAdetler(blocks,hedef),duz=g.duz||[];
+ let ilkNo=null,aktifBlok=-1,sira=null,hata="";
+ if(g.mod==="ilk"){ilkNo=g.no;aktifBlok=blokBul(blocks,g.saatDk);}
+ else{const r=ilkNumaraBul(blocks,g.no,g.saatDk,duz,hedef);
+  if(r){ilkNo=r.ilkNo;aktifBlok=r.blok;sira=r.sira;}
+  else hata=molaBul(blocks,g.saatDk)>=0?"mola":"vardiya-disi";}
+ if(ilkNo===null||isNaN(ilkNo))return{hata:hata||"vardiya-disi",aktifBlok:-1};
+ const adetler=temel.map((a,i)=>Math.max(0,a+(duz[i]||0)));
+ if(eksik>0){const i=aktifBlok>=0?aktifBlok:0;adetler[i]=Math.max(0,adetler[i]-eksik);}
+ let n=ilkNo;const numaralar=adetler.map(a=>{const o=[n,n+a-1];n+=a;return o;});
+ const otMin=g.overtimeMin||0,otSeats=overtimeSeats(blocks,hedef,otMin);
+ const toplam=adetler.reduce((a,b)=>a+b,0)+otSeats;
+ const sonNo=ilkNo+toplam-1,range=shiftRange(blocks);
+ const planToplam=temel.reduce((a,x,i)=>a+Math.max(0,x+(duz[i]||0)),0);
+ let planlanan=null,tahminToplam=toplam;
+ if(g.mod==="simdiki"&&aktifBlok>=0){
+  planlanan=0;for(let k=0;k<aktifBlok;k++)planlanan+=Math.max(0,temel[k]+(duz[k]||0));
+  planlanan+=sira+1;
+  if(planlanan>0)tahminToplam=Math.round(planToplam*(planlanan-eksik)/planlanan)+otSeats;
+ }
+ const cal=calismaToplam(blocks),takt=taktSaniye(blocks,hedef);
+ let hiz=null;
+ if(g.mod==="simdiki"&&aktifBlok>=0&&planlanan!==null){
+  const yapilan=Math.max(0,planlanan-eksik),gecen=gecenCalisma(blocks,g.saatDk);
+  const kalanSure=kalanCalisma(blocks,g.saatDk),kalanKoltuk=Math.max(0,toplam-yapilan);
+  if(gecen>=10&&yapilan>0&&kalanSure>0){
+   const mevcut=yapilan/gecen,gereken=kalanKoltuk/kalanSure;
+   hiz={mevcut:mevcut,gereken:gereken,mevcutTakt:60/mevcut,gerekenTakt:gereken>0?60/gereken:0,uyari:gereken>mevcut*1.02};
+  }
+ }
+ let kalanBlokKoltuk=null,kalanBlokSure=null,kalanVardiyaKoltuk=null,simdikiNo=null;
+ if(aktifBlok>=0){
+  const b=blocks[aktifBlok];kalanBlokSure=Math.max(0,b[1]-g.saatDk);
+  simdikiNo=g.mod==="simdiki"?g.no:numaralar[aktifBlok][0]+Math.min(Math.max(0,adetler[aktifBlok]-1),Math.floor((g.saatDk-b[0])*adetler[aktifBlok]/Math.max(1,b[1]-b[0])));
+  kalanBlokKoltuk=Math.max(0,numaralar[aktifBlok][1]-simdikiNo);
+  kalanVardiyaKoltuk=Math.max(0,sonNo-simdikiNo);
+ }
+ let yapilanTahmin;
+ if(planlanan!==null)yapilanTahmin=Math.max(0,Math.min(toplam,planlanan-eksik));
+ else yapilanTahmin=Math.max(0,Math.min(toplam,Math.round(toplam*gecenCalisma(blocks,g.saatDk)/Math.max(1,cal))));
+ return{hata:"",ilkNo:ilkNo,aktifBlok:aktifBlok,sira:sira,adetler:adetler,temel:temel,numaralar:numaralar,
+  toplam:toplam,sonNo:sonNo,fark:-eksik,tahminToplam:tahminToplam,tahminSonNo:ilkNo+tahminToplam-1,
+  kalanBlokKoltuk:kalanBlokKoltuk,kalanBlokSure:kalanBlokSure,kalanVardiyaKoltuk:kalanVardiyaKoltuk,
+  kalanVardiyaSure:kalanCalisma(blocks,g.saatDk),hedef:hedef,taktSaniye:takt,saatlikHedef:hedef/(cal/60),
+  varis:varisSaati(blocks,toplam-otSeats),hiz:hiz,mola:sonrakiMola(blocks,g.saatDk),
+  overtimeSeats:otSeats,overtimeMin:otMin,endDk:range.bit+otMin,bas:range.bas,bit:range.bit,
+  yapilan:yapilanTahmin,kalanToplam:Math.max(0,toplam-yapilanTahmin),
+  yuzde:toplam>0?Math.round(yapilanTahmin/toplam*100):0,simdikiNo:simdikiNo};
+}
+function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function weekKey(dateStr){const d=new Date(dateStr+"T12:00:00");const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return isoDate(d);}
+function aggregate(records,mode){
+ const map={};
+ for(const r of records){
+  const k=mode==="daily"?r.tarih:mode==="weekly"?weekKey(r.tarih):r.tarih.slice(0,7);
+  if(!map[k])map[k]={key:k,total:0,target:0,missing:0,count:0};
+  map[k].total+=+r.toplam||0;map[k].target+=+r.hedef||0;map[k].missing+=+r.eksik||0;map[k].count++;
+ }
+ return Object.values(map).sort((a,b)=>a.key.localeCompare(b.key));
+}
+function parseSpokenNumber(text){
+ if(!text)return null;
+ const digits=String(text).replace(/[^0-9]/g,"");
+ if(digits.length>=3)return parseInt(digits,10);
+ const words={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9,
+  nul:0,een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9};
+ const parts=String(text).toLowerCase().replace(/[^a-zçğışöüâî]/gi," ").split(/\s+/).filter(Boolean);
+ let out="";
+ for(const p of parts)if(p in words)out+=words[p];
+ return out.length>=3?parseInt(out,10):null;
+}
+/*PURE-END*/
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BUILTIN_REASONS=[["breakdown","rBreakdown"],["material","rMaterial"],["changeover","rChangeover"],["quality","rQuality"],["staff","rStaff"],["planned","rPlanned"],["other","rOther"]];
+function autoShift(){const n=new Date(),m=n.getHours()*60+n.getMinutes();
+ if(m>=dk("05:10")&&m<dk("13:10"))return"vroege";if(m>=dk("13:10")&&m<dk("21:10"))return"late";return"nacht";}
+function defaultState(){return{lang:"tr",shift:autoShift(),mode:"simdiki",slex:"",time:"",missing:"",target:500,
+ corrections:{vroege:[0,0,0,0,0,0],late:[0,0,0,0,0,0],nacht:[0,0,0,0,0,0]},
+ defective:"",note:"",overtimeOn:false,overtimeMin:30,profiles:[],profileId:"",
+ history:[],downtimes:[],customReasons:[],customPhrases:[],blocksOverride:null,tab:"calc",chartView:"instant",downView:"day",
+ settings:{night:"auto",large:false,vibrate:true,vibMin:2,wakelock:true,autosave:true,autosaveMin:5,
+  defaultShift:"auto",defaultTarget:500,user:"",speech:true,speechLang:"auto",speechRate:1,reportLang:"nl"},
+ alerted:{},snapshot:null,lastBlockCheck:""};}
+let S=defaultState(),sonDurum=null,wakeLock=null,lastBlockIdx=-2,scanStream=null,scanTimer=null;
+function t(key,vars){let s=(I18N[S.lang]&&I18N[S.lang][key])||I18N.tr[key]||key;
+ if(vars)for(const k in vars)s=s.split("{"+k+"}").join(vars[k]);return s;}
+function save(){try{localStorage.setItem("adient-koltuk-v2",JSON.stringify(S));}catch(e){}}
+function load(){
+ try{
+  const raw=localStorage.getItem("adient-koltuk-v2");
+  if(raw){const d=JSON.parse(raw);const def=defaultState();
+   S=Object.assign(def,d);S.settings=Object.assign(def.settings,d.settings||{});
+   S.corrections=Object.assign(def.corrections,d.corrections||{});
+   if(!Array.isArray(S.customPhrases))S.customPhrases=[];
+   if(!Array.isArray(S.downtimes))S.downtimes=[];
+   if(!Array.isArray(S.history))S.history=[];
+  }else{
+   const old=JSON.parse(localStorage.getItem("adient-koltuk")||"null");
+   if(old){if(DEFAULT_SHIFTS[old.vardiya])S.shift=old.vardiya;if(old.mod)S.mode=old.mod;
+    S.slex=old.slex||"";S.time=old.saat||"";S.missing=old.eksik||"";
+    if(old.hedef)S.target=parseInt(old.hedef,10)||500;
+    if(old.duzeltmeler)for(const k in S.corrections)if(Array.isArray(old.duzeltmeler[k]))
+     S.corrections[k]=S.corrections[k].map((_,i)=>parseInt(old.duzeltmeler[k][i],10)||0);
+    if(Array.isArray(old.gecmis))S.history=old.gecmis.map(r=>({id:r.id||Date.now()+Math.random(),tarih:r.tarih,vardiya:r.vardiya,
+     hedef:r.hedef||500,toplam:r.toplam||0,ilkNo:r.ilkNo||"",sonNo:r.sonNo||"",eksik:r.eksik||0,hatali:0,not:"",kullanici:""}));
+   }
+  }
+ }catch(e){}
+ if(S.settings.defaultShift!=="auto"&&DEFAULT_SHIFTS[S.settings.defaultShift]&&!localStorage.getItem("adient-koltuk-v2"))
+  S.shift=S.settings.defaultShift;
+ if(!S.time)S.time=fmt(new Date().getHours()*60+new Date().getMinutes());
+}
+function blocks(){return shiftBlocks(S.shift,S.blocksOverride);}
+function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes();}
+function shiftMin(v,m){return(v==="nacht"&&m<720)?m+1440:m;}
+function shiftDate(v){
+ const n=new Date();if(v==="nacht"&&n.getHours()<12)n.setDate(n.getDate()-1);return isoDate(n);
+}
+function reasonLabel(id){
+ const b=BUILTIN_REASONS.find(r=>r[0]===id);if(b)return t(b[1]);
+ const c=S.customReasons.find(r=>r.id===id);return c?c.label:id;
+}
+function allReasons(){return BUILTIN_REASONS.map(r=>({id:r[0],label:t(r[1])})).concat(S.customReasons);}
+const SOURCES=[["","srcNone"],["maintenance","srcMaintenance"],["material","srcMaterial"],["quality","srcQuality"],["team","srcTeam"],["planning","srcPlanning"],["other","srcOther"]];
+function sourceLabel(id){const f=SOURCES.find(x=>x[0]===id);return f&&id?t(f[1]):"";}
+function sureCur(m){return sureFmtL(m,S.lang);}
+function syncRecordProblems(tarih,vardiya){
+ const rec=S.history.find(r=>r.tarih===tarih&&r.vardiya===vardiya);
+ if(rec)rec.problems=S.downtimes.filter(x=>x.tarih===tarih&&x.vardiya===vardiya).map(x=>Object.assign({},x));
+}
+function recordProblems(rec){
+ const live=S.downtimes.filter(x=>x.tarih===rec.tarih&&x.vardiya===rec.vardiya);
+ if(live.length)return live;
+ return Array.isArray(rec.problems)?rec.problems:[];
+}
+function todayDowntimes(){const d=shiftDate(S.shift);return S.downtimes.filter(x=>x.tarih===d&&x.vardiya===S.shift);}
+function downMissingTotal(){const b=blocks();return todayDowntimes().reduce((a,x)=>a+(+x.eksik||downtimeMissing(b,S.target,+x.dakika||0)),0);}
+function vibrate(pattern){if(S.settings.vibrate&&navigator.vibrate)try{navigator.vibrate(pattern);}catch(e){}}
+function applyTheme(){
+ const h=new Date().getHours();
+ const night=S.settings.night==="on"||(S.settings.night==="auto"&&(h>=19||h<6));
+ document.body.classList.toggle("night",night);
+ document.body.classList.toggle("large",!!S.settings.large);
+ document.documentElement.lang=S.lang==="nl"?"nl":"tr";
+}
+async function requestWake(){
+ if(!S.settings.wakelock||!("wakeLock" in navigator))return;
+ try{wakeLock=await navigator.wakeLock.request("screen");}catch(e){}
+}
+function renderChrome(){
+ document.title="Adient Koltuk Hesaplayıcı";$("clock-label").textContent=t("clock");
+ $("langrow").innerHTML=["tr","nl"].map(l=>`<button type="button" data-lang="${l}" class="${S.lang===l?"sel":""}">${l==="tr"?"Türkçe":"Nederlands"}</button>`).join("");
+ document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();renderAll();});
+ const tabs=[["calc","🧮",t("tabCalc")],["down","🛑",t("tabDown")],["hist","📊",t("tabHist")],["report","📋",t("tabReport")],["set","⚙️",t("tabSet")]];
+ $("tabs").innerHTML=tabs.map(x=>`<button type="button" data-tab="${x[0]}" class="${S.tab===x[0]?"sel":""}"><span class="ico">${x[1]}</span>${x[2]}</button>`).join("");
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;save();renderAll();window.scrollTo(0,0);});
+ for(const x of tabs){const el=$("tab-"+x[0]);el.style.display=S.tab===x[0]?"block":"none";}
+ $("scan-title").textContent=t("scanTitle");$("scan-msg").textContent=t("scanMsg");$("scan-close").textContent=t("close");
+}
+function shiftName(v){return DEFAULT_SHIFTS[v].ad;}
+function shiftSub(v){return t(v==="vroege"?"shiftEarly":v==="late"?"shiftLate":"shiftNight");}
+function renderCalc(){
+ const b=blocks(),r=shiftRange(b);
+ $("tab-calc").innerHTML=`
+ <div class="shifts">${Object.keys(DEFAULT_SHIFTS).map(v=>{const bb=shiftBlocks(v,S.blocksOverride),rr=shiftRange(bb);
+  return`<button type="button" class="shift${v===S.shift?" sel":""}" data-shift="${v}"><span>${DEFAULT_SHIFTS[v].ico}</span><b>${shiftName(v)}</b><span>${shiftSub(v)}</span><time>${fmt(rr.bas)}–${fmt(rr.bit)}</time></button>`;}).join("")}</div>
+ <div class="shiftstatus" id="shift-status"></div>
+ <h2>${t("whichSlex")}</h2>
+ <div class="modes">
+  <button type="button" class="mode${S.mode==="simdiki"?" sel":""}" id="mode-now"><b>${t("currentSeat")}</b><span>${t("currentSeatSub")}</span></button>
+  <button type="button" class="mode${S.mode==="ilk"?" sel":""}" id="mode-first"><b>${t("firstSeat")}</b><span>${t("firstSeatSub",{time:fmt(r.bas)})}</span></button>
+ </div>
+ <div class="grid2">
+  <div><label for="slex">${t("slex")}</label>
+   <div class="slexrow"><button type="button" id="slex-minus" aria-label="-1">−</button>
+   <input type="number" id="slex" inputmode="numeric" placeholder="örn. 45210" value="${esc(S.slex)}">
+   <button type="button" id="slex-plus" aria-label="+1">+</button></div>
+   <div class="btnrow3">
+    <button type="button" class="btn" id="btn-scan">📷 ${t("scan")}</button>
+    <button type="button" class="btn" id="btn-voice">🎤 ${t("voiceIn")}</button>
+    <button type="button" class="btn" id="btn-speak">🔊 ${t("speakOut")}</button>
+   </div><p class="note" id="voice-msg"></p>
+  </div>
+  <div><label for="seat-time">${t("seatTime")}</label>
+   <input type="time" id="seat-time" value="${esc(S.time)}">
+   <button type="button" class="btn primary" id="btn-now" style="width:100%;margin-top:10px">🕐 ${t("now")}</button>
+  </div>
+ </div>
+ <div class="field"><label for="profile">${t("profile")}</label>
+  <select id="profile"><option value="">${t("noProfile")}</option>
+  ${S.profiles.map(p=>`<option value="${esc(p.id)}" ${p.id===S.profileId?"selected":""}>${esc(p.name)} · ${p.target}</option>`).join("")}</select></div>
+ <div class="grid2">
+  <div><label for="missing">${t("missing")} <small>(${t("missingHint")})</small></label>
+   <input type="number" id="missing" inputmode="numeric" min="0" placeholder="örn. 5" value="${esc(S.missing)}">
+   <p class="note">${t("downToday")}: <b id="down-today">0</b> ${t("seats")}. ${t("downFeeds")}</p></div>
+  <div><label for="target">${t("target")} <small>(${t("targetHint")})</small></label>
+   <input type="number" id="target" inputmode="numeric" min="1" max="2000" value="${esc(S.target)}"></div>
+ </div>
+ <div class="grid2">
+  <div><label for="defective">${t("defective")}</label>
+   <input type="number" id="defective" inputmode="numeric" min="0" placeholder="0" value="${esc(S.defective)}"></div>
+  <div><label for="overtime-min">${t("overtime")} · ${t("extraMin")}</label>
+   <input type="number" id="overtime-min" inputmode="numeric" min="0" max="600" value="${esc(S.overtimeMin)}" ${S.overtimeOn?"":"disabled"}></div>
+ </div>
+ <button type="button" class="btn${S.overtimeOn?" on":""}" id="btn-overtime" style="width:100%;margin-top:12px">
+  ${S.overtimeOn?"✅":"⬜"} ${t("overtime")} — ${t("overtimeSub")}</button>
+ <div class="field"><label for="note">${t("note")}</label>
+  <textarea id="note" placeholder="${esc(t("notePh"))}">${esc(S.note)}</textarea></div>
+ <div class="warn" id="warn"></div>
+ <div class="big" id="big-card"></div>
+ <div class="progress" id="progress"></div>
+ <div class="cards" id="info-cards"></div>
+ <h2>${shiftName(S.shift)} — ${t("blockTable")}</h2>
+ <div id="block-table"></div>
+ <div class="btnrow">
+  <button type="button" class="btn" id="btn-reset">↺ ${t("resetCorr")}</button>
+  <button type="button" class="btn" id="btn-blockcheck">✔ ${t("blockCheck")}</button>
+  <button type="button" class="btn lime" id="btn-save">💾 ${t("saveToday")}</button>
+  <button type="button" class="btn" id="btn-copy">📋 ${t("copy")}</button>
+ </div>
+ <button type="button" class="btn primary" id="btn-whatsapp" style="width:100%;margin-top:10px">💬 ${t("whatsapp")}</button>`;
+ document.querySelectorAll("[data-shift]").forEach(el=>el.onclick=()=>{S.shift=el.dataset.shift;save();renderAll();});
+ $("mode-now").onclick=()=>{S.mode="simdiki";save();renderCalc();updateResults();};
+ $("mode-first").onclick=()=>{S.mode="ilk";save();renderCalc();updateResults();};
+ const bind=(id,fn)=>{const el=$(id);if(el)el.addEventListener("input",()=>{fn(el.value);save();updateResults();});};
+ bind("slex",v=>S.slex=v);bind("seat-time",v=>S.time=v);bind("missing",v=>S.missing=v);
+ bind("target",v=>{S.target=parseInt(v,10)||500;});
+ bind("defective",v=>S.defective=v);bind("note",v=>S.note=v);
+ bind("overtime-min",v=>S.overtimeMin=Math.max(0,parseInt(v,10)||0));
+ $("slex-plus").onclick=()=>stepSlex(1);$("slex-minus").onclick=()=>stepSlex(-1);
+ $("btn-now").onclick=()=>{S.time=fmt(nowMin());$("seat-time").value=S.time;save();updateResults();};
+ $("profile").onchange=e=>{S.profileId=e.target.value;const p=S.profiles.find(x=>x.id===S.profileId);
+  if(p){S.target=p.target;$("target").value=p.target;}save();updateResults();};
+ $("btn-overtime").onclick=()=>{S.overtimeOn=!S.overtimeOn;save();renderCalc();updateResults();};
+ $("btn-reset").onclick=()=>{S.corrections[S.shift]=[0,0,0,0,0,0];S.missing="";save();renderCalc();updateResults();flashBtn("btn-reset","✅");};
+ $("btn-save").onclick=()=>{if(saveRecord(false))flashBtn("btn-save","✅ "+t("saved"));};
+ $("btn-blockcheck").onclick=()=>blockCheck(true);
+ $("btn-copy").onclick=async()=>{const txt=resultText();if(!txt){alert(t("enterFirst"));return;}
+  try{await navigator.clipboard.writeText(txt);flashBtn("btn-copy","✅ "+t("copied"));}catch(e){alert(txt);}};
+ $("btn-whatsapp").onclick=()=>{const txt=resultText();if(!txt){alert(t("enterFirst"));return;}
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");};
+ $("btn-scan").onclick=startScan;$("btn-voice").onclick=voiceEntry;$("btn-speak").onclick=speakLast;
+}
+function renderShiftStatus(){
+ const el=$("shift-status");if(!el)return;
+ const mo=sonrakiMola(blocks(),shiftMin(S.shift,nowMin()));
+ const vars={t:sureCur(mo.kalan),time:mo.saat};
+ if(mo.tip==="baslamadi")el.textContent="⏳ "+t("statusStartsIn",vars);
+ else if(mo.tip==="mola")el.textContent="☕ "+t("statusBreakIn",vars);
+ else if(mo.tip==="molada")el.textContent="☕ "+t("statusBreakEndsIn",vars);
+ else if(mo.tip==="vardiya-sonu")el.textContent="🏁 "+t("statusShiftEndsIn",vars);
+ else el.textContent="✔ "+t("statusEnded",vars);
+}
+function flashBtn(id,txt){const el=$(id);if(!el)return;const old=el.textContent;el.textContent=txt;setTimeout(()=>{if($(id))$(id).textContent=old;},1800);}
+function stepSlex(d){const v=(parseInt(S.slex,10)||0)+d;S.slex=String(v);if($("slex"))$("slex").value=v;save();updateResults();}
+function currentCalc(){
+ const no=parseInt(S.slex,10);if(isNaN(no))return null;
+ const saatDk=S.time?shiftMin(S.shift,dk(S.time)):shiftMin(S.shift,nowMin());
+ const manual=Math.max(0,parseInt(S.missing,10)||0);
+ const eksik=manual+downMissingTotal();
+ return hesapla({blocks:blocks(),mod:S.mode,no:no,saatDk:saatDk,eksik:eksik,
+  duz:S.corrections[S.shift],hedef:S.target,overtimeMin:S.overtimeOn?S.overtimeMin:0});
+}
+function updateResults(){
+ if(!$("big-card"))return;
+ const b=blocks(),r=shiftRange(b),d=currentCalc();sonDurum=d&&!d.hata?d:null;
+ if($("down-today"))$("down-today").textContent=downMissingTotal();
+ const warn=$("warn");warn.style.display="none";warn.textContent="";
+ if(S.slex!==""&&S.mode==="simdiki"&&!S.time){warn.textContent="⚠️ "+t("warnTime");warn.style.display="block";}
+ else if(d&&d.hata==="mola"){const m=shiftMin(S.shift,dk(S.time||"00:00")),mi=molaBul(b,m);
+  warn.textContent="⚠️ "+t("warnBreak",{time:S.time,from:fmt(b[mi][1]),to:fmt(b[mi+1][0])});warn.style.display="block";}
+ else if(d&&d.hata){warn.textContent="⚠️ "+t("warnOutside",{time:S.time,from:fmt(r.bas),to:fmt(r.bit)});warn.style.display="block";}
+ const big=$("big-card");
+ if(sonDurum&&sonDurum.aktifBlok>=0){const bb=b[sonDurum.aktifBlok];
+  big.innerHTML=`<small>⏰ ${t("blockEnd",{time:fmt(bb[1])})}</small><div class="num">${sonDurum.numaralar[sonDurum.aktifBlok][1]}</div>
+  <div class="sub2">${t("blockRange",{from:fmt(bb[0]),to:fmt(bb[1]),first:sonDurum.numaralar[sonDurum.aktifBlok][0],last:sonDurum.sonNo})}</div>`;
+ }else if(sonDurum){
+  big.innerHTML=`<small>⏰ ${t("shiftLast",{time:fmt(sonDurum.endDk)})}</small><div class="num">${sonDurum.sonNo}</div>
+  <div class="sub2">${t("firstTotal",{first:sonDurum.ilkNo,total:sonDurum.toplam})}</div>`;
+ }else big.innerHTML=`<div class="num" style="font-size:30px;line-height:1.3">${t("enterSlex")}</div>`;
+ const prog=$("progress");
+ if(sonDurum)prog.innerHTML=`<small style="color:var(--muted);font-weight:800;letter-spacing:.08em">${t("progress").toUpperCase()}</small>
+  <div><b>${sonDurum.yuzde}%</b> · ${t("progressSub",{done:sonDurum.yapilan,total:sonDurum.toplam,left:sonDurum.kalanToplam})}</div>
+  <div class="bar"><i style="width:${Math.min(100,sonDurum.yuzde)}%"></i></div>`;
+ else prog.innerHTML=`<b>${t("progress")}</b><div class="bar"><i style="width:0"></i></div>`;
+ renderShiftStatus();renderInfoCards();renderBlockTable();
+ if(sonDurum){S.snapshot={tarih:shiftDate(S.shift),vardiya:S.shift,hedef:sonDurum.hedef,toplam:sonDurum.toplam,
+   ilkNo:sonDurum.ilkNo,sonNo:sonDurum.sonNo,eksik:Math.max(0,parseInt(S.missing,10)||0)+downMissingTotal(),
+   hatali:Math.max(0,parseInt(S.defective,10)||0),not:S.note,kullanici:S.settings.user,endDk:sonDurum.endDk,
+   problems:todayDowntimes().map(x=>Object.assign({},x))};save();}
+}
+function renderInfoCards(){
+ const cards=[];
+ if(sonDurum){const d=sonDurum;
+  if(d.fark<0)cards.push([t("status"),`<span class="geride">${t("behind",{n:-d.fark})}</span>`,t("missingCalc")]);
+  else cards.push([t("status"),`<span class="ileride">${t("onTarget")}</span>`,t("autoCalc")]);
+  cards.push([t("estimate"),d.tahminToplam+" "+t("seats"),t("estimateSub",{n:d.tahminSonNo})]);
+  if(d.kalanBlokKoltuk!==null)cards.push([t("blockRemaining"),d.kalanBlokKoltuk+" "+t("seats"),t("blockEndsIn",{t:sureCur(d.kalanBlokSure)})]);
+  if(d.kalanVardiyaKoltuk!==null)cards.push([t("shiftRemaining"),d.kalanVardiyaKoltuk+" "+t("seats"),t("workLeft",{t:sureCur(d.kalanVardiyaSure)})]);
+  cards.push([t("takt"),Math.round(d.taktSaniye)+" "+t("secPerSeat"),t("taktSub",{target:d.hedef,n:Math.round(d.saatlikHedef)})]);
+  if(d.varis.erkenDk>0)cards.push([t("arrival"),fmt(d.varis.saatDk),t("arrivalSub",{t:sureCur(d.varis.erkenDk)})]);
+  if(d.overtimeSeats>0)cards.push([t("overtimeSeats"),"+"+d.overtimeSeats+" "+t("seats"),t("newEnd")+": "+fmt(d.endDk)]);
+  if(d.hiz){if(d.hiz.uyari)cards.push([t("speed"),"⚠️ "+t("speedBad"),t("needPace",{n:Math.round(d.hiz.gerekenTakt),m:Math.round(d.hiz.mevcutTakt)}),1]);
+   else cards.push([t("speed"),"✅ "+t("speedOk"),t("okPace",{m:Math.round(d.hiz.mevcutTakt),n:Math.round(d.hiz.gerekenTakt)})]);}
+ }
+ $("info-cards").innerHTML=cards.map(c=>`<div class="info${c[3]?" badcard":""}"><small>${c[0]}</small><b>${c[1]}</b><span>${c[2]}</span></div>`).join("");
+}
+function renderBlockTable(){
+ const b=blocks(),temel=hedefAdetler(b,S.target);
+ const probs=todayDowntimes();
+ let html=`<table><colgroup><col style="width:27%"><col style="width:12%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:13%"></colgroup>
+ <tr><th>${t("colTime")}</th><th>${t("colSeats")}</th><th>${t("colFirst")}</th><th>${t("colLast")}</th><th>${t("colCorr")}</th><th>${t("colProblem")}</th></tr>`;
+ b.forEach((bb,i)=>{const duz=S.corrections[S.shift][i]||0;
+  const adet=sonDurum?sonDurum.adetler[i]:Math.max(0,temel[i]+duz);
+  const pc=probs.filter(x=>x.blok===i).length;
+  html+=`<tr class="${sonDurum&&i===sonDurum.aktifBlok?"aktif":""}"><td class="saat">${fmt(bb[0])}-${fmt(bb[1])}</td>
+  <td>${adet}${duz?` <small>(${temel[i]}${duz>0?"+":""}${duz})</small>`:""}</td>
+  <td>${sonDurum?sonDurum.numaralar[i][0]:"—"}</td><td class="son">${sonDurum?sonDurum.numaralar[i][1]:"—"}</td>
+  <td><input type="number" class="duz${duz?" dolu":""}" data-i="${i}" inputmode="numeric" placeholder="0" value="${duz||""}" aria-label="${t("colCorr")} ${i+1}"></td>
+  <td><button type="button" class="probplus" data-prob="${i}" aria-label="${t("addProblem")} ${fmt(bb[0])}-${fmt(bb[1])}">+${pc?`<span class="probcount">${pc}</span>`:""}</button></td></tr>`;
+  if(i<b.length-1)html+=`<tr class="mola"><td colspan="6">☕ ${t("breakRow",{from:fmt(bb[1]),to:fmt(b[i+1][0]),n:b[i+1][0]-bb[1]})}</td></tr>`;
+ });
+ html+="</table>";$("block-table").innerHTML=html;
+ document.querySelectorAll("[data-prob]").forEach(el=>el.onclick=()=>openProblemForm(+el.dataset.prob,null));
+ document.querySelectorAll("input.duz").forEach(el=>el.addEventListener("change",()=>{
+  let v=Math.max(-999,Math.min(999,parseInt(el.value,10)||0));
+  S.corrections[S.shift][+el.dataset.i]=v;save();updateResults();
+ }));
+}
+function resultText(){
+ if(!sonDurum)return null;const d=sonDurum,b=blocks();
+ let txt="ADIENT "+shiftName(S.shift)+" ("+fmt(d.bas)+"–"+fmt(d.endDk)+")\n";
+ if(d.aktifBlok>=0)txt+=fmt(b[d.aktifBlok][0])+"–"+fmt(b[d.aktifBlok][1])+" → "+d.numaralar[d.aktifBlok][1]+"\n";
+ txt+=t("repLast")+": "+d.sonNo+" ("+t("total")+" "+d.toplam+" "+t("seats")+", "+t("target")+" "+d.hedef+")\n";
+ txt+=t("takt")+": "+Math.round(d.taktSaniye)+" "+t("secPerSeat")+"\n";
+ if(d.fark<0)txt+=t("status")+": "+t("behind",{n:-d.fark})+"\n";
+ b.forEach((bb,i)=>{txt+=fmt(bb[0])+"–"+fmt(bb[1])+": "+d.numaralar[i][0]+" → "+d.numaralar[i][1]+" ("+d.adetler[i]+")\n";});
+ return txt.trim();
+}
+function saveRecord(auto){
+ if(!sonDurum){if(!auto)alert(t("enterFirst"));return false;}
+ const rec={id:Date.now(),tarih:shiftDate(S.shift),vardiya:S.shift,hedef:sonDurum.hedef,toplam:sonDurum.toplam,
+  ilkNo:sonDurum.ilkNo,sonNo:sonDurum.sonNo,eksik:Math.max(0,parseInt(S.missing,10)||0)+downMissingTotal(),
+  hatali:Math.max(0,parseInt(S.defective,10)||0),not:S.note,kullanici:S.settings.user,
+  problems:todayDowntimes().map(x=>Object.assign({},x))};
+ upsertRecord(rec);save();if(S.tab==="hist")renderHist();return true;
+}
+function upsertRecord(rec){
+ const i=S.history.findIndex(r=>r.tarih===rec.tarih&&r.vardiya===rec.vardiya);
+ if(i>=0){rec.id=S.history[i].id;S.history[i]=rec;}else S.history.unshift(rec);
+ S.history.sort((a,b)=>b.tarih.localeCompare(a.tarih)||b.id-a.id);
+ S.history=S.history.slice(0,400);
+}
+function blockCheck(manual){
+ if(!sonDurum){alert(t("enterFirst"));return;}
+ const b=blocks();let idx=sonDurum.aktifBlok;
+ if(idx<0)idx=b.length-1;
+ if(manual){const choices=b.map((bb,i)=>(i+1)+") "+fmt(bb[0])+"–"+fmt(bb[1])).join("\n");
+  const pick=prompt(t("blockCheck")+"\n"+choices,String(idx+1));if(pick===null)return;
+  idx=Math.max(0,Math.min(b.length-1,(parseInt(pick,10)||idx+1)-1));}
+ const planned=sonDurum.numaralar[idx][1];
+ const ans=prompt(t("blockCheckPrompt",{from:fmt(b[idx][0]),to:fmt(b[idx][1])}),String(planned));
+ if(ans===null)return;const actual=parseInt(ans,10);if(isNaN(actual))return;
+ const diff=actual-planned;
+ S.corrections[S.shift][idx]=(S.corrections[S.shift][idx]||0)+diff;
+ S.lastBlockCheck=shiftDate(S.shift)+S.shift+idx;save();updateResults();
+ alert(t("blockCheckDone",{n:(diff>0?"+":"")+diff}));
+}
+
+let editingProblem=null,problemBlock=null,openRecProblems=null;
+function phraseOptions(selected){
+ let h=`<option value="">${t("probNoPhrase")}</option>`;
+ h+=BUILTIN_PHRASES.map(x=>`<option value="b:${x[0]}" ${selected==="b:"+x[0]?"selected":""}>${esc(S.lang==="nl"?x[2]:x[1])}</option>`).join("");
+ h+=(S.customPhrases||[]).map(x=>`<option value="c:${esc(x.id)}" ${selected==="c:"+x.id?"selected":""}>${esc(S.lang==="nl"?(x.nl||x.tr):x.tr)}</option>`).join("");
+ return h;
+}
+function closeProblemForm(){$("prob-modal").classList.remove("open");editingProblem=null;problemBlock=null;}
+function openProblemForm(blockIdx,entryId){
+ const ed=entryId?S.downtimes.find(x=>x.id===entryId):null;
+ editingProblem=ed?ed.id:null;
+ problemBlock=ed?(ed.blok==null?blockIdx:ed.blok):blockIdx;
+ const shift=ed?ed.vardiya:S.shift;
+ const b=shiftBlocks(shift,S.blocksOverride);
+ const bb=(problemBlock!=null&&b[problemBlock])?b[problemBlock]:null;
+ const nowM=shiftMin(shift,nowMin());
+ const defStart=ed&&ed.baslangic?ed.baslangic:(bb?(nowM>=bb[0]&&nowM<bb[1]?fmt(nowM):fmt(bb[0])):fmt(nowMin()));
+ const selPhrase=ed?(ed.cumleId?"b:"+ed.cumleId:(ed.cumleCustomId?"c:"+ed.cumleCustomId:"")):"";
+ $("prob-box").innerHTML=`
+ <h2 style="margin-top:0">${t("colProblem")}${bb?` · ${fmt(bb[0])}-${fmt(bb[1])}`:""}</h2>
+ <div class="grid2" style="margin-top:0">
+  <div><label>${t("probStart")}</label><input type="time" id="prob-start" value="${esc(defStart)}"></div>
+  <div><label>${t("probResolved")}</label><input type="time" id="prob-end" value="${ed?esc(ed.bitis||""):""}"></div>
+ </div>
+ <div class="field"><label>${t("probPhrase")}</label>
+  <div class="phraserow"><select id="prob-phrase">${phraseOptions(selPhrase)}</select>
+  <button type="button" id="prob-phrase-plus" aria-label="${t("phraseAdd")}">+</button></div></div>
+ <div id="phrase-add-box" style="display:none" class="card">
+  <label>${t("phraseTr")}</label><input type="text" id="phrase-tr">
+  <div class="field"><label>${t("phraseNl")}</label><input type="text" id="phrase-nl">
+  <p class="note" style="margin-top:6px">${t("phraseNlHint")}</p></div>
+  <button type="button" class="btn lime" id="phrase-save" style="width:100%;margin-top:10px">${t("phraseSave")}</button>
+  <div id="phrase-custom-list"></div>
+ </div>
+ <div class="field"><label>${t("probWhat")}</label>
+  <input type="text" id="prob-desc" value="${ed?esc(entryPhraseText(ed,S.lang)):""}"></div>
+ <div class="field"><label>${t("reason")}</label>
+  <select id="prob-reason">${allReasons().map(r=>`<option value="${esc(r.id)}" ${ed&&ed.sebep===r.id?"selected":""}>${esc(r.label)}</option>`).join("")}</select></div>
+ <div class="grid2">
+  <div><label>${t("probSource")}</label>
+   <select id="prob-source">${SOURCES.map(x=>`<option value="${x[0]}" ${ed&&ed.kaynak===x[0]?"selected":""}>${t(x[1])}</option>`).join("")}</select></div>
+  <div><label>${t("probSourceDetail")}</label>
+   <input type="text" id="prob-source-detail" value="${ed?esc(ed.kaynakDetay||""):""}"></div>
+ </div>
+ <div class="field"><label>${t("minutes")}</label>
+  <input type="number" id="prob-min" inputmode="numeric" min="0" max="600" placeholder="örn. 15" value="${ed?esc(ed.dakika):""}">
+  <p class="note" style="margin-top:8px">${t("probAuto")} <b id="prob-preview"></b></p></div>
+ <div class="btnrow">
+  <button type="button" class="btn lime" id="prob-save">${t("save")}</button>
+  <button type="button" class="btn" id="prob-cancel">${t("cancel")}</button>
+ </div>`;
+ $("prob-modal").classList.add("open");
+ const preview=()=>{
+  const dur=problemDuration($("prob-start").value,$("prob-end").value,$("prob-min").value);
+  const miss=downtimeMissing(b,S.target,dur);
+  $("prob-preview").textContent=dur?t("probPreview",{min:dur,n:miss}):"";
+ };
+ ["prob-start","prob-end","prob-min"].forEach(id=>$(id).addEventListener("input",preview));
+ preview();
+ const renderCustomList=()=>{
+  const el=$("phrase-custom-list");if(!el)return;
+  el.innerHTML=(S.customPhrases||[]).map(x=>`<div class="item"><div><b>${esc(x.tr)}</b>${x.nl?`<span>${esc(x.nl)}</span>`:""}</div>
+   <div class="acts"><button type="button" data-phrase-del="${esc(x.id)}" aria-label="${t("delete")}">🗑</button></div></div>`).join("");
+  el.querySelectorAll("[data-phrase-del]").forEach(btn=>btn.onclick=()=>{
+   S.customPhrases=S.customPhrases.filter(x=>x.id!==btn.dataset.phraseDel);save();
+   const cur=$("prob-phrase").value;$("prob-phrase").innerHTML=phraseOptions(cur);renderCustomList();
+  });
+ };
+ renderCustomList();
+ $("prob-phrase-plus").onclick=()=>{
+  const box=$("phrase-add-box");box.style.display=box.style.display==="none"?"block":"none";
+  if(box.style.display==="block")$("phrase-tr").focus();
+ };
+ $("phrase-save").onclick=()=>{
+  const tr=$("phrase-tr").value.trim();if(!tr)return;
+  const nl=$("phrase-nl").value.trim();
+  const item={id:"p"+Date.now(),tr:tr,nl:nl};
+  if(!Array.isArray(S.customPhrases))S.customPhrases=[];
+  S.customPhrases.push(item);save();
+  $("prob-phrase").innerHTML=phraseOptions("c:"+item.id);
+  $("prob-desc").value=S.lang==="nl"?(nl||tr):tr;
+  $("phrase-tr").value="";$("phrase-nl").value="";renderCustomList();
+ };
+ $("prob-phrase").onchange=e=>{
+  const v=e.target.value;if(!v)return;
+  if(v.startsWith("b:"))$("prob-desc").value=phraseFor(v.slice(2),S.lang);
+  else{const c=(S.customPhrases||[]).find(x=>x.id===v.slice(2));
+   if(c)$("prob-desc").value=S.lang==="nl"?(c.nl||c.tr):c.tr;}
+ };
+ $("prob-desc").addEventListener("input",()=>{
+  const v=$("prob-phrase").value;if(!v)return;
+  let expected="";
+  if(v.startsWith("b:"))expected=phraseFor(v.slice(2),S.lang);
+  else{const c=(S.customPhrases||[]).find(x=>x.id===v.slice(2));if(c)expected=S.lang==="nl"?(c.nl||c.tr):c.tr;}
+  if($("prob-desc").value!==expected)$("prob-phrase").value="";
+ });
+ $("prob-cancel").onclick=closeProblemForm;
+ $("prob-save").onclick=()=>{
+  const start=$("prob-start").value,endIn=$("prob-end").value;
+  const dur=problemDuration(start,endIn,$("prob-min").value);
+  if(dur<=0)return;
+  const end=endIn||(start?fmt(dk(start)+dur):"");
+  const pv=$("prob-phrase").value;
+  let cumleId="",cumleCustomId="",cumleTr="",cumleNl="";
+  if(pv.startsWith("b:")){cumleId=pv.slice(2);const bp=BUILTIN_PHRASES.find(x=>x[0]===cumleId);
+   if(bp){cumleTr=bp[1];cumleNl=bp[2];}}
+  else if(pv.startsWith("c:")){cumleCustomId=pv.slice(2);
+   const c=(S.customPhrases||[]).find(x=>x.id===cumleCustomId);
+   if(c){cumleTr=c.tr;cumleNl=c.nl||"";}}
+  const desc=$("prob-desc").value.trim();
+  const entry={id:ed?ed.id:Date.now(),tarih:ed?ed.tarih:shiftDate(S.shift),vardiya:shift,
+   blok:problemBlock,baslangic:start,bitis:end,sebep:$("prob-reason").value,
+   kaynak:$("prob-source").value,kaynakDetay:$("prob-source-detail").value.trim(),
+   dakika:dur,aciklama:cumleTr||desc,cumleId:cumleId,cumleCustomId:cumleCustomId,
+   cumleTr:cumleTr,cumleNl:cumleNl,
+   eksik:downtimeMissing(b,S.target,dur)};
+  if(ed){const i=S.downtimes.findIndex(x=>x.id===ed.id);S.downtimes[i]=entry;}
+  else S.downtimes.unshift(entry);
+  syncRecordProblems(entry.tarih,entry.vardiya);
+  save();closeProblemForm();renderDown();updateResults();renderHist();renderReport();
+ };
+}
+
+let editingDown=null,editingRec=null;
+function periodFilter(list,view){
+ const today=isoDate(new Date());
+ if(view==="day")return list.filter(x=>x.tarih===today||x.tarih===shiftDate(S.shift));
+ if(view==="week"){const wk=weekKey(today);return list.filter(x=>weekKey(x.tarih)===wk);}
+ return list.filter(x=>x.tarih.slice(0,7)===today.slice(0,7));
+}
+function renderDown(){
+ const list=periodFilter(S.downtimes,S.downView);
+ const totMin=list.reduce((a,x)=>a+(+x.dakika||0),0),totMiss=list.reduce((a,x)=>a+(+x.eksik||0),0);
+ const byReason={};list.forEach(x=>{const k=reasonLabel(x.sebep);byReason[k]=(byReason[k]||0)+(+x.eksik||0);});
+ const ed=editingDown?S.downtimes.find(x=>x.id===editingDown):null;
+ $("tab-down").innerHTML=`<h2>${t("downTitle")}</h2><p class="sub">${t("downSub")}</p>
+ <div class="card"><h3 style="margin-top:0">${ed?t("editDown"):t("addDown")}</h3>
+  <label>${t("reason")}</label>
+  <select id="down-reason">${allReasons().map(r=>`<option value="${esc(r.id)}" ${ed&&ed.sebep===r.id?"selected":""}>${esc(r.label)}</option>`).join("")}</select>
+  <div class="field"><label>${t("minutes")}</label>
+  <input type="number" id="down-min" inputmode="numeric" min="1" max="600" placeholder="örn. 15" value="${ed?esc(ed.dakika):""}"></div>
+  <div class="field"><label>${t("explanation")}</label>
+  <input type="text" id="down-note" value="${ed?esc(ed.aciklama||""):""}"></div>
+  <div class="btnrow"><button type="button" class="btn lime" id="down-save">${t("save")}</button>
+  ${ed?`<button type="button" class="btn" id="down-cancel">${t("cancel")}</button>`:""}</div>
+ </div>
+ <div class="seg">${[["day",t("day")],["week",t("week")],["month",t("month")]].map(x=>
+  `<button type="button" data-dview="${x[0]}" class="${S.downView===x[0]?"sel":""}">${x[1]}</button>`).join("")}</div>
+ <div class="cards">
+  <div class="info"><small>${t("totalMin")}</small><b>${sureCur(totMin)}</b><span>${totMin} ${t("minUnit")}</span></div>
+  <div class="info"><small>${t("totalMissing")}</small><b>${totMiss} ${t("seats")}</b><span>${t("byReason")}: ${Object.entries(byReason).map(([k,v])=>esc(k)+" "+v).join(" · ")||t("none")}</span></div>
+ </div>
+ <h3>${t("downList")}</h3>
+ ${list.length?list.map(x=>`<div class="item"><div><b>${esc(x.tarih)} · ${shiftName(x.vardiya)} · ${esc(reasonLabel(x.sebep))}</b>
+  <span>${esc(formatDowntimeLine(x,S.lang,"",sourceLabel(x.kaynak)).replace(/^- /,"") )}</span></div>
+  <div class="acts"><button type="button" data-down-edit="${x.id}" aria-label="${t("edit")}">✏️</button>
+  <button type="button" data-down-del="${x.id}" aria-label="${t("delete")}">🗑</button></div></div>`).join("")
+  :`<p class="note">${t("noDown")}</p>`}`;
+ document.querySelectorAll("[data-dview]").forEach(b=>b.onclick=()=>{S.downView=b.dataset.dview;save();renderDown();});
+ $("down-save").onclick=()=>{
+  const min=Math.max(0,parseInt($("down-min").value,10)||0);if(min<=0)return;
+  const entry={id:ed?ed.id:Date.now(),tarih:ed?ed.tarih:shiftDate(S.shift),vardiya:ed?ed.vardiya:S.shift,
+   sebep:$("down-reason").value,dakika:min,aciklama:$("down-note").value.trim(),
+   eksik:downtimeMissing(blocks(),S.target,min)};
+  if(ed){const i=S.downtimes.findIndex(x=>x.id===ed.id);S.downtimes[i]=entry;}
+  else S.downtimes.unshift(entry);
+  editingDown=null;syncRecordProblems(entry.tarih,entry.vardiya);
+  save();renderDown();updateResults();renderHist();renderReport();
+ };
+ if($("down-cancel"))$("down-cancel").onclick=()=>{editingDown=null;renderDown();};
+ document.querySelectorAll("[data-down-edit]").forEach(b=>b.onclick=()=>{
+  const x=S.downtimes.find(y=>y.id===+b.dataset.downEdit);
+  openProblemForm(x&&x.blok!=null?x.blok:null,+b.dataset.downEdit);});
+ document.querySelectorAll("[data-down-del]").forEach(b=>b.onclick=()=>{
+  if(confirm(t("confirmDelete"))){const x=S.downtimes.find(y=>y.id===+b.dataset.downDel);
+   S.downtimes=S.downtimes.filter(y=>y.id!==+b.dataset.downDel);
+   if(x)syncRecordProblems(x.tarih,x.vardiya);
+   save();renderDown();updateResults();renderHist();renderReport();}});
+}
+function chartRows(){
+ if(S.chartView==="instant"){
+  if(!sonDurum)return[];
+  return blocks().map((b,i)=>({label:fmt(b[0]),value:sonDurum.adetler[i],target:sonDurum.temel[i]}));
+ }
+ const agg=aggregate(S.history,S.chartView);
+ const limit=S.chartView==="daily"?14:S.chartView==="weekly"?8:12;
+ return agg.slice(-limit).map(a=>({label:S.chartView==="monthly"?a.key:a.key.slice(5),value:a.total,target:a.target}));
+}
+function renderHist(){
+ const rows=chartRows();
+ const max=Math.max(1,...rows.map(r=>Math.max(r.value,r.target)));
+ const wk=weekKey(isoDate(new Date()));
+ const weekRecs=S.history.filter(r=>weekKey(r.tarih)===wk);
+ const weekTotal=weekRecs.reduce((a,r)=>a+(+r.toplam||0),0);
+ const weekMiss=weekRecs.reduce((a,r)=>a+(+r.eksik||0),0);
+ const ed=editingRec?S.history.find(r=>r.id===editingRec):null;
+ $("tab-hist").innerHTML=`<h2>${t("chartTitle")}</h2>
+ <div class="seg">${[["instant",t("instant")],["daily",t("daily")],["weekly",t("weekly")],["monthly",t("monthly")]].map(x=>
+  `<button type="button" data-chart="${x[0]}" class="${S.chartView===x[0]?"sel":""}">${x[1]}</button>`).join("")}</div>
+ <p class="note">${t("targetLine")}</p>
+ ${rows.length?`<div class="chart">${rows.map(r=>`<div class="crow"><span>${esc(r.label)}</span>
+   <div class="ctrack"><div class="cfill" style="width:${Math.round(r.value/max*100)}%"></div>
+   <div class="cmark" style="left:${Math.min(100,Math.round(r.target/max*100))}%"></div></div>
+   <span>${r.value}</span></div>`).join("")}</div>`:`<p class="note">${t("noData")}</p>`}
+ <h3>${t("weeklySummary")}</h3>
+ <div class="cards">
+  <div class="info"><small>${t("weekTotal")}</small><b>${weekTotal} ${t("seats")}</b><span>${weekRecs.length} × ${t("recShift")}</span></div>
+  <div class="info"><small>${t("weekAvg")}</small><b>${weekRecs.length?Math.round(weekTotal/weekRecs.length):0} ${t("seats")}</b><span>${t("weekMissing")}: ${weekMiss}</span></div>
+ </div>
+ ${ed?`<div class="card"><h3 style="margin-top:0">${t("editRec")}</h3>
+  <div class="grid2">
+   <div><label>${t("recDate")}</label><input type="date" id="rec-date" value="${esc(ed.tarih)}"></div>
+   <div><label>${t("recShift")}</label><select id="rec-shift">${Object.keys(DEFAULT_SHIFTS).map(v=>
+    `<option value="${v}" ${ed.vardiya===v?"selected":""}>${shiftName(v)}</option>`).join("")}</select></div>
+   <div><label>${t("recTarget")}</label><input type="number" id="rec-target" value="${esc(ed.hedef)}"></div>
+   <div><label>${t("recTotal")}</label><input type="number" id="rec-total" value="${esc(ed.toplam)}"></div>
+   <div><label>${t("recFirst")}</label><input type="number" id="rec-first" value="${esc(ed.ilkNo)}"></div>
+   <div><label>${t("recLast")}</label><input type="number" id="rec-last" value="${esc(ed.sonNo)}"></div>
+   <div><label>${t("recMissing")}</label><input type="number" id="rec-missing" value="${esc(ed.eksik)}"></div>
+   <div><label>${t("recDefective")}</label><input type="number" id="rec-defective" value="${esc(ed.hatali||0)}"></div>
+  </div>
+  <div class="field"><label>${t("recNote")}</label><textarea id="rec-note">${esc(ed.not||"")}</textarea></div>
+  <div class="btnrow"><button type="button" class="btn lime" id="rec-save">${t("save")}</button>
+  <button type="button" class="btn" id="rec-cancel">${t("cancel")}</button></div></div>`:""}
+ <h2>${t("histTitle")}</h2>
+ ${S.history.length?S.history.map(r=>{const probs=recordProblems(r);
+   const bb=shiftBlocks(r.vardiya,S.blocksOverride);
+   const open=openRecProblems===r.id;
+   let detail="";
+   if(open){
+    detail=`<div class="dayproblems"><h4>${t("dayProblems")}</h4>`;
+    if(!probs.length)detail+=`<div class="pline">${t("noProblems")}</div>`;
+    bb.forEach((blk,i)=>{
+     const inBlock=probs.filter(x=>x.blok===i);
+     detail+=`<h4>${fmt(blk[0])}-${fmt(blk[1])}</h4>`;
+     detail+=inBlock.length?inBlock.map(x=>`<div class="pline">${esc(formatDowntimeLine(x,S.lang,reasonLabel(x.sebep),sourceLabel(x.kaynak)))}</div>`).join("")
+      :`<div class="pline">—</div>`;
+    });
+    const noBlock=probs.filter(x=>x.blok==null||x.blok<0||x.blok>=bb.length);
+    if(noBlock.length)detail+=noBlock.map(x=>`<div class="pline">${esc(formatDowntimeLine(x,S.lang,reasonLabel(x.sebep),sourceLabel(x.kaynak)))}</div>`).join("");
+    detail+=`</div>`;
+   }
+   return`<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div>
+   <b>${esc(r.tarih)} · ${shiftName(r.vardiya)}</b>
+   <span>${t("recTarget")} ${r.hedef} · ${t("total")} ${r.toplam} ${t("seats")} · ${t("recLast")} ${r.sonNo}
+   ${r.eksik?" · "+t("recMissing")+" "+r.eksik:""}${r.hatali?" · "+t("recDefective")+" "+r.hatali:""}
+   ${r.kullanici?" · "+esc(r.kullanici):""}${r.not?"<br>"+esc(r.not):""}</span></div>
+   <div class="acts"><button type="button" data-rec-problems="${r.id}">${t("showProblems")} (${probs.length})</button>
+   <button type="button" data-rec-edit="${r.id}" aria-label="${t("edit")}">✏️</button>
+   <button type="button" data-rec-del="${r.id}" aria-label="${t("delete")}">🗑</button></div></div>${detail}</div>`;}).join("")
+  :`<p class="note">${t("noHist")}</p>`}`;
+ document.querySelectorAll("[data-chart]").forEach(b=>b.onclick=()=>{S.chartView=b.dataset.chart;save();renderHist();});
+ document.querySelectorAll("[data-rec-problems]").forEach(b=>b.onclick=()=>{
+  const id=+b.dataset.recProblems;openRecProblems=openRecProblems===id?null:id;renderHist();});
+ document.querySelectorAll("[data-rec-edit]").forEach(b=>b.onclick=()=>{editingRec=+b.dataset.recEdit;renderHist();window.scrollTo(0,0);});
+ document.querySelectorAll("[data-rec-del]").forEach(b=>b.onclick=()=>{
+  if(confirm(t("confirmDelete"))){S.history=S.history.filter(r=>r.id!==+b.dataset.recDel);save();renderHist();}});
+ if(ed){
+  $("rec-cancel").onclick=()=>{editingRec=null;renderHist();};
+  $("rec-save").onclick=()=>{
+   const rec={id:ed.id,tarih:$("rec-date").value||ed.tarih,vardiya:$("rec-shift").value,
+    hedef:parseInt($("rec-target").value,10)||0,toplam:parseInt($("rec-total").value,10)||0,
+    ilkNo:parseInt($("rec-first").value,10)||"",sonNo:parseInt($("rec-last").value,10)||"",
+    eksik:parseInt($("rec-missing").value,10)||0,hatali:parseInt($("rec-defective").value,10)||0,
+    not:$("rec-note").value.trim(),kullanici:ed.kullanici||"",problems:ed.problems||[]};
+   S.history=S.history.filter(r=>r.id!==ed.id);upsertRecord(rec);editingRec=null;save();renderHist();
+  };
+ }
+}
+function reportText(lang){
+ const old=S.lang;S.lang=lang;
+ const d=sonDurum,downs=todayDowntimes();
+ const downMin=downs.reduce((a,x)=>a+(+x.dakika||0),0);
+ const byReason={};downs.forEach(x=>{const k=reasonLabel(x.sebep);byReason[k]=(byReason[k]||0)+(+x.dakika||0);});
+ const mu=lang==="nl"?"min":"dk";
+ const reasonTxt=Object.entries(byReason).map(([k,v])=>k+" "+v+" "+mu).join(", ");
+ let txt=t("repHello")+"\n";
+ txt+=t("repShift")+": "+shiftName(S.shift)+" ("+shiftDate(S.shift)+")\n";
+ if(d){txt+=t("repTarget")+": "+d.hedef+"\n"+t("repProduced")+": "+d.toplam+"\n";
+  txt+=t("repMissing")+": "+(Math.max(0,parseInt(S.missing,10)||0)+downMissingTotal())+"\n";
+  txt+=t("repDefective")+": "+(Math.max(0,parseInt(S.defective,10)||0))+"\n";
+  txt+=t("repDown")+": "+(downMin?downMin+" "+mu+" ("+reasonTxt+")":t("none"))+"\n";
+  if(downs.length){txt+=t("repProblems")+":\n";
+   const sorted=downs.slice().sort((a,b2)=>String(a.baslangic||"").localeCompare(String(b2.baslangic||""))||((a.blok||0)-(b2.blok||0)));
+   sorted.forEach(x=>{txt+=formatDowntimeLine(x,lang,reasonLabel(x.sebep),sourceLabel(x.kaynak))+"\n";});}
+  if(S.overtimeOn)txt+=t("repOvertime")+": "+S.overtimeMin+" "+mu+"\n";
+  txt+=t("repLast")+": "+d.sonNo+"\n";
+ }else txt+=t("enterSlex")+"\n";
+ if(S.note)txt+=t("repNote")+": "+S.note+"\n";
+ if(S.settings.user)txt+=t("repUser")+": "+S.settings.user+"\n";
+ S.lang=old;return txt.trim();
+}
+function renderReport(){
+ $("tab-report").innerHTML=`<h2>${t("reportTitle")}</h2>
+ <h3>${t("reportNL")}</h3><pre class="report">${esc(reportText("nl"))}</pre>
+ <h3>${t("reportTR")}</h3><pre class="report">${esc(reportText("tr"))}</pre>
+ <div class="btnrow">
+  <button type="button" class="btn" id="rep-copy">📋 ${t("copy")}</button>
+  <button type="button" class="btn primary" id="rep-wa">💬 ${t("shareReport")}</button>
+ </div>`;
+ $("rep-copy").onclick=async()=>{const txt=reportText(S.settings.reportLang);
+  try{await navigator.clipboard.writeText(txt);flashBtn("rep-copy","✅ "+t("copied"));}catch(e){alert(txt);}};
+ $("rep-wa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(reportText(S.settings.reportLang)),"_blank");
+}
+function switchHtml(id,on){return`<button type="button" class="switch${on?" on":""}" id="${id}" role="switch" aria-checked="${!!on}"><i></i></button>`;}
+function setRow(title,sub,control){return`<div class="setrow"><div><b>${title}</b>${sub?`<span>${sub}</span>`:""}</div>${control}</div>`;}
+function renderSettings(){
+ const st=S.settings,editShift=S._editShift||S.shift;
+ const raw=(S.blocksOverride&&S.blocksOverride[editShift])?S.blocksOverride[editShift]:DEFAULT_SHIFTS[editShift].bloklar;
+ $("tab-set").innerHTML=`<h2>${t("setTitle")}</h2><div class="card">
+ ${setRow(t("language"),"",`<select id="set-lang"><option value="tr" ${S.lang==="tr"?"selected":""}>Türkçe</option><option value="nl" ${S.lang==="nl"?"selected":""}>Nederlands</option></select>`)}
+ ${setRow(t("night"),"",`<select id="set-night"><option value="auto" ${st.night==="auto"?"selected":""}>${t("nightAuto")}</option><option value="on" ${st.night==="on"?"selected":""}>${t("nightOn")}</option><option value="off" ${st.night==="off"?"selected":""}>${t("nightOff")}</option></select>`)}
+ ${setRow(t("large"),t("largeSub"),switchHtml("set-large",st.large))}
+ ${setRow(t("vibrate"),t("vibrateSub"),switchHtml("set-vibrate",st.vibrate))}
+ ${setRow(t("vibMin"),"",`<input type="number" id="set-vibmin" min="0" max="30" value="${st.vibMin}">`)}
+ ${setRow(t("wakelock"),t("wakelockSub"),switchHtml("set-wakelock",st.wakelock))}
+ ${setRow(t("autosave"),t("autosaveSub"),switchHtml("set-autosave",st.autosave))}
+ ${setRow(t("autosaveMin"),"",`<input type="number" id="set-autosavemin" min="0" max="60" value="${st.autosaveMin}">`)}
+ ${setRow(t("defShift"),"",`<select id="set-defshift"><option value="auto" ${st.defaultShift==="auto"?"selected":""}>${t("defShiftAuto")}</option>${Object.keys(DEFAULT_SHIFTS).map(v=>`<option value="${v}" ${st.defaultShift===v?"selected":""}>${shiftName(v)}</option>`).join("")}</select>`)}
+ ${setRow(t("defTarget"),"",`<input type="number" id="set-deftarget" min="1" max="2000" value="${st.defaultTarget}">`)}
+ ${setRow(t("userName"),"",`<input type="text" id="set-user" value="${esc(st.user)}" style="min-width:160px">`)}
+ ${setRow(t("speech"),t("speechSub"),switchHtml("set-speech",st.speech))}
+ ${setRow(t("speechLang"),"",`<select id="set-speechlang"><option value="auto" ${st.speechLang==="auto"?"selected":""}>${t("nightAuto")}</option><option value="tr" ${st.speechLang==="tr"?"selected":""}>Türkçe</option><option value="nl" ${st.speechLang==="nl"?"selected":""}>Nederlands</option></select>`)}
+ ${setRow(t("speechRate"),"",`<input type="number" id="set-speechrate" min="0.5" max="1.5" step="0.1" value="${st.speechRate}">`)}
+ ${setRow(t("reportLang"),"",`<select id="set-reportlang"><option value="nl" ${st.reportLang==="nl"?"selected":""}>Nederlands</option><option value="tr" ${st.reportLang==="tr"?"selected":""}>Türkçe</option></select>`)}
+ </div>
+ <h3>${t("profiles")}</h3><div class="card">
+  ${S.profiles.map(p=>`<div class="item" style="margin-top:0;margin-bottom:10px"><div><b>${esc(p.name)}</b><span>${t("target")}: ${p.target}</span></div>
+   <div class="acts"><button type="button" data-profile-del="${esc(p.id)}" aria-label="${t("delete")}">🗑</button></div></div>`).join("")}
+  <label>${t("profileName")}</label><input type="text" id="profile-name">
+  <div class="field"><label>${t("profileTarget")}</label><input type="number" id="profile-target" value="500"></div>
+  <button type="button" class="btn lime" id="profile-add" style="width:100%;margin-top:12px">${t("addProfile")}</button>
+ </div>
+ <h3>${t("blocksEdit")}</h3><div class="card">
+  <label>${t("blocksShift")}</label>
+  <select id="blocks-shift">${Object.keys(DEFAULT_SHIFTS).map(v=>`<option value="${v}" ${editShift===v?"selected":""}>${shiftName(v)}</option>`).join("")}</select>
+  ${raw.map((b,i)=>`<div class="blkrow"><input type="time" id="blk-s-${i}" value="${esc(b[0])}"><input type="time" id="blk-e-${i}" value="${esc(b[1])}"><input type="number" id="blk-n-${i}" value="${esc(b[2])}"></div>`).join("")}
+  <div class="btnrow"><button type="button" class="btn lime" id="blocks-save">${t("save")}</button>
+  <button type="button" class="btn" id="blocks-reset">${t("resetBlocks")}</button></div>
+ </div>
+ <h3>${t("reasonsEdit")}</h3><div class="card">
+  ${allReasons().map(r=>`<div class="item" style="margin-top:0;margin-bottom:10px"><div><b>${esc(r.label)}</b></div>
+   ${S.customReasons.some(c=>c.id===r.id)?`<div class="acts"><button type="button" data-reason-del="${esc(r.id)}" aria-label="${t("delete")}">🗑</button></div>`:""}</div>`).join("")}
+  <label>${t("newReason")}</label><input type="text" id="reason-name">
+  <button type="button" class="btn lime" id="reason-add" style="width:100%;margin-top:12px">${t("addReason")}</button>
+ </div>
+ <h3>${t("data")}</h3><div class="card">
+  <div class="btnrow" style="margin-top:0">
+   <button type="button" class="btn" id="data-backup">⬇ ${t("backup")}</button>
+   <button type="button" class="btn" id="data-restore">⬆ ${t("restore")}</button>
+   <button type="button" class="btn" id="data-csv">⬇ ${t("csv")}</button>
+   <button type="button" class="btn danger" id="data-clear">🗑 ${t("clearHist")}</button>
+  </div>
+ </div>
+ <h3>${t("helpTitle")}</h3><p class="note">${t("helpText")}</p>
+ <h3>${t("homeTitle")}</h3><div class="card"><p class="note" style="white-space:pre-line;margin-top:0">${t("homeText")}</p></div>`;
+ const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
+ on("set-lang","change",e=>{S.lang=e.target.value;save();renderAll();});
+ on("set-night","change",e=>{st.night=e.target.value;save();applyTheme();});
+ on("set-defshift","change",e=>{st.defaultShift=e.target.value;save();});
+ on("set-speechlang","change",e=>{st.speechLang=e.target.value;save();});
+ on("set-reportlang","change",e=>{st.reportLang=e.target.value;save();});
+ const num=(id,fn)=>on(id,"change",e=>{fn(parseFloat(e.target.value));save();});
+ num("set-vibmin",v=>st.vibMin=Math.max(0,Math.min(30,v||0)));
+ num("set-autosavemin",v=>st.autosaveMin=Math.max(0,Math.min(60,v||0)));
+ num("set-deftarget",v=>{st.defaultTarget=Math.max(1,Math.min(2000,v||500));});
+ num("set-speechrate",v=>st.speechRate=Math.max(0.5,Math.min(1.5,v||1)));
+ on("set-user","change",e=>{st.user=e.target.value.trim();save();});
+ const tog=(id,key,after)=>on(id,"click",()=>{st[key]=!st[key];save();renderSettings();if(after)after();});
+ tog("set-large","large",applyTheme);tog("set-vibrate","vibrate");
+ tog("set-wakelock","wakelock",()=>{if(st.wakelock)requestWake();else if(wakeLock){wakeLock.release();wakeLock=null;}});
+ tog("set-autosave","autosave");tog("set-speech","speech");
+ on("profile-add","click",()=>{const name=$("profile-name").value.trim();if(!name)return;
+  const p={id:"p"+Date.now(),name:name,target:Math.max(1,parseInt($("profile-target").value,10)||500)};
+  S.profiles.push(p);S.profileId=p.id;S.target=p.target;save();renderAll();});
+ document.querySelectorAll("[data-profile-del]").forEach(b=>b.onclick=()=>{
+  S.profiles=S.profiles.filter(p=>p.id!==b.dataset.profileDel);
+  if(S.profileId===b.dataset.profileDel)S.profileId="";save();renderAll();});
+ on("blocks-shift","change",e=>{S._editShift=e.target.value;renderSettings();});
+ on("blocks-save","click",()=>{
+  const rows=[];for(let i=0;i<6;i++)rows.push([$("blk-s-"+i).value,$("blk-e-"+i).value,Math.max(0,parseInt($("blk-n-"+i).value,10)||0)]);
+  if(!S.blocksOverride)S.blocksOverride={};S.blocksOverride[editShift]=rows;save();renderAll();
+  alert(t("blocksSaved"));});
+ on("blocks-reset","click",()=>{if(S.blocksOverride)delete S.blocksOverride[editShift];save();renderAll();});
+ on("reason-add","click",()=>{const name=$("reason-name").value.trim();if(!name)return;
+  S.customReasons.push({id:"c"+Date.now(),label:name});save();renderSettings();});
+ document.querySelectorAll("[data-reason-del]").forEach(b=>b.onclick=()=>{
+  S.customReasons=S.customReasons.filter(r=>r.id!==b.dataset.reasonDel);save();renderSettings();});
+ on("data-backup","click",exportBackup);
+ on("data-restore","click",()=>$("import-file").click());
+ on("data-csv","click",exportCsv);
+ on("data-clear","click",()=>{if(confirm(t("confirmClear"))){S.history=[];save();renderSettings();}});
+}
+function download(name,content,type){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function exportBackup(){download("adient-koltuk-yedek.json",JSON.stringify(S,null,2),"application/json");alert(t("backupDone"));}
+function exportCsv(){
+ const head="tarih;vardiya;hedef;toplam;ilkNo;sonNo;eksik;hatali;kullanici;not\n";
+ const rows=S.history.map(r=>[r.tarih,r.vardiya,r.hedef,r.toplam,r.ilkNo,r.sonNo,r.eksik,r.hatali||0,
+  '"'+String(r.kullanici||"").replace(/"/g,'""')+'"','"'+String(r.not||"").replace(/"/g,'""')+'"'].join(";")).join("\n");
+ download("adient-koltuk-gecmis.csv","\ufeff"+head+rows,"text/csv;charset=utf-8");alert(t("csvDone"));
+}
+$("import-file").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{try{const d=JSON.parse(txt);if(!d||typeof d!=="object")throw 0;
+   const def=defaultState();S=Object.assign(def,d);S.settings=Object.assign(def.settings,d.settings||{});
+   if(!Array.isArray(S.customPhrases))S.customPhrases=[];
+   if(!Array.isArray(S.downtimes))S.downtimes=[];
+   if(!Array.isArray(S.history))S.history=[];
+   save();renderAll();alert(t("importOk"));}catch(err){alert(t("importFail"));}
+  e.target.value="";});
+});
+async function startScan(){
+ const modal=$("scan-modal");modal.classList.add("open");
+ const msg=$("scan-msg");msg.textContent=t("scanMsg");
+ if(!("BarcodeDetector" in window)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  msg.textContent=t("scanUnsupported");return;}
+ try{
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  const video=$("scan-video");video.srcObject=scanStream;await video.play();
+  const detector=new BarcodeDetector({formats:["code_128","code_39","ean_13","ean_8","qr_code","itf","codabar"]});
+  const tick=async()=>{
+   if(!scanStream)return;
+   try{const codes=await detector.detect(video);
+    if(codes&&codes.length){const raw=codes[0].rawValue||"";const num=raw.replace(/[^0-9]/g,"");
+     if(num){S.slex=num;if($("slex"))$("slex").value=num;save();updateResults();
+      msg.textContent=t("scanFound",{n:num});vibrate(120);setTimeout(stopScan,700);return;}}
+   }catch(e){}
+   scanTimer=setTimeout(tick,350);
+  };tick();
+ }catch(e){msg.textContent=t("scanDenied");}
+}
+function stopScan(){
+ if(scanTimer)clearTimeout(scanTimer);scanTimer=null;
+ if(scanStream){scanStream.getTracks().forEach(tr=>tr.stop());scanStream=null;}
+ $("scan-modal").classList.remove("open");
+}
+$("scan-close").onclick=stopScan;
+$("prob-modal").addEventListener("click",e=>{if(e.target.id==="prob-modal")closeProblemForm();});
+function voiceEntry(){
+ const msg=$("voice-msg");const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){if(msg)msg.textContent=t("voiceUnsupported");return;}
+ const rec=new SR();rec.lang=S.lang==="nl"?"nl-BE":"tr-TR";rec.interimResults=false;rec.maxAlternatives=3;
+ if(msg)msg.textContent=t("voiceListening");
+ rec.onresult=e=>{
+  let heard="",num=null;
+  for(let i=0;i<e.results[0].length;i++){heard=e.results[0][i].transcript;num=parseSpokenNumber(heard);if(num)break;}
+  if(msg)msg.textContent=t("voiceHeard",{t:heard});
+  if(num){S.slex=String(num);if($("slex"))$("slex").value=num;save();updateResults();}
+  else if(msg)msg.textContent=t("voiceFail");
+ };
+ rec.onerror=()=>{if(msg)msg.textContent=t("voiceFail");};
+ try{rec.start();}catch(e){if(msg)msg.textContent=t("voiceFail");}
+}
+function speakLast(){
+ if(!S.settings.speech)return;
+ if(!("speechSynthesis" in window)){alert(t("speechUnsupported"));return;}
+ if(!sonDurum){alert(t("enterFirst"));return;}
+ const lang=S.settings.speechLang==="auto"?S.lang:S.settings.speechLang;
+ const num=sonDurum.aktifBlok>=0?sonDurum.numaralar[sonDurum.aktifBlok][1]:sonDurum.sonNo;
+ const u=new SpeechSynthesisUtterance(String(num).split("").join(" "));
+ u.lang=lang==="nl"?"nl-BE":"tr-TR";u.rate=S.settings.speechRate||1;
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function alertOnce(key,pattern){
+ const k=shiftDate(S.shift)+"-"+S.shift+"-"+key;
+ if(S.alerted[k])return;S.alerted[k]=1;
+ const keys=Object.keys(S.alerted);if(keys.length>60)keys.slice(0,keys.length-60).forEach(x=>delete S.alerted[x]);
+ save();vibrate(pattern);
+}
+function catchUpSave(){
+ const snap=S.snapshot;if(!snap||!S.settings.autosave)return;
+ const exists=S.history.some(r=>r.tarih===snap.tarih&&r.vardiya===snap.vardiya);
+ if(exists)return;
+ const today=isoDate(new Date());
+ const past=snap.tarih<today||(snap.tarih===today&&shiftMin(snap.vardiya,nowMin())>=snap.endDk);
+ if(past){upsertRecord({id:Date.now(),tarih:snap.tarih,vardiya:snap.vardiya,hedef:snap.hedef,toplam:snap.toplam,
+  ilkNo:snap.ilkNo,sonNo:snap.sonNo,eksik:snap.eksik,hatali:snap.hatali,not:snap.not,kullanici:snap.kullanici,
+  problems:Array.isArray(snap.problems)?snap.problems:[]});save();}
+}
+function tick(){
+ const n=new Date();
+ $("saat").textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")+":"+String(n.getSeconds()).padStart(2,"0");
+ const b=blocks(),m=shiftMin(S.shift,nowMin()),r=shiftRange(b);
+ const mo=sonrakiMola(b,m);
+ let cd="";
+ if(mo.tip==="mola")cd=t("nextBreak")+": "+sureCur(mo.kalan);
+ else if(mo.tip==="molada")cd=t("onBreak")+": "+sureCur(mo.kalan);
+ else if(mo.tip==="vardiya-sonu")cd=t("shiftEndIn")+": "+sureCur(mo.kalan);
+ $("countdown").textContent=cd;renderShiftStatus();
+ applyTheme();
+ if(n.getSeconds()===0&&S.tab==="calc"&&document.activeElement&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA")
+  updateResults();
+ // Alerts
+ if(m>=r.bas&&m<r.bit){
+  const bi=blokBul(b,m);
+  if(bi>=0&&bi<b.length-1&&b[bi][1]-m===S.settings.vibMin)alertOnce("break"+bi,[200,100,200]);
+  if(lastBlockIdx>=0&&bi!==lastBlockIdx&&bi>lastBlockIdx){
+   alertOnce("blockend"+lastBlockIdx,[300,100,300]);
+   const key=shiftDate(S.shift)+S.shift+lastBlockIdx;
+   if(sonDurum&&S.lastBlockCheck!==key){S.lastBlockCheck=key;save();
+    setTimeout(()=>{if(confirm(t("blockCheck")+"?"))blockCheck(false);},300);}
+  }
+  if(bi>=0)lastBlockIdx=bi;
+  if(sonDurum&&sonDurum.yapilan>=sonDurum.toplam&&sonDurum.toplam>0)alertOnce("target",[400,100,400,100,400]);
+  if(S.settings.autosave&&sonDurum&&r.bit-m===S.settings.autosaveMin){
+   alertOnce("autosave",[250,100,250]);saveRecord(true);
+  }
+ }
+ if(m>=r.bit&&m<r.bit+2)alertOnce("report",[300,100,300,100,300]);
+}
+function renderAll(){
+ applyTheme();renderChrome();renderCalc();updateResults();renderDown();renderHist();renderReport();renderSettings();
+}
+load();catchUpSave();renderAll();requestWake();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestWake();});
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>
