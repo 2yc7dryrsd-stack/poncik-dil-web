@@ -3187,4 +3187,255 @@ window.KP_PATCH_B={prices:KP_PRICES,ral:KP_RAL,labels:KP_L,
  getSecKind:function(){return kpSecKind}};
 })();
 
+</script><script>
+/* KP PATCH D 2026-12-19 phone test batch (19 items) */
+(function(){
+'use strict';
+var O={};['show','offerHTML','makeOffer','a4Preview','emailOffer','invoice','deliveryNote','workOrder','navi','renderArchive','renderTeams','alerts','snapshot','loadOffer','newCustomer','applyLang','clearSign','openPick','chooseSection','draw','backup','calc'].forEach(function(n){O[n]=window[n]});
+function el(id){return document.getElementById(id)}
+function tr(){return (typeof lang!=='undefined'&&lang=='nl')?'nl':'tr'}
+function L(trTxt,nlTxt){return tr()=='tr'?trTxt:nlTxt}
+function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return todayStr(d)}
+function fmtE(v){return '€'+(+v||0).toFixed(2)}
+function phoneIntl(phone,cc){if(!phone)return'';var d=normalizePhone(phone,cc||'+32');return d?('+'+d):''}
+
+/* i18n additions (TR/NL equal keys) */
+var NEWK={
+ tr:{montage:'Montaj',navTeams:'Ekipler',navSettings:'Ayarlar',navService:'Servis',topSingle:'Üst: tek parça',topAligned:'Üst: alttakilerle hizalı',signSave:'İmzayı Kaydet',signEdit:'Düzenle',signLocked:'İmza kaydedildi (kilitli)',payDue:'Kalan ödeme tarihi',jobFile:'İş Dosyası',beforePhotos:'Öncesi fotoğraflar',afterPhotos:'Sonrası fotoğraflar',addPhoto:'Fotoğraf Ekle',stOffer:'Offerte verildi',stInvoice:'Fatura kesildi',stMissing:'Eksik kaldı',stSineklik:'Sineklik bitti / teslim edildi',stDone:'İş bitti',stLater:'Sonra yapılacak',payRemind:'Ödeme Hatırlat (WhatsApp)',montageAdd:'Montaj Ekle',jobInfo:'İş bilgisi',teamSend:'Ekibe Gönder',page:'Sayfa',edit:'Düzenle',saveBtn:'Kaydet',cancelBtn:'Vazgeç'},
+ nl:{montage:'Montage',navTeams:'Ploegen',navSettings:'Instellingen',navService:'Service',topSingle:'Boven: één stuk',topAligned:'Boven: uitgelijnd met onder',signSave:'Handtekening bewaren',signEdit:'Bewerken',signLocked:'Handtekening bewaard (vergrendeld)',payDue:'Vervaldatum restbetaling',jobFile:'Werkdossier',beforePhotos:"Foto's voor",afterPhotos:"Foto's na",addPhoto:'Foto toevoegen',stOffer:'Offerte gegeven',stInvoice:'Factuur gemaakt',stMissing:'Nog iets ontbreekt',stSineklik:'Vliegenraam klaar / geleverd',stDone:'Werk klaar',stLater:'Later te doen',payRemind:'Betalingsherinnering (WhatsApp)',montageAdd:'Montage toevoegen',jobInfo:'Werkomschrijving',teamSend:'Naar ploeg sturen',page:'Pagina',edit:'Bewerken',saveBtn:'Bewaren',cancelBtn:'Annuleren'}};
+Object.keys(NEWK.tr).forEach(function(k){T.tr[k]=NEWK.tr[k];T.nl[k]=NEWK.nl[k]});
+T.tr.teams='Ekipler';T.nl.teams='Ploegen';T.tr.settings='Ayarlar';T.nl.settings='Instellingen';T.tr.service='Servis';T.nl.service='Service';
+
+/* CSS: ghosting, A4, nav */
+var st=document.createElement('style');st.id='kpPatchDStyle';st.textContent=[
+'#bottomNav{transform:none!important;-webkit-transform:none!important;background:#0b5cad}',
+'#bottomNav button{font-size:11px;padding:6px 1px;min-height:54px;overflow:hidden}',
+'header{position:relative;z-index:5;background:#0b5cad}',
+'#previewBar{background:#0a4f96}',
+'#offerOut .item{break-inside:avoid;overflow:hidden;background:#fff}',
+'.kpA4Wrap{background:#dfe6ee;padding:10px 4px;border-radius:12px}',
+'.kpA4Page{background:#fff;color:#000;margin:0 auto 14px;box-shadow:0 2px 14px #0005;width:min(100%,794px);aspect-ratio:210/297;overflow:hidden;padding:34px 30px;font-size:14px;position:relative}',
+'.kpA4Page.land{width:min(100%,1123px);aspect-ratio:297/210}',
+'.kpA4Page .item{border:1px solid #ccd;padding:8px;margin:8px 0}',
+'.kpA4Page svg{max-height:340px;width:auto;max-width:100%;display:block;margin:auto}',
+'.kpA4Label{text-align:center;font-weight:800;margin:6px 0;color:#123}',
+'.kpToast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;background:#123;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:0 4px 16px #0006;max-width:92vw;text-align:center}',
+'.kpJobPhotos{display:flex;gap:8px;flex-wrap:wrap}.kpJobPhotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid #ccd}',
+'.kpStatusGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kpStatusGrid label{border:1px solid #ccd;border-radius:10px;padding:10px;font-weight:600}',
+'canvas#sign.kpLocked{opacity:.85;background:#f4f6f8}',
+'#svgWrap{min-height:300px}',
+'@media print{.kpA4Label,.kpToast{display:none!important}.kpA4Wrap{background:#fff;padding:0}.kpA4Page{box-shadow:none;margin:0;width:auto;aspect-ratio:auto;overflow:visible;page-break-after:always}}'
+].join('\n');document.head.appendChild(st);
+
+function toast(msg){var t=el('kpToast');if(!t){t=document.createElement('div');t.id='kpToast';t.className='kpToast noprint';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
+window.kpToast=toast;
+
+/* 1. number inputs select-all on focus, no jump */
+function numericize(root){(root||document).querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.setAttribute('inputmode','decimal');i.dataset.kpNum='1'})}
+numericize(document);
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.querySelectorAll)numericize(n)})})}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.tagName=='INPUT'&&(t.dataset.kpNum||t.classList.contains('secW')||t.classList.contains('secH'))){try{t.select()}catch(_){} setTimeout(function(){try{if(document.activeElement===t)t.select()}catch(_){}},30)}},true);
+
+/* 19+10. Montaj section + bottom menu (Montaj+Servis, Ekipler inside Montaj) */
+var montageSec=document.createElement('section');montageSec.id='montage';montageSec.className='hidden';
+montageSec.innerHTML='<div class="card"><h2 data-t="montage"></h2>'+
+'<div class="grid"><div><label data-t="date"></label><input id="mtDate" type="date"></div>'+
+'<div><label data-t="custName"></label><input id="mtName"></div>'+
+'<div><label data-t="address"></label><input id="mtAddr"></div>'+
+'<div><label data-t="phone"></label><input id="mtPhone" type="tel"></div>'+
+'<div><label data-t="team"></label><select id="mtTeam"></select></div></div>'+
+'<label data-t="jobInfo"></label><textarea id="mtJob"></textarea>'+
+'<button class="green" onclick="kpMontageSave()" data-t="montageAdd"></button>'+
+'<div id="mtList"></div></div><div id="mtTeamsSlot"></div>';
+var settingsSec=el('settings');settingsSec.parentNode.insertBefore(montageSec,settingsSec);
+var teamsSec=el('teams');if(teamsSec){el('mtTeamsSlot').appendChild(teamsSec);teamsSec.classList.remove('hidden')}
+var nav=el('bottomNav');
+nav.innerHTML=[['home','🏠','home'],['archive','📁','archive'],['sineklik','🦟','sineklik'],['rolluik','🎚️','rolluik'],['montage','🔧','montage'],['service','🛠','navService'],['settings','⚙️','navSettings']]
+ .map(function(x){return '<button data-nav="'+x[0]+'" onclick="show(\''+x[0]+'\')">'+x[1]+'<br><span data-t="'+x[2]+'"></span></button>'}).join('');
+
+function mtTeamsOptions(){var a=ls('kp_teams',[]);var s=el('mtTeam');if(!s)return;var v=s.value;s.innerHTML='<option value="">-</option>'+a.map(function(t){return '<option value="'+t.id+'">'+esc2(t.name)+'</option>'}).join('');s.value=v}
+function mtMsg(m){return 'Montage / Montaj\n'+(m.date||'')+'\n'+(m.name||'')+'\n'+(m.addr||'')+'\n'+phoneIntl(m.phone,'+32')+'\n'+(m.job||'')+'\nhttps://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m.addr||'')}
+window.kpMontageSave=function(){var m={id:Date.now(),date:el('mtDate').value||todayStr(),name:el('mtName').value,addr:el('mtAddr').value,phone:el('mtPhone').value,teamId:el('mtTeam').value,job:el('mtJob').value};
+ if(!m.name&&!m.addr){alert(L('Önce kişi veya adres gir','Vul eerst klant of adres in'));return}
+ var a=ls('kp_montage',[]);a.unshift(m);setLs('kp_montage',a);['mtName','mtAddr','mtPhone','mtJob'].forEach(function(id){el(id).value=''});renderMontage();alerts();toast(L('Montaj kaydedildi','Montage bewaard'))};
+window.kpMontageDel=function(i){var a=ls('kp_montage',[]);a.splice(i,1);setLs('kp_montage',a);renderMontage();alerts()};
+window.kpMontageWhats=function(i){var m=ls('kp_montage',[])[i];if(!m)return;var t=ls('kp_teams',[]).find(function(x){return String(x.id)==String(m.teamId)});var num=t?normalizePhone(t.phone,'+32'):'';window.open('https://wa.me/'+num+'?text='+encodeURIComponent(mtMsg(m)),'_blank')};
+window.kpMontageNavi=function(i){var m=ls('kp_montage',[])[i];if(m&&m.addr)window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m.addr),'_blank')};
+function renderMontage(){mtTeamsOptions();var a=ls('kp_montage',[]).map(function(m,i){return{m:m,i:i}}).sort(function(x,y){return String(x.m.date).localeCompare(String(y.m.date))});
+ el('mtList').innerHTML=a.map(function(x){var m=x.m;var t=ls('kp_teams',[]).find(function(z){return String(z.id)==String(m.teamId)});
+  return '<div class="item"><b>'+esc2(m.date)+' · '+esc2(m.name)+'</b>'+(t?' · '+esc2(t.name):'')+'<br>'+esc2(m.addr)+' '+esc2(phoneIntl(m.phone,'+32'))+'<br>'+esc2(m.job)+
+  '<br><button class="sec" onclick="kpMontageWhats('+x.i+')">'+L('Ekibe WhatsApp','WhatsApp naar ploeg')+'</button><button class="sec" onclick="kpMontageNavi('+x.i+')">'+L('Navigasyon','Navigatie')+'</button><button class="danger" onclick="kpMontageDel('+x.i+')">X</button></div>'}).join('')||'-'}
+window.renderMontage=renderMontage;
+
+/* show wrapper for montage/teams */
+show=function(id){
+ if(id=='montage'){['home','editor','settings','archive','sineklik','rolluik','service','stock','calendar'].forEach(function(x){if(el(x))el(x).classList.add('hidden')});montageSec.classList.remove('hidden');if(teamsSec)teamsSec.classList.remove('hidden');
+  document.querySelectorAll('#bottomNav button').forEach(function(b){b.classList.toggle('act',b.dataset.nav=='montage')});
+  if(!el('mtDate').value)el('mtDate').value=todayStr();renderMontage();renderTeams();renderPreview();window.scrollTo(0,0);return}
+ montageSec.classList.add('hidden');
+ O.show(id);
+ if(teamsSec&&id!='montage')teamsSec.classList.add('hidden');
+};
+
+/* 13. Team edit */
+var editTeamIdx=-1;
+renderTeams=function(){O.renderTeams();mtTeamsOptions();
+ var a=ls('kp_teams',[]);var items=el('teamList')?el('teamList').querySelectorAll('.item'):[];
+ items.forEach(function(it,i){if(i>=a.length)return;var b=document.createElement('button');b.className='sec';b.textContent=L('Düzenle','Bewerken');b.onclick=function(){kpEditTeam(i)};it.appendChild(b)});
+};
+window.kpEditTeam=function(i){var a=ls('kp_teams',[]);if(!a[i])return;editTeamIdx=i;el('teamName').value=a[i].name||'';el('teamPhone').value=a[i].phone||'';
+ var btn=document.querySelector('#teams button.green');if(btn)btn.textContent=L('Kaydet','Bewaren');el('teamName').focus();el('teamName').select()};
+var origAddTeam=window.addTeam;
+window.addTeam=function(){if(editTeamIdx>=0){var a=ls('kp_teams',[]);if(a[editTeamIdx]){a[editTeamIdx].name=el('teamName').value;a[editTeamIdx].phone=el('teamPhone').value;setLs('kp_teams',a)}editTeamIdx=-1;el('teamName').value='';el('teamPhone').value='';var btn=document.querySelector('#teams button.green');if(btn)btn.textContent=T[tr()].addTeam;renderTeams();toast(L('Ekip güncellendi','Ploeg bijgewerkt'));return}origAddTeam();renderTeams()};
+
+/* 2. Top section single / aligned */
+var topMode=localStorage.kp_topMode||'single';
+function renderTopMode(){var row=el('addSecRow');if(!row||el('kpTopMode'))return;var d=document.createElement('div');d.id='kpTopMode';d.className='row';
+ d.innerHTML='<button type="button" class="sec" id="kpTopSingle"></button><button type="button" class="sec" id="kpTopAligned"></button>';
+ row.parentNode.insertBefore(d,row.nextSibling);
+ el('kpTopSingle').onclick=function(){topMode='single';localStorage.kp_topMode=topMode;syncTopMode()};
+ el('kpTopAligned').onclick=function(){topMode='aligned';localStorage.kp_topMode=topMode;syncTopMode()};syncTopMode()}
+function syncTopMode(){if(!el('kpTopSingle'))return;el('kpTopSingle').textContent=T[tr()].topSingle;el('kpTopAligned').textContent=T[tr()].topAligned;
+ el('kpTopSingle').style.outline=topMode=='single'?'3px solid #ffb300':'';el('kpTopAligned').style.outline=topMode=='aligned'?'3px solid #ffb300':''}
+openPick=function(pos){
+ if(pos=='top'&&topMode=='aligned'){
+  var kind=(window.KP_PATCH_B&&KP_PATCH_B.getSecKind)?KP_PATCH_B.getSecKind():'vast';
+  var cols=sections.filter(function(s){return s.pos!='top'});if(!cols.length)cols=[{w:+el('width').value||1000}];
+  pushHist();var h=(typeof defaultTopH=='function')?defaultTopH():300;
+  cols.forEach(function(c){sections.push({pos:'top',kind:kind=='mat'?'vast':kind,w:+c.w||400,h:h,arch:false,mat:kind=='mat',aligned:true})});
+  selSec=sections.length-cols.length;draw();return}
+ O.openPick(pos)};
+draw=function(){var ae=document.activeElement;var secFocus=null;
+ if(ae&&(ae.classList.contains('secW')||ae.classList.contains('secH'))){var all=[].slice.call(document.querySelectorAll('.secW,.secH'));secFocus={idx:all.indexOf(ae),val:ae.value,start:ae.selectionStart,end:ae.selectionEnd}}
+ O.draw();renderTopMode();syncTopMode();
+ if(secFocus&&secFocus.idx>=0&&document.activeElement!==ae){var n=document.querySelectorAll('.secW,.secH')[secFocus.idx];if(n){n.focus();try{n.setSelectionRange(secFocus.start,secFocus.end)}catch(_){}}}};
+
+/* 6. phone +32 in offerte + 15 payDue line in doc */
+offerHTML=function(docType){var html=O.offerHTML(docType);
+ var ph=el('phone')?el('phone').value:'';var intl=phoneIntl(ph,el('phoneCC')?el('phoneCC').value:'+32');
+ if(ph&&intl&&ph.trim().charAt(0)!='+')html=html.split(esc2(ph)).join(esc2(intl));
+ var due=el('payDue')?el('payDue').value:'';
+ if(due&&(docType=='invoice'||docType=='offer')){var l=el('offerLang').value;var lab=l=='tr'?'Kalan ödeme tarihi':l=='fr'?'Date limite du solde':'Vervaldatum restbetaling';
+  html=html.replace(/<\/div>\s*$/,'<p><b>'+lab+': '+esc2(due)+'</b></p></div>')}
+ return html};
+
+/* 3. A4 paginated preview */
+function paginate(html,docName){
+ var land=el('pageOrient')&&el('pageOrient').value=='landscape';
+ var tmp=document.createElement('div');tmp.innerHTML=html;
+ var root=tmp.firstElementChild;var blocks=root?Array.prototype.slice.call(root.children):[tmp];
+ if(!blocks.length)blocks=[tmp];
+ var cap=land?640:980;var pages=[[]];var used=0;
+ function est(b){if(b.classList&&b.classList.contains('item'))return 430;if(b.tagName=='TABLE')return 220;if(b.tagName=='H2'||b.tagName=='H3')return 70;var t=(b.textContent||'').length;return Math.min(320,50+Math.ceil(t/70)*26+(b.querySelector&&b.querySelector('img')?180:0))}
+ blocks.forEach(function(b){var h=est(b);if(used>0&&used+h>cap){pages.push([]);used=0}pages[pages.length-1].push(b.outerHTML);used+=h});
+ var total=pages.length;
+ return '<div class="kpA4Wrap">'+pages.map(function(p,i){return '<div class="kpA4Label">'+esc2(docName||'')+' · '+T[tr()].page+' '+(i+1)+' / '+total+'</div><div class="kpA4Page'+(land?' land':'')+'">'+p.join('')+'</div>'}).join('')+'</div>'}
+function ensureParts(){if(parts&&parts.length)return true;
+ var a=ls('kp_archive',[]);var rec=a.find(function(o){return o.offerNo===(el('offerNo')?el('offerNo').value:'')})||a[0];
+ if(rec&&rec.parts&&rec.parts.length){parts=JSON.parse(JSON.stringify(rec.parts));saveLS();renderParts();calc();return true}return false}
+function showDoc(html,name){el('offerOut').innerHTML=paginate(html,name);document.title=custName()+' '+name;
+ if(el('offerOut').scrollIntoView)el('offerOut').scrollIntoView({behavior:'smooth'});toast(name+' '+L('aşağıda hazır','staat hieronder klaar'))}
+makeOffer=function(){if(!ensureParts()){toast(L('Önce en az bir parça ekle','Voeg eerst minstens één onderdeel toe'));return}showDoc(offerHTML('offer'),L('Offerte','Offerte'))};
+a4Preview=function(){if(!ensureParts()){toast(L('Önce en az bir parça ekle','Voeg eerst minstens één onderdeel toe'));return}showDoc(offerHTML('offer'),L('Offerte A4','Offerte A4'))};
+
+/* 8+9 documents with parts/totals + own toast */
+invoice=function(){if(!ensureParts()){toast(L('Önce en az bir parça ekle','Voeg eerst minstens één onderdeel toe'));return}var before=el('offerOut').innerHTML;O.invoice();
+ /* O.invoice prints; also leave visible paginated copy */
+ var html;var old=el('offerNo').value;el('offerNo').value=invoiceNo||old;try{html=offerHTML('invoice')}finally{el('offerNo').value=old}
+ showDoc(html,L('Fatura','Factuur'));setTimeout(function(){showDoc(html,L('Fatura','Factuur'))},700)};
+deliveryNote=function(){if(!ensureParts()){toast(L('Önce en az bir parça ekle','Voeg eerst minstens één onderdeel toe'));return}showDoc(offerHTML('delivery'),L('Teslim Tutanağı','Leveringsbon'))};
+workOrder=function(){if(!ensureParts()){toast(L('Önce en az bir parça ekle','Voeg eerst minstens één onderdeel toe'));return}O.workOrder();var html=el('offerOut').innerHTML;showDoc(html,L('İş Emri','Werkbon'))};
+
+/* 5. Email */
+emailOffer=function(){ensureParts();var em=el('email')?el('email').value.trim():'';
+ if(!em){alert(L('Önce müşteri e-postası gir','Vul eerst het e-mailadres van de klant in'));return}
+ var l=el('offerLang').value;var o=(typeof OFFER!=='undefined')?null:null;
+ var subj=(l=='fr'?'Devis ':l=='tr'?'Offerte ':'Offerte ')+(el('offerNo').value||'');
+ var body=(l=='fr'?'Bonjour ':'Beste ')+custName()+',\n'+(l=='fr'?'Vous trouverez ci-joint le devis ':l=='tr'?'Offerte numaranız: ':'In bijlage vindt u offerte ')+(el('offerNo').value||'')+'.\n'+(l=='fr'?'Cordialement':'Met vriendelijke groeten');
+ showDoc(offerHTML('offer'),L('Offerte','Offerte'));
+ window.location.href='mailto:'+encodeURIComponent(em)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)};
+
+/* 12. Navigasyon directions */
+navi=function(){var addr=(el('planAddr')&&el('planAddr').value)||(el('address')?el('address').value:'');
+ if(!addr){alert(L('Önce adres gir','Vul eerst een adres in'));return}
+ window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr),'_blank')};
+
+/* 11. Signature lock */
+var signLocked=false;
+function signUI(){var c=el('sign');if(!c)return;var wrap=c.parentNode;
+ if(!el('kpSignSave')){var b=document.createElement('button');b.id='kpSignSave';b.className='green';wrap.appendChild(b);
+  var e=document.createElement('button');e.id='kpSignEdit';e.className='sec';wrap.appendChild(e);
+  var s=document.createElement('span');s.id='kpSignState';s.className='badge green';wrap.appendChild(s);
+  b.onclick=function(){if(!signDirty){alert(L('Önce imza çiz','Teken eerst een handtekening'));return}signLocked=true;signUI();toast(T[tr()].signLocked);if(typeof autosaveDraft=='function')autosaveDraft()};
+  e.onclick=function(){signLocked=false;signUI()}}
+ el('kpSignSave').textContent=T[tr()].signSave;el('kpSignEdit').textContent=T[tr()].signEdit;
+ el('kpSignSave').style.display=signLocked?'none':'';el('kpSignEdit').style.display=signLocked?'':'none';
+ el('kpSignState').textContent=signLocked?T[tr()].signLocked:'';el('kpSignState').style.display=signLocked?'':'none';
+ c.classList.toggle('kpLocked',signLocked);c.style.pointerEvents=signLocked?'none':'auto'}
+clearSign=function(){signLocked=false;O.clearSign();signUI()};
+if(el('sign'))el('sign').addEventListener('pointerdown',function(e){if(signLocked){e.preventDefault();e.stopPropagation()}},true);
+
+/* 15. payDue input + snapshot/load */
+(function(){var paid=el('paid');if(paid&&!el('payDue')){var d=document.createElement('div');d.innerHTML='<label data-t="payDue"></label><input id="payDue" type="date">';
+ var grid=paid.closest('.grid');if(grid)grid.appendChild(d)}})();
+snapshot=function(){var o=O.snapshot();o.payDue=el('payDue')?el('payDue').value:'';o.jobStatus=window.__kpJobStatus||o.jobStatus||{};o.jobPhotos=window.__kpJobPhotos||o.jobPhotos||{before:[],after:[]};return o};
+loadOffer=function(i){var rec=ls('kp_archive',[])[i];O.loadOffer(i);
+ if(el('payDue'))el('payDue').value=(rec&&rec.payDue)||'';
+ window.__kpJobStatus=(rec&&rec.jobStatus)||{};window.__kpJobPhotos=(rec&&rec.jobPhotos)||{before:[],after:[]};signLocked=!!(rec&&rec.signData);signUI();alerts()};
+newCustomer=function(){O.newCustomer();if(el('payDue'))el('payDue').value='';window.__kpJobStatus={};window.__kpJobPhotos={before:[],after:[]};signLocked=false;signUI()};
+
+/* 14+16. Archive job file + payment reminder */
+var STATUS=[['offer','stOffer'],['invoice','stInvoice'],['missing','stMissing'],['sineklik','stSineklik'],['done','stDone'],['later','stLater']];
+function remainingOf(o){return Math.max(0,(+o.total||0)-(+o.paid||0))}
+window.kpPayRemind=function(i){var o=ls('kp_archive',[])[i];if(!o)return;var rem=remainingOf(o);
+ var msg='Beste '+o.name+',\nHerinnering: voor offerte '+(o.offerNo||'')+' staat nog '+fmtE(rem)+' open'+(o.payDue?' (vervaldatum '+o.payDue+')':'')+'. Gelieve tijdig te betalen. Met vriendelijke groeten\n---\nMerhaba '+o.name+',\nHatırlatma: '+(o.offerNo||'')+' numaralı offerte için kalan tutar '+fmtE(rem)+(o.payDue?' (son ödeme '+o.payDue+')':'')+'. Zamanında ödemenizi rica ederiz. Saygılarımızla';
+ window.open('https://wa.me/'+normalizePhone(o.phone||'',o.phoneCC||'+32')+'?text='+encodeURIComponent(msg),'_blank')};
+window.kpJobToggle=function(i){var box=el('kpJob'+i);if(box)box.classList.toggle('hidden')};
+window.kpJobStatus=function(i,key,val){var a=ls('kp_archive',[]);if(!a[i])return;a[i].jobStatus=a[i].jobStatus||{};a[i].jobStatus[key]=val;setLs('kp_archive',a);alerts()};
+window.kpJobPhoto=function(i,which,input){var f=input.files&&input.files[0];if(!f)return;
+ downscale(f,function(d){var a=ls('kp_archive',[]);if(!a[i])return;a[i].jobPhotos=a[i].jobPhotos||{before:[],after:[]};a[i].jobPhotos[which]=a[i].jobPhotos[which]||[];a[i].jobPhotos[which].push(d);
+  try{setLs('kp_archive',a)}catch(e){alert(L('Fotoğraf sığmadı, yedek alıp eski fotoğrafları sil','Foto past niet, maak back-up en verwijder oude foto\'s'));return}
+  renderArchive();var box=el('kpJob'+i);if(box)box.classList.remove('hidden')})};
+window.kpJobPhotoDel=function(i,which,j){var a=ls('kp_archive',[]);if(a[i]&&a[i].jobPhotos&&a[i].jobPhotos[which]){a[i].jobPhotos[which].splice(j,1);setLs('kp_archive',a);renderArchive();var box=el('kpJob'+i);if(box)box.classList.remove('hidden')}};
+renderArchive=function(){O.renderArchive();
+ var a=ls('kp_archive',[]);var items=el('archiveList')?el('archiveList').querySelectorAll(':scope > .item'):[];
+ /* map visible items back via offerNo in text */
+ items.forEach(function(it){var txt=it.textContent;var idx=a.findIndex(function(o){return txt.indexOf(o.offerNo)>=0&&txt.indexOf(o.name)>=0});if(idx<0)return;var o=a[idx];
+  var rem=remainingOf(o);
+  var extra=document.createElement('div');
+  extra.innerHTML='<div>'+L('Toplam','Totaal')+' '+fmtE(o.total)+' · '+L('Alınan','Ontvangen')+' '+fmtE(o.paid)+' · <b>'+L('Kalan','Rest')+' '+fmtE(rem)+'</b>'+(o.payDue?' · '+L('Son ödeme','Vervaldatum')+' '+esc2(o.payDue):'')+(o.invoiceNo?' · '+L('Fatura','Factuur')+' '+esc2(o.invoiceNo):'')+'</div>'+
+  '<button class="sec" onclick="kpJobToggle('+idx+')">'+T[tr()].jobFile+'</button>'+
+  (rem>0?'<button class="sec" onclick="kpPayRemind('+idx+')">'+T[tr()].payRemind+'</button>':'')+
+  '<div id="kpJob'+idx+'" class="hidden" style="margin-top:8px"><div class="kpStatusGrid">'+
+   STATUS.map(function(s){var on=o.jobStatus&&o.jobStatus[s[0]];return '<label><input type="checkbox" style="width:auto" '+(on?'checked':'')+' onchange="kpJobStatus('+idx+',\''+s[0]+'\',this.checked)"> '+T[tr()][s[1]]+'</label>'}).join('')+'</div>'+
+   ['before','after'].map(function(w){var photos=(o.jobPhotos&&o.jobPhotos[w])||[];
+    return '<h4>'+T[tr()][w=='before'?'beforePhotos':'afterPhotos']+'</h4><div class="kpJobPhotos">'+photos.map(function(p,j){return '<span><img src="'+p+'"><br><button class="danger" onclick="kpJobPhotoDel('+idx+',\''+w+'\','+j+')">X</button></span>'}).join('')+'</div>'+
+    '<label>'+T[tr()].addPhoto+'<input type="file" accept="image/*" onchange="kpJobPhoto('+idx+',\''+w+'\',this)"></label>'}).join('')+
+  '</div>';
+  it.appendChild(extra)})};
+
+/* 15+17+18 alerts: payments, tomorrow montage, weekly backup */
+alerts=function(){O.alerts();var msgs=[];var soon=addDays(3),today=todayStr(),tomorrow=addDays(1);
+ ls('kp_archive',[]).forEach(function(o,i){var rem=remainingOf(o);
+  if(rem>0&&o.payDue&&o.payDue<=soon)msgs.push((o.payDue<today?L('Ödeme gecikti: ','Betaling te laat: '):L('Ödeme yaklaşıyor: ','Betaling nadert: '))+o.name+' '+fmtE(rem)+' ('+o.payDue+')');
+  if(o.planDate==tomorrow)msgs.push(L('Yarın montaj: ','Morgen montage: ')+o.name+' '+(o.planAddr||o.address||''))});
+ ls('kp_montage',[]).forEach(function(m){if(m.date==tomorrow)msgs.push(L('Yarın montaj: ','Morgen montage: ')+m.name+' '+(m.addr||''))});
+ var lastBackup=localStorage.kp_backupDay?new Date(localStorage.kp_backupDay):null;
+ if(!lastBackup||(Date.now()-lastBackup.getTime())>7*864e5)msgs.push(L('Bir haftadır yedek almadın, Ayarlar > Yedek Al.','Al een week geen back-up, Instellingen > Back-up.'));
+ var box=el('alerts');if(box&&msgs.length)box.innerHTML+=msgs.map(function(m){return '<div class="alert">⚠ '+esc2(m)+'</div>'}).join('')};
+backup=function(){O.backup();localStorage.kp_backupDay=new Date().toDateString();alerts()};
+
+/* applyLang refresh new UI */
+applyLang=function(){O.applyLang();document.querySelectorAll('#montage [data-t],#bottomNav [data-t]').forEach(function(e){e.textContent=T[tr()][e.dataset.t]||e.dataset.t});
+ signUI();syncTopMode();renderMontage();if(el('archive')&&!el('archive').classList.contains('hidden'))renderArchive()};
+
+/* init */
+signUI();renderTopMode();renderMontage();
+document.querySelectorAll('#montage [data-t],#bottomNav [data-t]').forEach(function(e){e.textContent=T[tr()][e.dataset.t]||e.dataset.t});
+alerts();
+window.KP_PATCH_D={paginate:paginate,topMode:function(){return topMode},setTopMode:function(v){topMode=v;syncTopMode()},signLocked:function(){return signLocked},renderMontage:renderMontage,remainingOf:remainingOf};
+})();
+
 </script></body></html>
