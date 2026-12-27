@@ -161,7 +161,7 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
     <div class="msg" id="loginMsg"></div>
     <p class="note" data-i18n="loginNote">Bilgilerin sadece bu cihazda saklanır. Köprü kullanırsan bağlantı kendi köpründen geçer, köprüde saklanmaz. Kendi aboneliğinin bilgilerini gir.</p>
   </div>
-  <div class="ver" id="verLine">SvkPlay v0.2.4</div>
+  <div class="ver" id="verLine">SvkPlay v0.2.5</div>
 </section>
 
 <!-- LİSTE -->
@@ -188,6 +188,7 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
   <div class="pBtns">
     <button id="btn-reload" data-i18n="reloadStream">Yayını Tazele</button>
     <button id="btn-live-edge" data-i18n="goLive">Canlı Noktaya Dön</button>
+    <button id="btn-alt-format" data-i18n="tryOtherFormat" style="display:none;grid-column:1/-1">Diğer biçimi dene</button>
   </div>
   <p class="note" data-i18n="bufferNote">Yayın, donmayı gizlemek için birkaç saniye geriden oynar. Süreyi Ayarlar'dan değiştirebilirsin.</p>
 </section>
@@ -226,10 +227,10 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
 "use strict";
 /* ---------- i18n ---------- */
 var I18N={
-tr:{hello:"Hoş Geldin 👋",whatWatch:"Bugün ne izlemek istersin?",liveTv:"Canlı TV",liveDesc:"Canlı yayın kanalları",movies:"Filmler",moviesDesc:"Film arşivi",series:"Diziler",seriesDesc:"Dizi arşivi",favs:"Favoriler",settings:"Ayarlar",settingsDesc:"Uygulama tercihleri",connectTitle:"Sunucu ile Bağlan",username:"Kullanıcı Adı",password:"Şifre",m3uPh:"M3U bağlantısı (https://…)",connect:"Bağlan",connecting:"Bağlanıyor…",loginNote:"Bilgilerin sadece bu cihazda saklanır. Köprü kullanırsan bağlantı kendi köpründen geçer, köprüde saklanmaz. Kendi aboneliğinin bilgilerini gir.",searchPh:"Ara…",nowPlaying:"Şimdi Oynuyor",reloadStream:"Yayını Tazele",goLive:"Canlı Noktaya Dön",bufferNote:"Yayın, donmayı gizlemek için birkaç saniye geriden oynar. Süreyi Ayarlar'dan değiştirebilirsin.",language:"Dil",languageDesc:"Uygulama dili",buffer:"Önbellek süresi",bufferDesc:"Yayın bu kadar saniye geriden oynar; donma azalır, canlıya gecikme artar.",account:"Hesap",disconnect:"Bağlantıyı Kes ve Bilgileri Sil",httpsNote:"Not: Bu sayfa https ile açılır. Sunucun http ise tarayıcı doğrudan bağlantıyı engeller; yukarıya kendi köprü adresini yazarsan bağlantı köprüden geçer.",notConnected:"Bağlı değil",connected:"Bağlı",fillAll:"Sunucu, kullanıcı adı ve şifreyi doldur.",fillM3u:"M3U bağlantısını yaz.",badServer:"Sunucu adresi geçersiz. Örnek: http://ornek.com:8080",loginFail:"Giriş başarısız. Bilgileri kontrol et.",netFail:"Sunucuya ulaşılamadı. Adres yanlış olabilir, sunucu kapalı olabilir ya da tarayıcı bağlantıyı engelliyor olabilir (CORS). Sunucun http ise Ayarlar bölümüne köprü adresini yazıp tekrar dene.",welcome:"Bağlantı başarılı. Bölümlerden izlemeye başlayabilirsin.",all:"Tümü",items:"içerik",channels:"kanal",noItems:"Burada gösterilecek içerik yok.",noResults:"Aramanla eşleşen sonuç yok.",needLogin:"Önce ana ekrandan sunucuna bağlan.",loading:"Yükleniyor…",loadFail:"Liste yüklenemedi. Bağlantıyı kontrol edip tekrar dene.",season:"Sezon",episode:"Bölüm",favEmpty:"Henüz favorin yok. Kanalın yanındaki yıldıza basarak ekle.",playing:"Oynuyor",buffering:"Yükleniyor…",recovering:"Donma algılandı, yayın tazeleniyor…",playFail:"Yayın açılamadı.",mixedContent:"Bu yayın http adresinden geliyor, sayfa https olduğu için tarayıcı engelliyor. Çözüm: Ayarlar bölümüne köprü adresini yaz.",corsPlay:"Yayın açılamadı. Köprü kodun eskiyse yeni köprü kodunu yapıştırıp Deploy yapman gerekebilir. Başka kanal da dene; hepsi böyleyse sağlayıcına sor.",panelBlocked:"Panel, köprü üzerinden gelen yayın isteğini reddetti. Liste geliyor ama yayın açılmıyorsa panel köprünün IP adresini engelliyor olabilir. Çözüm: sağlayıcıdan https'li sunucu adresi iste (o zaman köprüsüz doğrudan bağlanılır) ya da yayını kendi ağından (ev internetinden) doğrudan oynat. Yeni köprü kodunu yapıştırdıysan başka kanalları da dene.",errDetail:"Hata kodu",disconnected:"Bağlantı kesildi, bilgiler silindi.",more:"Daha Fazla Göster",favCount:"içerik",sec:"sn",proxy:"Köprü adresi",proxyDesc:"Sunucun http ise bağlantı kendi köpründen geçer. Boş bırakırsan doğrudan bağlanır.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Köprü adresi kaydedildi. Şimdi ana ekrandan tekrar Bağlan de.",proxyCleared:"Köprü adresi silindi, bağlantı doğrudan yapılacak.",proxyBad:"Köprü adresi geçersiz. Örnek: https://svk-proxy.ornek.workers.dev",tryingFormat:"Yayın biçimi deneniyor…",tsUnsupported:"Sunucu bu kanalı sadece TS biçiminde veriyor ve bu tarayıcı TS oynatamıyor. Sağlayıcıdan m3u8 (HLS) çıkışını açmasını iste.",netFailProxy:"Sunucuya köprü üzerinden de ulaşılamadı. Köprü adresini ve sunucu bilgilerini kontrol et; köprüyü yeni kurduysan Deploy yaptığından emin ol.",appsTitle:"Uygulamalarım",appsDesc:"Sürekli güncellenen programlar; sürüm, programın canlı sayfasından okunur.",appsLoading:"Sürüm kontrol ediliyor…",appsCurrent:"Şu an açık",appsMenu:"Uygulamalar",connLimit:"Bağlantı limiti doldu (407). Bir dakika bekleyip tek kanal açmayı dene; aynı anda başka kanal ya da program açma.",formatNotFound:"Yayın adresi biçimi bulunamadı (404). Sunucu bu içeriği beklenen adreslerde vermiyor. Başka bir içerik dene; hepsi böyleyse sağlayıcıya sor."},
-nl:{hello:"Welkom 👋",whatWatch:"Wat wil je vandaag kijken?",liveTv:"Live TV",liveDesc:"Live tv-kanalen",movies:"Films",moviesDesc:"Filmarchief",series:"Series",seriesDesc:"Seriearchief",favs:"Favorieten",settings:"Instellingen",settingsDesc:"App-voorkeuren",connectTitle:"Verbind met server",username:"Gebruikersnaam",password:"Wachtwoord",m3uPh:"M3U-link (https://…)",connect:"Verbinden",connecting:"Verbinden…",loginNote:"Je gegevens blijven alleen op dit toestel. Met een brug loopt de verbinding via je eigen brug en wordt daar niet opgeslagen. Vul je eigen abonnementsgegevens in.",searchPh:"Zoeken…",nowPlaying:"Nu aan het spelen",reloadStream:"Stream verversen",goLive:"Naar live punt",bufferNote:"De stream speelt enkele seconden achter om haperingen te verbergen. Pas dit aan in Instellingen.",language:"Taal",languageDesc:"App-taal",buffer:"Buffertijd",bufferDesc:"De stream speelt zoveel seconden achter; minder haperingen, meer vertraging.",account:"Account",disconnect:"Verbinding verbreken en gegevens wissen",httpsNote:"Let op: deze pagina opent via https. Als je server http is, blokkeert de browser de rechtstreekse verbinding; vul hierboven je eigen brugadres in, dan loopt de verbinding via de brug.",notConnected:"Niet verbonden",connected:"Verbonden",fillAll:"Vul server, gebruikersnaam en wachtwoord in.",fillM3u:"Vul de M3U-link in.",badServer:"Ongeldig serveradres. Voorbeeld: http://voorbeeld.com:8080",loginFail:"Inloggen mislukt. Controleer je gegevens.",netFail:"Server niet bereikbaar. Het adres kan fout zijn, de server kan offline zijn of de browser blokkeert de verbinding (CORS). Als je server http is, vul dan bij Instellingen het brugadres in en probeer opnieuw.",welcome:"Verbinding gelukt. Kies een onderdeel om te kijken.",all:"Alles",items:"items",channels:"kanalen",noItems:"Geen inhoud om te tonen.",noResults:"Geen resultaten voor je zoekopdracht.",needLogin:"Verbind eerst met je server op het startscherm.",loading:"Laden…",loadFail:"Lijst laden mislukt. Controleer de verbinding en probeer opnieuw.",season:"Seizoen",episode:"Aflevering",favEmpty:"Nog geen favorieten. Tik op de ster naast een kanaal om toe te voegen.",playing:"Speelt af",buffering:"Laden…",recovering:"Hapering gedetecteerd, stream wordt ververst…",playFail:"Stream kon niet starten.",mixedContent:"Deze stream komt van een http-adres en de pagina is https, dus de browser blokkeert hem. Oplossing: vul bij Instellingen het brugadres in.",corsPlay:"Stream kon niet starten. Als je brugcode oud is, plak dan de nieuwe brugcode en doe Deploy. Probeer ook een ander kanaal; als alles zo is, vraag het je aanbieder.",panelBlocked:"Het panel heeft het streamverzoek via de brug geweigerd. Als de lijst wel komt maar de stream niet start, blokkeert het panel mogelijk het IP-adres van de brug. Oplossing: vraag je aanbieder om een serveradres met https (dan verbind je rechtstreeks, zonder brug) of speel de stream rechtstreeks via je eigen netwerk (thuisinternet). Als je de nieuwe brugcode hebt geplakt, probeer ook andere kanalen.",errDetail:"Foutcode",disconnected:"Verbinding verbroken, gegevens gewist.",more:"Toon meer",favCount:"items",sec:"sec",proxy:"Brugadres",proxyDesc:"Als je server http is, loopt de verbinding via je eigen brug. Leeg laten betekent rechtstreeks verbinden.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Brugadres opgeslagen. Tik nu op het startscherm opnieuw op Verbinden.",proxyCleared:"Brugadres gewist, verbinding gebeurt rechtstreeks.",proxyBad:"Ongeldig brugadres. Voorbeeld: https://svk-proxy.voorbeeld.workers.dev",tryingFormat:"Streamformaat wordt geprobeerd…",tsUnsupported:"De server geeft dit kanaal alleen in TS-formaat en deze browser kan geen TS afspelen. Vraag je aanbieder om de m3u8-uitgang (HLS) te openen.",netFailProxy:"Server ook via de brug niet bereikbaar. Controleer het brugadres en de servergegevens; als je de brug net hebt gemaakt, zorg dat je Deploy hebt gedaan.",appsTitle:"Mijn apps",appsDesc:"Programma's die steeds worden bijgewerkt; de versie wordt van de live pagina gelezen.",appsLoading:"Versie wordt gecontroleerd…",appsCurrent:"Nu open",appsMenu:"Apps",connLimit:"Verbindingslimiet bereikt (407). Wacht een minuut en open daarna één kanaal; open niet tegelijk een ander kanaal of programma.",formatNotFound:"Streamadresformaat niet gevonden (404). De server geeft deze inhoud niet op de verwachte adressen. Probeer andere inhoud; als alles zo is, vraag het je aanbieder."}
+tr:{hello:"Hoş Geldin 👋",whatWatch:"Bugün ne izlemek istersin?",liveTv:"Canlı TV",liveDesc:"Canlı yayın kanalları",movies:"Filmler",moviesDesc:"Film arşivi",series:"Diziler",seriesDesc:"Dizi arşivi",favs:"Favoriler",settings:"Ayarlar",settingsDesc:"Uygulama tercihleri",connectTitle:"Sunucu ile Bağlan",username:"Kullanıcı Adı",password:"Şifre",m3uPh:"M3U bağlantısı (https://…)",connect:"Bağlan",connecting:"Bağlanıyor…",loginNote:"Bilgilerin sadece bu cihazda saklanır. Köprü kullanırsan bağlantı kendi köpründen geçer, köprüde saklanmaz. Kendi aboneliğinin bilgilerini gir.",searchPh:"Ara…",nowPlaying:"Şimdi Oynuyor",reloadStream:"Yayını Tazele",goLive:"Canlı Noktaya Dön",bufferNote:"Yayın, donmayı gizlemek için birkaç saniye geriden oynar. Süreyi Ayarlar'dan değiştirebilirsin.",language:"Dil",languageDesc:"Uygulama dili",buffer:"Önbellek süresi",bufferDesc:"Yayın bu kadar saniye geriden oynar; donma azalır, canlıya gecikme artar.",account:"Hesap",disconnect:"Bağlantıyı Kes ve Bilgileri Sil",httpsNote:"Not: Bu sayfa https ile açılır. Sunucun http ise tarayıcı doğrudan bağlantıyı engeller; yukarıya kendi köprü adresini yazarsan bağlantı köprüden geçer.",notConnected:"Bağlı değil",connected:"Bağlı",fillAll:"Sunucu, kullanıcı adı ve şifreyi doldur.",fillM3u:"M3U bağlantısını yaz.",badServer:"Sunucu adresi geçersiz. Örnek: http://ornek.com:8080",loginFail:"Giriş başarısız. Bilgileri kontrol et.",netFail:"Sunucuya ulaşılamadı. Adres yanlış olabilir, sunucu kapalı olabilir ya da tarayıcı bağlantıyı engelliyor olabilir (CORS). Sunucun http ise Ayarlar bölümüne köprü adresini yazıp tekrar dene.",welcome:"Bağlantı başarılı. Bölümlerden izlemeye başlayabilirsin.",all:"Tümü",items:"içerik",channels:"kanal",noItems:"Burada gösterilecek içerik yok.",noResults:"Aramanla eşleşen sonuç yok.",needLogin:"Önce ana ekrandan sunucuna bağlan.",loading:"Yükleniyor…",loadFail:"Liste yüklenemedi. Bağlantıyı kontrol edip tekrar dene.",season:"Sezon",episode:"Bölüm",favEmpty:"Henüz favorin yok. Kanalın yanındaki yıldıza basarak ekle.",playing:"Oynuyor",buffering:"Yükleniyor…",recovering:"Donma algılandı, yayın tazeleniyor…",playFail:"Yayın açılamadı.",mixedContent:"Bu yayın http adresinden geliyor, sayfa https olduğu için tarayıcı engelliyor. Çözüm: Ayarlar bölümüne köprü adresini yaz.",corsPlay:"Yayın açılamadı. Köprü kodun eskiyse yeni köprü kodunu yapıştırıp Deploy yapman gerekebilir. Başka kanal da dene; hepsi böyleyse sağlayıcına sor.",panelBlocked:"Panel, köprü üzerinden gelen yayın isteğini reddetti. Liste geliyor ama yayın açılmıyorsa panel köprünün IP adresini engelliyor olabilir. Çözüm: sağlayıcıdan https'li sunucu adresi iste (o zaman köprüsüz doğrudan bağlanılır) ya da yayını kendi ağından (ev internetinden) doğrudan oynat. Yeni köprü kodunu yapıştırdıysan başka kanalları da dene.",errDetail:"Hata kodu",disconnected:"Bağlantı kesildi, bilgiler silindi.",more:"Daha Fazla Göster",favCount:"içerik",sec:"sn",proxy:"Köprü adresi",proxyDesc:"Sunucun http ise bağlantı kendi köpründen geçer. Boş bırakırsan doğrudan bağlanır.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Köprü adresi kaydedildi. Şimdi ana ekrandan tekrar Bağlan de.",proxyCleared:"Köprü adresi silindi, bağlantı doğrudan yapılacak.",proxyBad:"Köprü adresi geçersiz. Örnek: https://svk-proxy.ornek.workers.dev",tryingFormat:"Yayın biçimi deneniyor…",tsUnsupported:"Sunucu bu kanalı sadece TS biçiminde veriyor ve bu tarayıcı TS oynatamıyor. Sağlayıcıdan m3u8 (HLS) çıkışını açmasını iste.",netFailProxy:"Sunucuya köprü üzerinden de ulaşılamadı. Köprü adresini ve sunucu bilgilerini kontrol et; köprüyü yeni kurduysan Deploy yaptığından emin ol.",appsTitle:"Uygulamalarım",appsDesc:"Sürekli güncellenen programlar; sürüm, programın canlı sayfasından okunur.",appsLoading:"Sürüm kontrol ediliyor…",appsCurrent:"Şu an açık",appsMenu:"Uygulamalar",connLimit:"Bağlantı limiti doldu (407). Bir dakika bekleyip tek kanal açmayı dene; aynı anda başka kanal ya da program açma.",formatNotFound:"Bu yayın adresi biçimi çalışmadı (404). İstersen aşağıdaki düğmeyle diğer biçimi tek seferlik dene.",tryOtherFormat:"Diğer biçimi dene"},
+nl:{hello:"Welkom 👋",whatWatch:"Wat wil je vandaag kijken?",liveTv:"Live TV",liveDesc:"Live tv-kanalen",movies:"Films",moviesDesc:"Filmarchief",series:"Series",seriesDesc:"Seriearchief",favs:"Favorieten",settings:"Instellingen",settingsDesc:"App-voorkeuren",connectTitle:"Verbind met server",username:"Gebruikersnaam",password:"Wachtwoord",m3uPh:"M3U-link (https://…)",connect:"Verbinden",connecting:"Verbinden…",loginNote:"Je gegevens blijven alleen op dit toestel. Met een brug loopt de verbinding via je eigen brug en wordt daar niet opgeslagen. Vul je eigen abonnementsgegevens in.",searchPh:"Zoeken…",nowPlaying:"Nu aan het spelen",reloadStream:"Stream verversen",goLive:"Naar live punt",bufferNote:"De stream speelt enkele seconden achter om haperingen te verbergen. Pas dit aan in Instellingen.",language:"Taal",languageDesc:"App-taal",buffer:"Buffertijd",bufferDesc:"De stream speelt zoveel seconden achter; minder haperingen, meer vertraging.",account:"Account",disconnect:"Verbinding verbreken en gegevens wissen",httpsNote:"Let op: deze pagina opent via https. Als je server http is, blokkeert de browser de rechtstreekse verbinding; vul hierboven je eigen brugadres in, dan loopt de verbinding via de brug.",notConnected:"Niet verbonden",connected:"Verbonden",fillAll:"Vul server, gebruikersnaam en wachtwoord in.",fillM3u:"Vul de M3U-link in.",badServer:"Ongeldig serveradres. Voorbeeld: http://voorbeeld.com:8080",loginFail:"Inloggen mislukt. Controleer je gegevens.",netFail:"Server niet bereikbaar. Het adres kan fout zijn, de server kan offline zijn of de browser blokkeert de verbinding (CORS). Als je server http is, vul dan bij Instellingen het brugadres in en probeer opnieuw.",welcome:"Verbinding gelukt. Kies een onderdeel om te kijken.",all:"Alles",items:"items",channels:"kanalen",noItems:"Geen inhoud om te tonen.",noResults:"Geen resultaten voor je zoekopdracht.",needLogin:"Verbind eerst met je server op het startscherm.",loading:"Laden…",loadFail:"Lijst laden mislukt. Controleer de verbinding en probeer opnieuw.",season:"Seizoen",episode:"Aflevering",favEmpty:"Nog geen favorieten. Tik op de ster naast een kanaal om toe te voegen.",playing:"Speelt af",buffering:"Laden…",recovering:"Hapering gedetecteerd, stream wordt ververst…",playFail:"Stream kon niet starten.",mixedContent:"Deze stream komt van een http-adres en de pagina is https, dus de browser blokkeert hem. Oplossing: vul bij Instellingen het brugadres in.",corsPlay:"Stream kon niet starten. Als je brugcode oud is, plak dan de nieuwe brugcode en doe Deploy. Probeer ook een ander kanaal; als alles zo is, vraag het je aanbieder.",panelBlocked:"Het panel heeft het streamverzoek via de brug geweigerd. Als de lijst wel komt maar de stream niet start, blokkeert het panel mogelijk het IP-adres van de brug. Oplossing: vraag je aanbieder om een serveradres met https (dan verbind je rechtstreeks, zonder brug) of speel de stream rechtstreeks via je eigen netwerk (thuisinternet). Als je de nieuwe brugcode hebt geplakt, probeer ook andere kanalen.",errDetail:"Foutcode",disconnected:"Verbinding verbroken, gegevens gewist.",more:"Toon meer",favCount:"items",sec:"sec",proxy:"Brugadres",proxyDesc:"Als je server http is, loopt de verbinding via je eigen brug. Leeg laten betekent rechtstreeks verbinden.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Brugadres opgeslagen. Tik nu op het startscherm opnieuw op Verbinden.",proxyCleared:"Brugadres gewist, verbinding gebeurt rechtstreeks.",proxyBad:"Ongeldig brugadres. Voorbeeld: https://svk-proxy.voorbeeld.workers.dev",tryingFormat:"Streamformaat wordt geprobeerd…",tsUnsupported:"De server geeft dit kanaal alleen in TS-formaat en deze browser kan geen TS afspelen. Vraag je aanbieder om de m3u8-uitgang (HLS) te openen.",netFailProxy:"Server ook via de brug niet bereikbaar. Controleer het brugadres en de servergegevens; als je de brug net hebt gemaakt, zorg dat je Deploy hebt gedaan.",appsTitle:"Mijn apps",appsDesc:"Programma's die steeds worden bijgewerkt; de versie wordt van de live pagina gelezen.",appsLoading:"Versie wordt gecontroleerd…",appsCurrent:"Nu open",appsMenu:"Apps",connLimit:"Verbindingslimiet bereikt (407). Wacht een minuut en open daarna één kanaal; open niet tegelijk een ander kanaal of programma.",formatNotFound:"Dit streamadresformaat werkte niet (404). Probeer desgewenst met de knop hieronder één ander formaat.",tryOtherFormat:"Probeer ander formaat"}
 };
-var APP_VERSION="0.2.4";
+var APP_VERSION="0.2.5";
 var lang=localStorage.getItem("svk_lang")||"tr";
 function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.tr[k]||k;}
 function applyLang(){
@@ -358,62 +359,41 @@ function streamCandidates(item){
       if(e==="mp4"||e==="m3u8")addCand("root-"+e,base+"/"+u+"/"+pw+"/"+id+"."+e,true);
     });
   }
+  /* Hatırlanan çalışan biçim listenin başına alınır; otomatik çoklu
+     deneme yapılmaz, sıradaki biçim yalnız kullanıcı düğmeye basarsa denenir. */
   var rem=rememberedFormat(item.kind);
-  if(rem)cands.sort(function(a,b){return (b.format===rem)-(a.format===rem);});
+  if(rem){
+    var ri=-1;
+    for(var i=0;i<cands.length;i++)if(cands[i].format===rem){ri=i;break;}
+    if(ri>0)cands=cands.slice(ri).concat(cands.slice(0,ri));
+  }
   return cands;
 }
-function probeCandidate(cand){
-  var isPlaylist=/\.m3u8($|\?)/i.test(cand.url);
-  var opts={};
-  var ctrl=null,timer=null;
-  if(window.AbortController){ctrl=new AbortController();opts.signal=ctrl.signal;
-    timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},8000);}
-  if(!isPlaylist)opts.headers={"Range":"bytes=0-2047"};
-  function done(v){if(timer)clearTimeout(timer);return v;}
-  return fetch(proxify(cand.url),opts).then(function(r){
-    var hint=(r.headers&&r.headers.get&&r.headers.get("x-svkplay-block-hint"))||"";
-    if(!r.ok){if(r.body&&r.body.cancel)r.body.cancel().catch(function(){});return done({ok:false,status:r.status,blocked:hint==="panel-block-possible"});}
-    if(isPlaylist){
-      return r.text().then(function(txt){
-        return done({ok:txt.replace(/^\uFEFF/,"").trim().indexOf("#EXTM3U")===0,status:r.status});
-      });
-    }
-    var ct=(r.headers&&r.headers.get&&r.headers.get("content-type"))||"";
-    if(r.body&&r.body.cancel)r.body.cancel().catch(function(){});
-    if(/text\/html|application\/json/i.test(ct))return done({ok:false,status:r.status});
-    return done({ok:true,status:r.status});
-  }).catch(function(){return done({ok:false,status:0});});
-}
-/* Adayları sırayla dener; ilk çalışanı {cand} ile, hiçbiri çalışmazsa
-   {cand:null,status:sonHataKodu,tsOnly:bool} ile döner.
-   Hiçbirinden HTTP cevabı gelmediyse (CORS/ağ) ilk aday yine de denenir,
-   çünkü native oynatıcı fetch'in engellendiği yayını açabilir. */
-/* 407 dersi: her ön kontrol panelde bir bağlantı açar; adaylar üst üste
-   denenirse bağlantı limiti dolar. Denemeler arasına bekleme konur ve
-   407 gelince hemen durulur. */
-var probeDelayMs=800;
-function waitMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
-function resolveStream(item){
+/* Tek adres seçimi: allowed_output_formats adayları süzer, hatırlanan
+   çalışan biçim başa geçer, bilinmiyorsa ilk aday (canlıda
+   /live/kullanıcı/şifre/id.m3u8) doğrudan oynatıcıya verilir.
+   Fetch ile ön kontrol YOK: her ön kontrol panelde bağlantı açıp
+   407 limitini dolduruyordu. */
+function chooseStream(item,formatOverride){
   var cands=streamCandidates(item);
-  if(!cands.length)return Promise.resolve({cand:null,status:0,tsOnly:false});
-  if(cands.length===1&&cands[0].format==="direct")return Promise.resolve({cand:cands[0],status:200,tsOnly:false});
-  var lastStatus=0,sawHttp=false,tsWorked=false,blocked=false;
-  function step(i){
-    if(i>=cands.length){
-      if(tsWorked)return Promise.resolve({cand:null,status:lastStatus,tsOnly:true,blocked:blocked});
-      if(!sawHttp&&cands[0].playable)return Promise.resolve({cand:cands[0],status:0,tsOnly:false,unprobed:true});
-      return Promise.resolve({cand:null,status:lastStatus,tsOnly:false,blocked:blocked});
-    }
-    return probeCandidate(cands[i]).then(function(res){
-      if(res.status)sawHttp=true;
-      if(res.blocked||(res.status===403&&proxyBase))blocked=true;
-      if(res.status===407)return {cand:null,status:407,tsOnly:false,blocked:blocked,connLimit:true};
-      if(!res.ok){if(res.status)lastStatus=res.status;return waitMs(probeDelayMs).then(function(){return step(i+1);});}
-      if(!cands[i].playable){tsWorked=true;return waitMs(probeDelayMs).then(function(){return step(i+1);});}
-      return {cand:cands[i],status:res.status,tsOnly:false};
-    });
+  if(!cands.length)return{cand:null,candidates:[],tsOnly:false};
+  var cand=null;
+  if(formatOverride){
+    for(var i=0;i<cands.length;i++)if(cands[i].format===formatOverride&&cands[i].playable){cand=cands[i];break;}
   }
-  return step(0);
+  if(!cand){
+    for(var j=0;j<cands.length;j++)if(cands[j].playable){cand=cands[j];break;}
+  }
+  if(!cand)return{cand:null,candidates:cands,tsOnly:true};
+  return{cand:cand,candidates:cands,tsOnly:false};
+}
+function nextStreamCandidate(item,currentFormat){
+  var cands=streamCandidates(item),seen=false;
+  for(var i=0;i<cands.length;i++){
+    if(seen&&cands[i].playable)return cands[i];
+    if(cands[i].format===currentFormat)seen=true;
+  }
+  return null;
 }
 function parseM3u(text){
   var items=[],lines=text.split(/\r?\n/),cur=null;
@@ -552,7 +532,7 @@ function openSeries(it){
   }).catch(function(){$("seriesBody").innerHTML=emptyHtml("⚠️",t("loadFail"));});
 }
 /* ---------- oynatıcı ---------- */
-var hls=null,mpegtsPlayer=null,playToken=0,curItem=null,stallTimer=null,lastTime=0,lastProgress=Date.now(),recoveries=0,lastPlayErr="",triedAlt=false;
+var hls=null,mpegtsPlayer=null,playToken=0,curItem=null,stallTimer=null,recoverTimer=null,switchTimer=null,lastTime=0,lastProgress=Date.now(),recoveries=0,lastPlayErr="",streamActive=false,playFailed=false,switchDelayMs=600,lastRecoverAt=0,teardownGuard=false;
 /* Bazı Xtream panelleri /live/... yerine kök biçimi ister */
 function altStreamUrl(item){
   if(!item||item.kind!=="live"||!creds||creds.type!=="xtream"||!item.rawId)return "";
@@ -560,32 +540,51 @@ function altStreamUrl(item){
   return creds.server+"/"+encodeURIComponent(creds.user)+"/"+encodeURIComponent(creds.pass)+"/"+item.rawId+".m3u8";
 }
 function isMixed(url){return !proxyBase&&location.protocol==="https:"&&/^http:\/\//i.test(url);}
-function play(item){
-  curItem=item;recoveries=0;lastPlayErr="";triedAlt=false;
+function updateAltButton(){
+  var b=$("btn-alt-format");if(!b)return;
+  var showAlt=!!(curItem&&curItem.format&&curItem.format!=="direct"&&lastPlayErr!=="407"&&nextStreamCandidate(curItem,curItem.format));
+  b.style.display=showAlt?"":"none";
+}
+function play(item,opts){
+  opts=opts||{};
+  /* Aynı kanala tekrar basmak yeni bağlantı açmaz. */
+  if(curItem&&streamActive&&!playFailed&&!opts.force&&item&&curItem.id&&item.id===curItem.id){show("player");return;}
+  var hadStream=streamActive||!!hls||!!mpegtsPlayer||!!($("video").getAttribute&&$("video").getAttribute("src"));
   var token=++playToken;
+  clearTimeout(recoverTimer);clearTimeout(switchTimer);
+  teardownStream();
+  recoveries=0;lastPlayErr="";playFailed=false;streamActive=false;
   $("pTitle").textContent=item.name;
   $("pSub").textContent=item.cat||"";
-  $("playerState").textContent=t("tryingFormat");
+  $("playerState").textContent=t("buffering");
   msg("playMsg","","");
   show("player");
-  if(item.url&&isMixed(item.url))msg("playMsg",t("mixedContent"),"warn");
-  resolveStream(item).then(function(res){
+  var chosen=chooseStream(item,opts.format||"");
+  if(!chosen.cand){
+    curItem=Object.assign({},item,{format:""});
+    playFailed=true;
+    $("playerState").textContent="";
+    msg("playMsg",chosen.tsOnly?t("tsUnsupported"):t("playFail"),"err");
+    updateAltButton();
+    return;
+  }
+  curItem=Object.assign({},item,{url:chosen.cand.url,format:chosen.cand.format});
+  updateAltButton();
+  if(isMixed(curItem.url))msg("playMsg",t("mixedContent"),"warn");
+  streamActive=true;
+  /* Eski yayın tamamen kapandıktan sonra kısa bekleyip yenisi açılır;
+     panel eski bağlantıyı bırakmadan yenisi üstüne binmez. */
+  switchTimer=setTimeout(function(){
     if(token!==playToken||!curItem)return;
-    if(!res.cand){
-      $("playerState").textContent="";
-      lastPlayErr=res.status?String(res.status):"";
-      msg("playMsg",res.connLimit?t("connLimit"):(res.status===404?t("formatNotFound"):(res.tsOnly?t("tsUnsupported"):(t("playFail")+" "+t(res.blocked?"panelBlocked":"corsPlay"))+(lastPlayErr?" ("+t("errDetail")+": "+lastPlayErr+")":""))),"err");
-      return;
-    }
-    curItem=Object.assign({},item,{url:res.cand.url,format:res.cand.format});
-    if(res.cand.format!=="direct"&&!res.unprobed)rememberFormat(item.kind,res.cand.format);
-    $("playerState").textContent=t("buffering");
-    startStream(0);
-  });
+    startStream(0,token);
+  },hadStream?switchDelayMs:0);
 }
-function startStream(resumeAt){
+function startStream(resumeAt,token){
+  if(token==null)token=playToken;
+  if(token!==playToken||!curItem)return;
   var v=$("video");
-  stopHls();
+  teardownStream();
+  teardownGuard=false;
   lastTime=0;lastProgress=Date.now();
   var url=proxify(curItem.url);
   var isTs=curItem.format==="live-ts"||/\.ts($|[?&#%])/i.test(curItem.url||"");
@@ -594,44 +593,79 @@ function startStream(resumeAt){
     mpegtsPlayer=mpegts.createPlayer({type:"mpegts",isLive:curItem.kind==="live",url:url},
       {enableStashBuffer:true,stashInitialSize:Math.max(384,bufferSec*128),liveBufferLatencyChasing:true});
     mpegtsPlayer.attachMediaElement(v);
-    mpegtsPlayer.on(mpegts.Events.ERROR,function(type,detail){lastPlayErr=String(detail||type||"ts");recover();});
+    mpegtsPlayer.on(mpegts.Events.ERROR,function(type,detail){
+      if(token!==playToken)return;
+      lastPlayErr=String(detail||type||"ts");onStreamError();
+    });
     mpegtsPlayer.load();
     var pr=mpegtsPlayer.play();if(pr&&pr.catch)pr.catch(function(){});
   }else if(isHls&&window.Hls&&Hls.isSupported()){
-    hls=new Hls({maxBufferLength:bufferSec+15,maxMaxBufferLength:bufferSec+30,liveSyncDuration:bufferSec,liveMaxLatencyDuration:bufferSec*3,backBufferLength:30});
+    hls=new Hls({maxBufferLength:bufferSec+15,maxMaxBufferLength:bufferSec+30,liveSyncDuration:bufferSec,liveMaxLatencyDuration:bufferSec*3,backBufferLength:30,manifestLoadingMaxRetry:1,levelLoadingMaxRetry:1,fragLoadingMaxRetry:1,manifestLoadingRetryDelay:3000,levelLoadingRetryDelay:3000,fragLoadingRetryDelay:3000});
     hls.loadSource(url);hls.attachMedia(v);
-    hls.on(Hls.Events.MANIFEST_PARSED,function(){if(resumeAt)v.currentTime=resumeAt;v.play().catch(function(){});});
+    hls.on(Hls.Events.MANIFEST_PARSED,function(){if(token!==playToken)return;if(resumeAt)v.currentTime=resumeAt;v.play().catch(function(){});});
     hls.on(Hls.Events.ERROR,function(ev,data){
+      if(token!==playToken)return;
       if(data&&data.response&&data.response.code)lastPlayErr=String(data.response.code);
       else if(data&&data.details)lastPlayErr=String(data.details);
       if(!data.fatal)return;
-      if(data.type===Hls.ErrorTypes.NETWORK_ERROR){recover();}
-      else if(data.type===Hls.ErrorTypes.MEDIA_ERROR){try{hls.recoverMediaError();}catch(e){recover();}}
-      else recover();
+      if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&lastPlayErr!=="407"){try{hls.recoverMediaError();return;}catch(e){}}
+      onStreamError();
     });
   }else{
     v.src=url;
-    v.addEventListener("loadedmetadata",function onMeta(){v.removeEventListener("loadedmetadata",onMeta);if(resumeAt)v.currentTime=resumeAt;},{once:true});
+    v.addEventListener("loadedmetadata",function onMeta(){v.removeEventListener("loadedmetadata",onMeta);if(token===playToken&&resumeAt)v.currentTime=resumeAt;},{once:true});
     v.play().catch(function(){});
   }
   startStallWatch();
 }
-function stopHls(){if(hls){try{hls.destroy();}catch(e){}hls=null;}if(mpegtsPlayer){try{mpegtsPlayer.destroy();}catch(e){}mpegtsPlayer=null;}var v=$("video");v.removeAttribute("src");}
-function recover(){
+function teardownStream(){
+  clearInterval(stallTimer);stallTimer=null;
+  teardownGuard=true;
+  if(hls){try{hls.destroy();}catch(e){}hls=null;}
+  if(mpegtsPlayer){try{mpegtsPlayer.destroy();}catch(e){}mpegtsPlayer=null;}
+  var v=$("video");
+  try{v.pause();}catch(e){}
+  v.removeAttribute("src");
+  try{v.load();}catch(e){}
+}
+function stopHls(){teardownStream();}
+function showPlayFailure(){
+  playFailed=true;streamActive=false;
+  $("playerState").textContent="";
+  if(lastPlayErr==="407"){msg("playMsg",t("connLimit"),"err");updateAltButton();return;}
+  msg("playMsg",lastPlayErr==="404"?t("formatNotFound"):(t("playFail")+" "+(curItem&&isMixed(curItem.url)?t("mixedContent"):(lastPlayErr==="403"&&proxyBase?t("panelBlocked"):t("corsPlay")))+(lastPlayErr?" ("+t("errDetail")+": "+lastPlayErr+")":"")),"err");
+  updateAltButton();
+}
+function onStreamError(){
   if(!curItem)return;
-  if(lastPlayErr==="407"){$("playerState").textContent="";msg("playMsg",t("connLimit"),"err");return;}
+  updateAltButton();
+  if(lastPlayErr==="407"){clearTimeout(recoverTimer);teardownStream();showPlayFailure();return;}
+  recover();
+}
+/* Otomatik tazeleme sınırlı ve aralıklı: en çok 2 kez, 5 sn ve 15 sn
+   bekleyerek. 407'de hiç denenmez. */
+function recover(){
+  if(!curItem||playFailed)return;
+  if(lastPlayErr==="407"){teardownStream();showPlayFailure();return;}
+  if(recoveries>=2){teardownStream();showPlayFailure();return;}
   recoveries++;
-  if(recoveries>5){$("playerState").textContent="";msg("playMsg",lastPlayErr==="404"?t("formatNotFound"):(t("playFail")+" "+(isMixed(curItem.url)?t("mixedContent"):(lastPlayErr==="403"&&proxyBase?t("panelBlocked"):t("corsPlay")))+(lastPlayErr?" ("+t("errDetail")+": "+lastPlayErr+")":"")),"err");return;}
+  lastRecoverAt=Date.now();
   $("playerState").textContent=t("recovering");
-  var v=$("video"),at=curItem.kind==="live"?0:(v.currentTime||0);
-  setTimeout(function(){if(curItem)startStream(at);},1200);
+  var at=curItem.kind==="live"?0:($("video").currentTime||0);
+  var token=playToken;
+  teardownStream();
+  clearTimeout(recoverTimer);
+  recoverTimer=setTimeout(function(){
+    if(token!==playToken||!curItem||playFailed)return;
+    startStream(at,token);
+  },recoveries===1?5000:15000);
 }
 function startStallWatch(){
   clearInterval(stallTimer);
   stallTimer=setInterval(function(){
-    var v=$("video");if(!curItem||v.paused||v.ended)return;
+    var v=$("video");if(!curItem||playFailed||v.paused||v.ended)return;
     if(Math.abs(v.currentTime-lastTime)>0.25){lastTime=v.currentTime;lastProgress=Date.now();$("playerState").textContent=t("playing");return;}
-    if(Date.now()-lastProgress>9000){lastProgress=Date.now();recover();}
+    if(Date.now()-lastProgress>12000&&Date.now()-lastRecoverAt>20000){lastProgress=Date.now();recover();}
   },1000);
 }
 function goLive(){
@@ -642,7 +676,23 @@ function goLive(){
   }catch(e){}
   v.play().catch(function(){});
 }
-function stopPlayer(){playToken++;clearInterval(stallTimer);var v=$("video");v.pause();stopHls();curItem=null;}
+function restartStream(){
+  if(!curItem)return;
+  var at=curItem.kind==="live"?0:($("video").currentTime||0);
+  var token=++playToken;
+  clearTimeout(recoverTimer);clearTimeout(switchTimer);
+  teardownStream();
+  recoveries=0;lastPlayErr="";playFailed=false;streamActive=true;
+  msg("playMsg","","");$("playerState").textContent=t("buffering");updateAltButton();
+  switchTimer=setTimeout(function(){if(token===playToken&&curItem)startStream(at,token);},switchDelayMs);
+}
+function stopPlayer(){
+  playToken++;
+  clearTimeout(recoverTimer);clearTimeout(switchTimer);
+  teardownStream();
+  curItem=null;streamActive=false;playFailed=false;lastPlayErr="";
+  updateAltButton();
+}
 /* ---------- giriş ---------- */
 function setMode(m){
   loginMode=m;
@@ -765,16 +815,18 @@ $("search").addEventListener("input",function(){
   if(curSection==="favs")renderFavs();
   else if(cache[curSection])renderList(cache[curSection]);
 });
-$("btn-reload").onclick=function(){if(curItem){if(!curItem.format){play(curItem);return;}recoveries=0;lastPlayErr="";msg("playMsg","","");$("playerState").textContent=t("buffering");startStream(curItem.kind==="live"?0:($("video").currentTime||0));}};
+$("btn-reload").onclick=function(){if(curItem)restartStream();};
+$("btn-alt-format").onclick=function(){if(!curItem)return;var nxt=nextStreamCandidate(curItem,curItem.format);if(nxt)play(curItem,{format:nxt.format,force:true});};
 $("btn-live-edge").onclick=goLive;
 $("video").addEventListener("waiting",function(){$("playerState").textContent=t("buffering");});
-$("video").addEventListener("playing",function(){$("playerState").textContent=t("playing");lastProgress=Date.now();});
-$("video").addEventListener("error",function(){var v=$("video");if(v.error&&v.error.code)lastPlayErr="media-"+v.error.code;if(curItem&&!hls&&!mpegtsPlayer)recover();});
+$("video").addEventListener("playing",function(){$("playerState").textContent=t("playing");lastProgress=Date.now();recoveries=0;playFailed=false;lastPlayErr="";msg("playMsg","","");if(curItem&&curItem.format&&curItem.format!=="direct")rememberFormat(curItem.kind,curItem.format);updateAltButton();});
+$("video").addEventListener("error",function(){if(teardownGuard||!curItem||playFailed)return;var v=$("video");if(v.error&&v.error.code)lastPlayErr="media-"+v.error.code;if(!hls&&!mpegtsPlayer)onStreamError();});
 $("set-lang").value=lang;
 $("set-lang").onchange=function(){lang=this.value;localStorage.setItem("svk_lang",lang);applyLang();updateCounts();renderApps();};
 $("set-buffer").value=String(bufferSec);
 $("set-buffer").onchange=function(){bufferSec=parseInt(this.value,10);localStorage.setItem("svk_buffer",String(bufferSec));};
 $("btn-disconnect").onclick=function(){
+  stopPlayer();
   creds=null;cache={live:null,movies:null,series:null};
   localStorage.removeItem("svk_creds");localStorage.removeItem("svk_stream_format");
   $("in-pass").value="";updateAcct();msg("loginMsg",t("disconnected"),"ok");show("home");
@@ -804,7 +856,7 @@ if(creds&&creds.type==="xtream"&&!Array.isArray(creds.allowedFormats)){
 if(creds){["live","movies","series"].forEach(function(s){loadSection(s).then(updateCounts).catch(function(){});});}
 window.__svk={t:t,I18N:I18N,parseM3u:parseM3u,normServer:normServer,openSection:openSection,setMode:setMode,
   getCache:function(){return cache;},getFavs:function(){return favs;},toggleFav:toggleFav,isMixed:isMixed,proxify:proxify,normProxy:normProxy,getProxy:function(){return proxyBase;},
-  streamUrl:streamUrl,altStreamUrl:altStreamUrl,APPS:APPS,extractVersion:extractVersion,fetchAppVersion:fetchAppVersion,renderApps:renderApps,openDrawer:openDrawer,closeDrawer:closeDrawer,getAppVersions:function(){return appVersions;},setProbeDelay:function(ms){probeDelayMs=ms;},APP_VERSION:APP_VERSION,streamCandidates:streamCandidates,probeCandidate:probeCandidate,resolveStream:resolveStream,normFormats:normFormats,rememberedFormat:rememberedFormat,play:play,getCurItem:function(){return curItem;},setCreds:function(c){creds=c;},getCreds:function(){return creds;}};
+  streamUrl:streamUrl,altStreamUrl:altStreamUrl,APPS:APPS,extractVersion:extractVersion,fetchAppVersion:fetchAppVersion,renderApps:renderApps,openDrawer:openDrawer,closeDrawer:closeDrawer,getAppVersions:function(){return appVersions;},setSwitchDelay:function(ms){switchDelayMs=ms;},APP_VERSION:APP_VERSION,streamCandidates:streamCandidates,chooseStream:chooseStream,nextStreamCandidate:nextStreamCandidate,teardownStream:teardownStream,restartStream:restartStream,getRecoveries:function(){return recoveries;},isStreamActive:function(){return streamActive;},normFormats:normFormats,rememberedFormat:rememberedFormat,play:play,getCurItem:function(){return curItem;},setCreds:function(c){creds=c;},getCreds:function(){return creds;}};
 </script>
 </body>
 </html>
