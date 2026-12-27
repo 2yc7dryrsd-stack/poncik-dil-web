@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3d66">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Uçak Bileti">
 <title>Uçak Bileti — Çoklu Arama</title>
 <style>
 :root{--bg:#eef4fa;--card:#fff;--ink:#10243a;--mut:#5b7186;--acc:#0b6bcb;--acc2:#0b3d66;--ok:#0a7d4f;--warn:#b25e00;--line:#d7e3ef;--chip:#e8f1fa}
@@ -61,6 +68,24 @@ button.day:disabled{cursor:default}
 .cal .day.sel{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);font-weight:700}
 .calsec{margin-top:18px}.calsec h3{margin:0 0 4px;font-size:16px}
 .calsec .route{font-size:13px;color:var(--mut);margin:0 0 8px;line-height:1.4;overflow-wrap:anywhere}
+.country{border:1.5px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden;background:#fff}
+.country>button{width:100%;display:flex;align-items:center;gap:9px;border:0;background:var(--chip);padding:13px 14px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.country .flag{font-size:20px}
+.country .cnt{background:var(--acc);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 7px}
+.country .cnt.zero{background:#c3d2e2;color:var(--mut)}
+.country .chev{margin-left:auto;color:var(--mut);font-size:15px}
+.country .cities{padding:11px 12px 13px}
+.country .tools{display:flex;gap:8px;margin-bottom:10px}
+.country .tools button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--acc);font-weight:700;cursor:pointer}
+.favrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fav{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ok);background:#e6f4ec;color:var(--ink);border-radius:999px;padding:7px 8px 7px 13px;font-size:14px;font-weight:700;cursor:pointer}
+.fav .del{border:0;background:#fff;color:#b00020;border-radius:999px;width:23px;height:23px;font-size:13px;cursor:pointer;line-height:1}
+.alarmbanner{background:#e6f4ec;border:1.5px solid var(--ok);color:var(--ink);border-radius:14px;padding:13px;margin-bottom:14px;font-size:15px}
+.alarmbanner b{color:var(--ok)}
+.alarmitem{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.alarmitem.hit{border-color:var(--ok);background:#e6f4ec}
+.alarmitem .meta{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+.alarmitem .delbtn{border:1px solid #e3b3b3;background:#fff;color:#b00020;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px}
 </style>
 </head>
 <body>
@@ -74,13 +99,14 @@ button.day:disabled{cursor:default}
 </header>
 <main>
   <section id="viewSearch">
+    <div id="alarmBanner"></div>
     <div class="card">
       <h2 data-i18n="from">Kalkış (birden çok seçebilirsin)</h2>
       <div id="origins"></div>
     </div>
     <div class="card">
-      <h2 data-i18n="to">Varış — Türkiye</h2>
-      <div class="chips" id="dests"></div>
+      <h2 data-i18n="to">Varış (birden çok seçebilirsin)</h2>
+      <div id="dests"></div>
     </div>
     <div class="card">
       <div class="seg" id="tripSeg">
@@ -109,7 +135,33 @@ button.day:disabled{cursor:default}
       <p style="margin:10px 0 0"><button class="altbtn" id="cheapestMonthBtn" type="button" data-i18n="cheapestMonth">📅 O ayın en ucuz günü</button></p>
       <div class="note" data-i18n="cacheNote">Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.</div>
     </div>
+    <div class="card">
+      <h2 data-i18n="favTitle">⭐ Favori rotalar</h2>
+      <div class="row">
+        <div><input type="text" id="favName" data-i18n-ph="favNamePh" placeholder="Favori adı (örn. Yaz tatili)"></div>
+        <div style="flex:0 0 auto;min-width:0"><button class="altbtn" id="favSave" type="button" data-i18n="favSave" style="width:auto;padding:12px 18px">Kaydet</button></div>
+      </div>
+      <div class="favrow" id="favList"></div>
+      <p class="status" id="favStatus"></p>
+    </div>
     <div id="results"></div>
+  </section>
+
+  <section id="viewAlarm" class="hidden">
+    <div class="card">
+      <h2 data-i18n="alarmTitle">🔔 Fiyat alarmı</h2>
+      <p class="status" data-i18n="alarmInfo">Seçili kalkış ve varışlar için fiyat sınırı koy; program açılınca ve sen kontrol edince fiyatlara bakar, sınırın altına düşerse burada ve ana ekranda uyarı çıkar.</p>
+      <p class="status" id="alarmRoute"></p>
+      <div class="row">
+        <div><label data-i18n="alarmLimit">Fiyat sınırı (€)</label><input type="number" id="alarmLimit" min="1" inputmode="numeric" placeholder="100"></div>
+        <div><label data-i18n="alarmMonth">Ay</label><input type="month" id="alarmMonth"></div>
+      </div>
+      <p style="margin:14px 0 0"><button class="bigbtn" id="alarmCreate" type="button" data-i18n="alarmCreate">Alarm kur</button></p>
+      <p style="margin:10px 0 0"><button class="altbtn" id="alarmCheckNow" type="button" data-i18n="alarmCheckNow">Şimdi kontrol et</button></p>
+      <p class="status" id="alarmStatus"></p>
+      <div id="alarmList"></div>
+      <div class="note" data-i18n="alarmPremiumNote">Not: Bu sürümde alarm, program açıkken/açılınca kontrol edilir; telefona anlık bildirim (push) satılacak sürümde sunucu ve abonelikle gelecek.</div>
+    </div>
   </section>
 
   <section id="viewCal" class="hidden">
@@ -141,27 +193,40 @@ button.day:disabled{cursor:default}
       <p class="status" id="settingsStatus"></p>
       <div class="note" data-i18n="proxyNote">Not: Bu prototipte token bu cihazda saklanır. Satılacak sürümde token uygulamanın içinde olamaz; istekler kendi sunucumuz (proxy) üzerinden gönderilecek.</div>
       <div class="note" data-i18n="demoNote">Token girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.</div>
+      <div style="height:16px"></div>
+      <label data-i18n="homeCity">Şehrin (havaalanı mesafesi için)</label>
+      <select id="homeCity"></select>
+      <p style="margin:10px 0 0"><button class="altbtn" id="useLocation" type="button" data-i18n="useLocation">📍 Konumumu kullan</button></p>
+      <p class="status" id="homeStatus"></p>
+      <div class="note" data-i18n="installHint">Ana ekrana eklemek için: iPhone'da Safari'de Paylaş → Ana Ekrana Ekle; Android'de Chrome menüsü (⋮) → Ana ekrana ekle / Uygulamayı yükle.</div>
     </div>
   </section>
 </main>
 <nav>
   <button type="button" data-view="viewSearch" class="on" data-i18n="navSearch">Ara</button>
   <button type="button" data-view="viewCal" data-i18n="navCal">Takvim</button>
+  <button type="button" data-view="viewAlarm" data-i18n="navAlarm">Alarm</button>
   <button type="button" data-view="viewSettings" data-i18n="navSettings">Ayarlar</button>
 </nav>
 
 <script>
 "use strict";
-var ORIGINS=[
- {country:{tr:"Belçika",nl:"België"},list:[["BRU","Brüksel","Brussel"],["CRL","Charleroi","Charleroi"],["LGG","Liège","Luik"]]},
- {country:{tr:"Hollanda",nl:"Nederland"},list:[["AMS","Amsterdam","Amsterdam"],["EIN","Eindhoven","Eindhoven"],["RTM","Rotterdam","Rotterdam"],["MST","Maastricht","Maastricht"]]},
- {country:{tr:"Almanya",nl:"Duitsland"},list:[["DUS","Düsseldorf","Düsseldorf"],["CGN","Köln","Keulen"],["FRA","Frankfurt","Frankfurt"],["NRN","Weeze","Weeze"],["DTM","Dortmund","Dortmund"]]}
+var COUNTRIES=[
+ {id:"TR",flag:"🇹🇷",name:{tr:"Türkiye",nl:"Turkije"},list:[["IST","İstanbul (IST)","Istanbul (IST)",41.28,28.75],["SAW","İstanbul Sabiha (SAW)","Istanbul Sabiha (SAW)",40.90,29.31],["ESB","Ankara","Ankara",40.13,32.99],["AYT","Antalya","Antalya",36.90,30.79],["AOE","Eskişehir","Eskişehir",39.81,30.52],["ADB","İzmir","Izmir",38.29,27.16],["GZT","Gaziantep","Gaziantep",37.00,37.48],["TZX","Trabzon","Trabzon",41.00,39.79],["ASR","Kayseri","Kayseri",38.77,35.50],["KYA","Konya","Konya",37.98,32.56],["ADA","Adana","Adana",36.98,35.28],["DLM","Dalaman","Dalaman",36.71,28.79],["BJV","Bodrum","Bodrum",37.25,27.66],["SZF","Samsun","Samsun",41.26,36.55],["ERZ","Erzurum","Erzurum",39.96,41.17],["DIY","Diyarbakır","Diyarbakır",37.89,40.20]]},
+ {id:"DE",flag:"🇩🇪",name:{tr:"Almanya",nl:"Duitsland"},list:[["DUS","Düsseldorf","Düsseldorf",51.28,6.77],["CGN","Köln","Keulen",50.87,7.14],["FRA","Frankfurt","Frankfurt",50.03,8.56],["NRN","Weeze","Weeze",51.60,6.14],["DTM","Dortmund","Dortmund",51.52,7.61],["BER","Berlin","Berlijn",52.36,13.50],["MUC","Münih","München",48.35,11.79],["HAM","Hamburg","Hamburg",53.63,9.99],["STR","Stuttgart","Stuttgart",48.69,9.19],["HAJ","Hannover","Hannover",52.46,9.69],["BRE","Bremen","Bremen",53.05,8.79],["NUE","Nürnberg","Neurenberg",49.50,11.08],["LEJ","Leipzig","Leipzig",51.42,12.24]]},
+ {id:"BE",flag:"🇧🇪",name:{tr:"Belçika",nl:"België"},list:[["BRU","Brüksel","Brussel",50.90,4.48],["CRL","Charleroi","Charleroi",50.46,4.45],["LGG","Liège","Luik",50.64,5.44],["OST","Oostende","Oostende",51.20,2.86],["ANR","Antwerpen","Antwerpen",51.19,4.46]]},
+ {id:"NL",flag:"🇳🇱",name:{tr:"Hollanda",nl:"Nederland"},list:[["AMS","Amsterdam","Amsterdam",52.31,4.76],["EIN","Eindhoven","Eindhoven",51.45,5.37],["RTM","Rotterdam","Rotterdam",51.96,4.44],["MST","Maastricht","Maastricht",50.91,5.77],["GRQ","Groningen","Groningen",53.12,6.58]]},
+ {id:"FR",flag:"🇫🇷",name:{tr:"Fransa",nl:"Frankrijk"},list:[["CDG","Paris CDG","Parijs CDG",49.01,2.55],["ORY","Paris Orly","Parijs Orly",48.72,2.36],["BVA","Beauvais","Beauvais",49.45,2.11],["LIL","Lille","Lille",50.56,3.09],["LYS","Lyon","Lyon",45.73,5.08],["MRS","Marsilya","Marseille",43.44,5.22],["NCE","Nice","Nice",43.67,7.22],["TLS","Toulouse","Toulouse",43.63,1.36],["NTE","Nantes","Nantes",47.15,-1.61],["BOD","Bordeaux","Bordeaux",44.83,-0.72],["SXB","Strazburg","Straatsburg",48.54,7.63]]}
 ];
-var DESTS=[["ESB","Ankara","Ankara"],["AYT","Antalya","Antalya"],["AOE","Eskişehir","Eskişehir"],["IST","İstanbul (IST)","Istanbul (IST)"],["SAW","İstanbul Sabiha (SAW)","Istanbul Sabiha (SAW)"]];
+var AIRPORTS={};COUNTRIES.forEach(function(c){c.list.forEach(function(a){AIRPORTS[a[0]]=a;});});
+var HOME_CITIES=[["Zelzate",51.20,3.80],["Gent",51.05,3.72],["Antwerpen",51.22,4.40],["Brüksel / Brussel",50.85,4.35],["Brugge",51.21,3.22],["Kortrijk",50.83,3.27],["Leuven",50.88,4.70],["Hasselt",50.93,5.34],["Rotterdam",51.92,4.48],["Amsterdam",52.37,4.90],["Eindhoven",51.44,5.47],["Maastricht",50.85,5.69],["Düsseldorf",51.23,6.77],["Köln",50.94,6.96],["Lille",50.63,3.06],["Paris",48.86,2.35]];
+/* Bagaj genel bilgi (API vermiyor): dahil / sınırlı / bilinmiyor */
+var BAGGAGE_INCLUDED={TK:1,AJ:1,AF:1,KL:1,LH:1,LX:1,OS:1,BA:1,IB:1,TP:1,LO:1,SK:1,FI:1,EI:1,A3:1,AZ:1,OU:1,BT:1,RO:1,FB:1,UX:1};
+var BAGGAGE_LIMITED={PC:1,VF:1,FR:1,W6:1,W4:1,U2:1,HV:1,XQ:1,TB:1,EW:1,SN:1,VY:1,DE:1,"3O":1};
 var AIRLINES={TK:"Turkish Airlines",PC:"Pegasus",VF:"Ajet",XQ:"SunExpress",FR:"Ryanair",W6:"Wizz Air",W4:"Wizz Air Malta",U2:"easyJet",HV:"Transavia",SN:"Brussels Airlines",TB:"TUI fly",LH:"Lufthansa",KL:"KLM",EW:"Eurowings",AJ:"AnadoluJet",AF:"Air France",BA:"British Airways",DE:"Condor",LX:"SWISS",OS:"Austrian Airlines",SK:"SAS",LO:"LOT Polish Airlines",TP:"TAP Air Portugal",VY:"Vueling",UX:"Air Europa",JU:"Air Serbia",GQ:"Sky Express",RO:"TAROM",BT:"airBaltic",FI:"Icelandair",EI:"Aer Lingus",IB:"Iberia",AZ:"ITA Airways",A3:"Aegean Airlines",OU:"Croatia Airlines",FB:"Bulgaria Air","3O":"Air Arabia Maroc"};
 var I18N={
- tr:{title:"✈️ Uçak Bileti",subtitle:"Çoklu havaalanı, tek listede en ucuz bilet",from:"Kalkış (birden çok seçebilirsin)",to:"Varış — Türkiye",round:"Gidiş-dönüş",oneway:"Tek yön",depDate:"Gidiş tarihi",retDate:"Dönüş tarihi",pax:"Yolcu",direct:"Aktarma",anyStops:"Fark etmez",directOnly:"Sadece direkt",search:"En ucuz biletleri bul",cacheNote:"Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.",calTitle:"En ucuz gün takvimi",month:"Ay",calShow:"Takvimi göster",settings:"Ayarlar",proxy:"Proxy adresi (Cloudflare Worker)",marker:"Affiliate marker (komisyon kodu)",save:"Kaydet",proxyNote:"Not: Proxy adresi girilirse fiyatlar proxy üzerinden gelir, token gerekmez (token proxy sunucusunda saklanır). Proxy yoksa token bu cihazda saklanır.",demoNote:"Proxy adresi de token da girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.",navSearch:"Ara",navCal:"Takvim",navSettings:"Ayarlar",demo:"DEMO VERİ — örnek fiyatlar, gerçek bilet değildir",results:"sonuç, en ucuzdan pahalıya",perPerson:"kişi başı",total:"toplam",buy:"Bileti gör",directFlight:"Direkt",stops:"aktarma",returnLbl:"Dönüş",noResults:"Sonuç bulunamadı. Tarihi veya havaalanlarını değiştirip tekrar dene.",pickBoth:"En az bir kalkış ve bir varış havaalanı seç.",searching:"Aranıyor…",saved:"Kaydedildi.",apiError:"Fiyatlar alınamadı. Proxy adresini/tokenı ve interneti kontrol et.",cheapest:"En ucuz",flexLbl:"Tarih esnekliği",flex0:"Tam tarih",dayWord:"gün",cheapestMonth:"📅 O ayın en ucuz günü",summaryTitle:"Kalkışa göre en ucuz",noResultShort:"sonuç yok",calBest:"En ucuz gün",calHint:"Gidiş gününe basınca gidiş, dönüş gününe basınca dönüş tarihi seçilir. İkisi de seçilince arama yapılır.",calDepTitle:"Gidiş — en ucuz günler",calRetTitle:"Dönüş — en ucuz günler",calDepMonth:"Gidiş ayı",calRetMonth:"Dönüş ayı",calSearchBtn:"Bu tarihlerle ara",calNoData:"Bu ay için fiyat verisi yok.",calPicked:"Seçili",dow:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]},
- nl:{title:"✈️ Vliegtickets",subtitle:"Meerdere luchthavens, goedkoopste ticket in één lijst",from:"Vertrek (meerdere keuzes mogelijk)",to:"Bestemming — Turkije",round:"Retour",oneway:"Enkele reis",depDate:"Vertrekdatum",retDate:"Retourdatum",pax:"Reizigers",direct:"Overstap",anyStops:"Maakt niet uit",directOnly:"Alleen direct",search:"Vind de goedkoopste tickets",cacheNote:"Prijzen komen uit de cache en kunnen enkele dagen oud zijn. De actuele prijs wordt op de boekingspagina bevestigd.",calTitle:"Goedkoopste-dag kalender",month:"Maand",calShow:"Toon kalender",settings:"Instellingen",proxy:"Proxy-adres (Cloudflare Worker)",marker:"Affiliate marker (commissiecode)",save:"Opslaan",proxyNote:"Let op: met een proxy-adres komen de prijzen via de proxy en is geen token nodig (het token staat op de proxyserver). Zonder proxy blijft het token op dit toestel.",demoNote:"Zonder proxy-adres en zonder token werkt het programma met voorbeeldprijzen (demo); op het scherm staat “demo gegevens”.",navSearch:"Zoeken",navCal:"Kalender",navSettings:"Instellingen",demo:"DEMO GEGEVENS — voorbeeldprijzen, geen echte tickets",results:"resultaten, van goedkoop naar duur",perPerson:"per persoon",total:"totaal",buy:"Bekijk ticket",directFlight:"Direct",stops:"overstap(pen)",returnLbl:"Retour",noResults:"Geen resultaten. Wijzig de datum of luchthavens en probeer opnieuw.",pickBoth:"Kies minstens één vertrek- en één bestemmingsluchthaven.",searching:"Zoeken…",saved:"Opgeslagen.",apiError:"Prijzen ophalen mislukt. Controleer het proxy-adres/token en internet.",cheapest:"Goedkoopste",flexLbl:"Datumflexibiliteit",flex0:"Exacte datum",dayWord:"dag",cheapestMonth:"📅 Goedkoopste dag van de maand",summaryTitle:"Goedkoopste per vertrek",noResultShort:"geen resultaat",calBest:"Goedkoopste dag",calHint:"Tik op een vertrekdag voor de vertrekdatum en op een retourdag voor de retourdatum. Als beide gekozen zijn, wordt er gezocht.",calDepTitle:"Vertrek — goedkoopste dagen",calRetTitle:"Retour — goedkoopste dagen",calDepMonth:"Vertrekmaand",calRetMonth:"Retourmaand",calSearchBtn:"Zoek met deze data",calNoData:"Geen prijsgegevens voor deze maand.",calPicked:"Gekozen",dow:["Ma","Di","Wo","Do","Vr","Za","Zo"]}
+ tr:{title:"✈️ Uçak Bileti",subtitle:"Çoklu havaalanı, tek listede en ucuz bilet",from:"Kalkış (birden çok seçebilirsin)",to:"Varış (birden çok seçebilirsin)",round:"Gidiş-dönüş",oneway:"Tek yön",depDate:"Gidiş tarihi",retDate:"Dönüş tarihi",pax:"Yolcu",direct:"Aktarma",anyStops:"Fark etmez",directOnly:"Sadece direkt",search:"En ucuz biletleri bul",cacheNote:"Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.",calTitle:"En ucuz gün takvimi",month:"Ay",calShow:"Takvimi göster",settings:"Ayarlar",proxy:"Proxy adresi (Cloudflare Worker)",marker:"Affiliate marker (komisyon kodu)",save:"Kaydet",proxyNote:"Not: Proxy adresi girilirse fiyatlar proxy üzerinden gelir, token gerekmez (token proxy sunucusunda saklanır). Proxy yoksa token bu cihazda saklanır.",demoNote:"Proxy adresi de token da girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.",navSearch:"Ara",navCal:"Takvim",navSettings:"Ayarlar",demo:"DEMO VERİ — örnek fiyatlar, gerçek bilet değildir",results:"sonuç, en ucuzdan pahalıya",perPerson:"kişi başı",total:"toplam",buy:"Bileti gör",directFlight:"Direkt",stops:"aktarma",returnLbl:"Dönüş",noResults:"Sonuç bulunamadı. Tarihi veya havaalanlarını değiştirip tekrar dene.",pickBoth:"En az bir kalkış ve bir varış havaalanı seç.",searching:"Aranıyor…",saved:"Kaydedildi.",apiError:"Fiyatlar alınamadı. Proxy adresini/tokenı ve interneti kontrol et.",cheapest:"En ucuz",flexLbl:"Tarih esnekliği",flex0:"Tam tarih",dayWord:"gün",cheapestMonth:"📅 O ayın en ucuz günü",summaryTitle:"Kalkışa göre en ucuz",noResultShort:"sonuç yok",calBest:"En ucuz gün",calHint:"Gidiş gününe basınca gidiş, dönüş gününe basınca dönüş tarihi seçilir. İkisi de seçilince arama yapılır.",calDepTitle:"Gidiş — en ucuz günler",calRetTitle:"Dönüş — en ucuz günler",calDepMonth:"Gidiş ayı",calRetMonth:"Dönüş ayı",calSearchBtn:"Bu tarihlerle ara",calNoData:"Bu ay için fiyat verisi yok.",calPicked:"Seçili",navAlarm:"Alarm",selectAll:"Hepsini seç",clearSel:"Temizle",favTitle:"⭐ Favori rotalar",favNamePh:"Favori adı (örn. Yaz tatili)",favSave:"Kaydet",favEmpty:"Henüz favori yok. Seçimini yapıp isimle kaydet.",favSaved:"Favori kaydedildi.",favLoaded:"Favori yüklendi",alarmTitle:"🔔 Fiyat alarmı",alarmInfo:"Seçili kalkış ve varışlar için fiyat sınırı koy; program açılınca ve sen kontrol edince fiyatlara bakar, sınırın altına düşerse burada ve ana ekranda uyarı çıkar.",alarmRoute:"Alarm rotası",alarmLimit:"Fiyat sınırı (€)",alarmMonth:"Ay",alarmCreate:"Alarm kur",alarmCheckNow:"Şimdi kontrol et",alarmEmpty:"Henüz alarm yok.",alarmCreated:"Alarm kuruldu, fiyat kontrol ediliyor…",alarmChecking:"Alarmlar kontrol ediliyor…",alarmHit:"Fiyat alarmı! Sınırın altında bilet var",alarmNoHit:"Henüz sınırın altında fiyat yok.",alarmLastMin:"En ucuz bulunan",alarmLimitLbl:"sınır",alarmDelete:"Alarmı sil",alarmNeedLimit:"Önce fiyat sınırı yaz.",alarmPremiumNote:"Not: Bu sürümde alarm, program açıkken/açılınca kontrol edilir; telefona anlık bildirim (push) satılacak sürümde sunucu ve abonelikle gelecek.",bagIncluded:"🧳 Bagaj genelde dahil (kesin bilgi satın alma sayfasında)",bagLimited:"🧳 Ucuz bilette kabin bagajı sınırlı, valiz genelde ekstra (kesin bilgi satın alma sayfasında)",bagUnknown:"🧳 Bagaj bilgisi satın alma sayfasında",approxKm:"yaklaşık",homeCity:"Şehrin (havaalanı mesafesi için)",homeNone:"— Seçilmedi —",useLocation:"📍 Konumumu kullan",locationOk:"Konum kaydedildi.",locationErr:"Konum alınamadı, şehir listesinden seç.",installHint:"Ana ekrana eklemek için: iPhone'da Safari'de Paylaş → Ana Ekrana Ekle; Android'de Chrome menüsü (⋮) → Ana ekrana ekle / Uygulamayı yükle.",dow:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]},
+ nl:{title:"✈️ Vliegtickets",subtitle:"Meerdere luchthavens, goedkoopste ticket in één lijst",from:"Vertrek (meerdere keuzes mogelijk)",to:"Bestemming (meerdere keuzes mogelijk)",round:"Retour",oneway:"Enkele reis",depDate:"Vertrekdatum",retDate:"Retourdatum",pax:"Reizigers",direct:"Overstap",anyStops:"Maakt niet uit",directOnly:"Alleen direct",search:"Vind de goedkoopste tickets",cacheNote:"Prijzen komen uit de cache en kunnen enkele dagen oud zijn. De actuele prijs wordt op de boekingspagina bevestigd.",calTitle:"Goedkoopste-dag kalender",month:"Maand",calShow:"Toon kalender",settings:"Instellingen",proxy:"Proxy-adres (Cloudflare Worker)",marker:"Affiliate marker (commissiecode)",save:"Opslaan",proxyNote:"Let op: met een proxy-adres komen de prijzen via de proxy en is geen token nodig (het token staat op de proxyserver). Zonder proxy blijft het token op dit toestel.",demoNote:"Zonder proxy-adres en zonder token werkt het programma met voorbeeldprijzen (demo); op het scherm staat “demo gegevens”.",navSearch:"Zoeken",navCal:"Kalender",navSettings:"Instellingen",demo:"DEMO GEGEVENS — voorbeeldprijzen, geen echte tickets",results:"resultaten, van goedkoop naar duur",perPerson:"per persoon",total:"totaal",buy:"Bekijk ticket",directFlight:"Direct",stops:"overstap(pen)",returnLbl:"Retour",noResults:"Geen resultaten. Wijzig de datum of luchthavens en probeer opnieuw.",pickBoth:"Kies minstens één vertrek- en één bestemmingsluchthaven.",searching:"Zoeken…",saved:"Opgeslagen.",apiError:"Prijzen ophalen mislukt. Controleer het proxy-adres/token en internet.",cheapest:"Goedkoopste",flexLbl:"Datumflexibiliteit",flex0:"Exacte datum",dayWord:"dag",cheapestMonth:"📅 Goedkoopste dag van de maand",summaryTitle:"Goedkoopste per vertrek",noResultShort:"geen resultaat",calBest:"Goedkoopste dag",calHint:"Tik op een vertrekdag voor de vertrekdatum en op een retourdag voor de retourdatum. Als beide gekozen zijn, wordt er gezocht.",calDepTitle:"Vertrek — goedkoopste dagen",calRetTitle:"Retour — goedkoopste dagen",calDepMonth:"Vertrekmaand",calRetMonth:"Retourmaand",calSearchBtn:"Zoek met deze data",calNoData:"Geen prijsgegevens voor deze maand.",calPicked:"Gekozen",navAlarm:"Alarm",selectAll:"Alles kiezen",clearSel:"Wissen",favTitle:"⭐ Favoriete routes",favNamePh:"Naam van favoriet (bv. Zomervakantie)",favSave:"Opslaan",favEmpty:"Nog geen favorieten. Maak je keuze en sla op met een naam.",favSaved:"Favoriet opgeslagen.",favLoaded:"Favoriet geladen",alarmTitle:"🔔 Prijsalarm",alarmInfo:"Stel een prijsgrens in voor de gekozen vertrek- en bestemmingsluchthavens; het programma controleert bij het openen en wanneer jij controleert, en waarschuwt hier en op het startscherm als de prijs eronder zakt.",alarmRoute:"Alarmroute",alarmLimit:"Prijsgrens (€)",alarmMonth:"Maand",alarmCreate:"Alarm instellen",alarmCheckNow:"Nu controleren",alarmEmpty:"Nog geen alarmen.",alarmCreated:"Alarm ingesteld, prijzen worden gecontroleerd…",alarmChecking:"Alarmen worden gecontroleerd…",alarmHit:"Prijsalarm! Er is een ticket onder je grens",alarmNoHit:"Nog geen prijs onder de grens.",alarmLastMin:"Goedkoopste gevonden",alarmLimitLbl:"grens",alarmDelete:"Alarm verwijderen",alarmNeedLimit:"Vul eerst een prijsgrens in.",alarmPremiumNote:"Let op: in deze versie wordt het alarm gecontroleerd terwijl het programma open is/bij het openen; directe meldingen (push) komen in de verkoopversie met server en abonnement.",bagIncluded:"🧳 Bagage meestal inbegrepen (zekerheid op de boekingspagina)",bagLimited:"🧳 Bij goedkope tickets is handbagage beperkt, koffer meestal extra (zekerheid op de boekingspagina)",bagUnknown:"🧳 Bagage-info op de boekingspagina",approxKm:"ongeveer",homeCity:"Je stad (voor luchthavenafstand)",homeNone:"— Niet gekozen —",useLocation:"📍 Gebruik mijn locatie",locationOk:"Locatie opgeslagen.",locationErr:"Locatie niet gelukt, kies uit de stedenlijst.",installHint:"Toevoegen aan startscherm: op iPhone in Safari Deel → Zet op beginscherm; op Android Chrome-menu (⋮) → Toevoegen aan startscherm / App installeren.",dow:["Ma","Di","Wo","Do","Vr","Za","Zo"]}
 };
 var lang=localStorage.getItem("ucakLang")||"tr";
 var selOrigins=new Set(JSON.parse(localStorage.getItem("ucakOrigins")||'["BRU","CRL","EIN","DUS"]'));
@@ -171,20 +236,46 @@ var flexDays=parseInt(localStorage.getItem("ucakFlex")||"3",10);if([0,1,2,3].ind
 function t(k){return I18N[lang][k]||k;}
 function $(id){return document.getElementById(id);}
 function airportName(code){
-  var all=[];ORIGINS.forEach(function(g){all=all.concat(g.list);});all=all.concat(DESTS);
-  for(var i=0;i<all.length;i++)if(all[i][0]===code)return lang==="tr"?all[i][1]:all[i][2];
-  return code;
+  var a=AIRPORTS[code];
+  return a?(lang==="tr"?a[1]:a[2]):code;
+}
+var openOrigins=new Set(JSON.parse(localStorage.getItem("ucakOpenOrigins")||'["BE"]'));
+var openDests=new Set(JSON.parse(localStorage.getItem("ucakOpenDests")||'["TR"]'));
+function renderCountries(elId,set,openSet,storageKey){
+  var wrap=$(elId);wrap.innerHTML="";
+  COUNTRIES.forEach(function(c){
+    var count=c.list.filter(function(a){return set.has(a[0]);}).length;
+    var box=document.createElement("div");box.className="country";
+    var head=document.createElement("button");head.type="button";
+    head.innerHTML='<span class="flag">'+c.flag+'</span> '+c.name[lang]+
+      ' <span class="cnt'+(count?"":" zero")+'">'+count+'</span>'+
+      '<span class="chev">'+(openSet.has(c.id)?"▲":"▼")+"</span>";
+    head.onclick=function(){
+      openSet.has(c.id)?openSet.delete(c.id):openSet.add(c.id);
+      localStorage.setItem(storageKey,JSON.stringify(Array.from(openSet)));
+      renderChips();
+    };
+    box.appendChild(head);
+    if(openSet.has(c.id)){
+      var body=document.createElement("div");body.className="cities";
+      var tools=document.createElement("div");tools.className="tools";
+      var all=document.createElement("button");all.type="button";all.textContent=t("selectAll");
+      all.onclick=function(){c.list.forEach(function(a){set.add(a[0]);});saveSel();renderChips();};
+      var clr=document.createElement("button");clr.type="button";clr.textContent=t("clearSel");
+      clr.onclick=function(){c.list.forEach(function(a){set.delete(a[0]);});saveSel();renderChips();};
+      tools.appendChild(all);tools.appendChild(clr);body.appendChild(tools);
+      var chips=document.createElement("div");chips.className="chips";
+      c.list.forEach(function(a){chips.appendChild(chip(a,set));});
+      body.appendChild(chips);box.appendChild(body);
+    }
+    wrap.appendChild(box);
+  });
 }
 function renderChips(){
-  var o=$("origins");o.innerHTML="";
-  ORIGINS.forEach(function(g){
-    var h=document.createElement("div");h.className="grp";h.textContent=g.country[lang];o.appendChild(h);
-    var c=document.createElement("div");c.className="chips";
-    g.list.forEach(function(a){c.appendChild(chip(a,selOrigins));});
-    o.appendChild(c);
-  });
-  var d=$("dests");d.innerHTML="";
-  DESTS.forEach(function(a){d.appendChild(chip(a,selDests));});
+  renderCountries("origins",selOrigins,openOrigins,"ucakOpenOrigins");
+  renderCountries("dests",selDests,openDests,"ucakOpenDests");
+  var ar=$("alarmRoute");
+  if(ar)ar.textContent=t("alarmRoute")+": "+Array.from(selOrigins).join(", ")+" → "+Array.from(selDests).join(", ");
 }
 function chip(a,set){
   var b=document.createElement("button");b.type="button";
@@ -194,7 +285,7 @@ function chip(a,set){
   return b;
 }
 function showView(id){
-  ["viewSearch","viewCal","viewSettings"].forEach(function(v){$(v).classList.toggle("hidden",v!==id);});
+  ["viewSearch","viewCal","viewAlarm","viewSettings"].forEach(function(v){$(v).classList.toggle("hidden",v!==id);});
   document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-view")===id);});
   window.scrollTo(0,0);
   if(id==="viewCal"&&!calState&&typeof doCalendar==="function")doCalendar();
@@ -207,7 +298,8 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});
   $("langTr").className=lang==="tr"?"on":"";$("langNl").className=lang==="nl"?"on":"";
-  renderChips();
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.getAttribute("data-i18n-ph"));});
+  renderChips();renderFavs();renderAlarms();renderHomeSelect();
 }
 /* ---- API ---- */
 var DEFAULT_PROXY="https://ucak-proxy.fahrettinsevik.workers.dev";
@@ -240,7 +332,8 @@ function buyLink(link){
   if(marker)url+=(url.indexOf("?")>=0?"&":"?")+"marker="+encodeURIComponent(marker);
   return url;
 }
-function combos(){var out=[];selOrigins.forEach(function(o){selDests.forEach(function(d){out.push([o,d]);});});return out;}
+function combosFrom(origins,dests){var out=[];origins.forEach(function(o){dests.forEach(function(d){if(o!==d)out.push([o,d]);});});return out;}
+function combos(){return combosFrom(Array.from(selOrigins),Array.from(selDests));}
 function returnCombos(){var out=[];selDests.forEach(function(d){selOrigins.forEach(function(o){out.push([d,o]);});});return out;}
 async function fetchCombos(list,dep,ret,oneWay,onProgress){
   var token=($("token").value||"").trim();
@@ -358,7 +451,8 @@ function renderResults(list,isDemo){
     html+='<div class="res"><div><div class="route">'+airportName(x.origin)+" → "+airportName(x.dest)+
       (i===0?' <span class="badge">'+t("cheapest")+"</span>":"")+"</div>"+
       '<div class="meta">'+fmtDate(x.dep)+(x.ret?"<br>"+t("returnLbl")+": "+fmtDate(x.ret):"")+"<br>"+
-      (AIRLINES[x.airline]||x.airline||"")+" · "+(x.transfers===0?t("directFlight"):x.transfers+" "+t("stops"))+"</div></div>"+
+      (AIRLINES[x.airline]||x.airline||"")+" · "+(x.transfers===0?t("directFlight"):x.transfers+" "+t("stops"))+
+      "<br>"+baggageText(x.airline)+distanceText(x.origin)+"</div></div>"+
       '<div class="price"><b>€'+x.price+"</b><span>"+t("perPerson")+"</span>"+
       (pax>1?"<span>"+pax+" "+t("pax").toLowerCase()+": €"+(x.price*pax)+" "+t("total")+"</span>":"")+
       '<a class="buy" target="_blank" rel="noopener" href="'+x.link+'">'+t("buy")+"</a></div></div>";
@@ -469,6 +563,99 @@ function openCheapestMonth(){
   showView("viewCal");
   doCalendar();
 }
+
+/* ---- Bagaj (genel bilgi) + mesafe ---- */
+function baggageText(code){
+  if(BAGGAGE_INCLUDED[code])return t("bagIncluded");
+  if(BAGGAGE_LIMITED[code])return t("bagLimited");
+  return t("bagUnknown");
+}
+var homePos=null;
+try{homePos=JSON.parse(localStorage.getItem("ucakHome")||"null");}catch(e){homePos=null;}
+function haversineKm(lat1,lon1,lat2,lon2){
+  var R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));
+}
+function distanceText(code){
+  var a=AIRPORTS[code];
+  if(!homePos||!a)return "";
+  return "<br>📍 "+airportName(code)+" "+t("approxKm")+" "+haversineKm(homePos.lat,homePos.lon,a[3],a[4])+" km";
+}
+function renderHomeSelect(){
+  var sel=$("homeCity");if(!sel)return;
+  var cur=homePos&&homePos.name?homePos.name:"";
+  sel.innerHTML='<option value="">'+t("homeNone")+"</option>"+
+    HOME_CITIES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===cur?" selected":"")+">"+c[0]+"</option>";}).join("");
+}
+/* ---- Favoriler ---- */
+var favs=[];
+try{favs=JSON.parse(localStorage.getItem("ucakFavs")||"[]");}catch(e){favs=[];}
+function saveFavs(){localStorage.setItem("ucakFavs",JSON.stringify(favs));}
+function renderFavs(){
+  var wrap=$("favList");if(!wrap)return;
+  wrap.innerHTML="";
+  if(!favs.length){wrap.innerHTML='<span class="status">'+t("favEmpty")+"</span>";return;}
+  favs.forEach(function(f,i){
+    var b=document.createElement("span");b.className="fav";
+    var lbl=document.createElement("span");lbl.textContent="⭐ "+f.name;
+    lbl.onclick=function(){
+      selOrigins=new Set(f.origins);selDests=new Set(f.dests);
+      saveSel();renderChips();
+      $("favStatus").textContent=t("favLoaded")+": "+f.name+" ("+f.origins.join(", ")+" → "+f.dests.join(", ")+")";
+    };
+    var del=document.createElement("button");del.type="button";del.className="del";del.textContent="✕";
+    del.onclick=function(ev){ev.stopPropagation();favs.splice(i,1);saveFavs();renderFavs();};
+    b.appendChild(lbl);b.appendChild(del);wrap.appendChild(b);
+  });
+}
+/* ---- Fiyat alarmı ---- */
+var alarms=[];
+try{alarms=JSON.parse(localStorage.getItem("ucakAlarms")||"[]");}catch(e){alarms=[];}
+function saveAlarms(){localStorage.setItem("ucakAlarms",JSON.stringify(alarms));}
+function renderAlarms(){
+  var wrap=$("alarmList");if(!wrap)return;
+  wrap.innerHTML="";
+  if(!alarms.length){wrap.innerHTML='<p class="status">'+t("alarmEmpty")+"</p>";}
+  alarms.forEach(function(a,i){
+    var hit=a.lastMin!=null&&a.lastMin<=a.limit;
+    var div=document.createElement("div");div.className="alarmitem"+(hit?" hit":"");
+    div.innerHTML="<b>"+a.origins.join(", ")+" → "+a.dests.join(", ")+"</b>"+
+      '<div class="meta">'+a.month+" · "+t("alarmLimitLbl")+": €"+a.limit+
+      (a.lastMin!=null?"<br>"+t("alarmLastMin")+": <b>€"+a.lastMin+"</b>"+(a.lastRoute?" ("+a.lastRoute+")":"")+"<br>"+(hit?"✅ "+t("alarmHit"):t("alarmNoHit")):"")+"</div>";
+    var del=document.createElement("button");del.type="button";del.className="delbtn";del.textContent=t("alarmDelete");
+    del.onclick=function(){alarms.splice(i,1);saveAlarms();renderAlarms();renderAlarmBanner();};
+    div.appendChild(del);wrap.appendChild(div);
+  });
+  renderAlarmBanner();
+}
+function renderAlarmBanner(){
+  var el=$("alarmBanner");if(!el)return;
+  var hits=alarms.filter(function(a){return a.lastMin!=null&&a.lastMin<=a.limit;});
+  el.innerHTML=hits.length?'<div class="alarmbanner">🔔 <b>'+t("alarmHit")+":</b> "+
+    hits.map(function(a){return a.origins.join(", ")+" → "+a.dests.join(", ")+" "+a.month+" — €"+a.lastMin+" ("+t("alarmLimitLbl")+" €"+a.limit+")";}).join(" · ")+"</div>":"";
+}
+var alarmChecking=false;
+async function checkAlarms(){
+  if(alarmChecking||!alarms.length)return;
+  alarmChecking=true;
+  var st=$("alarmStatus");if(st)st.textContent=t("alarmChecking");
+  for(var i=0;i<alarms.length;i++){
+    var a=alarms[i];
+    try{
+      var list=hasApi()?await fetchCombos(combosFrom(a.origins,a.dests),a.month,null,true)
+                       :demoData(a.month,null,0,combosFrom(a.origins,a.dests),true);
+      var deduped=dedupeResults(list);
+      if(deduped.length){
+        a.lastMin=deduped[0].price;
+        a.lastRoute=deduped[0].origin+" → "+deduped[0].dest+" "+dateOnly(deduped[0].dep);
+      }else{a.lastMin=null;a.lastRoute="";}
+    }catch(e){/* tek alarm hatası diğerlerini durdurmasın */}
+  }
+  saveAlarms();renderAlarms();
+  if(st)st.textContent="";
+  alarmChecking=false;
+}
 /* ---- başlat ---- */
 (function init(){
   var now=new Date(),dep=new Date(now);dep.setDate(dep.getDate()+30);
@@ -509,6 +696,42 @@ function openCheapestMonth(){
   $("calMonth").onchange=function(){if(this.value)doCalendar();};
   $("calRetMonth").onchange=function(){if(this.value)doCalendar();};
   $("calSearchBtn").onclick=function(){showView("viewSearch");doSearch();};
+  $("alarmMonth").value=iso(dep).slice(0,7);
+  $("favSave").onclick=function(){
+    var name=$("favName").value.trim()||
+      (Array.from(selOrigins).slice(0,2).join("+")+" → "+Array.from(selDests).slice(0,2).join("+"));
+    favs.push({name:name,origins:Array.from(selOrigins),dests:Array.from(selDests)});
+    saveFavs();renderFavs();$("favName").value="";
+    $("favStatus").textContent=t("favSaved");
+  };
+  $("alarmCreate").onclick=function(){
+    var limit=parseInt($("alarmLimit").value,10);
+    if(!selOrigins.size||!selDests.size){$("alarmStatus").textContent=t("pickBoth");return;}
+    if(!limit||limit<1){$("alarmStatus").textContent=t("alarmNeedLimit");return;}
+    alarms.push({origins:Array.from(selOrigins),dests:Array.from(selDests),limit:limit,
+      month:$("alarmMonth").value||iso(dep).slice(0,7),lastMin:null,lastRoute:""});
+    saveAlarms();renderAlarms();
+    $("alarmStatus").textContent=t("alarmCreated");
+    checkAlarms();
+  };
+  $("alarmCheckNow").onclick=function(){checkAlarms();};
+  $("homeCity").onchange=function(){
+    var c=HOME_CITIES.filter(function(x){return x[0]===$("homeCity").value;})[0];
+    homePos=c?{name:c[0],lat:c[1],lon:c[2]}:null;
+    localStorage.setItem("ucakHome",JSON.stringify(homePos));
+    $("homeStatus").textContent=homePos?t("locationOk")+" ("+homePos.name+")":"";
+  };
+  $("useLocation").onclick=function(){
+    if(!navigator.geolocation){$("homeStatus").textContent=t("locationErr");return;}
+    navigator.geolocation.getCurrentPosition(function(pos){
+      homePos={name:"📍",lat:pos.coords.latitude,lon:pos.coords.longitude};
+      localStorage.setItem("ucakHome",JSON.stringify(homePos));
+      renderHomeSelect();
+      $("homeStatus").textContent=t("locationOk");
+    },function(){$("homeStatus").textContent=t("locationErr");},{timeout:10000});
+  };
+  renderFavs();renderAlarms();renderHomeSelect();
+  checkAlarms();
   $("saveSettings").onclick=function(){
     $("proxy").value=proxyBase();
     localStorage.setItem("ucakProxy",$("proxy").value);
@@ -518,6 +741,7 @@ function openCheapestMonth(){
   };
   doSearch();
   if(location.hash==="#takvim"){document.querySelector('[data-view="viewCal"]').click();doCalendar();}
+  if(location.hash==="#alarm"){document.querySelector('[data-view="viewAlarm"]').click();}
   if(location.hash==="#ayarlar"){document.querySelector('[data-view="viewSettings"]').click();}
 })();
 </script>
