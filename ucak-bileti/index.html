@@ -104,6 +104,9 @@ nav button.on{color:var(--acc);font-weight:700}
   <section id="viewSettings" class="hidden">
     <div class="card">
       <h2 data-i18n="settings">Ayarlar</h2>
+      <label data-i18n="proxy">Proxy adresi (Cloudflare Worker)</label>
+      <input type="url" id="proxy" autocomplete="off" placeholder="https://....workers.dev">
+      <div style="height:12px"></div>
       <label>Travelpayouts API token</label>
       <input type="password" id="token" autocomplete="off" placeholder="••••••••">
       <div style="height:12px"></div>
@@ -132,8 +135,8 @@ var ORIGINS=[
 var DESTS=[["ESB","Ankara","Ankara"],["AYT","Antalya","Antalya"],["AOE","Eskişehir","Eskişehir"],["IST","İstanbul (IST)","Istanbul (IST)"],["SAW","İstanbul Sabiha (SAW)","Istanbul Sabiha (SAW)"]];
 var AIRLINES={TK:"Turkish Airlines",PC:"Pegasus",XQ:"SunExpress",FR:"Ryanair",U2:"easyJet",HV:"Transavia",SN:"Brussels Airlines",LH:"Lufthansa",EW:"Eurowings",AJ:"AnadoluJet"};
 var I18N={
- tr:{title:"✈️ Uçak Bileti",subtitle:"Çoklu havaalanı, tek listede en ucuz bilet",from:"Kalkış (birden çok seçebilirsin)",to:"Varış — Türkiye",round:"Gidiş-dönüş",oneway:"Tek yön",depDate:"Gidiş tarihi",retDate:"Dönüş tarihi",pax:"Yolcu",direct:"Aktarma",anyStops:"Fark etmez",directOnly:"Sadece direkt",search:"En ucuz biletleri bul",cacheNote:"Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.",calTitle:"En ucuz gün takvimi",month:"Ay",calShow:"Takvimi göster",settings:"Ayarlar",marker:"Affiliate marker (komisyon kodu)",save:"Kaydet",proxyNote:"Not: Bu prototipte token bu cihazda saklanır. Satılacak sürümde token uygulamanın içinde olamaz; istekler kendi sunucumuz (proxy) üzerinden gönderilecek.",demoNote:"Token girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.",navSearch:"Ara",navCal:"Takvim",navSettings:"Ayarlar",demo:"DEMO VERİ — örnek fiyatlar, gerçek bilet değildir",results:"sonuç, en ucuzdan pahalıya",perPerson:"kişi başı",total:"toplam",buy:"Bileti gör",directFlight:"Direkt",stops:"aktarma",returnLbl:"Dönüş",noResults:"Sonuç bulunamadı. Tarihi veya havaalanlarını değiştirip tekrar dene.",pickBoth:"En az bir kalkış ve bir varış havaalanı seç.",searching:"Aranıyor…",saved:"Kaydedildi.",apiError:"Fiyatlar alınamadı. Tokenı ve interneti kontrol et.",cheapest:"En ucuz",dow:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]},
- nl:{title:"✈️ Vliegtickets",subtitle:"Meerdere luchthavens, goedkoopste ticket in één lijst",from:"Vertrek (meerdere keuzes mogelijk)",to:"Bestemming — Turkije",round:"Retour",oneway:"Enkele reis",depDate:"Vertrekdatum",retDate:"Retourdatum",pax:"Reizigers",direct:"Overstap",anyStops:"Maakt niet uit",directOnly:"Alleen direct",search:"Vind de goedkoopste tickets",cacheNote:"Prijzen komen uit de cache en kunnen enkele dagen oud zijn. De actuele prijs wordt op de boekingspagina bevestigd.",calTitle:"Goedkoopste-dag kalender",month:"Maand",calShow:"Toon kalender",settings:"Instellingen",marker:"Affiliate marker (commissiecode)",save:"Opslaan",proxyNote:"Let op: in dit prototype blijft het token op dit toestel. In de verkoopversie kan het token niet in de app staan; verzoeken gaan dan via onze eigen server (proxy).",demoNote:"Zonder token werkt het programma met voorbeeldprijzen (demo); op het scherm staat “demo gegevens”.",navSearch:"Zoeken",navCal:"Kalender",navSettings:"Instellingen",demo:"DEMO GEGEVENS — voorbeeldprijzen, geen echte tickets",results:"resultaten, van goedkoop naar duur",perPerson:"per persoon",total:"totaal",buy:"Bekijk ticket",directFlight:"Direct",stops:"overstap(pen)",returnLbl:"Retour",noResults:"Geen resultaten. Wijzig de datum of luchthavens en probeer opnieuw.",pickBoth:"Kies minstens één vertrek- en één bestemmingsluchthaven.",searching:"Zoeken…",saved:"Opgeslagen.",apiError:"Prijzen ophalen mislukt. Controleer het token en internet.",cheapest:"Goedkoopste",dow:["Ma","Di","Wo","Do","Vr","Za","Zo"]}
+ tr:{title:"✈️ Uçak Bileti",subtitle:"Çoklu havaalanı, tek listede en ucuz bilet",from:"Kalkış (birden çok seçebilirsin)",to:"Varış — Türkiye",round:"Gidiş-dönüş",oneway:"Tek yön",depDate:"Gidiş tarihi",retDate:"Dönüş tarihi",pax:"Yolcu",direct:"Aktarma",anyStops:"Fark etmez",directOnly:"Sadece direkt",search:"En ucuz biletleri bul",cacheNote:"Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.",calTitle:"En ucuz gün takvimi",month:"Ay",calShow:"Takvimi göster",settings:"Ayarlar",proxy:"Proxy adresi (Cloudflare Worker)",marker:"Affiliate marker (komisyon kodu)",save:"Kaydet",proxyNote:"Not: Proxy adresi girilirse fiyatlar proxy üzerinden gelir, token gerekmez (token proxy sunucusunda saklanır). Proxy yoksa token bu cihazda saklanır.",demoNote:"Proxy adresi de token da girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.",navSearch:"Ara",navCal:"Takvim",navSettings:"Ayarlar",demo:"DEMO VERİ — örnek fiyatlar, gerçek bilet değildir",results:"sonuç, en ucuzdan pahalıya",perPerson:"kişi başı",total:"toplam",buy:"Bileti gör",directFlight:"Direkt",stops:"aktarma",returnLbl:"Dönüş",noResults:"Sonuç bulunamadı. Tarihi veya havaalanlarını değiştirip tekrar dene.",pickBoth:"En az bir kalkış ve bir varış havaalanı seç.",searching:"Aranıyor…",saved:"Kaydedildi.",apiError:"Fiyatlar alınamadı. Proxy adresini/tokenı ve interneti kontrol et.",cheapest:"En ucuz",dow:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]},
+ nl:{title:"✈️ Vliegtickets",subtitle:"Meerdere luchthavens, goedkoopste ticket in één lijst",from:"Vertrek (meerdere keuzes mogelijk)",to:"Bestemming — Turkije",round:"Retour",oneway:"Enkele reis",depDate:"Vertrekdatum",retDate:"Retourdatum",pax:"Reizigers",direct:"Overstap",anyStops:"Maakt niet uit",directOnly:"Alleen direct",search:"Vind de goedkoopste tickets",cacheNote:"Prijzen komen uit de cache en kunnen enkele dagen oud zijn. De actuele prijs wordt op de boekingspagina bevestigd.",calTitle:"Goedkoopste-dag kalender",month:"Maand",calShow:"Toon kalender",settings:"Instellingen",proxy:"Proxy-adres (Cloudflare Worker)",marker:"Affiliate marker (commissiecode)",save:"Opslaan",proxyNote:"Let op: met een proxy-adres komen de prijzen via de proxy en is geen token nodig (het token staat op de proxyserver). Zonder proxy blijft het token op dit toestel.",demoNote:"Zonder proxy-adres en zonder token werkt het programma met voorbeeldprijzen (demo); op het scherm staat “demo gegevens”.",navSearch:"Zoeken",navCal:"Kalender",navSettings:"Instellingen",demo:"DEMO GEGEVENS — voorbeeldprijzen, geen echte tickets",results:"resultaten, van goedkoop naar duur",perPerson:"per persoon",total:"totaal",buy:"Bekijk ticket",directFlight:"Direct",stops:"overstap(pen)",returnLbl:"Retour",noResults:"Geen resultaten. Wijzig de datum of luchthavens en probeer opnieuw.",pickBoth:"Kies minstens één vertrek- en één bestemmingsluchthaven.",searching:"Zoeken…",saved:"Opgeslagen.",apiError:"Prijzen ophalen mislukt. Controleer het proxy-adres/token en internet.",cheapest:"Goedkoopste",dow:["Ma","Di","Wo","Do","Vr","Za","Zo"]}
 };
 var lang=localStorage.getItem("ucakLang")||"tr";
 var selOrigins=new Set(JSON.parse(localStorage.getItem("ucakOrigins")||'["BRU","CRL","EIN","DUS"]'));
@@ -175,10 +178,21 @@ function applyLang(){
   renderChips();
 }
 /* ---- API ---- */
+function proxyBase(){
+  var v=($("proxy").value||"").trim().replace(/\/+$/,"");
+  return v;
+}
 function buildApiUrl(origin,dest,dep,ret){
   var p=new URLSearchParams({origin:origin,destination:dest,departure_at:dep,currency:"eur",sorting:"price",direct:$("direct").value,limit:"30",one_way:trip==="oneway"?"true":"false"});
   if(trip==="round"&&ret)p.set("return_at",ret);
+  var proxy=proxyBase();
+  if(proxy)return proxy+"/prices?"+p.toString();
   return "https://api.travelpayouts.com/aviasales/v3/prices_for_dates?"+p.toString();
+}
+function hasApi(){return !!proxyBase()||!!($("token").value||"").trim();}
+function apiErrorText(e){
+  var code=e&&e.message&&/^\d+$/.test(e.message)?" ("+e.message+")":"";
+  return t("apiError").replace("Fiyatlar alınamadı","Fiyatlar alınamadı"+code).replace("Prijzen ophalen mislukt","Prijzen ophalen mislukt"+code);
 }
 function buyLink(link){
   var marker=($("marker").value||"").trim();
@@ -189,8 +203,9 @@ function buyLink(link){
 function combos(){var out=[];selOrigins.forEach(function(o){selDests.forEach(function(d){out.push([o,d]);});});return out;}
 async function fetchApi(dep,ret){
   var token=($("token").value||"").trim();
+  var headers=proxyBase()?{}:{"X-Access-Token":token};
   var jobs=combos().map(function(c){
-    return fetch(buildApiUrl(c[0],c[1],dep,ret),{headers:{"X-Access-Token":token}})
+    return fetch(buildApiUrl(c[0],c[1],dep,ret),{headers:headers})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(function(j){return (j&&j.data)||[];});
   });
@@ -246,10 +261,9 @@ async function doSearch(){
   var dep=$("depDate").value,ret=$("retDate").value;
   $("searchBtn").disabled=true;$("results").innerHTML='<p class="status">'+t("searching")+"</p>";
   try{
-    var token=($("token").value||"").trim();
-    if(token){renderResults(await fetchApi(dep,ret),false);}
+    if(hasApi()){renderResults(await fetchApi(dep,ret),false);}
     else{renderResults(demoData(dep,ret),true);}
-  }catch(e){$("results").innerHTML='<div class="card">'+t("apiError")+"</div>";}
+  }catch(e){$("results").innerHTML='<div class="card">'+apiErrorText(e)+"</div>";}
   $("searchBtn").disabled=false;
 }
 async function doCalendar(){
@@ -257,8 +271,8 @@ async function doCalendar(){
   var month=$("calMonth").value;if(!month)return;
   $("calBtn").disabled=true;$("calOut").innerHTML='<p class="status">'+t("searching")+"</p>";
   try{
-    var token=($("token").value||"").trim(),list,isDemo=false;
-    if(token){list=await fetchApi(month,null);}
+    var list,isDemo=false;
+    if(hasApi()){list=await fetchApi(month,null);}
     else{list=demoData(month,null);isDemo=true;}
     var best={};
     list.forEach(function(x){var day=(x.dep||"").slice(0,10);if(day&&(!best[day]||x.price<best[day]))best[day]=x.price;});
@@ -273,7 +287,7 @@ async function doCalendar(){
       html+='<div class="day'+(p===min?" best":"")+'">'+d+(p?"<small>€"+p+"</small>":"")+"</div>";
     }
     $("calOut").innerHTML=html+"</div>";
-  }catch(e){$("calOut").innerHTML='<p class="status">'+t("apiError")+"</p>";}
+  }catch(e){$("calOut").innerHTML='<p class="status">'+apiErrorText(e)+"</p>";}
   $("calBtn").disabled=false;
 }
 /* ---- başlat ---- */
@@ -283,6 +297,7 @@ async function doCalendar(){
   var iso=function(d){return d.toISOString().slice(0,10);};
   $("depDate").value=iso(dep);$("retDate").value=iso(ret);
   $("calMonth").value=iso(dep).slice(0,7);
+  $("proxy").value=localStorage.getItem("ucakProxy")||"";
   $("token").value=localStorage.getItem("ucakToken")||"";
   $("marker").value=localStorage.getItem("ucakMarker")||"";
   applyLang();
@@ -305,6 +320,7 @@ async function doCalendar(){
   $("searchBtn").onclick=doSearch;
   $("calBtn").onclick=doCalendar;
   $("saveSettings").onclick=function(){
+    localStorage.setItem("ucakProxy",proxyBase());
     localStorage.setItem("ucakToken",$("token").value.trim());
     localStorage.setItem("ucakMarker",$("marker").value.trim());
     $("settingsStatus").textContent=t("saved");
