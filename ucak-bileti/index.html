@@ -193,6 +193,12 @@ function chip(a,set){
   b.onclick=function(){set.has(a[0])?set.delete(a[0]):set.add(a[0]);saveSel();renderChips();};
   return b;
 }
+function showView(id){
+  ["viewSearch","viewCal","viewSettings"].forEach(function(v){$(v).classList.toggle("hidden",v!==id);});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-view")===id);});
+  window.scrollTo(0,0);
+  if(id==="viewCal"&&!calState&&typeof doCalendar==="function")doCalendar();
+}
 function saveSel(){
   localStorage.setItem("ucakOrigins",JSON.stringify(Array.from(selOrigins)));
   localStorage.setItem("ucakDests",JSON.stringify(Array.from(selDests)));
@@ -236,16 +242,29 @@ function buyLink(link){
 }
 function combos(){var out=[];selOrigins.forEach(function(o){selDests.forEach(function(d){out.push([o,d]);});});return out;}
 function returnCombos(){var out=[];selDests.forEach(function(d){selOrigins.forEach(function(o){out.push([d,o]);});});return out;}
-async function fetchCombos(list,dep,ret,oneWay){
+async function fetchCombos(list,dep,ret,oneWay,onProgress){
   var token=($("token").value||"").trim();
   var headers=proxyBase()?{}:{"X-Access-Token":token};
-  var jobs=list.map(function(c){
-    return fetch(buildApiUrl(c[0],c[1],dep,ret,oneWay),{headers:headers})
-      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(j){return ((j&&j.data)||[]).map(function(x){x._reqOrigin=c[0];x._reqDest=c[1];return x;});});
-  });
-  var all=await Promise.all(jobs);
-  return all.flat().map(function(x){
+  var results=new Array(list.length),errors=[],done=0,next=0;
+  async function worker(){
+    while(next<list.length){
+      var i=next++,c=list[i];
+      try{
+        var ctrl=("AbortController" in window)?new AbortController():null;
+        var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+        var r=await fetch(buildApiUrl(c[0],c[1],dep,ret,oneWay),{headers:headers,signal:ctrl?ctrl.signal:undefined});
+        if(timer)clearTimeout(timer);
+        if(!r.ok)throw new Error(r.status);
+        var j=await r.json();
+        results[i]=((j&&j.data)||[]).map(function(x){x._reqOrigin=c[0];x._reqDest=c[1];return x;});
+      }catch(e){errors.push(e);results[i]=[];}
+      done++;if(onProgress)onProgress(done,list.length);
+    }
+  }
+  var workers=[];for(var w=0;w<Math.min(4,list.length);w++)workers.push(worker());
+  await Promise.all(workers);
+  if(errors.length&&errors.length===list.length)throw errors[0];
+  return results.flat().map(function(x){
     return {origin:x.origin_airport||x.origin,dest:x.destination_airport||x.destination,reqOrigin:x._reqOrigin,reqDest:x._reqDest,price:x.price,airline:x.airline,dep:x.departure_at,ret:x.return_at,transfers:x.transfers||0,link:buyLink(x.link)};
   });
 }
@@ -411,15 +430,17 @@ function renderCalendar(){
 }
 async function doCalendar(){
   if(!selOrigins.size||!selDests.size){$("calOut").innerHTML='<p class="status">'+t("pickBoth")+"</p>";return;}
-  var depMonth=$("calMonth").value;if(!depMonth)return;
+  var depMonth=$("calMonth").value;if(!depMonth){$("calOut").innerHTML='<p class="status">'+t("calNoData")+"</p>";return;}
   var retMonth=$("calRetMonth").value||depMonth;
   $("calBtn").disabled=true;$("calOut").innerHTML='<p class="status">'+t("searching")+"</p>";
   calPicked={dep:false,ret:false};
   try{
     var depList,retList=[],isDemo=false;
     if(hasApi()){
-      depList=await fetchCombos(combos(),depMonth,null,true);
-      if(trip==="round")retList=await fetchCombos(returnCombos(),retMonth,null,true);
+      var total=combos().length+(trip==="round"?returnCombos().length:0),doneCount=0;
+      var prog=function(){doneCount++;$("calOut").innerHTML='<p class="status">'+t("searching")+" "+doneCount+"/"+total+"</p>";};
+      depList=await fetchCombos(combos(),depMonth,null,true,prog);
+      if(trip==="round")retList=await fetchCombos(returnCombos(),retMonth,null,true,prog);
     }else{
       depList=demoData(depMonth,null,0,combos(),true);
       if(trip==="round")retList=demoData(retMonth,null,0,returnCombos(),true);
