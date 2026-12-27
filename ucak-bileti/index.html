@@ -428,7 +428,9 @@ function renderCalendar(){
     b.onclick=function(){pickCalendarDay(b.getAttribute("data-kind"),b.getAttribute("data-day"));};
   });
 }
+var calSeq=0;
 async function doCalendar(){
+  var seq=++calSeq;
   if(!selOrigins.size||!selDests.size){$("calOut").innerHTML='<p class="status">'+t("pickBoth")+"</p>";return;}
   var depMonth=$("calMonth").value;if(!depMonth){$("calOut").innerHTML='<p class="status">'+t("calNoData")+"</p>";return;}
   var retMonth=$("calRetMonth").value||depMonth;
@@ -446,11 +448,12 @@ async function doCalendar(){
       if(trip==="round")retList=demoData(retMonth,null,0,returnCombos(),true);
       isDemo=true;
     }
+    if(seq!==calSeq)return;
     calState={depMonth:depMonth,retMonth:retMonth,isDemo:isDemo,
       depBest:bestByDay(depList,depMonth),retBest:bestByDay(retList,retMonth)};
     renderCalendar();
-  }catch(e){$("calOut").innerHTML='<p class="status">'+apiErrorText(e)+"</p>";}
-  $("calBtn").disabled=false;
+  }catch(e){if(seq===calSeq)$("calOut").innerHTML='<p class="status">'+apiErrorText(e)+"</p>";}
+  if(seq===calSeq)$("calBtn").disabled=false;
 }
 function pickCalendarDay(kind,day){
   if(kind==="dep"){$("depDate").value=day;calPicked.dep=true;}
@@ -503,6 +506,8 @@ function openCheapestMonth(){
   $("searchBtn").onclick=doSearch;
   $("cheapestMonthBtn").onclick=openCheapestMonth;
   $("calBtn").onclick=doCalendar;
+  $("calMonth").onchange=function(){if(this.value)doCalendar();};
+  $("calRetMonth").onchange=function(){if(this.value)doCalendar();};
   $("calSearchBtn").onclick=function(){showView("viewSearch");doSearch();};
   $("saveSettings").onclick=function(){
     $("proxy").value=proxyBase();
