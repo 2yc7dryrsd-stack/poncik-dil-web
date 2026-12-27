@@ -58,6 +58,9 @@ nav button.on{color:var(--acc);font-weight:700}
 button.day{cursor:pointer;font-family:inherit;color:var(--ink)}
 button.day:disabled{cursor:default}
 .calbest{font-size:15px;font-weight:700;color:var(--ok);margin:0 0 10px}
+.cal .day.sel{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);font-weight:700}
+.calsec{margin-top:18px}.calsec h3{margin:0 0 4px;font-size:16px}
+.calsec .route{font-size:13px;color:var(--mut);margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -112,10 +115,13 @@ button.day:disabled{cursor:default}
   <section id="viewCal" class="hidden">
     <div class="card">
       <h2 data-i18n="calTitle">En ucuz gün takvimi</h2>
-      <label data-i18n="month">Ay</label>
-      <input type="month" id="calMonth">
+      <div class="row">
+        <div><label data-i18n="calDepMonth">Gidiş ayı</label><input type="month" id="calMonth"></div>
+        <div id="calRetMonthWrap"><label data-i18n="calRetMonth">Dönüş ayı</label><input type="month" id="calRetMonth"></div>
+      </div>
       <p style="margin:12px 0"><button class="bigbtn" id="calBtn" type="button" data-i18n="calShow">Takvimi göster</button></p>
       <div id="calOut"></div>
+      <p style="margin:14px 0 0"><button class="altbtn hidden" id="calSearchBtn" type="button" data-i18n="calSearchBtn">Bu tarihlerle ara</button></p>
       <div class="note" data-i18n="cacheNote">Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.</div>
     </div>
   </section>
@@ -154,8 +160,8 @@ var ORIGINS=[
 var DESTS=[["ESB","Ankara","Ankara"],["AYT","Antalya","Antalya"],["AOE","Eskişehir","Eskişehir"],["IST","İstanbul (IST)","Istanbul (IST)"],["SAW","İstanbul Sabiha (SAW)","Istanbul Sabiha (SAW)"]];
 var AIRLINES={TK:"Turkish Airlines",PC:"Pegasus",VF:"Ajet",XQ:"SunExpress",FR:"Ryanair",W6:"Wizz Air",W4:"Wizz Air Malta",U2:"easyJet",HV:"Transavia",SN:"Brussels Airlines",TB:"TUI fly",LH:"Lufthansa",KL:"KLM",EW:"Eurowings",AJ:"AnadoluJet",AF:"Air France",BA:"British Airways",DE:"Condor",LX:"SWISS",OS:"Austrian Airlines",SK:"SAS",LO:"LOT Polish Airlines",TP:"TAP Air Portugal",VY:"Vueling",UX:"Air Europa",JU:"Air Serbia",GQ:"Sky Express",RO:"TAROM",BT:"airBaltic",FI:"Icelandair",EI:"Aer Lingus",IB:"Iberia",AZ:"ITA Airways",A3:"Aegean Airlines",OU:"Croatia Airlines",FB:"Bulgaria Air","3O":"Air Arabia Maroc"};
 var I18N={
- tr:{title:"✈️ Uçak Bileti",subtitle:"Çoklu havaalanı, tek listede en ucuz bilet",from:"Kalkış (birden çok seçebilirsin)",to:"Varış — Türkiye",round:"Gidiş-dönüş",oneway:"Tek yön",depDate:"Gidiş tarihi",retDate:"Dönüş tarihi",pax:"Yolcu",direct:"Aktarma",anyStops:"Fark etmez",directOnly:"Sadece direkt",search:"En ucuz biletleri bul",cacheNote:"Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.",calTitle:"En ucuz gün takvimi",month:"Ay",calShow:"Takvimi göster",settings:"Ayarlar",proxy:"Proxy adresi (Cloudflare Worker)",marker:"Affiliate marker (komisyon kodu)",save:"Kaydet",proxyNote:"Not: Proxy adresi girilirse fiyatlar proxy üzerinden gelir, token gerekmez (token proxy sunucusunda saklanır). Proxy yoksa token bu cihazda saklanır.",demoNote:"Proxy adresi de token da girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.",navSearch:"Ara",navCal:"Takvim",navSettings:"Ayarlar",demo:"DEMO VERİ — örnek fiyatlar, gerçek bilet değildir",results:"sonuç, en ucuzdan pahalıya",perPerson:"kişi başı",total:"toplam",buy:"Bileti gör",directFlight:"Direkt",stops:"aktarma",returnLbl:"Dönüş",noResults:"Sonuç bulunamadı. Tarihi veya havaalanlarını değiştirip tekrar dene.",pickBoth:"En az bir kalkış ve bir varış havaalanı seç.",searching:"Aranıyor…",saved:"Kaydedildi.",apiError:"Fiyatlar alınamadı. Proxy adresini/tokenı ve interneti kontrol et.",cheapest:"En ucuz",flexLbl:"Tarih esnekliği",flex0:"Tam tarih",dayWord:"gün",cheapestMonth:"📅 O ayın en ucuz günü",summaryTitle:"Kalkışa göre en ucuz",noResultShort:"sonuç yok",calBest:"En ucuz gün",calHint:"Güne basınca o tarih seçilip arama yapılır.",dow:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]},
- nl:{title:"✈️ Vliegtickets",subtitle:"Meerdere luchthavens, goedkoopste ticket in één lijst",from:"Vertrek (meerdere keuzes mogelijk)",to:"Bestemming — Turkije",round:"Retour",oneway:"Enkele reis",depDate:"Vertrekdatum",retDate:"Retourdatum",pax:"Reizigers",direct:"Overstap",anyStops:"Maakt niet uit",directOnly:"Alleen direct",search:"Vind de goedkoopste tickets",cacheNote:"Prijzen komen uit de cache en kunnen enkele dagen oud zijn. De actuele prijs wordt op de boekingspagina bevestigd.",calTitle:"Goedkoopste-dag kalender",month:"Maand",calShow:"Toon kalender",settings:"Instellingen",proxy:"Proxy-adres (Cloudflare Worker)",marker:"Affiliate marker (commissiecode)",save:"Opslaan",proxyNote:"Let op: met een proxy-adres komen de prijzen via de proxy en is geen token nodig (het token staat op de proxyserver). Zonder proxy blijft het token op dit toestel.",demoNote:"Zonder proxy-adres en zonder token werkt het programma met voorbeeldprijzen (demo); op het scherm staat “demo gegevens”.",navSearch:"Zoeken",navCal:"Kalender",navSettings:"Instellingen",demo:"DEMO GEGEVENS — voorbeeldprijzen, geen echte tickets",results:"resultaten, van goedkoop naar duur",perPerson:"per persoon",total:"totaal",buy:"Bekijk ticket",directFlight:"Direct",stops:"overstap(pen)",returnLbl:"Retour",noResults:"Geen resultaten. Wijzig de datum of luchthavens en probeer opnieuw.",pickBoth:"Kies minstens één vertrek- en één bestemmingsluchthaven.",searching:"Zoeken…",saved:"Opgeslagen.",apiError:"Prijzen ophalen mislukt. Controleer het proxy-adres/token en internet.",cheapest:"Goedkoopste",flexLbl:"Datumflexibiliteit",flex0:"Exacte datum",dayWord:"dag",cheapestMonth:"📅 Goedkoopste dag van de maand",summaryTitle:"Goedkoopste per vertrek",noResultShort:"geen resultaat",calBest:"Goedkoopste dag",calHint:"Tik op een dag om die datum te kiezen en te zoeken.",dow:["Ma","Di","Wo","Do","Vr","Za","Zo"]}
+ tr:{title:"✈️ Uçak Bileti",subtitle:"Çoklu havaalanı, tek listede en ucuz bilet",from:"Kalkış (birden çok seçebilirsin)",to:"Varış — Türkiye",round:"Gidiş-dönüş",oneway:"Tek yön",depDate:"Gidiş tarihi",retDate:"Dönüş tarihi",pax:"Yolcu",direct:"Aktarma",anyStops:"Fark etmez",directOnly:"Sadece direkt",search:"En ucuz biletleri bul",cacheNote:"Fiyatlar önbellekten gelir, birkaç gün eski olabilir. Güncel fiyat, satın alma sayfasında doğrulanır.",calTitle:"En ucuz gün takvimi",month:"Ay",calShow:"Takvimi göster",settings:"Ayarlar",proxy:"Proxy adresi (Cloudflare Worker)",marker:"Affiliate marker (komisyon kodu)",save:"Kaydet",proxyNote:"Not: Proxy adresi girilirse fiyatlar proxy üzerinden gelir, token gerekmez (token proxy sunucusunda saklanır). Proxy yoksa token bu cihazda saklanır.",demoNote:"Proxy adresi de token da girilmezse program örnek (demo) fiyatlarla çalışır; ekranda “demo veri” yazar.",navSearch:"Ara",navCal:"Takvim",navSettings:"Ayarlar",demo:"DEMO VERİ — örnek fiyatlar, gerçek bilet değildir",results:"sonuç, en ucuzdan pahalıya",perPerson:"kişi başı",total:"toplam",buy:"Bileti gör",directFlight:"Direkt",stops:"aktarma",returnLbl:"Dönüş",noResults:"Sonuç bulunamadı. Tarihi veya havaalanlarını değiştirip tekrar dene.",pickBoth:"En az bir kalkış ve bir varış havaalanı seç.",searching:"Aranıyor…",saved:"Kaydedildi.",apiError:"Fiyatlar alınamadı. Proxy adresini/tokenı ve interneti kontrol et.",cheapest:"En ucuz",flexLbl:"Tarih esnekliği",flex0:"Tam tarih",dayWord:"gün",cheapestMonth:"📅 O ayın en ucuz günü",summaryTitle:"Kalkışa göre en ucuz",noResultShort:"sonuç yok",calBest:"En ucuz gün",calHint:"Gidiş gününe basınca gidiş, dönüş gününe basınca dönüş tarihi seçilir. İkisi de seçilince arama yapılır.",calDepTitle:"Gidiş — en ucuz günler",calRetTitle:"Dönüş — en ucuz günler",calDepMonth:"Gidiş ayı",calRetMonth:"Dönüş ayı",calSearchBtn:"Bu tarihlerle ara",calNoData:"Bu ay için fiyat verisi yok.",calPicked:"Seçili",dow:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"]},
+ nl:{title:"✈️ Vliegtickets",subtitle:"Meerdere luchthavens, goedkoopste ticket in één lijst",from:"Vertrek (meerdere keuzes mogelijk)",to:"Bestemming — Turkije",round:"Retour",oneway:"Enkele reis",depDate:"Vertrekdatum",retDate:"Retourdatum",pax:"Reizigers",direct:"Overstap",anyStops:"Maakt niet uit",directOnly:"Alleen direct",search:"Vind de goedkoopste tickets",cacheNote:"Prijzen komen uit de cache en kunnen enkele dagen oud zijn. De actuele prijs wordt op de boekingspagina bevestigd.",calTitle:"Goedkoopste-dag kalender",month:"Maand",calShow:"Toon kalender",settings:"Instellingen",proxy:"Proxy-adres (Cloudflare Worker)",marker:"Affiliate marker (commissiecode)",save:"Opslaan",proxyNote:"Let op: met een proxy-adres komen de prijzen via de proxy en is geen token nodig (het token staat op de proxyserver). Zonder proxy blijft het token op dit toestel.",demoNote:"Zonder proxy-adres en zonder token werkt het programma met voorbeeldprijzen (demo); op het scherm staat “demo gegevens”.",navSearch:"Zoeken",navCal:"Kalender",navSettings:"Instellingen",demo:"DEMO GEGEVENS — voorbeeldprijzen, geen echte tickets",results:"resultaten, van goedkoop naar duur",perPerson:"per persoon",total:"totaal",buy:"Bekijk ticket",directFlight:"Direct",stops:"overstap(pen)",returnLbl:"Retour",noResults:"Geen resultaten. Wijzig de datum of luchthavens en probeer opnieuw.",pickBoth:"Kies minstens één vertrek- en één bestemmingsluchthaven.",searching:"Zoeken…",saved:"Opgeslagen.",apiError:"Prijzen ophalen mislukt. Controleer het proxy-adres/token en internet.",cheapest:"Goedkoopste",flexLbl:"Datumflexibiliteit",flex0:"Exacte datum",dayWord:"dag",cheapestMonth:"📅 Goedkoopste dag van de maand",summaryTitle:"Goedkoopste per vertrek",noResultShort:"geen resultaat",calBest:"Goedkoopste dag",calHint:"Tik op een vertrekdag voor de vertrekdatum en op een retourdag voor de retourdatum. Als beide gekozen zijn, wordt er gezocht.",calDepTitle:"Vertrek — goedkoopste dagen",calRetTitle:"Retour — goedkoopste dagen",calDepMonth:"Vertrekmaand",calRetMonth:"Retourmaand",calSearchBtn:"Zoek met deze data",calNoData:"Geen prijsgegevens voor deze maand.",calPicked:"Gekozen",dow:["Ma","Di","Wo","Do","Vr","Za","Zo"]}
 };
 var lang=localStorage.getItem("ucakLang")||"tr";
 var selOrigins=new Set(JSON.parse(localStorage.getItem("ucakOrigins")||'["BRU","CRL","EIN","DUS"]'));
@@ -209,9 +215,10 @@ function normalizeProxy(v){
 function proxyBase(){
   return normalizeProxy($("proxy").value);
 }
-function buildApiUrl(origin,dest,dep,ret){
-  var p=new URLSearchParams({origin:origin,destination:dest,departure_at:dep,currency:"eur",sorting:"price",direct:$("direct").value,limit:"30",one_way:trip==="oneway"?"true":"false"});
-  if(trip==="round"&&ret&&dep.length===10)p.set("return_at",ret);
+function buildApiUrl(origin,dest,dep,ret,oneWay){
+  var ow=oneWay!==undefined?oneWay:(trip==="oneway");
+  var p=new URLSearchParams({origin:origin,destination:dest,departure_at:dep,currency:"eur",sorting:"price",direct:$("direct").value,limit:"30",one_way:ow?"true":"false"});
+  if(!ow&&ret&&dep.length===10)p.set("return_at",ret);
   var proxy=proxyBase();
   if(proxy)return proxy+"/prices?"+p.toString();
   return "https://api.travelpayouts.com/aviasales/v3/prices_for_dates?"+p.toString();
@@ -228,11 +235,12 @@ function buyLink(link){
   return url;
 }
 function combos(){var out=[];selOrigins.forEach(function(o){selDests.forEach(function(d){out.push([o,d]);});});return out;}
-async function fetchApi(dep,ret){
+function returnCombos(){var out=[];selDests.forEach(function(d){selOrigins.forEach(function(o){out.push([d,o]);});});return out;}
+async function fetchCombos(list,dep,ret,oneWay){
   var token=($("token").value||"").trim();
   var headers=proxyBase()?{}:{"X-Access-Token":token};
-  var jobs=combos().map(function(c){
-    return fetch(buildApiUrl(c[0],c[1],dep,ret),{headers:headers})
+  var jobs=list.map(function(c){
+    return fetch(buildApiUrl(c[0],c[1],dep,ret,oneWay),{headers:headers})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
       .then(function(j){return ((j&&j.data)||[]).map(function(x){x._reqOrigin=c[0];x._reqDest=c[1];return x;});});
   });
@@ -241,6 +249,7 @@ async function fetchApi(dep,ret){
     return {origin:x.origin_airport||x.origin,dest:x.destination_airport||x.destination,reqOrigin:x._reqOrigin,reqDest:x._reqDest,price:x.price,airline:x.airline,dep:x.departure_at,ret:x.return_at,transfers:x.transfers||0,link:buyLink(x.link)};
   });
 }
+async function fetchApi(dep,ret){return fetchCombos(combos(),dep,ret);}
 /* Ay verisi: tam tarihte önbellek boş olabilir, ay çekip esnekliğe göre süz */
 function dateOnly(iso){return (iso||"").slice(0,10);}
 function addDays(dateStr,n){var d=new Date(dateStr+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
@@ -279,12 +288,12 @@ function originSummary(list,origins){
 }
 /* ---- Demo veri (token yokken) ---- */
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
-function demoData(depMonthOrDate,ret,flex){
+function demoData(depMonthOrDate,ret,flex,comboList,forceOneWay){
   var out=[],codes=Object.keys(AIRLINES);
   var isMonth=depMonthOrDate.length===7;
   var base=isMonth?depMonthOrDate+"-01":depMonthOrDate;
   flex=isMonth?0:(flex||0);
-  combos().forEach(function(c){
+  (comboList||combos()).forEach(function(c){
     for(var i=0;i<8;i++){
       var h0=hash(c.join()+i);
       var offset=isMonth?(h0%27):((h0%(2*flex+1))-flex);
@@ -294,7 +303,7 @@ function demoData(depMonthOrDate,ret,flex){
       var transfers=$("direct").value==="true"?0:(h%3===0?1:0);
       if(transfers===0)price+=35;
       var retD=null;
-      if(trip==="round"){
+      if(trip==="round"&&!forceOneWay){
         var rBase=ret&&!isMonth?addDays(ret,((h%(2*flex+1))-flex)):addDays(dateOnly(d.toISOString()),14);
         if(rBase<=dateOnly(d.toISOString()))rBase=addDays(dateOnly(d.toISOString()),7);
         retD=new Date(rBase+"T18:00:00").toISOString();
@@ -347,56 +356,92 @@ async function doSearch(){
   }catch(e){$("results").innerHTML='<div class="card">'+apiErrorText(e)+"</div>";}
   $("searchBtn").disabled=false;
 }
+/* ---- Takvim: gidiş ve dönüş ayrı ayrı tek yön fiyatları ---- */
+var calState=null,calPicked={dep:false,ret:false};
+function bestByDay(list,month){
+  var best={};
+  dedupeResults(list).forEach(function(x){
+    var day=dateOnly(x.dep);
+    if(day.slice(0,7)!==month)return;
+    if(!best[day]||x.price<best[day].price)best[day]={price:x.price,origin:x.origin,dest:x.dest};
+  });
+  return best;
+}
+function calSectionHtml(kind,title,routeLbl,month,best,selectedDay){
+  var y=+month.slice(0,4),m=+month.slice(5,7)-1;
+  var first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+  var offset=(first.getDay()+6)%7;
+  var keys=Object.keys(best);
+  var min=keys.length?Math.min.apply(null,keys.map(function(k){return best[k].price;})):null;
+  var bestDay=keys.filter(function(k){return best[k].price===min;}).sort()[0];
+  var html='<div class="calsec"><h3>'+title+'</h3><p class="route">'+routeLbl+"</p>";
+  if(bestDay){
+    var b=best[bestDay];
+    html+='<p class="calbest">'+t("calBest")+": "+fmtDate(bestDay+"T12:00:00").split(" ").slice(0,3).join(" ")+" — €"+min+" ("+airportName(b.origin)+" "+b.origin+" → "+airportName(b.dest)+" "+b.dest+")</p>";
+  }else{
+    html+='<p class="status">'+t("calNoData")+"</p>";
+  }
+  html+='<div class="cal">'+t("dow").map(function(d){return '<div class="dow">'+d+"</div>";}).join("");
+  for(var i=0;i<offset;i++)html+='<div class="day empty"></div>';
+  for(var d=1;d<=days;d++){
+    var key=month+"-"+String(d).padStart(2,"0"),e=best[key];
+    html+='<button type="button" class="day'+(e&&e.price===min?" best":"")+(key===selectedDay?" sel":"")+'" data-kind="'+kind+'" data-day="'+key+'"'+(e?"":" disabled")+">"+d+(e?"<small>€"+e.price+"</small>":"")+"</button>";
+  }
+  return html+"</div></div>";
+}
+function routeLabel(fromCodes,toCodes){
+  var f=fromCodes.map(function(c){return airportName(c)+" "+c;}).join(", ");
+  var tt=toCodes.map(function(c){return airportName(c)+" "+c;}).join(", ");
+  return f+" → "+tt;
+}
+function renderCalendar(){
+  if(!calState)return;
+  var html=calState.isDemo?'<div class="demo">'+t("demo")+"</div>":"";
+  html+=calSectionHtml("dep",t("calDepTitle"),routeLabel(Array.from(selOrigins),Array.from(selDests)),calState.depMonth,calState.depBest,$("depDate").value);
+  if(trip==="round"){
+    html+=calSectionHtml("ret",t("calRetTitle"),routeLabel(Array.from(selDests),Array.from(selOrigins)),calState.retMonth,calState.retBest,$("retDate").value);
+  }
+  html+='<p class="status">'+t("calHint")+"</p>";
+  html+='<p class="status">'+t("calPicked")+": "+$("depDate").value+(trip==="round"?" → "+$("retDate").value:"")+"</p>";
+  $("calOut").innerHTML=html;
+  $("calSearchBtn").classList.remove("hidden");
+  $("calOut").querySelectorAll("button.day[data-day]").forEach(function(b){
+    b.onclick=function(){pickCalendarDay(b.getAttribute("data-kind"),b.getAttribute("data-day"));};
+  });
+}
 async function doCalendar(){
   if(!selOrigins.size||!selDests.size){$("calOut").innerHTML='<p class="status">'+t("pickBoth")+"</p>";return;}
-  var month=$("calMonth").value;if(!month)return;
+  var depMonth=$("calMonth").value;if(!depMonth)return;
+  var retMonth=$("calRetMonth").value||depMonth;
   $("calBtn").disabled=true;$("calOut").innerHTML='<p class="status">'+t("searching")+"</p>";
+  calPicked={dep:false,ret:false};
   try{
-    var list,isDemo=false;
-    if(hasApi()){list=await fetchApi(month,null);}
-    else{list=demoData(month,null);isDemo=true;}
-    list=dedupeResults(list).filter(function(x){return dateOnly(x.dep).slice(0,7)===month;});
-    var best={};
-    list.forEach(function(x){var day=dateOnly(x.dep);if(day&&(!best[day]||x.price<best[day]))best[day]=x.price;});
-    var y=+month.slice(0,4),m=+month.slice(5,7)-1;
-    var first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
-    var offset=(first.getDay()+6)%7,min=Math.min.apply(null,Object.values(best).concat([Infinity]));
-    var bestDay=Object.keys(best).filter(function(k){return best[k]===min;}).sort()[0];
-    var html=isDemo?'<div class="demo">'+t("demo")+"</div>":"";
-    if(bestDay)html+='<p class="calbest">'+t("calBest")+": "+fmtDate(bestDay+"T12:00:00").split(" ").slice(0,3).join(" ")+" — €"+min+"</p>";
-    html+='<div class="cal">'+t("dow").map(function(d){return '<div class="dow">'+d+"</div>";}).join("");
-    for(var i=0;i<offset;i++)html+='<div class="day empty"></div>';
-    for(var d=1;d<=days;d++){
-      var key=month+"-"+String(d).padStart(2,"0"),p=best[key];
-      html+='<button type="button" class="day'+(p===min?" best":"")+'" data-day="'+key+'"'+(p?"":" disabled")+">"+d+(p?"<small>€"+p+"</small>":"")+"</button>";
+    var depList,retList=[],isDemo=false;
+    if(hasApi()){
+      depList=await fetchCombos(combos(),depMonth,null,true);
+      if(trip==="round")retList=await fetchCombos(returnCombos(),retMonth,null,true);
+    }else{
+      depList=demoData(depMonth,null,0,combos(),true);
+      if(trip==="round")retList=demoData(retMonth,null,0,returnCombos(),true);
+      isDemo=true;
     }
-    html+='</div><p class="status">'+t("calHint")+"</p>";
-    $("calOut").innerHTML=html;
-    $("calOut").querySelectorAll("button.day[data-day]").forEach(function(b){
-      b.onclick=function(){pickCalendarDay(b.getAttribute("data-day"));};
-    });
+    calState={depMonth:depMonth,retMonth:retMonth,isDemo:isDemo,
+      depBest:bestByDay(depList,depMonth),retBest:bestByDay(retList,retMonth)};
+    renderCalendar();
   }catch(e){$("calOut").innerHTML='<p class="status">'+apiErrorText(e)+"</p>";}
   $("calBtn").disabled=false;
 }
-function showView(view){
-  document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-view")===view);});
-  ["viewSearch","viewCal","viewSettings"].forEach(function(v){$(v).classList.toggle("hidden",v!==view);});
-  window.scrollTo(0,0);
-}
-function pickCalendarDay(day){
-  var oldDep=$("depDate").value,oldRet=$("retDate").value;
-  $("depDate").value=day;
-  if(trip==="round"){
-    var len=oldDep&&oldRet?Math.round((new Date(oldRet)-new Date(oldDep))/86400000):14;
-    if(!(len>0))len=14;
-    $("retDate").value=addDays(day,len);
-  }
-  showView("viewSearch");
-  doSearch();
+function pickCalendarDay(kind,day){
+  if(kind==="dep"){$("depDate").value=day;calPicked.dep=true;}
+  else{$("retDate").value=day;calPicked.ret=true;}
+  renderCalendar();
+  if(trip==="oneway"&&calPicked.dep){showView("viewSearch");doSearch();return;}
+  if(trip==="round"&&calPicked.dep&&calPicked.ret){showView("viewSearch");doSearch();}
 }
 function openCheapestMonth(){
-  var dep=$("depDate").value;
+  var dep=$("depDate").value,ret=$("retDate").value;
   if(dep)$("calMonth").value=dep.slice(0,7);
+  if(ret)$("calRetMonth").value=ret.slice(0,7);
   showView("viewCal");
   doCalendar();
 }
@@ -406,7 +451,7 @@ function openCheapestMonth(){
   var ret=new Date(dep);ret.setDate(ret.getDate()+14);
   var iso=function(d){return d.toISOString().slice(0,10);};
   $("depDate").value=iso(dep);$("retDate").value=iso(ret);
-  $("calMonth").value=iso(dep).slice(0,7);
+  $("calMonth").value=iso(dep).slice(0,7);$("calRetMonth").value=iso(ret).slice(0,7);
   var savedProxy=localStorage.getItem("ucakProxy");
   $("proxy").value=savedProxy===null?DEFAULT_PROXY:normalizeProxy(savedProxy);
   if(savedProxy!==null&&$("proxy").value!==savedProxy)localStorage.setItem("ucakProxy",$("proxy").value);
@@ -420,6 +465,7 @@ function openCheapestMonth(){
       trip=b.getAttribute("data-trip");
       document.querySelectorAll("#tripSeg button").forEach(function(x){x.classList.toggle("on",x===b);});
       $("retWrap").classList.toggle("hidden",trip==="oneway");
+      $("calRetMonthWrap").classList.toggle("hidden",trip==="oneway");
     };
   });
   document.querySelectorAll("nav button").forEach(function(b){
@@ -436,6 +482,7 @@ function openCheapestMonth(){
   $("searchBtn").onclick=doSearch;
   $("cheapestMonthBtn").onclick=openCheapestMonth;
   $("calBtn").onclick=doCalendar;
+  $("calSearchBtn").onclick=function(){showView("viewSearch");doSearch();};
   $("saveSettings").onclick=function(){
     $("proxy").value=proxyBase();
     localStorage.setItem("ucakProxy",$("proxy").value);
