@@ -105,7 +105,7 @@ nav button.on{color:var(--acc);font-weight:700}
     <div class="card">
       <h2 data-i18n="settings">Ayarlar</h2>
       <label data-i18n="proxy">Proxy adresi (Cloudflare Worker)</label>
-      <input type="url" id="proxy" autocomplete="off" placeholder="https://....workers.dev">
+      <input type="url" id="proxy" autocomplete="off" placeholder="https://ucak-proxy.fahrettinsevik.workers.dev">
       <div style="height:12px"></div>
       <label>Travelpayouts API token</label>
       <input type="password" id="token" autocomplete="off" placeholder="••••••••">
@@ -178,9 +178,16 @@ function applyLang(){
   renderChips();
 }
 /* ---- API ---- */
+var DEFAULT_PROXY="https://ucak-proxy.fahrettinsevik.workers.dev";
+function normalizeProxy(v){
+  v=(v||"").trim().replace(/\s+/g,"").replace(/\/+$/,"");
+  if(!v)return "";
+  if(v.indexOf("//")===0)return "https:"+v;
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v="https://"+v;
+  return v.replace(/\/+$/,"");
+}
 function proxyBase(){
-  var v=($("proxy").value||"").trim().replace(/\/+$/,"");
-  return v;
+  return normalizeProxy($("proxy").value);
 }
 function buildApiUrl(origin,dest,dep,ret){
   var p=new URLSearchParams({origin:origin,destination:dest,departure_at:dep,currency:"eur",sorting:"price",direct:$("direct").value,limit:"30",one_way:trip==="oneway"?"true":"false"});
@@ -297,7 +304,9 @@ async function doCalendar(){
   var iso=function(d){return d.toISOString().slice(0,10);};
   $("depDate").value=iso(dep);$("retDate").value=iso(ret);
   $("calMonth").value=iso(dep).slice(0,7);
-  $("proxy").value=localStorage.getItem("ucakProxy")||"";
+  var savedProxy=localStorage.getItem("ucakProxy");
+  $("proxy").value=savedProxy===null?DEFAULT_PROXY:normalizeProxy(savedProxy);
+  if(savedProxy!==null&&$("proxy").value!==savedProxy)localStorage.setItem("ucakProxy",$("proxy").value);
   $("token").value=localStorage.getItem("ucakToken")||"";
   $("marker").value=localStorage.getItem("ucakMarker")||"";
   applyLang();
@@ -320,7 +329,8 @@ async function doCalendar(){
   $("searchBtn").onclick=doSearch;
   $("calBtn").onclick=doCalendar;
   $("saveSettings").onclick=function(){
-    localStorage.setItem("ucakProxy",proxyBase());
+    $("proxy").value=proxyBase();
+    localStorage.setItem("ucakProxy",$("proxy").value);
     localStorage.setItem("ucakToken",$("token").value.trim());
     localStorage.setItem("ucakMarker",$("marker").value.trim());
     $("settingsStatus").textContent=t("saved");
