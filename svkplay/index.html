@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b24">
+<meta name="theme-color" content="#050a2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SvkPlay</title>
@@ -11,9 +11,9 @@
 <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#070b24;--card:#111737;--card2:#171f47;--txt:#f4f6ff;--mut:#9fb0e8;--line:rgba(140,160,255,.22);--blue:#2f7bff;--vio:#7b3cff}
+:root{--bg:#050a2e;--card:#0d1747;--card2:#14205c;--panel:rgba(10,16,54,.9);--field:rgba(7,11,40,.88);--chip:rgba(18,27,76,.82);--txt:#f7f8ff;--mut:#aebcf0;--line:rgba(140,160,255,.25);--blue:#2f7bff;--vio:#7b3cff;--accent:#2f7bff;--radius:22px;--density:1}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2a1a7a 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#0b2a6b 0,transparent 55%),var(--bg);color:var(--txt);min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 520px at 88% -12%,color-mix(in srgb,var(--vio) 48%,transparent) 0,transparent 62%),radial-gradient(760px 520px at -12% 28%,color-mix(in srgb,var(--blue) 42%,transparent) 0,transparent 56%),radial-gradient(620px 420px at 55% 105%,color-mix(in srgb,var(--accent) 24%,transparent) 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--txt);min-height:100vh}
 .wrap{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo{display:flex;align-items:center;gap:10px}
@@ -27,7 +27,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .acct.on .dot{background:#2ee66b}
 h1.hello{font-size:34px;margin:26px 0 4px;font-weight:800}
 .sub{color:var(--mut);margin:0 0 20px;font-size:16px}
-.big{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.28);border-radius:26px;padding:26px 20px;margin:0 0 16px;color:#fff;cursor:pointer;box-shadow:0 16px 38px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.big{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.34);border-radius:calc(var(--radius) + 5px);padding:24px 20px;margin:0 0 16px;color:#fff;cursor:pointer;box-shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -18px 34px rgba(0,0,0,.16)}
 .big::after{content:attr(data-wm);position:absolute;right:34px;top:50%;transform:translateY(-50%);font-size:96px;opacity:.16;pointer-events:none}
 .big>*{position:relative;z-index:1}
 .big:active{transform:scale(.99)}
@@ -35,9 +35,9 @@ h1.hello{font-size:34px;margin:26px 0 4px;font-weight:800}
 .big .t{font-size:31px;font-weight:800;line-height:1.1}
 .big .d{font-size:14px;opacity:.92;margin-top:4px}
 .big .chev{margin-left:auto;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:22px}
-.live{background:linear-gradient(100deg,#e81f4e,#c2188f 60%,#7b2ff7)}
-.movies{background:linear-gradient(100deg,#4a2ee0,#6d3df5 55%,#2f7bff)}
-.series{background:linear-gradient(100deg,#0aa6b8,#0f7fd6 60%,#2743c7)}
+.live{background:radial-gradient(420px 190px at 12% 0,rgba(255,255,255,.34),transparent 55%),linear-gradient(100deg,#f3123f 0,#d10f78 48%,#8b24e8 100%)}
+.movies{background:radial-gradient(420px 190px at 12% 0,rgba(255,255,255,.3),transparent 55%),linear-gradient(100deg,#5427e8 0,#6d35f2 48%,#2477ff 100%)}
+.series{background:radial-gradient(420px 190px at 12% 0,rgba(255,255,255,.34),transparent 55%),linear-gradient(100deg,#00b7c8 0,#0796d8 48%,#2456d6 100%)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
 .small{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--txt);text-align:left;cursor:pointer}
 .small::after{content:attr(data-wm);position:absolute;right:8px;top:14px;font-size:58px;opacity:.14;pointer-events:none}
@@ -45,14 +45,14 @@ h1.hello{font-size:34px;margin:26px 0 4px;font-weight:800}
 .small .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px}
 .small .t{font-size:18px;font-weight:700}
 .small .d{font-size:13px;color:var(--mut);margin-top:3px}
-.panel{background:rgba(15,21,54,.88);border:1px solid var(--line);border-radius:22px;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .panelHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .panelHead .t{font-size:17px;font-weight:700}
 .panelHead .tag{font-size:12px;color:#7fb2ff;font-weight:600}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(8,12,38,.8);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
 .tabs button{border:0;background:transparent;color:var(--mut);font-size:15px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer}
 .tabs button.sel{background:linear-gradient(90deg,#2f7bff,#6d3df5);color:#fff}
-.field{display:flex;align-items:center;gap:10px;background:rgba(9,13,40,.85);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:11px}
+.field{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:11px}
 .field .fi{font-size:17px;opacity:.85}
 .field input{flex:1;background:transparent;border:0;outline:0;color:var(--txt);font-size:16px;padding:15px 0;min-width:0}
 .field input::placeholder{color:#7e8fc9}
@@ -69,13 +69,13 @@ h1.hello{font-size:34px;margin:26px 0 4px;font-weight:800}
 .back{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line);background:rgba(20,28,70,.8);color:var(--txt);font-size:20px;cursor:pointer}
 .bar .t{font-size:24px;font-weight:800}
 .bar .c{font-size:13px;color:var(--mut)}
-.search{width:100%;background:rgba(9,13,40,.85);border:1px solid var(--line);border-radius:14px;color:var(--txt);font-size:16px;padding:14px 16px;outline:0;margin-bottom:12px}
+.search{width:100%;background:var(--field);border:1px solid var(--line);border-radius:14px;color:var(--txt);font-size:16px;padding:14px 16px;outline:0;margin-bottom:12px}
 .search::placeholder{color:#7e8fc9}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(20,28,70,.75);color:var(--mut);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--chip);color:var(--mut);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer}
 .chip.sel{background:linear-gradient(90deg,#2f7bff,#6d3df5);color:#fff;border-color:transparent}
-.item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:rgba(17,23,55,.9);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--txt);cursor:pointer}
+.item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--txt);cursor:pointer}
 .item img{width:52px;height:52px;flex:0 0 52px;border-radius:12px;object-fit:cover;background:#0a1030}
 .item .ph{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:linear-gradient(135deg,#22306e,#3a2a7a);display:flex;align-items:center;justify-content:center;font-size:24px}
 .item .nm{font-size:16px;font-weight:600;line-height:1.3;word-break:break-word}
@@ -88,40 +88,221 @@ video{width:100%;aspect-ratio:16/9;background:#000;border-radius:18px;border:1px
 .pTitle{font-size:20px;font-weight:800;margin:14px 0 4px;word-break:break-word}
 .pSub{color:var(--mut);font-size:14px;margin-bottom:14px}
 .pBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pBtns button{border:1px solid var(--line);background:rgba(20,28,70,.85);color:var(--txt);border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+.pBtns button{border:1px solid var(--line);background:var(--chip);color:var(--txt);border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
 .setRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .setRow:last-child{border-bottom:0}
 .setRow .t{font-size:16px;font-weight:700}
 .setRow .d{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.45}
-select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-radius:12px;font-size:15px;padding:11px 12px}
+select{background:var(--field);color:var(--txt);border:1px solid var(--line);border-radius:12px;font-size:15px;padding:11px 12px}
 .danger{width:100%;border:1px solid rgba(232,31,78,.55);background:rgba(232,31,78,.12);color:#ffd7e2;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px}
-.more{width:100%;border:1px solid var(--line);background:rgba(20,28,70,.85);color:var(--txt);border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 0 16px}
+.more{width:100%;border:1px solid var(--line);background:var(--chip);color:var(--txt);border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin:4px 0 16px}
 .season{font-size:17px;font-weight:800;margin:18px 0 10px}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .ver{text-align:center;color:#5f6ea8;font-size:12px;margin-top:22px}
-.burger{width:46px;height:46px;flex:0 0 46px;border-radius:14px;border:1px solid var(--line);background:rgba(20,28,70,.85);color:var(--txt);font-size:21px;cursor:pointer}
+.burger{width:46px;height:46px;flex:0 0 46px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--txt);font-size:21px;cursor:pointer}
 .topLeft{display:flex;align-items:center;gap:10px;min-width:0}
 .drawerWrap{position:fixed;inset:0;z-index:60;visibility:hidden}
 .drawerWrap.open{visibility:visible}
 .drawerBg{position:absolute;inset:0;background:rgba(3,5,20,.62);opacity:0;transition:opacity .25s}
 .drawerWrap.open .drawerBg{opacity:1}
-.drawer{position:absolute;top:0;left:0;bottom:0;width:min(84vw,340px);background:linear-gradient(170deg,#141c4d,#0a0f33);border-right:1px solid var(--line);box-shadow:24px 0 60px rgba(0,0,0,.5);transform:translateX(-102%);transition:transform .28s ease;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));overflow-y:auto}
+.drawer{position:absolute;top:0;left:0;bottom:0;width:min(84vw,340px);background:linear-gradient(170deg,var(--card2),var(--bg));border-right:1px solid var(--line);box-shadow:24px 0 60px rgba(0,0,0,.5);transform:translateX(-102%);transition:transform .28s ease;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));overflow-y:auto}
 .drawerWrap.open .drawer{transform:translateX(0)}
 .drawerHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
 .drawerHead .t{font-size:21px;font-weight:800}
 .drawerHead .d{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.45}
-.drawerClose{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--line);background:rgba(20,28,70,.85);color:var(--txt);font-size:17px;cursor:pointer}
-.appItem{display:flex;align-items:center;gap:13px;width:100%;text-align:left;text-decoration:none;background:rgba(17,23,55,.9);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:10px 0 0;color:var(--txt);cursor:pointer;font-family:inherit}
+.drawerClose{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--txt);font-size:17px;cursor:pointer}
+.appItem{display:flex;align-items:center;gap:13px;width:100%;text-align:left;text-decoration:none;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:10px 0 0;color:var(--txt);cursor:pointer;font-family:inherit}
 .appItem .aic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22)}
 .appItem .anm{font-size:16px;font-weight:700;line-height:1.25}
 .appItem .aver{font-size:12.5px;color:var(--mut);margin-top:2px;min-height:16px}
 .appItem .achev{margin-left:auto;color:var(--mut);font-size:20px}
 .appItem.cur{border-color:rgba(46,230,107,.55);cursor:default}
 .appItem .curTag{margin-left:auto;font-size:11px;font-weight:700;color:#2ee66b;border:1px solid rgba(46,230,107,.55);border-radius:999px;padding:4px 9px;white-space:nowrap}
+
+/* ---- v0.3.0 shell / menus / themes / layouts ---- */
+.sideNav{display:none}
+.bottomNav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:55;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(18px);box-shadow:0 16px 42px rgba(0,0,0,.38)}
+.bottomNav button,.sideNav button{border:0;background:transparent;color:var(--mut);font-family:inherit;font-weight:750;cursor:pointer}
+.bottomNav button{border-radius:15px;padding:8px 2px;font-size:11px;line-height:1.15}
+.bottomNav button .nic,.sideNav button .nic{display:block;font-size:19px;margin-bottom:2px}
+.bottomNav button.sel,.sideNav button.sel{background:linear-gradient(100deg,var(--blue),var(--vio));color:#fff}
+.wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.big .ic svg,.small .ic svg{width:46px;height:46px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.28))}
+.big .wm{position:absolute;right:54px;top:50%;width:128px;height:128px;transform:translateY(-50%);opacity:.17;pointer-events:none}
+.small .wm{position:absolute;right:10px;top:12px;width:72px;height:72px;opacity:.15;pointer-events:none}
+.homeCards{display:block}
+.continueBox{margin:2px 0 18px}
+.sectionTitle{font-size:18px;font-weight:850;margin:18px 0 10px}
+.continueRow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.continueItem{display:flex;gap:11px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:11px;color:var(--txt);cursor:pointer;font-family:inherit}
+.continueItem img,.continueItem .ph{width:48px;height:48px;flex:0 0 48px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--vio));display:flex;align-items:center;justify-content:center}
+.continueItem .nm{font-weight:750;font-size:14px}.continueItem .ct{color:var(--mut);font-size:12px;margin-top:2px}
+.listTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.listTools select{flex:1;min-width:150px}
+.toolBtn{border:1px solid var(--line);background:var(--chip);color:var(--txt);border-radius:13px;padding:11px 13px;font-weight:750;cursor:pointer;font-family:inherit}
+.toolBtn.sel{background:linear-gradient(100deg,var(--blue),var(--vio));color:#fff;border-color:transparent}
+.catManager{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.catManager.open{display:block}
+.catRow{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--line)}
+.catRow:last-child{border-bottom:0}.catRow .nm{flex:1;font-weight:700}.catRow button{border:1px solid var(--line);background:var(--chip);color:var(--txt);border-radius:10px;padding:7px 9px;cursor:pointer;font-family:inherit;font-weight:700}
+.catRow.hiddenCat{opacity:.48}
+.listLayout{display:block}
+.previewPane{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;align-self:start;position:sticky;top:18px}
+.previewPane .pvLogo{width:100%;aspect-ratio:16/8;border-radius:16px;background:radial-gradient(300px 150px at 80% 0,rgba(255,255,255,.3),transparent 55%),linear-gradient(135deg,var(--blue),var(--vio));display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:34px;font-weight:900;text-align:center;padding:14px}
+.previewPane .pvLogo img{width:100%;height:100%;object-fit:contain;background:rgba(0,0,0,.18)}
+.previewPane h3{margin:14px 0 4px;font-size:20px}.previewPane .ct{color:var(--mut);font-size:13px}
+.epgBox{margin-top:14px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px;line-height:1.55;font-size:14px}
+.epgBox b{color:var(--txt)}.epgBox .when{color:var(--mut);font-size:12px}
+.item .miniBtn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:16px}
+.item .orderBtns{display:none;gap:5px}.item.editing .orderBtns{display:flex}
+.item .orderBtns button{width:34px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--chip);color:var(--txt);cursor:pointer;font-weight:900}
+.item.dragging{opacity:.45}
+#listBody.layout-cards.posterGrid,#listBody.layout-cinema.posterGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#listBody.posterGrid .item{display:block;padding:10px;margin:0}
+#listBody.posterGrid .item img,#listBody.posterGrid .item .ph{width:100%;height:132px;flex:none;border-radius:14px;font-size:38px}
+#listBody.layout-cinema.posterGrid .item img,#listBody.layout-cinema.posterGrid .item .ph{height:178px}
+#listBody.posterGrid .item .nm{margin-top:9px;font-size:14px}
+#listBody.posterGrid .star{position:absolute}
+#listBody.posterGrid .item{position:relative}
+#listBody.posterGrid .star{top:16px;right:16px;background:rgba(0,0,0,.42);color:#fff}
+#listBody.posterGrid .miniBtn,#listBody.posterGrid .orderBtns{display:none!important}
+#listBody.layout-epg .item{border-radius:8px;margin-bottom:5px;padding:9px 12px}
+#listBody.layout-epg .item img,#listBody.layout-epg .item .ph{width:42px;height:42px;flex-basis:42px}
+.themeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.themeCard{border:2px solid transparent;border-radius:20px;padding:15px;color:#fff;text-align:left;min-height:104px;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.themeCard.sel{border-color:#fff;outline:3px solid var(--accent)}
+.themeCard b{font-size:16px}.themeCard span{display:block;font-size:12px;opacity:.88;margin-top:4px}
+.customPanel{margin-top:16px}
+.customPanel input[type=color]{width:64px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:4px}
+.customPanel input[type=range]{width:150px;accent-color:var(--accent)}
+.playerWrap{position:relative}
+.playerOverlay{position:absolute;inset:0;z-index:5;display:none;background:linear-gradient(90deg,rgba(2,5,24,.94),rgba(2,5,24,.72));border-radius:18px;padding:14px;overflow:auto}
+.playerOverlay.open{display:block}
+.playerOverlay .ovHead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:850;margin-bottom:10px}
+.playerOverlay .item{background:rgba(17,23,55,.94);color:#f4f6ff}
+.pControls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.pControls button,.pControls select{border:1px solid var(--line);background:var(--chip);color:var(--txt);border-radius:14px;padding:12px 8px;font-size:13.5px;font-weight:750;cursor:pointer;font-family:inherit;min-width:0}
+.pControls button:disabled,.pControls select:disabled{opacity:.45;cursor:not-allowed}
+.volBox{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--chip);border-radius:14px;padding:8px 10px}
+.volBox input{width:100%;accent-color:var(--accent)}
+.drawerNav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.drawerNav button{border:1px solid var(--line);background:var(--chip);color:var(--txt);border-radius:14px;padding:12px 9px;text-align:left;font-weight:750;cursor:pointer;font-family:inherit}
+.drawerNav button.sel{background:linear-gradient(100deg,var(--blue),var(--vio));color:#fff}
+@media(min-width:900px){
+  body{padding-left:238px}
+  .sideNav{position:fixed;left:0;top:0;bottom:0;width:238px;z-index:56;display:flex;flex-direction:column;gap:5px;padding:22px 16px;background:color-mix(in srgb,var(--panel) 94%,transparent);border-right:1px solid var(--line);backdrop-filter:blur(18px);overflow:auto}
+  .sideNav .sideLogo{display:flex;align-items:center;gap:10px;margin:0 4px 20px}
+  .sideNav button{display:flex;align-items:center;gap:11px;text-align:left;border-radius:15px;padding:12px 13px;font-size:15px}
+  .sideNav button .nic{display:inline;font-size:19px;margin:0;width:24px;text-align:center}
+  .sideNav .group{color:var(--mut);font-size:11px;font-weight:850;letter-spacing:1.6px;margin:15px 8px 4px}
+  .sideNav .sideFoot{margin-top:auto;color:var(--mut);font-size:12px;line-height:1.5;padding:12px 8px 0;border-top:1px solid var(--line)}
+  .bottomNav{display:none}
+  .wrap{max-width:1180px;padding:28px 30px 44px}
+  .burger{display:none}
+  .homeCards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .homeCards .big{min-height:196px;align-items:flex-end;padding:24px}
+  .homeCards .big .ic{position:absolute;top:22px;left:22px}
+  .homeCards .big .txt{padding-top:92px}
+  .homeCards .big .chev{position:absolute;right:18px;top:22px}
+  .homeCards .big .wm{right:-24px;width:150px;height:150px}
+  .row2{grid-template-columns:1fr 1fr}
+  .panel.loginPanel{max-width:760px}
+  .listLayout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+  .listLayout.noPreview{display:block}
+  .previewPane{display:block}
+  .listLayout.noPreview .previewPane{display:none}
+  #listBody.layout-cards.posterGrid{grid-template-columns:repeat(5,1fr)}
+  #listBody.layout-cinema.posterGrid{grid-template-columns:repeat(4,1fr)}
+  .themeGrid{grid-template-columns:repeat(4,1fr)}
+  .continueRow{grid-template-columns:repeat(4,1fr)}
+  .pControls{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:560px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .logoMark{width:48px;height:48px}.logoName{font-size:26px}.acct{padding-right:10px}.acct .avatar{width:30px;height:30px}
+  h1.hello{font-size:32px;margin-top:22px}
+  .big{gap:14px;padding:21px 17px;border-radius:25px}.big .ic{width:70px;height:70px;flex-basis:70px;border-radius:20px}.big .ic svg{width:42px;height:42px}.big .t{font-size:28px}.big .d{font-size:13px}.big .wm{right:42px;width:104px;height:104px}
+  #listBody.layout-cards.posterGrid,#listBody.layout-cinema.posterGrid{grid-template-columns:repeat(2,1fr)}
+  .pControls{grid-template-columns:repeat(2,1fr)}
+  .continueRow{grid-template-columns:1fr}
+}
+
+/* ---- yönetim paneli / otomatik sunucu ---- */
+.announcement{display:none;margin:0 0 16px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,180,0,.55);background:rgba(255,180,0,.13);color:#ffe9bd;line-height:1.5;font-weight:650}
+.announcement.show{display:block}.announcement.force{border-color:rgba(232,31,78,.65);background:rgba(232,31,78,.16);color:#ffd7e2}
+.serverStatus{display:flex;align-items:center;gap:13px;background:var(--field);border:1px solid var(--line);border-radius:17px;padding:13px 14px;margin-bottom:14px}
+.serverStatus .srvLogo{width:52px;height:52px;flex:0 0 52px;border-radius:15px;background:linear-gradient(140deg,var(--blue),var(--vio));display:flex;align-items:center;justify-content:center;font-size:25px;overflow:hidden;color:#fff}
+.serverStatus .srvLogo img{width:100%;height:100%;object-fit:contain;background:rgba(255,255,255,.08)}
+.serverStatus .srvName{font-size:17px;font-weight:850}.serverStatus .srvState{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.45}
+.serverStatus .srvDot{width:10px;height:10px;border-radius:50%;background:#8a93b8;margin-left:auto;flex:0 0 10px}.serverStatus.ready .srvDot{background:#2ee66b}.serverStatus.warn .srvDot{background:#ffb400}.serverStatus.bad .srvDot{background:#ff2e63}
+.advancedBox{margin-top:16px;border:1px solid var(--line);border-radius:17px;background:rgba(5,9,36,.36);overflow:hidden}
+.advancedBox>summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:850;display:flex;justify-content:space-between;align-items:center}
+.advancedBox>summary::-webkit-details-marker{display:none}.advancedBox>summary:after{content:"›";font-size:22px;color:var(--mut);transform:rotate(90deg)}
+.advancedBox:not([open])>summary:after{transform:rotate(0)}
+.advancedBody{padding:0 15px 15px;border-top:1px solid var(--line)}
+.advancedBody .subHead{font-size:14px;font-weight:850;margin:15px 0 8px}
+.advancedBody .toolBtn{width:100%;margin:2px 0 10px}
+.configMeta{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:8px;word-break:break-word}
+
+/* ---- Smarters tarzı kategori + kanal listesi ---- */
+.liveBrowser{display:block}
+.categoryPanel{display:none}
+.catSearch{width:100%;background:var(--field);border:1px solid var(--line);border-radius:13px;color:var(--txt);font-size:15px;padding:12px 13px;outline:0;margin-bottom:10px}
+.catList{display:flex;flex-direction:column;gap:5px;max-height:calc(100vh - 250px);overflow:auto;padding-right:2px}
+.catBtn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--mut);border-radius:13px;padding:11px 12px;font-family:inherit;font-weight:750;cursor:pointer}
+.catBtn .catName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catBtn .catCount{font-size:12px;font-weight:850;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--mut)}
+.catBtn.sel{background:linear-gradient(100deg,var(--blue),var(--vio));color:#fff;border-color:rgba(255,255,255,.28);box-shadow:0 10px 24px rgba(47,123,255,.28)}
+.catBtn.sel .catCount{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)}
+.catDrawerBtn{display:none}
+.catBackdrop{display:none}
+.channelRow{align-items:center;border-radius:15px;padding:10px 12px;margin-bottom:7px}
+.channelRow img,.channelRow .ph{width:54px;height:54px;flex-basis:54px;border-radius:12px;object-fit:contain;background:rgba(255,255,255,.07);padding:3px}
+.channelNum{flex:0 0 38px;text-align:center;font-weight:900;color:var(--mut);font-size:14px}
+.channelMain{flex:1;min-width:0}.channelMain .nm{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.channelEpg{font-size:12.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.channelEpg b{color:var(--txt);font-weight:750}
+.qualityTag{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.4px;border:1px solid var(--line);background:var(--chip);color:var(--mut);border-radius:999px;padding:5px 8px}
+.newBadge{display:inline-block;vertical-align:2px;margin-left:7px;background:linear-gradient(90deg,#ff2e63,#ff7a18);color:#fff;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.5px}
+#listBody.liveGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+#listBody.liveGrid .channelRow{display:block;margin:0;padding:12px;text-align:center}
+#listBody.liveGrid .channelRow img,#listBody.liveGrid .channelRow .ph{width:100%;height:82px}
+#listBody.liveGrid .channelNum,#listBody.liveGrid .channelEpg,#listBody.liveGrid .miniBtn{display:none}
+#listBody.liveGrid .channelMain .nm{white-space:normal;margin-top:8px;font-size:14px}
+#listBody.liveGrid .qualityTag{margin-top:7px;display:inline-block}
+.updateMeta{font-size:13px;color:var(--mut);line-height:1.55;margin-top:4px}
+.newBox{margin:2px 0 18px}
+@media(min-width:900px){
+  .liveBrowser{display:grid;grid-template-columns:292px minmax(0,1fr);gap:16px;align-items:start}
+  .liveBrowser.noCats{display:block}
+  .categoryPanel{display:block;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;position:sticky;top:18px}
+  .liveBrowser.noCats .categoryPanel{display:none}
+  .listLayout{display:block}
+  .previewPane{display:none}
+  @media(min-width:1380px){
+    .liveBrowser{grid-template-columns:292px minmax(0,1fr) 320px}
+    .liveBrowser.noCats{grid-template-columns:minmax(0,1fr)}
+    .previewPane{display:block}
+    .liveBrowser.noCats .previewPane{display:none}
+  }
+}
+@media(max-width:899px){
+  .catDrawerBtn{display:inline-block}
+  .categoryPanel{display:block;position:fixed;z-index:72;left:0;top:0;bottom:0;width:min(86vw,340px);background:linear-gradient(170deg,var(--card2),var(--bg));border-right:1px solid var(--line);box-shadow:24px 0 60px rgba(0,0,0,.5);padding:calc(18px + env(safe-area-inset-top,0px)) 15px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-104%);transition:transform .26s ease}
+  .categoryPanel.open{transform:translateX(0)}
+  .catList{max-height:calc(100vh - 150px)}
+  .catBackdrop{display:block;position:fixed;inset:0;z-index:71;background:rgba(3,5,20,.62);opacity:0;visibility:hidden;transition:.22s}
+  .catBackdrop.open{opacity:1;visibility:visible}
+  .previewPane{display:none!important}
+  .channelNum{flex-basis:26px}.channelRow{gap:9px;padding:9px 10px}.channelRow img,.channelRow .ph{width:46px;height:46px;flex-basis:46px}.channelRow .miniBtn{display:none}.channelRow .star{width:38px;height:38px;flex:0 0 38px}.qualityTag{padding:4px 6px}
+  #listBody.liveGrid{grid-template-columns:repeat(2,1fr)}
+}
+#listBody.posterGrid .channelRow{grid-column:1/-1;display:flex;text-align:left}
 </style>
 </head>
 <body>
+<nav class="sideNav" id="sideNav"><div class="sideLogo"><div class="logoMark">▶</div><div><div class="logoName">Svk<b>Play</b></div><div class="logoSub">IPTV MEDIA PLAYER</div></div></div><div class="group" data-i18n="watchGroup">İZLE</div><button class="" data-nav="home"><span class="nic">⌂</span><span data-i18n="home">home</span></button><button class="" data-nav="live"><span class="nic">📺</span><span data-i18n="liveTv">liveTv</span></button><button class="" data-nav="movies"><span class="nic">🎬</span><span data-i18n="movies">movies</span></button><button class="" data-nav="series"><span class="nic">▦</span><span data-i18n="series">series</span></button><button class="" data-nav="favs"><span class="nic">❤️</span><span data-i18n="favs">favs</span></button><button class="" data-nav="recent"><span class="nic">◷</span><span data-i18n="recent">recent</span></button><button class="" data-nav="new"><span class="nic">✦</span><span data-i18n="newAdded">Yeni Eklenenler</span></button><div class="group" data-i18n="appGroup">UYGULAMA</div><button class="" data-nav="themes"><span class="nic">🎨</span><span data-i18n="themes">themes</span></button><button class="" data-nav="apps"><span class="nic">▣</span><span data-i18n="appsMenu">appsMenu</span></button><button class="" data-nav="settings"><span class="nic">⚙️</span><span data-i18n="settings">settings</span></button><button data-nav="account"><span class="nic">👤</span><span data-i18n="account">Hesap</span></button><div class="sideFoot"><span data-i18n="sideNote">Bilgilerin sadece bu cihazda saklanır.</span><br>SvkPlay v0.3.0</div></nav>
 <div class="wrap">
 
 <!-- ANA EKRAN -->
@@ -129,47 +310,98 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
   <div class="top">
     <div class="topLeft"><button class="burger" id="btn-apps" aria-label="Uygulamalar">☰</button>
     <div class="logo"><div class="logoMark">▶</div><div><div class="logoName">Svk<b>Play</b></div><div class="logoSub">IPTV MEDIA PLAYER</div></div></div></div>
-    <div class="acct" id="acct"><span class="avatar">👤</span><span class="dot"></span><span id="acctTxt">—</span></div>
+    <button class="acct" id="acct" style="font-family:inherit;cursor:pointer;color:var(--txt)"><span class="avatar">👤</span><span class="dot"></span><span id="acctTxt">—</span></button>
   </div>
   <h1 class="hello" data-i18n="hello">Hoş Geldin 👋</h1>
   <p class="sub" data-i18n="whatWatch">Bugün ne izlemek istersin?</p>
+  <div class="announcement" id="announcementBar"></div>
 
-  <button class="big live" data-open="live" data-wm="📺"><span class="ic">📺</span><span><span class="t" data-i18n="liveTv">Canlı TV</span><div class="d" id="d-live" data-i18n="liveDesc">Canlı yayın kanalları</div></span><span class="chev">›</span></button>
-  <button class="big movies" data-open="movies" data-wm="🎬"><span class="ic">🎬</span><span><span class="t" data-i18n="movies">Filmler</span><div class="d" id="d-movies" data-i18n="moviesDesc">Film arşivi</div></span><span class="chev">›</span></button>
-  <button class="big series" data-open="series" data-wm="📺"><span class="ic">📺</span><span><span class="t" data-i18n="series">Diziler</span><div class="d" id="d-series" data-i18n="seriesDesc">Dizi arşivi</div></span><span class="chev">›</span></button>
+  <div class="homeCards">
+  <button class="big live" data-open="live"><span class="wm"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M22 8l10 10L42 8" stroke="white" stroke-width="4" stroke-linecap="round"/><rect x="7" y="18" width="50" height="38" rx="9" fill="rgba(255,255,255,.16)" stroke="white" stroke-width="4"/><path d="M27 28l15 9-15 9z" fill="white"/></svg></span><span class="ic"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M22 8l10 10L42 8" stroke="white" stroke-width="4" stroke-linecap="round"/><rect x="7" y="18" width="50" height="38" rx="9" fill="rgba(255,255,255,.16)" stroke="white" stroke-width="4"/><path d="M27 28l15 9-15 9z" fill="white"/></svg></span><span class="txt"><span class="t" data-i18n="liveTv">Canlı TV</span><div class="d" id="d-live" data-i18n="liveDesc">Canlı yayın kanalları</div></span><span class="chev">›</span></button>
+  <button class="big movies" data-open="movies"><span class="wm"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="8" y="14" width="48" height="38" rx="7" fill="rgba(255,255,255,.16)" stroke="white" stroke-width="4"/><path d="M8 25h48M19 14l7 11M34 14l7 11M49 14l7 11" stroke="white" stroke-width="4"/><path d="M27 32l13 8-13 8z" fill="white"/></svg></span><span class="ic"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="8" y="14" width="48" height="38" rx="7" fill="rgba(255,255,255,.16)" stroke="white" stroke-width="4"/><path d="M8 25h48M19 14l7 11M34 14l7 11M49 14l7 11" stroke="white" stroke-width="4"/><path d="M27 32l13 8-13 8z" fill="white"/></svg></span><span class="txt"><span class="t" data-i18n="movies">Filmler</span><div class="d" id="d-movies" data-i18n="moviesDesc">Film arşivi</div></span><span class="chev">›</span></button>
+  <button class="big series" data-open="series"><span class="wm"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="16" y="10" width="40" height="34" rx="8" fill="rgba(255,255,255,.13)" stroke="white" stroke-width="4"/><rect x="7" y="20" width="40" height="34" rx="8" fill="rgba(255,255,255,.2)" stroke="white" stroke-width="4"/><path d="M23 30l13 8-13 8z" fill="white"/></svg></span><span class="ic"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="16" y="10" width="40" height="34" rx="8" fill="rgba(255,255,255,.13)" stroke="white" stroke-width="4"/><rect x="7" y="20" width="40" height="34" rx="8" fill="rgba(255,255,255,.2)" stroke="white" stroke-width="4"/><path d="M23 30l13 8-13 8z" fill="white"/></svg></span><span class="txt"><span class="t" data-i18n="series">Diziler</span><div class="d" id="d-series" data-i18n="seriesDesc">Dizi arşivi</div></span><span class="chev">›</span></button>
+  </div>
+  <div class="newBox" id="newBox" style="display:none"><div class="sectionTitle" data-i18n="newAdded">Yeni Eklenenler</div><div class="continueRow" id="newRow"></div></div>
+  <div class="continueBox" id="continueBox" style="display:none"><div class="sectionTitle" data-i18n="continueWatching">Kaldığın Yerden Devam Et</div><div class="continueRow" id="continueRow"></div></div>
 
   <div class="row2">
-    <button class="small" data-open="favs" data-wm="❤️"><span class="ic" style="background:rgba(232,31,78,.2)">❤️</span><div class="t" data-i18n="favs">Favoriler</div><div class="d" id="d-favs">0</div></button>
-    <button class="small" data-open="settings" data-wm="⚙️"><span class="ic" style="background:rgba(47,123,255,.2)">⚙️</span><div class="t" data-i18n="settings">Ayarlar</div><div class="d" data-i18n="settingsDesc">Uygulama tercihleri</div></button>
+    <button class="small" data-open="favs"><span class="wm"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55S9 40 9 24c0-8 6-14 13-14 5 0 8 2 10 6 2-4 5-6 10-6 7 0 13 6 13 14 0 16-23 31-23 31z" fill="#ff2e63" stroke="rgba(255,255,255,.75)" stroke-width="3"/></svg></span><span class="ic" style="background:rgba(232,31,78,.2)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55S9 40 9 24c0-8 6-14 13-14 5 0 8 2 10 6 2-4 5-6 10-6 7 0 13 6 13 14 0 16-23 31-23 31z" fill="#ff2e63" stroke="rgba(255,255,255,.75)" stroke-width="3"/></svg></span><div class="t" data-i18n="favs">Favoriler</div><div class="d" id="d-favs">0</div></button>
+    <button class="small" data-open="settings"><span class="wm"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M27 7h10l2 8 7-3 7 7-4 7 7 4v10l-7 3 3 8-7 7-7-4-6 6H22l-2-8-7 3-7-7 4-7-7-4V27l7-3-3-8 7-7 7 4z" fill="#2f7bff" stroke="rgba(255,255,255,.7)" stroke-width="2"/><circle cx="32" cy="33" r="9" fill="white" fill-opacity=".9"/></svg></span><span class="ic" style="background:rgba(47,123,255,.2)"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M27 7h10l2 8 7-3 7 7-4 7 7 4v10l-7 3 3 8-7 7-7-4-6 6H22l-2-8-7 3-7-7 4-7-7-4V27l7-3-3-8 7-7 7 4z" fill="#2f7bff" stroke="rgba(255,255,255,.7)" stroke-width="2"/><circle cx="32" cy="33" r="9" fill="white" fill-opacity=".9"/></svg></span><div class="t" data-i18n="settings">Ayarlar</div><div class="d" data-i18n="settingsDesc">Uygulama tercihleri</div></button>
   </div>
 
-  <div class="panel">
-    <div class="panelHead"><span class="t" data-i18n="connectTitle">Sunucu ile Bağlan</span><span class="tag" id="loginTag">Xtream Codes API</span></div>
-    <div class="tabs">
-      <button id="tab-xtream" class="sel">Xtream</button>
-      <button id="tab-m3u">M3U</button>
+  <div class="ver" id="verLine">SvkPlay v0.3.0</div>
+</section>
+
+<!-- HESAP -->
+<section id="v-account" class="view">
+  <div class="bar"><button class="back" data-back>‹</button><div><div class="t" data-i18n="account">Hesap</div><div class="c" data-i18n="accountDesc">Giriş ve hesap bilgileri</div></div></div>
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panelHead"><span class="t" data-i18n="accountInfo">Hesap Bilgileri</span><span class="tag" id="acctStateTag"></span></div>
+    <div id="accountInfo"></div>
+  </div>
+  <div class="panel loginPanel">
+    <div class="panelHead"><span class="t" data-i18n="connectTitle">Sunucu ile Bağlan</span><span class="tag" id="loginTag" data-i18n="panelAutoTag">Panelden otomatik</span></div>
+    <div class="announcement" id="accountAnnouncement"></div>
+    <div class="serverStatus" id="serverStatus">
+      <div class="srvLogo" id="serverLogo">▶</div>
+      <div><div class="srvName" id="serverName">SvkPlay</div><div class="srvState" id="serverState"></div></div>
+      <div class="srvDot"></div>
     </div>
-    <div id="form-xtream">
-      <div class="field"><span class="fi">🌐</span><input id="in-server" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="http://ornek.com:8080"></div>
-      <div class="field"><span class="fi">👤</span><input id="in-user" type="text" autocapitalize="off" autocomplete="username" data-i18n-ph="username" placeholder="Kullanıcı Adı"></div>
-      <div class="field"><span class="fi">🔒</span><input id="in-pass" type="password" autocomplete="current-password" data-i18n-ph="password" placeholder="Şifre"></div>
-    </div>
-    <div id="form-m3u" style="display:none">
-      <div class="field"><span class="fi">🔗</span><input id="in-m3u" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-i18n-ph="m3uPh" placeholder="M3U bağlantısı (https://…)"></div>
-    </div>
+    <div class="field"><span class="fi">👤</span><input id="in-user" type="text" autocapitalize="off" autocomplete="username" data-i18n-ph="username" placeholder="Kullanıcı Adı"></div>
+    <div class="field"><span class="fi">🔒</span><input id="in-pass" type="password" autocomplete="current-password" data-i18n-ph="password" placeholder="Şifre"></div>
     <button class="connect" id="btn-connect"><span data-i18n="connect">Bağlan</span> →</button>
     <div class="msg" id="loginMsg"></div>
     <p class="note" data-i18n="loginNote">Bilgilerin sadece bu cihazda saklanır. Köprü kullanırsan bağlantı kendi köpründen geçer, köprüde saklanmaz. Kendi aboneliğinin bilgilerini gir.</p>
+    <details class="advancedBox" id="advancedBox">
+      <summary><span data-i18n="advanced">Gelişmiş</span></summary>
+      <div class="advancedBody">
+        <div class="subHead" data-i18n="configService">Yönetim paneli adresi</div>
+        <div class="field"><span class="fi">⚙️</span><input id="in-config-service" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-i18n-ph="configServicePh" placeholder="https://svk-panel.…workers.dev"></div>
+        <button class="toolBtn" id="btn-save-config-service" data-i18n="saveAndRefreshConfig">Panel Adresini Kaydet ve Yenile</button>
+        <div class="msg" id="configMsg"></div>
+        <div class="configMeta" id="configMeta"></div>
+        <div class="subHead" data-i18n="manualXtream">Manuel Xtream</div>
+        <div class="field"><span class="fi">🌐</span><input id="in-server" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-i18n-ph="manualServerPh" placeholder="http://ornek.com:8080"></div>
+        <button class="toolBtn" id="btn-connect-manual" data-i18n="connectManualXtream">Manuel Xtream ile Bağlan</button>
+        <div class="subHead">M3U</div>
+        <div class="field"><span class="fi">🔗</span><input id="in-m3u" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-i18n-ph="m3uPh" placeholder="M3U bağlantısı (https://…)"></div>
+        <button class="toolBtn" id="btn-connect-m3u" data-i18n="connectM3u">M3U ile Bağlan</button>
+      </div>
+    </details>
   </div>
-  <div class="ver" id="verLine">SvkPlay v0.2.5</div>
+  <button class="danger" id="btn-disconnect-account" data-i18n="disconnect">Bağlantıyı Kes ve Bilgileri Sil</button>
 </section>
 
 <!-- LİSTE -->
 <section id="v-list" class="view">
   <div class="bar"><button class="back" data-back>‹</button><div><div class="t" id="listTitle"></div><div class="c" id="listCount"></div></div></div>
   <input class="search" id="search" type="search" data-i18n-ph="searchPh" placeholder="Ara…">
-  <div class="chips" id="chips"></div>
-  <div id="listBody"></div>
+  <div class="updateMeta" id="listUpdateMeta"></div>
+  <div class="listTools" id="listTools">
+    <button class="toolBtn catDrawerBtn" id="btn-open-cats" data-i18n="categories">Kategoriler</button>
+    <select id="sortMode" aria-label="Sıralama">
+      <option value="provider" data-i18n="sortProvider">Sağlayıcı sırası</option>
+      <option value="az" data-i18n="sortAz">A–Z</option>
+      <option value="favs" data-i18n="sortFavs">Favoriler önce</option>
+      <option value="quality" data-i18n="sortQuality">Kaliteye göre</option>
+      <option value="custom" data-i18n="sortCustom">Kendi sıram</option>
+    </select>
+    <button class="toolBtn" id="btn-edit-order" data-i18n="editOrder">Sırayı düzenle</button>
+    <button class="toolBtn" id="btn-reset-order" data-i18n="resetOrder">Sıfırla</button>
+    <button class="toolBtn" id="btn-manage-cats" data-i18n="manageCats">Kategori Düzeni</button>
+    <button class="toolBtn" id="btn-live-view" data-i18n="gridView">Izgara</button>
+    <button class="toolBtn" id="btn-refresh-catalog" data-i18n="refreshCatalog">Listeyi Şimdi Güncelle</button>
+  </div>
+  <div class="catManager" id="catManager"></div>
+  <div class="catBackdrop" id="catBackdrop"></div>
+  <div class="liveBrowser" id="liveBrowser">
+    <aside class="categoryPanel" id="categoryPanel">
+      <input class="catSearch" id="catSearch" type="search" data-i18n-ph="categorySearchPh" placeholder="Kategori ara…">
+      <div class="catList" id="chips"></div>
+    </aside>
+    <div id="listBody"></div>
+    <aside class="previewPane" id="previewPane"></aside>
+  </div>
 </section>
 
 <!-- DİZİ DETAY -->
@@ -181,16 +413,48 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
 <!-- OYNATICI -->
 <section id="v-player" class="view">
   <div class="bar"><button class="back" id="playerBack">‹</button><div><div class="t" data-i18n="nowPlaying">Şimdi Oynuyor</div><div class="c" id="playerState"></div></div></div>
-  <video id="video" controls playsinline crossorigin="anonymous"></video>
+  <div class="playerWrap">
+    <video id="video" controls playsinline crossorigin="anonymous"></video>
+    <div class="playerOverlay" id="playerOverlay"><div class="ovHead"><span data-i18n="channelList">Kanal Listesi</span><button class="toolBtn" id="btn-close-overlay" data-i18n="close">Kapat</button></div><div id="overlayList"></div></div>
+  </div>
   <div class="pTitle" id="pTitle"></div>
   <div class="pSub" id="pSub"></div>
   <div class="msg" id="playMsg"></div>
-  <div class="pBtns">
+  <div class="pControls">
+    <button id="btn-prev" data-i18n="prevChannel">Önceki Kanal</button>
+    <button id="btn-next" data-i18n="nextChannel">Sonraki Kanal</button>
+    <button id="btn-chan-list" data-i18n="channelList">Kanal Listesi</button>
+    <button id="btn-fullscreen" data-i18n="fullscreen">Tam Ekran</button>
+    <div class="volBox"><button id="btn-mute" style="border:0;background:transparent;padding:2px" aria-label="Ses">🔊</button><input id="volRange" type="range" min="0" max="100" value="100" aria-label="Ses seviyesi"></div>
+    <select id="playerBuffer" aria-label="Önbellek"><option value="5">5 sn</option><option value="10">10 sn</option><option value="20">20 sn</option><option value="30">30 sn</option></select>
+    <select id="audioTrack" aria-label="Ses izi"></select>
+    <select id="subtitleTrack" aria-label="Altyazı"></select>
     <button id="btn-reload" data-i18n="reloadStream">Yayını Tazele</button>
     <button id="btn-live-edge" data-i18n="goLive">Canlı Noktaya Dön</button>
     <button id="btn-alt-format" data-i18n="tryOtherFormat" style="display:none;grid-column:1/-1">Diğer biçimi dene</button>
   </div>
   <p class="note" data-i18n="bufferNote">Yayın, donmayı gizlemek için birkaç saniye geriden oynar. Süreyi Ayarlar'dan değiştirebilirsin.</p>
+</section>
+
+<!-- TEMALAR -->
+<section id="v-themes" class="view">
+  <div class="bar"><button class="back" data-back>‹</button><div><div class="t" data-i18n="themes">Temalar</div><div class="c" data-i18n="themesDesc">Hazır tema seç veya kendi temanı oluştur.</div></div></div>
+  <div class="themeGrid" id="themeGrid"></div>
+  <div class="panel customPanel">
+    <div class="panelHead"><span class="t" data-i18n="customTheme">Kendi Temam</span><span class="tag" id="themeNameTag"></span></div>
+    <div class="setRow"><div><div class="t" data-i18n="accentColor">Ana Renk</div><div class="d" data-i18n="accentDesc">Düğmeler ve vurgular bu rengi kullanır.</div></div><input type="color" id="customAccent" value="#2f7bff"></div>
+    <div class="setRow"><div><div class="t" data-i18n="corner">Köşe Şekli</div><div class="d" data-i18n="cornerDesc">Kartların köşe yuvarlaklığı.</div></div><input type="range" id="customRadius" min="8" max="32" step="2" value="22"></div>
+    <div class="setRow"><div><div class="t" data-i18n="layout">Yerleşim</div><div class="d" data-i18n="layoutDesc">Liste ve afiş görünümü.</div></div>
+      <select id="layoutMode"><option value="cards" data-i18n="layoutCards">Kartlı</option><option value="list" data-i18n="layoutList">Liste + Önizleme</option><option value="epg" data-i18n="layoutEpg">EPG Izgara</option><option value="cinema" data-i18n="layoutCinema">Sinema</option></select></div>
+    <div class="listTools" style="margin-top:14px">
+      <button class="toolBtn sel" id="btn-save-theme" data-i18n="saveTheme">Temayı Kaydet</button>
+      <button class="toolBtn" id="btn-export-theme" data-i18n="exportTheme">Dışa Aktar</button>
+      <button class="toolBtn" id="btn-import-theme" data-i18n="importTheme">İçe Aktar</button>
+      <button class="toolBtn" id="btn-reset-theme" data-i18n="resetTheme">Sıfırla</button>
+      <input type="file" id="themeFile" accept=".json,.svktheme,application/json" style="display:none">
+    </div>
+    <div class="msg" id="themeMsg"></div>
+  </div>
 </section>
 
 <!-- AYARLAR -->
@@ -201,8 +465,12 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
       <select id="set-lang"><option value="tr">Türkçe</option><option value="nl">Nederlands</option></select></div>
     <div class="setRow"><div><div class="t" data-i18n="buffer">Önbellek süresi</div><div class="d" data-i18n="bufferDesc">Yayın bu kadar saniye geriden oynar; donma azalır, canlıya gecikme artar.</div></div>
       <select id="set-buffer"><option value="5">5 sn</option><option value="10">10 sn</option><option value="20">20 sn</option><option value="30">30 sn</option></select></div>
+    <div class="setRow"><div><div class="t" data-i18n="autoUpdate">Otomatik liste güncelleme</div><div class="d" data-i18n="autoUpdateDesc">Program açıkken ve açılışta süresi dolmuşsa liste sessizce yenilenir.</div><div class="updateMeta" id="catalogUpdateMeta"></div></div>
+      <select id="set-auto-update"><option value="startup" data-i18n="updateStartup">Açılışta kontrol et</option><option value="daily" data-i18n="updateDaily">Her gün</option><option value="6h" data-i18n="update6h">6 saatte bir</option><option value="off" data-i18n="updateOff">Kapalı</option></select></div>
+    <div class="setRow"><div><div class="t" data-i18n="catalog">Katalog</div><div class="d" data-i18n="catalogDesc">Eski liste, yenisi başarıyla gelene kadar kullanılabilir kalır.</div></div><button class="toolBtn" id="btn-refresh-catalog-settings" data-i18n="refreshCatalog">Listeyi Şimdi Güncelle</button></div>
+    <div class="msg" id="catalogMsg"></div>
     <div class="setRow"><div><div class="t" data-i18n="account">Hesap</div><div class="d" id="set-account">—</div></div></div>
-    <div class="setRow" style="display:block"><div class="t" data-i18n="proxy">Köprü adresi</div><div class="d" data-i18n="proxyDesc">Sunucun http ise bağlantı kendi köpründen geçer. Boş bırakırsan doğrudan bağlanır.</div>
+    <div class="setRow" style="display:block"><div class="t" data-i18n="proxy">Köprü adresi</div><div class="d" data-i18n="proxyDesc">Windows programında köprü gerekmez, bu alanı boş bırak; doğrudan bağlanır. Telefonda sunucun http ise bağlantı kendi köpründen geçer.</div>
       <div class="field" style="margin:12px 0 0"><span class="fi">🌉</span><input id="in-proxy" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-i18n-ph="proxyPh" placeholder="https://svk-proxy.…workers.dev"></div>
       <div class="msg" id="proxyMsg"></div></div>
   </div>
@@ -211,6 +479,7 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
 </section>
 
 </div>
+<nav class="bottomNav" id="bottomNav"><button class="" data-nav="home"><span class="nic">⌂</span><span data-i18n="home">home</span></button><button class="" data-nav="live"><span class="nic">📺</span><span data-i18n="liveTv">liveTv</span></button><button class="" data-nav="movies"><span class="nic">🎬</span><span data-i18n="movies">movies</span></button><button class="" data-nav="series"><span class="nic">▦</span><span data-i18n="series">series</span></button><button data-nav="menu"><span class="nic">☰</span><span data-i18n="menu">Menü</span></button></nav>
 
 <!-- YAN MENÜ: sürekli güncellenen uygulamalar -->
 <div class="drawerWrap" id="drawerWrap" aria-hidden="true">
@@ -220,17 +489,27 @@ select{background:#0d1438;color:var(--txt);border:1px solid var(--line);border-r
       <div><div class="t" data-i18n="appsTitle">Uygulamalarım</div><div class="d" data-i18n="appsDesc">Sürekli güncellenen programlar; sürüm, programın canlı sayfasından okunur.</div></div>
       <button class="drawerClose" id="drawerClose" aria-label="✕">✕</button>
     </div>
-    <div id="appsList"></div>
+    <div class="drawerNav" id="drawerNav"><button class="" data-nav="home"><span class="nic">⌂</span><span data-i18n="home">home</span></button><button class="" data-nav="live"><span class="nic">📺</span><span data-i18n="liveTv">liveTv</span></button><button class="" data-nav="movies"><span class="nic">🎬</span><span data-i18n="movies">movies</span></button><button class="" data-nav="series"><span class="nic">▦</span><span data-i18n="series">series</span></button><button class="" data-nav="favs"><span class="nic">❤️</span><span data-i18n="favs">favs</span></button><button class="" data-nav="recent"><span class="nic">◷</span><span data-i18n="recent">recent</span></button><button class="" data-nav="new"><span class="nic">✦</span><span data-i18n="newAdded">Yeni Eklenenler</span></button><button class="" data-nav="themes"><span class="nic">🎨</span><span data-i18n="themes">themes</span></button><button class="" data-nav="apps"><span class="nic">▣</span><span data-i18n="appsMenu">appsMenu</span></button><button class="" data-nav="settings"><span class="nic">⚙️</span><span data-i18n="settings">settings</span></button></div><button style="width:100%;margin-bottom:8px" data-nav="account"><span class="nic">👤</span><span data-i18n="account">Hesap</span></button><div class="sectionTitle" data-i18n="appsTitle">Uygulamalarım</div><div id="appsList"></div>
   </aside>
 </div>
 <script>
 "use strict";
 /* ---------- i18n ---------- */
 var I18N={
-tr:{hello:"Hoş Geldin 👋",whatWatch:"Bugün ne izlemek istersin?",liveTv:"Canlı TV",liveDesc:"Canlı yayın kanalları",movies:"Filmler",moviesDesc:"Film arşivi",series:"Diziler",seriesDesc:"Dizi arşivi",favs:"Favoriler",settings:"Ayarlar",settingsDesc:"Uygulama tercihleri",connectTitle:"Sunucu ile Bağlan",username:"Kullanıcı Adı",password:"Şifre",m3uPh:"M3U bağlantısı (https://…)",connect:"Bağlan",connecting:"Bağlanıyor…",loginNote:"Bilgilerin sadece bu cihazda saklanır. Köprü kullanırsan bağlantı kendi köpründen geçer, köprüde saklanmaz. Kendi aboneliğinin bilgilerini gir.",searchPh:"Ara…",nowPlaying:"Şimdi Oynuyor",reloadStream:"Yayını Tazele",goLive:"Canlı Noktaya Dön",bufferNote:"Yayın, donmayı gizlemek için birkaç saniye geriden oynar. Süreyi Ayarlar'dan değiştirebilirsin.",language:"Dil",languageDesc:"Uygulama dili",buffer:"Önbellek süresi",bufferDesc:"Yayın bu kadar saniye geriden oynar; donma azalır, canlıya gecikme artar.",account:"Hesap",disconnect:"Bağlantıyı Kes ve Bilgileri Sil",httpsNote:"Not: Bu sayfa https ile açılır. Sunucun http ise tarayıcı doğrudan bağlantıyı engeller; yukarıya kendi köprü adresini yazarsan bağlantı köprüden geçer.",notConnected:"Bağlı değil",connected:"Bağlı",fillAll:"Sunucu, kullanıcı adı ve şifreyi doldur.",fillM3u:"M3U bağlantısını yaz.",badServer:"Sunucu adresi geçersiz. Örnek: http://ornek.com:8080",loginFail:"Giriş başarısız. Bilgileri kontrol et.",netFail:"Sunucuya ulaşılamadı. Adres yanlış olabilir, sunucu kapalı olabilir ya da tarayıcı bağlantıyı engelliyor olabilir (CORS). Sunucun http ise Ayarlar bölümüne köprü adresini yazıp tekrar dene.",welcome:"Bağlantı başarılı. Bölümlerden izlemeye başlayabilirsin.",all:"Tümü",items:"içerik",channels:"kanal",noItems:"Burada gösterilecek içerik yok.",noResults:"Aramanla eşleşen sonuç yok.",needLogin:"Önce ana ekrandan sunucuna bağlan.",loading:"Yükleniyor…",loadFail:"Liste yüklenemedi. Bağlantıyı kontrol edip tekrar dene.",season:"Sezon",episode:"Bölüm",favEmpty:"Henüz favorin yok. Kanalın yanındaki yıldıza basarak ekle.",playing:"Oynuyor",buffering:"Yükleniyor…",recovering:"Donma algılandı, yayın tazeleniyor…",playFail:"Yayın açılamadı.",mixedContent:"Bu yayın http adresinden geliyor, sayfa https olduğu için tarayıcı engelliyor. Çözüm: Ayarlar bölümüne köprü adresini yaz.",corsPlay:"Yayın açılamadı. Köprü kodun eskiyse yeni köprü kodunu yapıştırıp Deploy yapman gerekebilir. Başka kanal da dene; hepsi böyleyse sağlayıcına sor.",panelBlocked:"Panel, köprü üzerinden gelen yayın isteğini reddetti. Liste geliyor ama yayın açılmıyorsa panel köprünün IP adresini engelliyor olabilir. Çözüm: sağlayıcıdan https'li sunucu adresi iste (o zaman köprüsüz doğrudan bağlanılır) ya da yayını kendi ağından (ev internetinden) doğrudan oynat. Yeni köprü kodunu yapıştırdıysan başka kanalları da dene.",errDetail:"Hata kodu",disconnected:"Bağlantı kesildi, bilgiler silindi.",more:"Daha Fazla Göster",favCount:"içerik",sec:"sn",proxy:"Köprü adresi",proxyDesc:"Sunucun http ise bağlantı kendi köpründen geçer. Boş bırakırsan doğrudan bağlanır.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Köprü adresi kaydedildi. Şimdi ana ekrandan tekrar Bağlan de.",proxyCleared:"Köprü adresi silindi, bağlantı doğrudan yapılacak.",proxyBad:"Köprü adresi geçersiz. Örnek: https://svk-proxy.ornek.workers.dev",tryingFormat:"Yayın biçimi deneniyor…",tsUnsupported:"Sunucu bu kanalı sadece TS biçiminde veriyor ve bu tarayıcı TS oynatamıyor. Sağlayıcıdan m3u8 (HLS) çıkışını açmasını iste.",netFailProxy:"Sunucuya köprü üzerinden de ulaşılamadı. Köprü adresini ve sunucu bilgilerini kontrol et; köprüyü yeni kurduysan Deploy yaptığından emin ol.",appsTitle:"Uygulamalarım",appsDesc:"Sürekli güncellenen programlar; sürüm, programın canlı sayfasından okunur.",appsLoading:"Sürüm kontrol ediliyor…",appsCurrent:"Şu an açık",appsMenu:"Uygulamalar",connLimit:"Bağlantı limiti doldu (407). Bir dakika bekleyip tek kanal açmayı dene; aynı anda başka kanal ya da program açma.",formatNotFound:"Bu yayın adresi biçimi çalışmadı (404). İstersen aşağıdaki düğmeyle diğer biçimi tek seferlik dene.",tryOtherFormat:"Diğer biçimi dene"},
-nl:{hello:"Welkom 👋",whatWatch:"Wat wil je vandaag kijken?",liveTv:"Live TV",liveDesc:"Live tv-kanalen",movies:"Films",moviesDesc:"Filmarchief",series:"Series",seriesDesc:"Seriearchief",favs:"Favorieten",settings:"Instellingen",settingsDesc:"App-voorkeuren",connectTitle:"Verbind met server",username:"Gebruikersnaam",password:"Wachtwoord",m3uPh:"M3U-link (https://…)",connect:"Verbinden",connecting:"Verbinden…",loginNote:"Je gegevens blijven alleen op dit toestel. Met een brug loopt de verbinding via je eigen brug en wordt daar niet opgeslagen. Vul je eigen abonnementsgegevens in.",searchPh:"Zoeken…",nowPlaying:"Nu aan het spelen",reloadStream:"Stream verversen",goLive:"Naar live punt",bufferNote:"De stream speelt enkele seconden achter om haperingen te verbergen. Pas dit aan in Instellingen.",language:"Taal",languageDesc:"App-taal",buffer:"Buffertijd",bufferDesc:"De stream speelt zoveel seconden achter; minder haperingen, meer vertraging.",account:"Account",disconnect:"Verbinding verbreken en gegevens wissen",httpsNote:"Let op: deze pagina opent via https. Als je server http is, blokkeert de browser de rechtstreekse verbinding; vul hierboven je eigen brugadres in, dan loopt de verbinding via de brug.",notConnected:"Niet verbonden",connected:"Verbonden",fillAll:"Vul server, gebruikersnaam en wachtwoord in.",fillM3u:"Vul de M3U-link in.",badServer:"Ongeldig serveradres. Voorbeeld: http://voorbeeld.com:8080",loginFail:"Inloggen mislukt. Controleer je gegevens.",netFail:"Server niet bereikbaar. Het adres kan fout zijn, de server kan offline zijn of de browser blokkeert de verbinding (CORS). Als je server http is, vul dan bij Instellingen het brugadres in en probeer opnieuw.",welcome:"Verbinding gelukt. Kies een onderdeel om te kijken.",all:"Alles",items:"items",channels:"kanalen",noItems:"Geen inhoud om te tonen.",noResults:"Geen resultaten voor je zoekopdracht.",needLogin:"Verbind eerst met je server op het startscherm.",loading:"Laden…",loadFail:"Lijst laden mislukt. Controleer de verbinding en probeer opnieuw.",season:"Seizoen",episode:"Aflevering",favEmpty:"Nog geen favorieten. Tik op de ster naast een kanaal om toe te voegen.",playing:"Speelt af",buffering:"Laden…",recovering:"Hapering gedetecteerd, stream wordt ververst…",playFail:"Stream kon niet starten.",mixedContent:"Deze stream komt van een http-adres en de pagina is https, dus de browser blokkeert hem. Oplossing: vul bij Instellingen het brugadres in.",corsPlay:"Stream kon niet starten. Als je brugcode oud is, plak dan de nieuwe brugcode en doe Deploy. Probeer ook een ander kanaal; als alles zo is, vraag het je aanbieder.",panelBlocked:"Het panel heeft het streamverzoek via de brug geweigerd. Als de lijst wel komt maar de stream niet start, blokkeert het panel mogelijk het IP-adres van de brug. Oplossing: vraag je aanbieder om een serveradres met https (dan verbind je rechtstreeks, zonder brug) of speel de stream rechtstreeks via je eigen netwerk (thuisinternet). Als je de nieuwe brugcode hebt geplakt, probeer ook andere kanalen.",errDetail:"Foutcode",disconnected:"Verbinding verbroken, gegevens gewist.",more:"Toon meer",favCount:"items",sec:"sec",proxy:"Brugadres",proxyDesc:"Als je server http is, loopt de verbinding via je eigen brug. Leeg laten betekent rechtstreeks verbinden.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Brugadres opgeslagen. Tik nu op het startscherm opnieuw op Verbinden.",proxyCleared:"Brugadres gewist, verbinding gebeurt rechtstreeks.",proxyBad:"Ongeldig brugadres. Voorbeeld: https://svk-proxy.voorbeeld.workers.dev",tryingFormat:"Streamformaat wordt geprobeerd…",tsUnsupported:"De server geeft dit kanaal alleen in TS-formaat en deze browser kan geen TS afspelen. Vraag je aanbieder om de m3u8-uitgang (HLS) te openen.",netFailProxy:"Server ook via de brug niet bereikbaar. Controleer het brugadres en de servergegevens; als je de brug net hebt gemaakt, zorg dat je Deploy hebt gedaan.",appsTitle:"Mijn apps",appsDesc:"Programma's die steeds worden bijgewerkt; de versie wordt van de live pagina gelezen.",appsLoading:"Versie wordt gecontroleerd…",appsCurrent:"Nu open",appsMenu:"Apps",connLimit:"Verbindingslimiet bereikt (407). Wacht een minuut en open daarna één kanaal; open niet tegelijk een ander kanaal of programma.",formatNotFound:"Dit streamadresformaat werkte niet (404). Probeer desgewenst met de knop hieronder één ander formaat.",tryOtherFormat:"Probeer ander formaat"}
+tr:{hello:"Hoş Geldin 👋",whatWatch:"Bugün ne izlemek istersin?",liveTv:"Canlı TV",liveDesc:"Canlı yayın kanalları",movies:"Filmler",moviesDesc:"Film arşivi",series:"Diziler",seriesDesc:"Dizi arşivi",favs:"Favoriler",settings:"Ayarlar",settingsDesc:"Uygulama tercihleri",connectTitle:"Sunucu ile Bağlan",username:"Kullanıcı Adı",password:"Şifre",m3uPh:"M3U bağlantısı (https://…)",connect:"Bağlan",connecting:"Bağlanıyor…",loginNote:"Bilgilerin sadece bu cihazda saklanır. Köprü kullanırsan bağlantı kendi köpründen geçer, köprüde saklanmaz. Kendi aboneliğinin bilgilerini gir.",searchPh:"Ara…",nowPlaying:"Şimdi Oynuyor",reloadStream:"Yayını Tazele",goLive:"Canlı Noktaya Dön",bufferNote:"Yayın, donmayı gizlemek için birkaç saniye geriden oynar. Süreyi Ayarlar'dan değiştirebilirsin.",language:"Dil",languageDesc:"Uygulama dili",buffer:"Önbellek süresi",bufferDesc:"Yayın bu kadar saniye geriden oynar; donma azalır, canlıya gecikme artar.",account:"Hesap",disconnect:"Bağlantıyı Kes ve Bilgileri Sil",httpsNote:"Not: Bu sayfa https ile açılır. Sunucun http ise tarayıcı doğrudan bağlantıyı engeller; yukarıya kendi köprü adresini yazarsan bağlantı köprüden geçer.",notConnected:"Bağlı değil",connected:"Bağlı",fillAll:"Sunucu, kullanıcı adı ve şifreyi doldur.",fillM3u:"M3U bağlantısını yaz.",badServer:"Sunucu adresi geçersiz. Örnek: http://ornek.com:8080",loginFail:"Giriş başarısız. Bilgileri kontrol et.",netFail:"Sunucuya ulaşılamadı. Adres yanlış olabilir, sunucu kapalı olabilir ya da tarayıcı bağlantıyı engelliyor olabilir (CORS). Sunucun http ise Ayarlar bölümüne köprü adresini yazıp tekrar dene.",welcome:"Bağlantı başarılı. Bölümlerden izlemeye başlayabilirsin.",all:"Tümü",items:"içerik",channels:"kanal",noItems:"Burada gösterilecek içerik yok.",noResults:"Aramanla eşleşen sonuç yok.",needLogin:"Önce ana ekrandan sunucuna bağlan.",loading:"Yükleniyor…",loadFail:"Liste yüklenemedi. Bağlantıyı kontrol edip tekrar dene.",season:"Sezon",episode:"Bölüm",favEmpty:"Henüz favorin yok. Kanalın yanındaki yıldıza basarak ekle.",playing:"Oynuyor",buffering:"Yükleniyor…",recovering:"Donma algılandı, yayın tazeleniyor…",playFail:"Yayın açılamadı.",mixedContent:"Bu yayın http adresinden geliyor, sayfa https olduğu için tarayıcı engelliyor. Çözüm: Ayarlar bölümüne köprü adresini yaz.",corsPlay:"Yayın açılamadı. Kanal 4K veya HEVC ise bu oynatıcı çözemiyor olabilir; normal bir HD kanal dene. HD de açılmıyorsa başka kanal dene; hepsi böyleyse sağlayıcına sor.",panelBlocked:"Panel, köprü üzerinden gelen yayın isteğini reddetti. Liste geliyor ama yayın açılmıyorsa panel köprünün IP adresini engelliyor olabilir. Çözüm: sağlayıcıdan https'li sunucu adresi iste (o zaman köprüsüz doğrudan bağlanılır) ya da yayını kendi ağından (ev internetinden) doğrudan oynat. Başka kanalları da dene.",errDetail:"Hata kodu",disconnected:"Bağlantı kesildi, bilgiler silindi.",more:"Daha Fazla Göster",favCount:"içerik",sec:"sn",proxy:"Köprü adresi",proxyDesc:"Windows programında köprü gerekmez, bu alanı boş bırak; doğrudan bağlanır. Telefonda sunucun http ise bağlantı kendi köpründen geçer.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Köprü adresi kaydedildi. Şimdi ana ekrandan tekrar Bağlan de.",proxyCleared:"Köprü adresi silindi, bağlantı doğrudan yapılacak.",proxyBad:"Köprü adresi geçersiz. Örnek: https://svk-proxy.ornek.workers.dev",tryingFormat:"Yayın biçimi deneniyor…",tsUnsupported:"Sunucu bu kanalı sadece TS biçiminde veriyor ve bu tarayıcı TS oynatamıyor. Sağlayıcıdan m3u8 (HLS) çıkışını açmasını iste.",netFailProxy:"Sunucuya köprü üzerinden de ulaşılamadı. Köprü adresini ve sunucu bilgilerini kontrol et; köprüyü yeni kurduysan Deploy yaptığından emin ol.",appsTitle:"Uygulamalarım",appsDesc:"Sürekli güncellenen programlar; sürüm, programın canlı sayfasından okunur.",appsLoading:"Sürüm kontrol ediliyor…",appsCurrent:"Şu an açık",appsMenu:"Uygulamalar",connLimit:"Bağlantı limiti doldu (407). Bir dakika bekleyip tek kanal açmayı dene; aynı anda başka kanal ya da program açma.",formatNotFound:"Bu yayın adresi biçimi çalışmadı (404). İstersen aşağıdaki düğmeyle diğer biçimi tek seferlik dene.",tryOtherFormat:"Diğer biçimi dene"},
+nl:{hello:"Welkom 👋",whatWatch:"Wat wil je vandaag kijken?",liveTv:"Live TV",liveDesc:"Live tv-kanalen",movies:"Films",moviesDesc:"Filmarchief",series:"Series",seriesDesc:"Seriearchief",favs:"Favorieten",settings:"Instellingen",settingsDesc:"App-voorkeuren",connectTitle:"Verbind met server",username:"Gebruikersnaam",password:"Wachtwoord",m3uPh:"M3U-link (https://…)",connect:"Verbinden",connecting:"Verbinden…",loginNote:"Je gegevens blijven alleen op dit toestel. Met een brug loopt de verbinding via je eigen brug en wordt daar niet opgeslagen. Vul je eigen abonnementsgegevens in.",searchPh:"Zoeken…",nowPlaying:"Nu aan het spelen",reloadStream:"Stream verversen",goLive:"Naar live punt",bufferNote:"De stream speelt enkele seconden achter om haperingen te verbergen. Pas dit aan in Instellingen.",language:"Taal",languageDesc:"App-taal",buffer:"Buffertijd",bufferDesc:"De stream speelt zoveel seconden achter; minder haperingen, meer vertraging.",account:"Account",disconnect:"Verbinding verbreken en gegevens wissen",httpsNote:"Let op: deze pagina opent via https. Als je server http is, blokkeert de browser de rechtstreekse verbinding; vul hierboven je eigen brugadres in, dan loopt de verbinding via de brug.",notConnected:"Niet verbonden",connected:"Verbonden",fillAll:"Vul server, gebruikersnaam en wachtwoord in.",fillM3u:"Vul de M3U-link in.",badServer:"Ongeldig serveradres. Voorbeeld: http://voorbeeld.com:8080",loginFail:"Inloggen mislukt. Controleer je gegevens.",netFail:"Server niet bereikbaar. Het adres kan fout zijn, de server kan offline zijn of de browser blokkeert de verbinding (CORS). Als je server http is, vul dan bij Instellingen het brugadres in en probeer opnieuw.",welcome:"Verbinding gelukt. Kies een onderdeel om te kijken.",all:"Alles",items:"items",channels:"kanalen",noItems:"Geen inhoud om te tonen.",noResults:"Geen resultaten voor je zoekopdracht.",needLogin:"Verbind eerst met je server op het startscherm.",loading:"Laden…",loadFail:"Lijst laden mislukt. Controleer de verbinding en probeer opnieuw.",season:"Seizoen",episode:"Aflevering",favEmpty:"Nog geen favorieten. Tik op de ster naast een kanaal om toe te voegen.",playing:"Speelt af",buffering:"Laden…",recovering:"Hapering gedetecteerd, stream wordt ververst…",playFail:"Stream kon niet starten.",mixedContent:"Deze stream komt van een http-adres en de pagina is https, dus de browser blokkeert hem. Oplossing: vul bij Instellingen het brugadres in.",corsPlay:"Stream kon niet starten. Als het kanaal 4K of HEVC is, kan deze speler het mogelijk niet decoderen; probeer een normaal HD-kanaal. Probeer ook een ander kanaal; als alles zo is, vraag het je aanbieder.",panelBlocked:"Het panel heeft het streamverzoek via de brug geweigerd. Als de lijst wel komt maar de stream niet start, blokkeert het panel mogelijk het IP-adres van de brug. Oplossing: vraag je aanbieder om een serveradres met https (dan verbind je rechtstreeks, zonder brug) of speel de stream rechtstreeks via je eigen netwerk (thuisinternet). Probeer ook andere kanalen.",errDetail:"Foutcode",disconnected:"Verbinding verbroken, gegevens gewist.",more:"Toon meer",favCount:"items",sec:"sec",proxy:"Brugadres",proxyDesc:"In het Windows-programma is geen brug nodig, laat dit veld leeg; de verbinding is rechtstreeks. Op de telefoon loopt de verbinding bij een http-server via je eigen brug.",proxyPh:"https://svk-proxy.…workers.dev",proxySaved:"Brugadres opgeslagen. Tik nu op het startscherm opnieuw op Verbinden.",proxyCleared:"Brugadres gewist, verbinding gebeurt rechtstreeks.",proxyBad:"Ongeldig brugadres. Voorbeeld: https://svk-proxy.voorbeeld.workers.dev",tryingFormat:"Streamformaat wordt geprobeerd…",tsUnsupported:"De server geeft dit kanaal alleen in TS-formaat en deze browser kan geen TS afspelen. Vraag je aanbieder om de m3u8-uitgang (HLS) te openen.",netFailProxy:"Server ook via de brug niet bereikbaar. Controleer het brugadres en de servergegevens; als je de brug net hebt gemaakt, zorg dat je Deploy hebt gedaan.",appsTitle:"Mijn apps",appsDesc:"Programma's die steeds worden bijgewerkt; de versie wordt van de live pagina gelezen.",appsLoading:"Versie wordt gecontroleerd…",appsCurrent:"Nu open",appsMenu:"Apps",connLimit:"Verbindingslimiet bereikt (407). Wacht een minuut en open daarna één kanaal; open niet tegelijk een ander kanaal of programma.",formatNotFound:"Dit streamadresformaat werkte niet (404). Probeer desgewenst met de knop hieronder één ander formaat.",tryOtherFormat:"Probeer ander formaat"}
 };
-var APP_VERSION="0.2.5";
+
+Object.assign(I18N.tr,{home:"Ana Sayfa",recent:"Son İzlenenler",themes:"Temalar",themesDesc:"Hazır tema seç veya kendi temanı oluştur.",menu:"Menü",watchGroup:"İZLE",appGroup:"UYGULAMA",sideNote:"Bilgilerin sadece bu cihazda saklanır.",continueWatching:"Kaldığın Yerden Devam Et",recentEmpty:"Henüz izlediğin bir şey yok.",sortProvider:"Sağlayıcı sırası",sortAz:"A–Z",sortFavs:"Favoriler önce",sortQuality:"Kaliteye göre",sortCustom:"Kendi sıram",editOrder:"Sırayı düzenle",doneOrder:"Düzenlemeyi bitir",resetOrder:"Sıfırla",manageCats:"Kategori Düzeni",hideCat:"Gizle",showCat:"Göster",pinCat:"Sabitle",unpinCat:"Sabitlemeyi kaldır",moveUp:"Yukarı taşı",moveDown:"Aşağı taşı",preview:"Önizleme",nowLabel:"Şimdi",nextLabel:"Sonra",noEpg:"Program bilgisi yok. İzlemek için kanala bas.",playNow:"İzle",prevChannel:"Önceki Kanal",nextChannel:"Sonraki Kanal",channelList:"Kanal Listesi",fullscreen:"Tam Ekran",close:"Kapat",audioTrack:"Ses İzi",subtitleTrack:"Altyazı",noTracks:"İz yok",bufferShort:"Önbellek",customTheme:"Kendi Temam",accentColor:"Ana Renk",accentDesc:"Düğmeler ve vurgular bu rengi kullanır.",corner:"Köşe Şekli",cornerDesc:"Kartların köşe yuvarlaklığı.",layout:"Yerleşim",layoutDesc:"Liste ve afiş görünümü.",layoutCards:"Kartlı",layoutList:"Liste + Önizleme",layoutEpg:"EPG Izgara",layoutCinema:"Sinema",saveTheme:"Temayı Kaydet",exportTheme:"Dışa Aktar",importTheme:"İçe Aktar",resetTheme:"Sıfırla",themeSaved:"Tema kaydedildi.",themeImported:"Tema içe aktarıldı.",themeBad:"Tema dosyası okunamadı.",themeReset:"Tema sıfırlandı.",hevcHint:"Bu kanal 4K/HEVC olabilir ve bu oynatıcı çözemeyebilir. Normal bir HD kanal dene.",orderReset:"Sıralama sıfırlandı.",catUpdated:"Kategori düzeni kaydedildi.",noPrevNext:"Bu listede başka kanal yok.",volume:"Ses",themeGece:"Gece Laciverti",themeSinema:"Sinema Siyahı",themeNeon:"Mor Neon",themeOcean:"Ocean",themeOrman:"Orman",themeGun:"Gün Batımı",themeAcik:"Açık Tema",themeKontrast:"Yüksek Kontrast",themeCustomName:"Özel Tema",liveNow:"Canlı Yayın",movieQuality:"Film Arşivi",seriesNew:"Yeni Bölümler"});
+Object.assign(I18N.nl,{home:"Start",recent:"Recent bekeken",themes:"Thema's",themesDesc:"Kies een klaar thema of maak je eigen thema.",menu:"Menu",watchGroup:"KIJKEN",appGroup:"APP",sideNote:"Je gegevens blijven alleen op dit toestel.",continueWatching:"Verder kijken",recentEmpty:"Je hebt nog niets bekeken.",sortProvider:"Volgorde van aanbieder",sortAz:"A–Z",sortFavs:"Favorieten eerst",sortQuality:"Op kwaliteit",sortCustom:"Mijn volgorde",editOrder:"Volgorde aanpassen",doneOrder:"Aanpassen klaar",resetOrder:"Resetten",manageCats:"Categorievolgorde",hideCat:"Verbergen",showCat:"Tonen",pinCat:"Vastzetten",unpinCat:"Losmaken",moveUp:"Omhoog",moveDown:"Omlaag",preview:"Voorbeeld",nowLabel:"Nu",nextLabel:"Hierna",noEpg:"Geen programmainfo. Tik op het kanaal om te kijken.",playNow:"Kijken",prevChannel:"Vorig kanaal",nextChannel:"Volgend kanaal",channelList:"Kanalenlijst",fullscreen:"Volledig scherm",close:"Sluiten",audioTrack:"Audiotrack",subtitleTrack:"Ondertiteling",noTracks:"Geen tracks",bufferShort:"Buffer",customTheme:"Mijn thema",accentColor:"Accentkleur",accentDesc:"Knoppen en accenten gebruiken deze kleur.",corner:"Hoekvorm",cornerDesc:"Ronding van de kaarten.",layout:"Lay-out",layoutDesc:"Lijst- en posterview.",layoutCards:"Kaarten",layoutList:"Lijst + voorbeeld",layoutEpg:"EPG-raster",layoutCinema:"Cinema",saveTheme:"Thema opslaan",exportTheme:"Exporteren",importTheme:"Importeren",resetTheme:"Resetten",themeSaved:"Thema opgeslagen.",themeImported:"Thema geïmporteerd.",themeBad:"Themabestand kon niet worden gelezen.",themeReset:"Thema gereset.",hevcHint:"Dit kanaal kan 4K/HEVC zijn en deze speler kan het mogelijk niet decoderen. Probeer een normaal HD-kanaal.",orderReset:"Volgorde gereset.",catUpdated:"Categorievolgorde opgeslagen.",noPrevNext:"Geen ander kanaal in deze lijst.",volume:"Geluid",themeGece:"Nachtblauw",themeSinema:"Cinema zwart",themeNeon:"Paars neon",themeOcean:"Ocean",themeOrman:"Bos",themeGun:"Zonsondergang",themeAcik:"Licht thema",themeKontrast:"Hoog contrast",themeCustomName:"Eigen thema",liveNow:"Live uitzending",movieQuality:"Filmarchief",seriesNew:"Nieuwe afleveringen"});
+
+Object.assign(I18N.tr,{accountDesc:"Giriş ve hesap bilgileri",accountInfo:"Hesap Bilgileri",acctUser:"Kullanıcı Adı",acctStatus:"Hesap Durumu",acctExpiry:"Bitiş Tarihi",acctDaysLeft:"Kalan Gün",acctMaxConn:"Maksimum Bağlantı",acctActiveConn:"Aktif Bağlantı",acctServer:"Sunucu",acctType:"Bağlantı Türü",acctNoInfo:"Sağlayıcı bu bilgiyi vermiyor",acctActive:"Aktif",acctExpired:"Süresi dolmuş",acctTrial:"Deneme",acctUnknown:"Bilinmiyor",daysUnit:"gün",unlimited:"Sınırsız"});
+Object.assign(I18N.nl,{accountDesc:"Inlog- en accountgegevens",accountInfo:"Accountgegevens",acctUser:"Gebruikersnaam",acctStatus:"Accountstatus",acctExpiry:"Vervaldatum",acctDaysLeft:"Resterende dagen",acctMaxConn:"Max. verbindingen",acctActiveConn:"Actieve verbindingen",acctServer:"Server",acctType:"Verbindingstype",acctNoInfo:"De aanbieder geeft deze info niet",acctActive:"Actief",acctExpired:"Verlopen",acctTrial:"Proef",acctUnknown:"Onbekend",daysUnit:"dagen",unlimited:"Onbeperkt"});
+Object.assign(I18N.tr,{advanced:"Gelişmiş",panelAutoTag:"Panelden otomatik",configService:"Yönetim paneli adresi",configServicePh:"https://svk-panel.…workers.dev",saveAndRefreshConfig:"Panel Adresini Kaydet ve Yenile",manualXtream:"Manuel Xtream",manualServerPh:"http://ornek.com:8080",connectManualXtream:"Manuel Xtream ile Bağlan",connectM3u:"M3U ile Bağlan",fillUserPass:"Kullanıcı adı ve şifreyi doldur.",configNotSet:"Yönetim paneli adresi henüz girilmedi. Gelişmiş bölümünden bir kez gir veya manuel bağlan.",configLoading:"Sunucu bilgisi panelden alınıyor…",configReady:"Sunucu hazır. Kullanıcı adı ve şifrenle bağlanabilirsin.",configCached:"Panele ulaşılamadı; son bilinen sunucu bilgisi kullanılıyor.",configInvalid:"Panelden gelen sunucu bilgisi geçersiz. Gelişmiş bölümünden manuel bağlanabilirsin.",configInactive:"Panelde aktif sunucu yok. Gelişmiş bölümünden manuel bağlanabilirsin.",configSaved:"Panel adresi kaydedildi ve sunucu bilgisi yenilendi.",configBadAddress:"Panel adresi geçersiz. Örnek: https://svk-panel.ornek.workers.dev",configCleared:"Panel adresi silindi. Manuel bağlantı kullanabilirsin.",configVersion:"Panel yapılandırması",configUpdated:"Son güncelleme",manualServer:"Manuel sunucu",panelServer:"Panel sunucusu",updateRequired:"Bu sürüm artık desteklenmiyor. Devam etmek için SvkPlay'i güncelle.",updateAvailable:"Yeni SvkPlay sürümü gerekli olabilir. Sorun yaşarsan programı güncelle.",announcement:"Duyuru"});
+Object.assign(I18N.nl,{advanced:"Geavanceerd",panelAutoTag:"Automatisch via panel",configService:"Adres van beheerpanel",configServicePh:"https://svk-panel.…workers.dev",saveAndRefreshConfig:"Paneladres opslaan en vernieuwen",manualXtream:"Handmatige Xtream",manualServerPh:"http://voorbeeld.com:8080",connectManualXtream:"Verbinden met handmatige Xtream",connectM3u:"Verbinden met M3U",fillUserPass:"Vul gebruikersnaam en wachtwoord in.",configNotSet:"Het adres van het beheerpanel is nog niet ingevuld. Vul het één keer in bij Geavanceerd of verbind handmatig.",configLoading:"Serverinfo wordt uit het panel gehaald…",configReady:"Server klaar. Je kunt verbinden met je gebruikersnaam en wachtwoord.",configCached:"Panel niet bereikbaar; de laatst bekende serverinfo wordt gebruikt.",configInvalid:"De serverinfo uit het panel is ongeldig. Je kunt handmatig verbinden bij Geavanceerd.",configInactive:"Er is geen actieve server in het panel. Je kunt handmatig verbinden bij Geavanceerd.",configSaved:"Paneladres opgeslagen en serverinfo vernieuwd.",configBadAddress:"Ongeldig paneladres. Voorbeeld: https://svk-panel.voorbeeld.workers.dev",configCleared:"Paneladres gewist. Je kunt handmatig verbinden.",configVersion:"Panelconfiguratie",configUpdated:"Laatste update",manualServer:"Handmatige server",panelServer:"Panelserver",updateRequired:"Deze versie wordt niet meer ondersteund. Werk SvkPlay bij om verder te gaan.",updateAvailable:"Er kan een nieuwe SvkPlay-versie nodig zijn. Werk het programma bij als je problemen hebt.",announcement:"Mededeling"});
+Object.assign(I18N.tr,{categories:"Kategoriler",categorySearchPh:"Kategori ara…",allChannels:"TÜMÜ",favouritesUpper:"FAVORİLER",channelsHistory:"KANAL GEÇMİŞİ",newAdded:"Yeni Eklenenler",newBadge:"YENİ",listView:"Liste",gridView:"Izgara",autoUpdate:"Otomatik liste güncelleme",autoUpdateDesc:"Program açıkken ve açılışta süresi dolmuşsa liste sessizce yenilenir.",updateStartup:"Açılışta kontrol et",updateDaily:"Her gün",update6h:"6 saatte bir",updateOff:"Kapalı",catalog:"Katalog",catalogDesc:"Eski liste, yenisi başarıyla gelene kadar kullanılabilir kalır.",refreshCatalog:"Listeyi Şimdi Güncelle",catalogUpdating:"Liste güncelleniyor… Eski liste kullanılabilir.",catalogUpdated:"Liste güncellendi.",catalogUpdateFailed:"Liste güncellenemedi; eski liste korundu.",lastUpdate:"Son güncelleme",neverUpdated:"Henüz güncellenmedi",newItemsFound:"yeni içerik bulundu",noNewItems:"Yeni içerik yok."});
+Object.assign(I18N.nl,{categories:"Categorieën",categorySearchPh:"Categorie zoeken…",allChannels:"ALLES",favouritesUpper:"FAVORIETEN",channelsHistory:"KANAALGESCHIEDENIS",newAdded:"Nieuw toegevoegd",newBadge:"NIEUW",listView:"Lijst",gridView:"Raster",autoUpdate:"Automatische lijstupdate",autoUpdateDesc:"Terwijl het programma open is en bij het openen als de tijd verstreken is, wordt de lijst stil vernieuwd.",updateStartup:"Controleren bij openen",updateDaily:"Elke dag",update6h:"Elke 6 uur",updateOff:"Uit",catalog:"Catalogus",catalogDesc:"De oude lijst blijft bruikbaar tot de nieuwe succesvol is geladen.",refreshCatalog:"Lijst nu bijwerken",catalogUpdating:"Lijst wordt bijgewerkt… De oude lijst blijft bruikbaar.",catalogUpdated:"Lijst bijgewerkt.",catalogUpdateFailed:"Lijst bijwerken mislukt; de oude lijst is behouden.",lastUpdate:"Laatste update",neverUpdated:"Nog niet bijgewerkt",newItemsFound:"nieuwe items gevonden",noNewItems:"Geen nieuwe items."});
+var APP_VERSION="0.3.0";
 var lang=localStorage.getItem("svk_lang")||"tr";
 function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.tr[k]||k;}
 function applyLang(){
@@ -238,7 +517,9 @@ function applyLang(){
   var ba=$("btn-apps");if(ba)ba.setAttribute("aria-label",t("appsMenu"));
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.getAttribute("data-i18n-ph"));});
-  updateAcct(); updateFavCount();
+  updateAcct(); updateFavCount(); renderThemeGrid(); renderContinue(); updateAccountInfo(); updateNav(); renderRemoteConfig(); renderCatalogMeta(); renderNewBox(); updateLiveViewButton();
+  var sm=$("sortMode");if(sm)sm.value=sortMode;
+  var eb=$("btn-edit-order");if(eb)eb.textContent=t(editOrder?"doneOrder":"editOrder");
 }
 /* ---------- durum ---------- */
 var creds=null; try{creds=JSON.parse(localStorage.getItem("svk_creds")||"null");}catch(e){}
@@ -259,20 +540,396 @@ function proxify(url){
   return proxyBase+"/?u="+encodeURIComponent(url)+"&app=svkplay";
 }
 var favs=[]; try{favs=JSON.parse(localStorage.getItem("svk_favs")||"[]");}catch(e){}
+
+
+/* ---------- yönetim paneli / uzak yapılandırma ---------- */
+/* Deploy sonrası istenirse tek merkezi varsayılan buraya yazılır.
+   Boş bırakılırsa adres Hesap → Gelişmiş bölümünden bir kez girilir. */
+var DEFAULT_CONFIG_SERVICE_URL="";
+var configServiceUrl=localStorage.getItem("svk_config_service")||DEFAULT_CONFIG_SERVICE_URL;
+var remoteConfig=null;
+try{remoteConfig=JSON.parse(localStorage.getItem("svk_remote_config")||"null");}catch(e){remoteConfig=null;}
+var configStatus=remoteConfig?"cached":"not-set";
+var configFetchPromise=null,configLastFetch=0;
+function normConfigServiceUrl(s){
+  s=String(s||"").trim().replace(/\/+$/,"");
+  if(!s)return "";
+  if(!/^https?:\/\//i.test(s))s="https://"+s;
+  try{
+    var u=new URL(s);
+    if((u.protocol!=="https:"&&u.protocol!=="http:")||u.hostname.indexOf(".")<0||u.username||u.password)return null;
+    var path=u.pathname.replace(/\/+$/,"");
+    path=path.replace(/\/(config|admin|api\/config)$/i,"");
+    return u.protocol+"//"+u.host+path;
+  }catch(e){return null;}
+}
+function cleanText(v,max){return String(v==null?"":v).trim().slice(0,max||300);}
+function cleanHttpsUrl(v){
+  v=cleanText(v,1000);if(!v)return "";
+  try{var u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";}catch(e){return "";}
+}
+function validateRemoteConfig(raw){
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
+  if(Number(raw.schemaVersion||1)!==1)return null;
+  if(!Array.isArray(raw.servers)||raw.servers.length>50)return null;
+  var servers=[];
+  for(var i=0;i<raw.servers.length;i++){
+    var x=raw.servers[i]||{};
+    var main=normServer(x.url||x.server||"");
+    if(!main)return null;
+    var backups=[],seen={};seen[main]=1;
+    var rawBackups=Array.isArray(x.backups)?x.backups:[];
+    if(rawBackups.length>10)return null;
+    for(var j=0;j<rawBackups.length;j++){
+      var b=normServer(rawBackups[j]);if(!b)return null;
+      if(!seen[b]){seen[b]=1;backups.push(b);}
+    }
+    servers.push({
+      id:cleanText(x.id||("server-"+(i+1)),80)||("server-"+(i+1)),
+      name:cleanText(x.name||("SvkPlay "+(i+1)),100)||("SvkPlay "+(i+1)),
+      url:main,backups:backups,active:x.active!==false,
+      priority:Number.isFinite(Number(x.priority))?Number(x.priority):i+1,
+      logoUrl:cleanHttpsUrl(x.logoUrl||"")
+    });
+  }
+  var ann=raw.announcement&&typeof raw.announcement==="object"?raw.announcement:{};
+  if(typeof raw.announcement==="string")ann={enabled:!!raw.announcement,textTr:raw.announcement,textNl:raw.announcement};
+  return {
+    schemaVersion:1,
+    version:cleanText(raw.version||"1",40)||"1",
+    updatedAt:cleanText(raw.updatedAt||"",60),
+    logoUrl:cleanHttpsUrl(raw.logoUrl||""),
+    announcement:{enabled:ann.enabled===true,textTr:cleanText(ann.textTr||ann.text||"",600),textNl:cleanText(ann.textNl||ann.text||"",600)},
+    minAppVersion:cleanText(raw.minAppVersion||"",20),
+    forceUpdate:raw.forceUpdate===true,
+    servers:servers
+  };
+}
+remoteConfig=validateRemoteConfig(remoteConfig);
+if(!remoteConfig&&localStorage.getItem("svk_remote_config")){try{localStorage.removeItem("svk_remote_config");}catch(e){}}
+function activePanelServers(){
+  if(!remoteConfig)return[];
+  return remoteConfig.servers.filter(function(x){return x.active;}).sort(function(a,b){return a.priority-b.priority;});
+}
+function panelCandidates(){
+  var out=[];
+  activePanelServers().forEach(function(srv){
+    [srv.url].concat(srv.backups||[]).forEach(function(url){
+      if(!out.some(function(x){return x.url===url;}))out.push({url:url,name:srv.name,id:srv.id,logoUrl:srv.logoUrl||remoteConfig.logoUrl||""});
+    });
+  });
+  return out;
+}
+function compareVersions(a,b){
+  var pa=String(a||"0").replace(/^v/i,"").split(".").map(function(x){return parseInt(x,10)||0;});
+  var pb=String(b||"0").replace(/^v/i,"").split(".").map(function(x){return parseInt(x,10)||0;});
+  for(var i=0;i<Math.max(pa.length,pb.length);i++){
+    if((pa[i]||0)>(pb[i]||0))return 1;
+    if((pa[i]||0)<(pb[i]||0))return -1;
+  }
+  return 0;
+}
+function updateBlockReason(){
+  if(!remoteConfig||!remoteConfig.minAppVersion)return "";
+  if(compareVersions(APP_VERSION,remoteConfig.minAppVersion)>=0)return "";
+  return remoteConfig.forceUpdate?"required":"available";
+}
+function announcementText(){
+  if(!remoteConfig||!remoteConfig.announcement.enabled)return "";
+  return lang==="nl"?(remoteConfig.announcement.textNl||remoteConfig.announcement.textTr):(remoteConfig.announcement.textTr||remoteConfig.announcement.textNl);
+}
+function renderRemoteConfig(){
+  var first=activePanelServers()[0];
+  var nameEl=$("serverName"),stateEl=$("serverState"),box=$("serverStatus"),logoEl=$("serverLogo"),meta=$("configMeta");
+  var ann=announcementText(),block=updateBlockReason();
+  var annText=ann||(block==="required"?t("updateRequired"):block==="available"?t("updateAvailable"):"");
+  ["announcementBar","accountAnnouncement"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    el.textContent=annText;
+    el.className="announcement"+(annText?" show":"")+(block==="required"?" force":"");
+  });
+  if(nameEl)nameEl.textContent=first?first.name:"SvkPlay";
+  var logo=(first&&first.logoUrl)||(remoteConfig&&remoteConfig.logoUrl)||"";
+  if(logoEl){
+    if(logo){logoEl.innerHTML='<img alt="" src="'+esc(logo)+'">';var img=logoEl.querySelector("img");if(img)img.onerror=function(){logoEl.textContent="▶";};}
+    else logoEl.textContent="▶";
+  }
+  var stateKey="configNotSet",cls="warn";
+  if(configStatus==="loading"){stateKey="configLoading";cls="warn";}
+  else if(first&&configStatus==="online"){stateKey="configReady";cls="ready";}
+  else if(first&&configStatus==="cached"){stateKey="configCached";cls="warn";}
+  else if(configStatus==="invalid"){stateKey="configInvalid";cls="bad";}
+  else if(remoteConfig&&!first){stateKey="configInactive";cls="bad";}
+  else if(configServiceUrl&&configStatus==="error"){stateKey=first?"configCached":"configInvalid";cls=first?"warn":"bad";}
+  if(stateEl)stateEl.textContent=t(stateKey);
+  if(box)box.className="serverStatus "+cls;
+  if(meta){
+    meta.textContent=remoteConfig?(t("configVersion")+": "+remoteConfig.version+(remoteConfig.updatedAt?" · "+t("configUpdated")+": "+remoteConfig.updatedAt:"")):"";
+  }
+  var input=$("in-config-service");
+  if(input&&document.activeElement!==input)input.value=configServiceUrl||"";
+}
+function fetchRemoteConfig(force){
+  if(!configServiceUrl){configStatus=remoteConfig?"cached":"not-set";renderRemoteConfig();return Promise.resolve(remoteConfig);}
+  if(configFetchPromise)return configFetchPromise;
+  if(!force&&Date.now()-configLastFetch<60000&&remoteConfig){renderRemoteConfig();return Promise.resolve(remoteConfig);}
+  configStatus="loading";renderRemoteConfig();
+  var ctrl=null,timer=null,opts={cache:"no-store",headers:{"Accept":"application/json"}};
+  if(window.AbortController){ctrl=new AbortController();opts.signal=ctrl.signal;timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},9000);}
+  configFetchPromise=fetch(configServiceUrl+"/config",opts).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  }).then(function(raw){
+    var cfg=validateRemoteConfig(raw);
+    if(!cfg){configStatus="invalid";renderRemoteConfig();return remoteConfig;}
+    remoteConfig=cfg;configStatus="online";configLastFetch=Date.now();
+    try{localStorage.setItem("svk_remote_config",JSON.stringify(remoteConfig));}catch(e){}
+    renderRemoteConfig();return remoteConfig;
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    configStatus=remoteConfig?"cached":"error";configLastFetch=Date.now();renderRemoteConfig();return remoteConfig;
+  }).then(function(cfg){configFetchPromise=null;return cfg;});
+  return configFetchPromise;
+}
+function saveConfigService(){
+  var raw=$("in-config-service").value.trim();
+  if(!raw){
+    configServiceUrl="";try{localStorage.removeItem("svk_config_service");}catch(e){}
+    configStatus=remoteConfig?"cached":"not-set";renderRemoteConfig();msg("configMsg",t("configCleared"),"ok");return Promise.resolve(remoteConfig);
+  }
+  var n=normConfigServiceUrl(raw);
+  if(!n){msg("configMsg",t("configBadAddress"),"err");return Promise.resolve(remoteConfig);}
+  configServiceUrl=n;$("in-config-service").value=n;
+  try{localStorage.setItem("svk_config_service",n);}catch(e){}
+  configLastFetch=0;
+  return fetchRemoteConfig(true).then(function(){
+    msg("configMsg",t(configStatus==="online"?"configSaved":configStatus==="invalid"?"configInvalid":"configCached"),configStatus==="online"?"ok":"warn");
+    return remoteConfig;
+  });
+}
+
+/* ---------- v0.3.0 tema / son izlenen / sıralama durumu ---------- */
+var THEMES={
+ gece:{nameKey:"themeGece",vars:{"--bg":"#050a2e","--card":"#0d1747","--card2":"#14205c","--panel":"rgba(10,16,54,.9)","--field":"rgba(7,11,40,.88)","--chip":"rgba(18,27,76,.82)","--txt":"#f7f8ff","--mut":"#aebcf0","--line":"rgba(140,160,255,.25)","--blue":"#2f7bff","--vio":"#7b3cff","--accent":"#2f7bff"}},
+ sinema:{nameKey:"themeSinema",vars:{"--bg":"#030405","--card":"#15181d","--card2":"#1d2128","--panel":"rgba(13,15,19,.94)","--field":"rgba(8,9,12,.92)","--chip":"rgba(28,32,40,.9)","--txt":"#ffffff","--mut":"#a7adb8","--line":"rgba(255,255,255,.14)","--blue":"#e50914","--vio":"#7f1d1d","--accent":"#e50914"}},
+ neon:{nameKey:"themeNeon",vars:{"--bg":"#160b2e","--card":"#2c1754","--card2":"#3a1f6b","--panel":"rgba(33,16,63,.92)","--field":"rgba(24,10,48,.9)","--chip":"rgba(52,28,96,.88)","--txt":"#ffffff","--mut":"#c9b8ec","--line":"rgba(216,180,254,.28)","--blue":"#a855f7","--vio":"#ec4899","--accent":"#a855f7"}},
+ ocean:{nameKey:"themeOcean",vars:{"--bg":"#042f3e","--card":"#0a5268","--card2":"#0d657f","--panel":"rgba(6,64,82,.92)","--field":"rgba(4,44,58,.9)","--chip":"rgba(10,82,104,.88)","--txt":"#f0fdff","--mut":"#a5d8e6","--line":"rgba(103,232,249,.28)","--blue":"#06b6d4","--vio":"#2563eb","--accent":"#06b6d4"}},
+ orman:{nameKey:"themeOrman",vars:{"--bg":"#0c2118","--card":"#18402f","--card2":"#1f513c","--panel":"rgba(18,49,36,.92)","--field":"rgba(10,34,24,.9)","--chip":"rgba(28,74,54,.88)","--txt":"#f0fdf4","--mut":"#a9cbb8","--line":"rgba(134,239,172,.25)","--blue":"#22c55e","--vio":"#84cc16","--accent":"#22c55e"}},
+ gun:{nameKey:"themeGun",vars:{"--bg":"#2b1220","--card":"#4b213c","--card2":"#5d2a4a","--panel":"rgba(59,24,48,.92)","--field":"rgba(43,16,34,.9)","--chip":"rgba(82,38,66,.88)","--txt":"#fff7ed","--mut":"#e7b8c9","--line":"rgba(253,186,116,.28)","--blue":"#f97316","--vio":"#db2777","--accent":"#f97316"}},
+ acik:{nameKey:"themeAcik",vars:{"--bg":"#eef4fb","--card":"#ffffff","--card2":"#e3edfb","--panel":"rgba(255,255,255,.94)","--field":"rgba(255,255,255,.96)","--chip":"rgba(226,237,251,.95)","--txt":"#10233c","--mut":"#5b718c","--line":"rgba(37,99,235,.2)","--blue":"#1477e6","--vio":"#7c3aed","--accent":"#1477e6"}},
+ kontrast:{nameKey:"themeKontrast",vars:{"--bg":"#000000","--card":"#111111","--card2":"#1c1c1c","--panel":"rgba(0,0,0,.96)","--field":"rgba(10,10,10,.96)","--chip":"rgba(24,24,24,.96)","--txt":"#ffffff","--mut":"#e5e5e5","--line":"rgba(255,255,255,.65)","--blue":"#facc15","--vio":"#f97316","--accent":"#facc15"}}
+};
+var themeState={id:"gece",accent:"",radius:22,layout:"cards"};
+try{var _ts=JSON.parse(localStorage.getItem("svk_theme")||"null");if(_ts&&THEMES[_ts.id])themeState=Object.assign(themeState,_ts);}catch(e){}
+function applyTheme(save){
+  var th=THEMES[themeState.id]||THEMES.gece,root=document.documentElement;
+  Object.keys(th.vars).forEach(function(k){root.style.setProperty(k,th.vars[k]);});
+  if(themeState.accent){root.style.setProperty("--accent",themeState.accent);root.style.setProperty("--blue",themeState.accent);}
+  root.style.setProperty("--radius",(themeState.radius||22)+"px");
+  var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",th.vars["--bg"]);
+  if(save!==false){try{localStorage.setItem("svk_theme",JSON.stringify(themeState));}catch(e){}}
+  renderThemeGrid();updateListLayoutClass();
+}
+function renderThemeGrid(){
+  var g=$("themeGrid");if(!g)return;
+  g.innerHTML=Object.keys(THEMES).map(function(id){
+    var th=THEMES[id];
+    return '<button class="themeCard'+(themeState.id===id?" sel":"")+'" data-theme="'+id+'" style="background:linear-gradient(145deg,'+th.vars["--card2"]+','+th.vars["--blue"]+' 130%)"><b>'+esc(t(th.nameKey))+'</b><span>SvkPlay</span></button>';
+  }).join("");
+  g.querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){themeState.id=b.getAttribute("data-theme");themeState.accent="";var ca=$("customAccent");if(ca)ca.value=THEMES[themeState.id].vars["--accent"];applyTheme(true);};});
+  var tag=$("themeNameTag");if(tag)tag.textContent=t(THEMES[themeState.id].nameKey);
+  var ca=$("customAccent");if(ca)ca.value=themeState.accent||THEMES[themeState.id].vars["--accent"];
+  var cr=$("customRadius");if(cr)cr.value=themeState.radius;
+  var lm=$("layoutMode");if(lm)lm.value=themeState.layout;
+}
+var recent=[];try{recent=JSON.parse(localStorage.getItem("svk_recent")||"[]");}catch(e){}
+var progress={};try{progress=JSON.parse(localStorage.getItem("svk_progress")||"{}");}catch(e){}
+function slimItem(i){return{id:i.id,name:i.name,cat:i.cat||"",catId:i.catId||"",logo:i.logo||"",url:i.url||"",kind:i.kind,ext:i.ext||"",seriesId:i.seriesId||"",rawId:i.rawId||""};}
+function addRecent(item){
+  if(!item||!item.id)return;
+  recent=recent.filter(function(r){return r.id!==item.id;});
+  recent.unshift(Object.assign(slimItem(item),{at:Date.now()}));
+  recent=recent.slice(0,40);
+  try{localStorage.setItem("svk_recent",JSON.stringify(recent));}catch(e){}
+  renderContinue();
+}
+function saveProgress(){
+  var v=$("video");if(!curItem||curItem.kind==="live"||!v||!v.currentTime)return;
+  progress[curItem.id]={at:v.currentTime,dur:v.duration||0,updated:Date.now()};
+  try{localStorage.setItem("svk_progress",JSON.stringify(progress));}catch(e){}
+}
+function resumeAtFor(item){
+  var p=item&&progress[item.id];if(!p||!p.at||p.at<10)return 0;
+  if(p.dur&&p.at>p.dur-20)return 0;
+  return p.at;
+}
+function renderContinue(){
+  var box=$("continueBox"),row=$("continueRow");if(!box||!row)return;
+  var items=recent.slice(0,4);
+  box.style.display=items.length?"":"none";
+  row.innerHTML=items.map(function(i){
+    var img=i.logo?'<img src="'+esc(proxify(i.logo))+'" alt="" onerror="this.outerHTML=\'<span class=&quot;ph&quot;>▶</span>\'">':'<span class="ph">▶</span>';
+    var p=progress[i.id],sub=i.cat||"";
+    if(p&&p.at&&i.kind!=="live")sub=(sub?sub+" · ":"")+Math.max(1,Math.round(p.at/60))+" dk";
+    return '<button class="continueItem" data-recent="'+esc(i.id)+'">'+img+'<span><span class="nm">'+esc(i.name)+'</span><div class="ct">'+esc(sub)+'</div></span></button>';
+  }).join("");
+  row.querySelectorAll("[data-recent]").forEach(function(b){b.onclick=function(){
+    var it=recent.filter(function(r){return r.id===b.getAttribute("data-recent");})[0];if(!it)return;
+    if(it.kind==="series"&&it.seriesId&&creds&&creds.type==="xtream")openSeries(it);else play(it);
+  };});
+}
+var sortMode=localStorage.getItem("svk_sort")||"provider";
+var editOrder=false;
+var customOrder={};try{customOrder=JSON.parse(localStorage.getItem("svk_custom_order")||"{}");}catch(e){}
+var catPrefs={};try{catPrefs=JSON.parse(localStorage.getItem("svk_cat_prefs")||"{}");}catch(e){}
+var liveViewMode=localStorage.getItem("svk_live_view")||"list";
+var catQuery="";
+var autoUpdateMode=localStorage.getItem("svk_auto_update")||"daily";
+if(["startup","daily","6h","off"].indexOf(autoUpdateMode)<0)autoUpdateMode="daily";
+var catalogMeta={lastUpdated:0,lastAttempt:0,newCounts:{live:0,movies:0,series:0}};
+try{catalogMeta=Object.assign(catalogMeta,JSON.parse(localStorage.getItem("svk_catalog_meta")||"{}"));}catch(e){}
+var catalogSeen={accountKey:"",ids:{live:[],movies:[],series:[]},firstSeen:{}};
+try{catalogSeen=Object.assign(catalogSeen,JSON.parse(localStorage.getItem("svk_catalog_seen")||"{}"));}catch(e){}
+var catalogUpdating=false,catalogTimer=null,epgCache={},epgLoading={};
+function orderKey(){return curSection+":"+(curCat||"all");}
+function qualityScore(name){
+  var n=String(name||"").toUpperCase();
+  if(/4K|2160|UHD/.test(n))return 0;
+  if(/HEVC|H\.?265/.test(n))return 1;
+  if(/FHD|1080/.test(n))return 2;
+  if(/\bHD\b|720/.test(n))return 3;
+  if(/\bSD\b|480/.test(n))return 4;
+  return 5;
+}
+function sortItems(items){
+  var arr=items.slice();
+  if(sortMode==="az")arr.sort(function(a,b){return a.name.localeCompare(b.name,lang==="nl"?"nl":"tr");});
+  else if(sortMode==="favs")arr.sort(function(a,b){return (isFav(b.id)?1:0)-(isFav(a.id)?1:0);});
+  else if(sortMode==="quality")arr.sort(function(a,b){return qualityScore(a.name)-qualityScore(b.name)||a.name.localeCompare(b.name,lang==="nl"?"nl":"tr");});
+  else if(sortMode==="custom"){
+    var ord=customOrder[orderKey()]||[],pos={};
+    ord.forEach(function(id,i){pos[id]=i;});
+    arr.sort(function(a,b){
+      var pa=pos[a.id],pb=pos[b.id];
+      if(pa==null&&pb==null)return 0;
+      if(pa==null)return 1;if(pb==null)return -1;
+      return pa-pb;
+    });
+  }
+  return arr;
+}
+function saveCustomOrder(items){
+  customOrder[orderKey()]=items.map(function(i){return i.id;});
+  try{localStorage.setItem("svk_custom_order",JSON.stringify(customOrder));}catch(e){}
+}
+function catPref(sec){if(!catPrefs[sec])catPrefs[sec]={hidden:{},pinned:{},order:[]};return catPrefs[sec];}
+function saveCatPrefs(){try{localStorage.setItem("svk_cat_prefs",JSON.stringify(catPrefs));}catch(e){}}
+function orderedCats(data,sec){
+  var pref=catPref(sec||curSection),pos={};
+  (pref.order||[]).forEach(function(id,i){pos[id]=i;});
+  return data.cats.slice().sort(function(a,b){
+    var pa=pref.pinned[a.id]?0:1,pb=pref.pinned[b.id]?0:1;
+    if(pa!==pb)return pa-pb;
+    var oa=pos[a.id],ob=pos[b.id];
+    if(oa==null&&ob==null)return 0;
+    if(oa==null)return 1;if(ob==null)return -1;
+    return oa-ob;
+  });
+}
+function updateListLayoutClass(){
+  var b=$("listBody");if(!b)return;
+  var poster=(curSection==="movies"||curSection==="series"||curSection==="favs"||curSection==="recent"||curSection==="new")&&(themeState.layout==="cards"||themeState.layout==="cinema");
+  b.className="layout-"+themeState.layout+(poster?" posterGrid":"")+(curSection==="live"&&liveViewMode==="grid"?" liveGrid":"");
+  var browser=$("liveBrowser");
+  if(browser)browser.classList.toggle("noCats",curSection==="favs"||curSection==="recent"||curSection==="new");
+  var viewBtn=$("btn-live-view");if(viewBtn)viewBtn.style.display=curSection==="live"?"":"none";
+  updateLiveViewButton();
+}
+function updateLiveViewButton(){
+  var btn=$("btn-live-view");if(btn)btn.textContent=t(liveViewMode==="grid"?"listView":"gridView");
+}
+var playContext=[],previewItem=null;
 var cache={live:null,movies:null,series:null};
 var curSection="live",curCat="all",curQuery="",shown=200,loginMode="xtream";
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var currentView="home";
 function show(view){
+  currentView=view;
   document.querySelectorAll(".view").forEach(function(v){v.classList.remove("act");});
-  $("v-"+view).classList.add("act"); window.scrollTo(0,0);
+  var el=$("v-"+view);if(el)el.classList.add("act"); window.scrollTo(0,0);
+  updateNav();
+}
+function updateNav(){
+  var active=currentView==="home"?"home":currentView==="list"?curSection:currentView==="series"?"series":currentView;
+  document.querySelectorAll("[data-nav]").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-nav")===active);
+  });
+}
+function navigate(sec){
+  closeDrawer();
+  if(sec==="menu"){openDrawer();return;}
+  if(sec==="home"){show("home");updateAcct();renderContinue();return;}
+  if(sec==="settings"||sec==="themes"||sec==="account"){show(sec);if(sec==="account"){updateAcct();fetchRemoteConfig(false);}return;}
+  if(sec==="apps"){openDrawer();return;}
+  openSection(sec);
 }
 function msg(id,text,kind){var el=$(id);el.textContent=text||"";el.className="msg"+(text?" "+(kind||"err"):"");}
 function updateAcct(){
   var on=!!creds;
   $("acct").classList.toggle("on",on);
-  $("acctTxt").textContent=on?t("connected"):t("notConnected");
-  $("set-account").textContent=on?(creds.type==="m3u"?"M3U":creds.server):"—";
+  $("acctTxt").textContent=on?(creds.type==="xtream"&&creds.user?creds.user:t("connected")):t("notConnected");
+  var sa=$("set-account");if(sa)sa.textContent=on?(creds.type==="m3u"?"M3U":(creds.serverName||t(creds.source==="panel"?"panelServer":"manualServer"))):"—";
+  updateAccountInfo();
+}
+function fmtDate(ts){
+  var n=Number(ts);if(!n)return "";
+  if(n<100000000000)n*=1000;
+  var d=new Date(n);if(isNaN(d.getTime()))return "";
+  return d.toLocaleDateString(lang==="nl"?"nl-NL":"tr-TR");
+}
+function accountRow(label,value){
+  return '<div class="setRow"><div><div class="t">'+esc(label)+'</div></div><div style="text-align:right;font-weight:700">'+esc(value==null||value===""?t("acctNoInfo"):String(value))+'</div></div>';
+}
+function updateAccountInfo(){
+  var box=$("accountInfo"),tag=$("acctStateTag");if(!box)return;
+  if(!creds){box.innerHTML=accountRow(t("acctStatus"),t("notConnected"));if(tag)tag.textContent=t("notConnected");return;}
+  if(tag)tag.textContent=t("connected");
+  if(creds.type==="m3u"){
+    box.innerHTML=accountRow(t("acctType"),"M3U")+accountRow(t("acctStatus"),t("connected"))+
+      accountRow(t("acctExpiry"),"")+accountRow(t("acctMaxConn"),"")+accountRow(t("acctActiveConn"),"");
+    return;
+  }
+  var a=creds.account||{};
+  var exp=a.exp_date?fmtDate(a.exp_date):"";
+  var days="";
+  if(a.exp_date){var ms=Number(a.exp_date)*1000-Date.now();days=ms<=0?"0 "+t("daysUnit"):Math.ceil(ms/86400000)+" "+t("daysUnit");}
+  var status=a.status?String(a.status):"";
+  if(status.toLowerCase()==="active")status=t("acctActive");
+  else if(status.toLowerCase()==="expired")status=t("acctExpired");
+  if(String(a.is_trial)==="1")status=(status?status+" · ":"")+t("acctTrial");
+  box.innerHTML=
+    accountRow(t("acctUser"),a.username||creds.user||"")+
+    accountRow(t("acctStatus"),status)+
+    accountRow(t("acctExpiry"),exp)+
+    accountRow(t("acctDaysLeft"),days)+
+    accountRow(t("acctMaxConn"),a.max_connections!=null&&a.max_connections!==""?a.max_connections:"")+
+    accountRow(t("acctActiveConn"),a.active_cons!=null&&a.active_cons!==""?a.active_cons:"")+
+    accountRow(t("acctServer"),creds.serverName||t(creds.source==="panel"?"panelServer":"manualServer"))+
+    accountRow(t("acctType"),"Xtream");
+}
+function storeAccountInfo(res){
+  if(!creds||creds.type!=="xtream"||!res||!res.user_info)return;
+  var u=res.user_info;
+  creds.allowedFormats=normFormats(u.allowed_output_formats);
+  creds.account={username:u.username||creds.user,status:u.status||"",exp_date:u.exp_date||"",max_connections:u.max_connections,active_cons:u.active_cons,is_trial:u.is_trial};
+  try{localStorage.setItem("svk_creds",JSON.stringify(creds));}catch(e){}
+  updateAcct();
+}
+function refreshAccountInfo(){
+  if(!creds||creds.type!=="xtream")return Promise.resolve();
+  return fetchJson(apiUrl("")).then(storeAccountInfo).catch(function(){});
 }
 function updateFavCount(){$("d-favs").textContent=favs.length+" "+t("favCount");}
 function isFav(id){return favs.some(function(f){return f.id===id;});}
@@ -294,8 +951,12 @@ function apiUrl(action,extra){
   if(extra)u+=extra;
   return u;
 }
+var apiQueue=Promise.resolve();
 function fetchJson(url){
-  return fetch(proxify(url)).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});
+  var run=function(){return fetch(proxify(url)).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});};
+  var result=apiQueue.then(run,run);
+  apiQueue=result.then(function(){},function(){});
+  return result;
 }
 function streamUrl(kind,id,ext){
   if(kind==="live")return creds.server+"/live/"+encodeURIComponent(creds.user)+"/"+encodeURIComponent(creds.pass)+"/"+id+".m3u8";
@@ -411,30 +1072,173 @@ function parseM3u(text){
   });
   return items;
 }
-function loadSection(sec){
-  if(cache[sec])return Promise.resolve(cache[sec]);
+
+function catalogAccountKey(){
+  if(!creds)return "";
+  return creds.type==="m3u"?("m3u:"+creds.m3u):("xtream:"+creds.server+"|"+creds.user);
+}
+function saveCatalogState(){
+  try{localStorage.setItem("svk_catalog_meta",JSON.stringify(catalogMeta));}catch(e){}
+  try{localStorage.setItem("svk_catalog_seen",JSON.stringify(catalogSeen));}catch(e){}
+}
+function itemAddedAt(item){
+  var n=Number(item&&item.addedAt||0);
+  if(!n)return 0;
+  return n<100000000000?n*1000:n;
+}
+function isNewItem(item){
+  if(!item)return false;
+  var seenAt=Number(catalogSeen.firstSeen[item.id]||0);
+  var added=itemAddedAt(item);
+  var at=Math.max(seenAt,added&&Date.now()-added<14*86400000?added:0);
+  return !!at&&Date.now()-at<14*86400000;
+}
+function markCatalogSection(sec,data,baseline){
+  var oldIds=(catalogSeen.ids&&catalogSeen.ids[sec])||[];
+  var oldSet={};oldIds.forEach(function(id){oldSet[id]=1;});
+  var now=Date.now(),newCount=0;
+  data.items.forEach(function(item){
+    if(!oldSet[item.id]){
+      if(!baseline){catalogSeen.firstSeen[item.id]=now;newCount++;}
+      else if(itemAddedAt(item)&&now-itemAddedAt(item)<14*86400000)newCount++;
+    }
+  });
+  catalogSeen.ids[sec]=data.items.map(function(i){return i.id;});
+  Object.keys(catalogSeen.firstSeen).forEach(function(id){
+    if(now-Number(catalogSeen.firstSeen[id]||0)>30*86400000)delete catalogSeen.firstSeen[id];
+  });
+  catalogMeta.newCounts[sec]=newCount;
+  return newCount;
+}
+function allNewItems(){
+  var out=[];
+  ["live","movies","series"].forEach(function(sec){
+    if(cache[sec])cache[sec].items.forEach(function(item){if(isNewItem(item))out.push(item);});
+  });
+  return out.sort(function(a,b){
+    var aa=Math.max(Number(catalogSeen.firstSeen[a.id]||0),itemAddedAt(a));
+    var bb=Math.max(Number(catalogSeen.firstSeen[b.id]||0),itemAddedAt(b));
+    return bb-aa;
+  });
+}
+function renderNewBox(){
+  var box=$("newBox"),row=$("newRow");if(!box||!row)return;
+  var items=allNewItems().slice(0,4);
+  box.style.display=items.length?"":"none";
+  row.innerHTML=items.map(function(i){
+    var img=i.logo?'<img src="'+esc(proxify(i.logo))+'" alt="" onerror="this.outerHTML=\'<span class=&quot;ph&quot;>▶</span>\'">':'<span class="ph">▶</span>';
+    return '<button class="continueItem" data-newitem="'+esc(i.id)+'">'+img+'<span><span class="nm">'+esc(i.name)+'<span class="newBadge">'+esc(t("newBadge"))+'</span></span><div class="ct">'+esc(i.cat||"")+'</div></span></button>';
+  }).join("");
+  row.querySelectorAll("[data-newitem]").forEach(function(b){b.onclick=function(){
+    var it=allNewItems().filter(function(i){return i.id===b.getAttribute("data-newitem");})[0];if(!it)return;
+    playContext=allNewItems();
+    if(it.kind==="series"&&it.seriesId&&creds&&creds.type==="xtream")openSeries(it);else play(it);
+  };});
+}
+function fmtDateTime(ts){
+  if(!ts)return t("neverUpdated");
+  return new Date(ts).toLocaleString(lang==="nl"?"nl-NL":"tr-TR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function renderCatalogMeta(){
+  var text=t("lastUpdate")+": "+fmtDateTime(catalogMeta.lastUpdated);
+  ["catalogUpdateMeta","listUpdateMeta"].forEach(function(id){var el=$(id);if(el)el.textContent=text;});
+  var sel=$("set-auto-update");if(sel)sel.value=autoUpdateMode;
+}
+function catalogDue(now){
+  now=now||Date.now();
+  if(autoUpdateMode==="off")return false;
+  if(autoUpdateMode==="startup")return true;
+  var interval=autoUpdateMode==="6h"?6*3600000:24*3600000;
+  return !catalogMeta.lastUpdated||now-catalogMeta.lastUpdated>=interval;
+}
+function fetchSectionFresh(sec){
   if(!creds)return Promise.reject(new Error("nologin"));
   if(creds.type==="m3u"){
     return fetch(proxify(creds.m3u)).then(function(r){if(!r.ok)throw new Error("http");return r.text();}).then(function(text){
       var all=parseM3u(text);
-      cache.live={cats:catsOf(all,"live"),items:all.filter(function(i){return i.kind==="live";})};
-      cache.movies={cats:catsOf(all,"movie"),items:all.filter(function(i){return i.kind==="movie";})};
-      cache.series={cats:catsOf(all,"series"),items:all.filter(function(i){return i.kind==="series";})};
-      return cache[sec];
+      return {
+        live:{cats:catsOf(all,"live"),items:all.filter(function(i){return i.kind==="live";})},
+        movies:{cats:catsOf(all,"movie"),items:all.filter(function(i){return i.kind==="movie";})},
+        series:{cats:catsOf(all,"series"),items:all.filter(function(i){return i.kind==="series";})}
+      };
     });
   }
   var conf={live:["get_live_categories","get_live_streams","stream_id","stream_icon"],
             movies:["get_vod_categories","get_vod_streams","stream_id","stream_icon"],
             series:["get_series_categories","get_series","series_id","cover"]}[sec];
-  return Promise.all([fetchJson(apiUrl(conf[0])),fetchJson(apiUrl(conf[1]))]).then(function(res){
-    var cats=(res[0]||[]).map(function(c){return{id:String(c.category_id),name:c.category_name};});
-    var catName={};cats.forEach(function(c){catName[c.id]=c.name;});
-    var kind=sec==="live"?"live":(sec==="movies"?"movie":"series");
-    var items=(res[1]||[]).map(function(s){
-      var id=String(s[conf[2]]);
-      return{id:kind+":"+id,rawId:id,name:s.name||"?",cat:catName[String(s.category_id)]||"",catId:String(s.category_id||""),logo:s[conf[3]]||"",kind:kind,ext:s.container_extension||"",seriesId:sec==="series"?id:"",url:sec==="series"?"":streamUrl(kind,id,s.container_extension)};
+  /* Sıralı istek: önce kategori, sonra içerik; paralel probe yok. */
+  return fetchJson(apiUrl(conf[0])).then(function(catRes){
+    return fetchJson(apiUrl(conf[1])).then(function(itemRes){
+      var cats=(catRes||[]).map(function(c){return{id:String(c.category_id),name:c.category_name};});
+      var catName={};cats.forEach(function(c){catName[c.id]=c.name;});
+      var kind=sec==="live"?"live":(sec==="movies"?"movie":"series");
+      var items=(itemRes||[]).map(function(x){
+        var id=String(x[conf[2]]);
+        return{id:kind+":"+id,rawId:id,name:x.name||"?",cat:catName[String(x.category_id)]||"",catId:String(x.category_id||""),logo:x[conf[3]]||"",kind:kind,ext:x.container_extension||"",seriesId:sec==="series"?id:"",addedAt:x.added||x.last_modified||"",url:sec==="series"?"":streamUrl(kind,id,x.container_extension)};
+      });
+      var out={};out[sec]={cats:cats,items:items};return out;
     });
-    cache[sec]={cats:cats,items:items};
+  });
+}
+function commitCatalogData(dataBySection){
+  var key=catalogAccountKey();
+  var baseline=catalogSeen.accountKey!==key;
+  if(baseline){catalogSeen={accountKey:key,ids:{live:[],movies:[],series:[]},firstSeen:{}};}
+  var totalNew=0;
+  Object.keys(dataBySection).forEach(function(sec){
+    totalNew+=markCatalogSection(sec,dataBySection[sec],baseline);
+    cache[sec]=dataBySection[sec];
+  });
+  catalogMeta.lastUpdated=Date.now();
+  saveCatalogState();renderCatalogMeta();updateCounts();renderNewBox();
+  if(currentView==="list"){
+    if(curSection==="favs")renderFavs();
+    else if(curSection==="recent")renderRecent();
+    else if(curSection==="new")renderNew();
+    else if(cache[curSection]){renderChips(cache[curSection]);renderList(cache[curSection]);}
+  }
+  return totalNew;
+}
+function refreshCatalog(manual){
+  if(!creds||catalogUpdating)return Promise.resolve(false);
+  catalogUpdating=true;catalogMeta.lastAttempt=Date.now();saveCatalogState();
+  if(manual)msg("catalogMsg",t("catalogUpdating"),"warn");
+  var sections=["live","movies","series"],index=0,totalNew=0,anySuccess=false,anyFailure=false;
+  function next(){
+    if(index>=sections.length){
+      catalogUpdating=false;renderCatalogMeta();if(currentView==="list"&&curSection==="live"&&cache.live)loadRowEpg(filtered(cache.live).slice(0,shown));
+      if(manual)msg("catalogMsg",anyFailure&&!anySuccess?t("catalogUpdateFailed"):t("catalogUpdated")+(totalNew?" "+totalNew+" "+t("newItemsFound"):" "+t("noNewItems")),anyFailure&&!anySuccess?"err":"ok");
+      return Promise.resolve(anySuccess);
+    }
+    var sec=sections[index++];
+    if(!creds){catalogUpdating=false;return Promise.resolve(anySuccess);} if(creds.type==="m3u"&&sec!=="live")return next();
+    return fetchSectionFresh(sec).then(function(data){
+      totalNew+=commitCatalogData(data);anySuccess=true;
+    }).catch(function(){anyFailure=true;}).then(next);
+  }
+  return next();
+}
+function scheduleCatalogUpdate(){
+  if(catalogTimer)clearInterval(catalogTimer);
+  catalogTimer=setInterval(function(){
+    if(creds&&catalogDue())refreshCatalog(false);
+  },15*60*1000);
+}
+function maybeUpdateCatalogOnStartup(){
+  scheduleCatalogUpdate();
+  if(!creds)return;
+  if(catalogDue())refreshCatalog(false);
+  else{
+    /* Bellekte katalog yoksa programı kullanmak için sıralı ilk yükleme gerekir. */
+    refreshCatalog(false);
+  }
+}
+
+function loadSection(sec){
+  if(cache[sec])return Promise.resolve(cache[sec]);
+  if(!creds)return Promise.reject(new Error("nologin"));
+  return fetchSectionFresh(sec).then(function(data){
+    commitCatalogData(data);
     return cache[sec];
   });
 }
@@ -445,72 +1249,274 @@ function catsOf(all,kind){
   return cats;
 }
 /* ---------- liste ---------- */
+
 function openSection(sec){
   curSection=sec;curCat="all";curQuery="";shown=200;$("search").value="";
-  $("listTitle").textContent=t(sec==="live"?"liveTv":sec==="movies"?"movies":"series");
+  $("listTitle").textContent=t(sec==="live"?"liveTv":sec==="movies"?"movies":sec==="series"?"series":sec==="favs"?"favs":sec==="new"?"newAdded":"recent");
   show("list");
+  var tools=$("listTools");if(tools)tools.style.display=(sec==="favs"||sec==="recent"||sec==="new")?"none":"flex";closeCategoryDrawer();renderCatalogMeta();
+  $("catManager").classList.remove("open");
   if(sec==="favs"){renderFavs();return;}
-  if(!creds){$("listCount").textContent="";$("chips").innerHTML="";$("listBody").innerHTML=emptyHtml("🔌",t("needLogin"));return;}
+  if(sec==="recent"){renderRecent();return;}
+  if(sec==="new"){renderNew();return;}
+  if(!creds){$("listCount").textContent="";$("chips").innerHTML="";updateListLayoutClass();$("listBody").innerHTML=emptyHtml("🔌",t("needLogin"));renderPreview(null);return;}
   $("listBody").innerHTML=emptyHtml("",'<span class="spin"></span>'+esc(t("loading")));
   loadSection(sec).then(function(data){renderChips(data);renderList(data);updateCounts();})
   .catch(function(){$("listBody").innerHTML=emptyHtml("⚠️",t("loadFail")+" "+t(proxyBase?"netFailProxy":"netFail"));});
 }
 function emptyHtml(ic,text){return '<div class="empty">'+(ic?'<div class="eic">'+ic+"</div>":"")+"<div>"+text+"</div></div>";}
-function renderChips(data){
-  var html='<button class="chip'+(curCat==="all"?" sel":"")+'" data-cat="all">'+esc(t("all"))+"</button>";
-  data.cats.forEach(function(c){html+='<button class="chip'+(curCat===c.id?" sel":"")+'" data-cat="'+esc(c.id)+'">'+esc(c.name)+"</button>";});
-  $("chips").innerHTML=html;
-  $("chips").querySelectorAll(".chip").forEach(function(b){b.onclick=function(){curCat=b.getAttribute("data-cat");shown=200;renderChips(data);renderList(data);};});
+
+function categoryCounts(data){
+  var counts={};
+  data.items.forEach(function(i){counts[i.catId]=(counts[i.catId]||0)+1;});
+  return counts;
 }
+function closeCategoryDrawer(){
+  var panel=$("categoryPanel"),bg=$("catBackdrop");
+  if(panel)panel.classList.remove("open");if(bg)bg.classList.remove("open");
+}
+function renderChips(data){
+  var pref=catPref(curSection);
+  var cats=orderedCats(data).filter(function(c){return !pref.hidden[c.id];});
+  if(curCat!=="all"&&curCat!=="__favs"&&curCat!=="__history"&&curCat!=="__new"&&pref.hidden[curCat])curCat="all";
+  var counts=categoryCounts(data);
+  var visibleCount=data.items.filter(function(i){return !pref.hidden[i.catId];}).length;
+  var special=[
+    {id:"all",name:t("allChannels"),count:visibleCount,icon:"▦"},
+    {id:"__new",name:t("newAdded").toLocaleUpperCase(lang==="nl"?"nl":"tr"),count:data.items.filter(isNewItem).length,icon:"✦"}
+  ];
+  if(curSection==="live"){
+    special.push({id:"__favs",name:t("favouritesUpper"),count:favs.filter(function(i){return i.kind==="live";}).length,icon:"★"});
+    special.push({id:"__history",name:t("channelsHistory"),count:recent.filter(function(i){return i.kind==="live";}).length,icon:"◷"});
+  }
+  var q=catQuery.toLocaleLowerCase("tr");
+  function catButton(c){
+    return '<button class="catBtn'+(curCat===c.id?" sel":"")+'" data-cat="'+esc(c.id)+'"><span>'+esc(c.icon||"›")+'</span><span class="catName">'+esc(c.name)+'</span><span class="catCount">'+esc(c.count)+'</span></button>';
+  }
+  var html=special.filter(function(c){return !q||c.name.toLocaleLowerCase("tr").indexOf(q)>=0;}).map(catButton).join("");
+  html+=cats.filter(function(c){return !q||c.name.toLocaleLowerCase("tr").indexOf(q)>=0;}).map(function(c){
+    return catButton({id:c.id,name:(pref.pinned[c.id]?"📌 ":"")+c.name,count:counts[c.id]||0,icon:"›"});
+  }).join("");
+  $("chips").innerHTML=html;
+  $("chips").querySelectorAll(".catBtn").forEach(function(b){b.onclick=function(){
+    curCat=b.getAttribute("data-cat");shown=200;closeCategoryDrawer();renderChips(data);renderList(data);
+  };});
+  renderCatManager(data);
+}
+function renderCatManager(data){
+  var box=$("catManager");if(!box||!data)return;
+  var pref=catPref(curSection),cats=orderedCats(data);
+  box.innerHTML=cats.map(function(c,i){
+    return '<div class="catRow'+(pref.hidden[c.id]?" hiddenCat":"")+'" data-catrow="'+esc(c.id)+'"><span class="nm">'+esc(c.name)+'</span>'+
+    '<button data-catact="up" '+(i===0?"disabled":"")+'>↑</button><button data-catact="down" '+(i===cats.length-1?"disabled":"")+'>↓</button>'+
+    '<button data-catact="pin">'+esc(t(pref.pinned[c.id]?"unpinCat":"pinCat"))+'</button>'+
+    '<button data-catact="hide">'+esc(t(pref.hidden[c.id]?"showCat":"hideCat"))+'</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-catact]").forEach(function(b){b.onclick=function(){
+    var id=b.closest("[data-catrow]").getAttribute("data-catrow"),act=b.getAttribute("data-catact");
+    var pref2=catPref(curSection),order=orderedCats(data).map(function(c){return c.id;}),idx=order.indexOf(id);
+    if(act==="hide")pref2.hidden[id]=!pref2.hidden[id];
+    if(act==="pin")pref2.pinned[id]=!pref2.pinned[id];
+    if(act==="up"&&idx>0){order.splice(idx,1);order.splice(idx-1,0,id);}
+    if(act==="down"&&idx>=0&&idx<order.length-1){order.splice(idx,1);order.splice(idx+1,0,id);}
+    pref2.order=order;saveCatPrefs();renderChips(data);renderList(data);
+  };});
+}
+
 function filtered(data){
-  var q=curQuery.toLocaleLowerCase("tr");
-  return data.items.filter(function(i){
-    if(curCat!=="all"&&i.catId!==curCat)return false;
+  var q=curQuery.toLocaleLowerCase("tr"),pref=catPref(curSection);
+  var items=data.items.filter(function(i){
+    if(curCat==="all"&&i.catId&&pref.hidden[i.catId])return false;
+    if(curCat==="__favs"&&!isFav(i.id))return false;
+    if(curCat==="__history"&&!recent.some(function(r){return r.id===i.id;}))return false;
+    if(curCat==="__new"&&!isNewItem(i))return false;
+    if(curCat!=="all"&&curCat!=="__favs"&&curCat!=="__history"&&curCat!=="__new"&&i.catId!==curCat)return false;
     if(q&&i.name.toLocaleLowerCase("tr").indexOf(q)<0)return false;
     return true;
   });
+  if(curCat==="__history"){
+    var pos={};recent.forEach(function(r,i){pos[r.id]=i;});
+    items.sort(function(a,b){return (pos[a.id]||0)-(pos[b.id]||0);});
+    return items;
+  }
+  if(curCat==="__new"){
+    items.sort(function(a,b){
+      var aa=Math.max(Number(catalogSeen.firstSeen[a.id]||0),itemAddedAt(a));
+      var bb=Math.max(Number(catalogSeen.firstSeen[b.id]||0),itemAddedAt(b));
+      return bb-aa;
+    });
+    return items;
+  }
+  return sortItems(items);
 }
-function itemHtml(i){
+function qualityLabel(name){
+  var n=String(name||"").toUpperCase();
+  if(/4K|2160/.test(n))return "4K";
+  if(/UHD/.test(n))return "UHD";
+  if(/HEVC|H\.?265/.test(n))return "HEVC";
+  if(/FHD|1080/.test(n))return "FHD";
+  if(/\bHD\b|720/.test(n))return "HD";
+  if(/\bSD\b|480/.test(n))return "SD";
+  return "";
+}
+function itemHtml(i,index){
   var img=i.logo?'<img src="'+esc(proxify(i.logo))+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;ph&quot;>▶</span>\'">':'<span class="ph">▶</span>';
-  return '<div class="item" data-id="'+esc(i.id)+'">'+img+'<div><div class="nm">'+esc(i.name)+'</div>'+(i.cat?'<div class="ct">'+esc(i.cat)+"</div>":"")+'</div><button class="star'+(isFav(i.id)?" fav":"")+'" data-star="'+esc(i.id)+'" aria-label="★">★</button></div>';
+  var order='<span class="orderBtns"><button data-move="-1" aria-label="'+esc(t("moveUp"))+'">↑</button><button data-move="1" aria-label="'+esc(t("moveDown"))+'">↓</button></span>';
+  var pv=i.kind==="live"?'<button class="miniBtn" data-preview="1" aria-label="'+esc(t("preview"))+'" title="'+esc(t("preview"))+'">◉</button>':"";
+  var badge=isNewItem(i)?'<span class="newBadge">'+esc(t("newBadge"))+'</span>':"";
+  if(i.kind==="live"){
+    var q=qualityLabel(i.name);
+    var epg=epgCache[i.id]?esc(epgCache[i.id]):esc(t("noEpg"));
+    return '<div class="item channelRow'+(editOrder?" editing":"")+'" data-id="'+esc(i.id)+'" draggable="'+(editOrder?"true":"false")+'"><div class="channelNum">'+esc((index||0)+1)+'</div>'+img+'<div class="channelMain"><div class="nm">'+esc(i.name)+badge+'</div><div class="channelEpg" data-epg-for="'+esc(i.id)+'">'+epg+'</div></div>'+(q?'<span class="qualityTag">'+esc(q)+'</span>':"")+order+pv+'<button class="star'+(isFav(i.id)?" fav":"")+'" data-star="'+esc(i.id)+'" aria-label="★">★</button></div>';
+  }
+  return '<div class="item'+(editOrder?" editing":"")+'" data-id="'+esc(i.id)+'" draggable="'+(editOrder?"true":"false")+'">'+img+'<div style="flex:1;min-width:0"><div class="nm">'+esc(i.name)+badge+'</div>'+(i.cat?'<div class="ct">'+esc(i.cat)+'</div>':"")+'</div>'+order+pv+'<button class="star'+(isFav(i.id)?" fav":"")+'" data-star="'+esc(i.id)+'" aria-label="★">★</button></div>';
 }
+function loadRowEpg(items){
+  if(!creds||creds.type!=="xtream"||catalogUpdating)return;
+  var queue=items.filter(function(i){return i.kind==="live"&&i.rawId&&!epgCache[i.id]&&!epgLoading[i.id];}).slice(0,24);
+  function next(){
+    var item=queue.shift();if(!item)return;
+    epgLoading[item.id]=1;
+    fetchJson(apiUrl("get_short_epg","&stream_id="+encodeURIComponent(item.rawId)+"&limit=2")).then(function(res){
+      var list=(res&&res.epg_listings)||[];
+      if(list.length){
+        epgCache[item.id]=list.slice(0,2).map(function(e,idx){
+          var when="";
+          if(e.start_timestamp)when=new Date(Number(e.start_timestamp)*1000).toLocaleTimeString(lang==="nl"?"nl-NL":"tr-TR",{hour:"2-digit",minute:"2-digit"});
+          return (idx===0?t("nowLabel"):t("nextLabel"))+(when?" "+when:"")+": "+decodeEpgTitle(e.title);
+        }).join(" · ");
+      }else epgCache[item.id]=t("noEpg");
+    }).catch(function(){epgCache[item.id]=t("noEpg");}).then(function(){
+      delete epgLoading[item.id];
+      document.querySelectorAll('[data-epg-for="'+CSS.escape(item.id)+'"]').forEach(function(el){el.textContent=epgCache[item.id];});
+      next();
+    });
+  }
+  next();
+}
+function moveInList(items,id,dir){
+  var idx=-1;items.forEach(function(i,n){if(i.id===id)idx=n;});
+  var j=idx+dir;if(idx<0||j<0||j>=items.length)return items;
+  var copy=items.slice(),tmp=copy[idx];copy[idx]=copy[j];copy[j]=tmp;
+  sortMode="custom";localStorage.setItem("svk_sort",sortMode);
+  var sm=$("sortMode");if(sm)sm.value=sortMode;
+  saveCustomOrder(copy);
+  return copy;
+}
+function renderPreview(item){
+  previewItem=item||null;
+  var pane=$("previewPane");if(!pane)return;
+  if(!item){pane.innerHTML='<div class="pvLogo">SvkPlay</div><h3>'+esc(t("preview"))+'</h3><div class="ct">'+esc(t("noEpg"))+'</div>';return;}
+  var logo=item.logo?'<img src="'+esc(proxify(item.logo))+'" alt="" onerror="this.outerHTML=\''+esc(item.name)+'\';">':esc(item.name);
+  pane.innerHTML='<div class="pvLogo">'+logo+'</div><h3>'+esc(item.name)+'</h3><div class="ct">'+esc(item.cat||"")+'</div>'+
+    '<div class="epgBox" id="epgBox">'+esc(t("loading"))+'</div>'+
+    '<button class="connect" id="btn-preview-play" style="margin-top:12px">'+esc(t("playNow"))+' →</button>';
+  $("btn-preview-play").onclick=function(){play(item);};
+  loadEpg(item);
+}
+function decodeEpgTitle(x){
+  if(!x)return "";
+  try{return decodeURIComponent(escape(atob(x)));}catch(e){try{return atob(x);}catch(e2){return x;}}
+}
+function loadEpg(item){
+  var box=$("epgBox");if(!box)return;
+  if(epgCache[item.id]){box.textContent=epgCache[item.id];return;}
+  if(!creds||creds.type!=="xtream"||!item.rawId){box.textContent=t("noEpg");return;}
+  fetchJson(apiUrl("get_short_epg","&stream_id="+encodeURIComponent(item.rawId)+"&limit=2")).then(function(res){
+    if(!previewItem||previewItem.id!==item.id)return;
+    var list=(res&&res.epg_listings)||[];
+    if(!list.length){box.textContent=t("noEpg");return;}
+    box.innerHTML=list.slice(0,2).map(function(e,i){
+      var when="";
+      if(e.start_timestamp&&e.stop_timestamp)when=new Date(Number(e.start_timestamp)*1000).toLocaleTimeString(lang==="nl"?"nl-NL":"tr-TR",{hour:"2-digit",minute:"2-digit"})+"–"+new Date(Number(e.stop_timestamp)*1000).toLocaleTimeString(lang==="nl"?"nl-NL":"tr-TR",{hour:"2-digit",minute:"2-digit"});
+      return '<div><span class="when">'+esc(i===0?t("nowLabel"):t("nextLabel"))+(when?" · "+esc(when):"")+'</span><br><b>'+esc(decodeEpgTitle(e.title))+'</b></div>';
+    }).join('<hr style="border:0;border-top:1px solid var(--line);margin:9px 0">');
+  }).catch(function(){if(previewItem&&previewItem.id===item.id)box.textContent=t("noEpg");});
+}
+
 function bindItems(container,items){
   var byId={};items.forEach(function(i){byId[i.id]=i;});
   container.querySelectorAll(".item").forEach(function(el){
     el.onclick=function(ev){
       var it=byId[el.getAttribute("data-id")];if(!it)return;
+      var mv=ev.target.closest("[data-move]");
+      if(mv){ev.stopPropagation();var moved=moveInList(items,it.id,Number(mv.getAttribute("data-move")));playContext=moved;
+        if(curSection==="favs")renderFavs();else if(curSection==="recent")renderRecent();else if(cache[curSection])renderList(cache[curSection]);return;}
+      if(ev.target.closest("[data-preview]")){ev.stopPropagation();renderPreview(it);return;}
       if(ev.target.classList.contains("star")){toggleFav(it);ev.target.classList.toggle("fav",isFav(it.id));if(curSection==="favs")renderFavs();return;}
+      playContext=items;
       if(it.kind==="series"&&it.seriesId&&creds&&creds.type==="xtream")openSeries(it);
       else play(it);
     };
+    el.addEventListener("dragstart",function(ev){el.classList.add("dragging");try{ev.dataTransfer.setData("text/plain",el.getAttribute("data-id"));}catch(e){}});
+    el.addEventListener("dragend",function(){el.classList.remove("dragging");});
+    el.addEventListener("dragover",function(ev){if(editOrder)ev.preventDefault();});
+    el.addEventListener("drop",function(ev){
+      if(!editOrder)return;ev.preventDefault();
+      var dragId="";try{dragId=ev.dataTransfer.getData("text/plain");}catch(e){}
+      var targetId=el.getAttribute("data-id");if(!dragId||dragId===targetId)return;
+      var copy=items.slice(),from=-1,to=-1;
+      copy.forEach(function(i,n){if(i.id===dragId)from=n;if(i.id===targetId)to=n;});
+      if(from<0||to<0)return;
+      var moved=copy.splice(from,1)[0];copy.splice(to,0,moved);
+      sortMode="custom";localStorage.setItem("svk_sort",sortMode);var sm=$("sortMode");if(sm)sm.value=sortMode;
+      saveCustomOrder(copy);playContext=copy;
+      if(cache[curSection])renderList(cache[curSection]);
+    });
   });
 }
+
 function renderList(data){
-  var items=filtered(data);
+  var items=filtered(data);playContext=items;
+  updateListLayoutClass();
   $("listCount").textContent=items.length+" "+t(curSection==="live"?"channels":"items");
-  if(!items.length){$("listBody").innerHTML=emptyHtml("📭",t(curQuery?"noResults":"noItems"));return;}
-  var html=items.slice(0,shown).map(itemHtml).join("");
+  if(!items.length){$("listBody").innerHTML=emptyHtml("📭",t(curQuery?"noResults":"noItems"));renderPreview(null);return;}
+  var html=items.slice(0,shown).map(function(item,index){return itemHtml(item,index);}).join("");
   if(items.length>shown)html+='<button class="more" id="btn-more">'+esc(t("more"))+" ("+(items.length-shown)+")</button>";
   $("listBody").innerHTML=html;
-  bindItems($("listBody"),items);
+  bindItems($("listBody"),items.slice(0,shown));
+  if(curSection==="live")loadRowEpg(items.slice(0,shown));
   var more=$("btn-more");if(more)more.onclick=function(){shown+=200;renderList(data);};
+  if(curSection==="live")renderPreview(previewItem&&items.some(function(i){return i.id===previewItem.id;})?previewItem:items[0]);
 }
+
 function renderFavs(){
   $("listTitle").textContent=t("favs");
   $("listCount").textContent=favs.length+" "+t("items");
-  $("chips").innerHTML="";
-  if(!favs.length){$("listBody").innerHTML=emptyHtml("❤️",t("favEmpty"));return;}
+  $("chips").innerHTML="";updateListLayoutClass();
+  if(!favs.length){$("listBody").innerHTML=emptyHtml("❤️",t("favEmpty"));renderPreview(null);return;}
   var q=curQuery.toLocaleLowerCase("tr");
-  var items=favs.filter(function(i){return!q||i.name.toLocaleLowerCase("tr").indexOf(q)>=0;});
-  $("listBody").innerHTML=items.length?items.map(itemHtml).join(""):emptyHtml("📭",t("noResults"));
+  var items=sortItems(favs.filter(function(i){return!q||i.name.toLocaleLowerCase("tr").indexOf(q)>=0;}));
+  playContext=items;
+  $("listBody").innerHTML=items.length?items.map(function(item,index){return itemHtml(item,index);}).join(""):emptyHtml("📭",t("noResults"));
+  bindItems($("listBody"),items);
+}
+function renderRecent(){
+  $("listTitle").textContent=t("recent");
+  $("listCount").textContent=recent.length+" "+t("items");
+  $("chips").innerHTML="";updateListLayoutClass();
+  if(!recent.length){$("listBody").innerHTML=emptyHtml("◷",t("recentEmpty"));renderPreview(null);return;}
+  var q=curQuery.toLocaleLowerCase("tr");
+  var items=recent.filter(function(i){return!q||i.name.toLocaleLowerCase("tr").indexOf(q)>=0;});
+  playContext=items;
+  $("listBody").innerHTML=items.length?items.map(function(item,index){return itemHtml(item,index);}).join(""):emptyHtml("📭",t("noResults"));
+  bindItems($("listBody"),items);
+}
+
+function renderNew(){
+  $("listTitle").textContent=t("newAdded");
+  var items=allNewItems();
+  $("listCount").textContent=items.length+" "+t("items");
+  $("chips").innerHTML="";updateListLayoutClass();renderCatalogMeta();
+  playContext=items;
+  $("listBody").innerHTML=items.length?items.map(function(item,index){return itemHtml(item,index);}).join(""):emptyHtml("✦",t("noNewItems"));
   bindItems($("listBody"),items);
 }
 function updateCounts(){
-  if(cache.live)$("d-live").textContent=cache.live.items.length+" "+t("channels");
-  if(cache.movies)$("d-movies").textContent=cache.movies.items.length+" "+t("items");
-  if(cache.series)$("d-series").textContent=cache.series.items.length+" "+t("items");
+  if(cache.live)$("d-live").textContent=cache.live.items.length+" "+t("channels")+" • "+t("liveNow");
+  if(cache.movies)$("d-movies").textContent=cache.movies.items.length+" "+t("items")+" • "+t("movieQuality");
+  if(cache.series)$("d-series").textContent=cache.series.items.length+" "+t("items")+" • "+t("seriesNew");
 }
-/* ---------- dizi detay ---------- */
 function openSeries(it){
   $("seriesTitle").textContent=it.name;$("seriesCount").textContent="";
   $("seriesBody").innerHTML=emptyHtml("",'<span class="spin"></span>'+esc(t("loading")));
@@ -524,7 +1530,7 @@ function openSeries(it){
       html+='<div class="season">'+esc(t("season"))+" "+esc(sn)+"</div>";
       (eps[sn]||[]).forEach(function(ep){
         var item={id:"ep:"+ep.id,rawId:String(ep.id),name:ep.title||(t("episode")+" "+(ep.episode_num||"")),cat:it.name,logo:it.logo,kind:"series",ext:ep.container_extension||"",url:streamUrl("series",ep.id,ep.container_extension)};
-        all.push(item);html+=itemHtml(item);
+        all.push(item);html+=itemHtml(item,all.length-1);
       });
     });
     $("seriesCount").textContent=all.length+" "+t("items");
@@ -569,14 +1575,14 @@ function play(item,opts){
     return;
   }
   curItem=Object.assign({},item,{url:chosen.cand.url,format:chosen.cand.format});
-  updateAltButton();
+  addRecent(curItem);updateAltButton();updateTrackSelectors();
   if(isMixed(curItem.url))msg("playMsg",t("mixedContent"),"warn");
   streamActive=true;
   /* Eski yayın tamamen kapandıktan sonra kısa bekleyip yenisi açılır;
      panel eski bağlantıyı bırakmadan yenisi üstüne binmez. */
   switchTimer=setTimeout(function(){
     if(token!==playToken||!curItem)return;
-    startStream(0,token);
+    startStream(resumeAtFor(curItem),token);
   },hadStream?switchDelayMs:0);
 }
 function startStream(resumeAt,token){
@@ -602,7 +1608,7 @@ function startStream(resumeAt,token){
   }else if(isHls&&window.Hls&&Hls.isSupported()){
     hls=new Hls({maxBufferLength:bufferSec+15,maxMaxBufferLength:bufferSec+30,liveSyncDuration:bufferSec,liveMaxLatencyDuration:bufferSec*3,backBufferLength:30,manifestLoadingMaxRetry:1,levelLoadingMaxRetry:1,fragLoadingMaxRetry:1,manifestLoadingRetryDelay:3000,levelLoadingRetryDelay:3000,fragLoadingRetryDelay:3000});
     hls.loadSource(url);hls.attachMedia(v);
-    hls.on(Hls.Events.MANIFEST_PARSED,function(){if(token!==playToken)return;if(resumeAt)v.currentTime=resumeAt;v.play().catch(function(){});});
+    hls.on(Hls.Events.MANIFEST_PARSED,function(){if(token!==playToken)return;if(resumeAt)v.currentTime=resumeAt;updateTrackSelectors();v.play().catch(function(){});});
     hls.on(Hls.Events.ERROR,function(ev,data){
       if(token!==playToken)return;
       if(data&&data.response&&data.response.code)lastPlayErr=String(data.response.code);
@@ -631,6 +1637,9 @@ function teardownStream(){
 function stopHls(){teardownStream();}
 function showPlayFailure(){
   playFailed=true;streamActive=false;
+  if(curItem&&/4K|UHD|HEVC|2160/i.test(curItem.name||"")&&lastPlayErr!=="407"&&lastPlayErr!=="404"){
+    $("playerState").textContent="";msg("playMsg",t("hevcHint")+(lastPlayErr?" ("+t("errDetail")+": "+lastPlayErr+")":""),"err");updateAltButton();return;
+  }
   $("playerState").textContent="";
   if(lastPlayErr==="407"){msg("playMsg",t("connLimit"),"err");updateAltButton();return;}
   msg("playMsg",lastPlayErr==="404"?t("formatNotFound"):(t("playFail")+" "+(curItem&&isMixed(curItem.url)?t("mixedContent"):(lastPlayErr==="403"&&proxyBase?t("panelBlocked"):t("corsPlay")))+(lastPlayErr?" ("+t("errDetail")+": "+lastPlayErr+")":"")),"err");
@@ -687,51 +1696,129 @@ function restartStream(){
   switchTimer=setTimeout(function(){if(token===playToken&&curItem)startStream(at,token);},switchDelayMs);
 }
 function stopPlayer(){
+  saveProgress();
   playToken++;
   clearTimeout(recoverTimer);clearTimeout(switchTimer);
   teardownStream();
   curItem=null;streamActive=false;playFailed=false;lastPlayErr="";
   updateAltButton();
 }
+
+function stepChannel(dir){
+  if(!curItem||!playContext.length){msg("playMsg",t("noPrevNext"),"warn");return;}
+  var idx=-1;playContext.forEach(function(i,n){if(i.id===curItem.id)idx=n;});
+  if(idx<0){msg("playMsg",t("noPrevNext"),"warn");return;}
+  var next=playContext[(idx+dir+playContext.length)%playContext.length];
+  if(!next||next.id===curItem.id){msg("playMsg",t("noPrevNext"),"warn");return;}
+  if(next.kind==="series"&&next.seriesId&&creds&&creds.type==="xtream"){stopPlayer();openSeries(next);return;}
+  play(next);
+}
+function renderOverlay(){
+  var box=$("overlayList");if(!box)return;
+  var items=playContext.length?playContext:(cache.live?filtered(cache.live):[]);
+  box.innerHTML=items.length?items.slice(0,200).map(function(item,index){return itemHtml(item,index);}).join(""):emptyHtml("📭",t("noItems"));
+  bindItems(box,items.slice(0,200));
+  box.querySelectorAll(".item").forEach(function(el){
+    el.addEventListener("click",function(){setTimeout(function(){$("playerOverlay").classList.remove("open");},0);});
+  });
+}
+function updateTrackSelectors(){
+  var a=$("audioTrack"),sub=$("subtitleTrack");if(!a||!sub)return;
+  var v=$("video");
+  var audio=(hls&&hls.audioTracks)||[],subs=(hls&&hls.subtitleTracks)||[];
+  a.innerHTML='<option value="-1">'+esc(t("audioTrack"))+"</option>"+audio.map(function(tr,i){return '<option value="'+i+'">'+esc(tr.name||tr.lang||(t("audioTrack")+" "+(i+1)))+"</option>";}).join("");
+  if(hls&&hls.audioTrack>=0)a.value=String(hls.audioTrack);
+  a.disabled=!audio.length;if(!audio.length)a.innerHTML='<option value="-1">'+esc(t("audioTrack")+": "+t("noTracks"))+"</option>";
+  var textTracks=v&&v.textTracks?Array.prototype.slice.call(v.textTracks):[];
+  if(subs.length){
+    sub.innerHTML='<option value="-1">'+esc(t("subtitleTrack"))+"</option>"+subs.map(function(tr,i){return '<option value="'+i+'">'+esc(tr.name||tr.lang||(t("subtitleTrack")+" "+(i+1)))+"</option>";}).join("");
+    if(hls&&hls.subtitleTrack>=0)sub.value=String(hls.subtitleTrack);
+    sub.disabled=false;sub.dataset.mode="hls";
+  }else if(textTracks.length){
+    sub.innerHTML='<option value="-1">'+esc(t("subtitleTrack"))+"</option>"+textTracks.map(function(tr,i){return '<option value="'+i+'">'+esc(tr.label||tr.language||(t("subtitleTrack")+" "+(i+1)))+"</option>";}).join("");
+    sub.disabled=false;sub.dataset.mode="text";
+  }else{
+    sub.innerHTML='<option value="-1">'+esc(t("subtitleTrack")+": "+t("noTracks"))+"</option>";
+    sub.disabled=true;sub.dataset.mode="";
+  }
+}
 /* ---------- giriş ---------- */
 function setMode(m){
   loginMode=m;
-  $("tab-xtream").classList.toggle("sel",m==="xtream");
-  $("tab-m3u").classList.toggle("sel",m==="m3u");
-  $("form-xtream").style.display=m==="xtream"?"":"none";
-  $("form-m3u").style.display=m==="m3u"?"":"none";
-  $("loginTag").textContent=m==="xtream"?"Xtream Codes API":"M3U Playlist";
+  var adv=$("advancedBox");if(adv&&m==="m3u")adv.open=true;
 }
-function connect(){
-  msg("loginMsg","","");
-  var btn=$("btn-connect");
-  if(loginMode==="xtream"){
-    var server=normServer($("in-server").value),user=$("in-user").value.trim(),pass=$("in-pass").value;
-    if(!server||!user||!pass){msg("loginMsg",t(!server&&$("in-server").value.trim()?"badServer":"fillAll"),"err");return;}
-    creds={type:"xtream",server:server,user:user,pass:pass};
-  }else{
-    var m3u=$("in-m3u").value.trim();
-    if(!m3u){msg("loginMsg",t("fillM3u"),"err");return;}
-    creds={type:"m3u",m3u:m3u};
-  }
-  btn.disabled=true;btn.innerHTML='<span class="spin"></span>'+esc(t("connecting"));
+function finishConnect(){
+  localStorage.setItem("svk_creds",JSON.stringify(creds));
+  updateAcct();msg("loginMsg",t("welcome"),"ok");
+  refreshCatalog(false);
+}
+function tryXtreamCandidate(candidates,index,user,pass){
+  if(index>=candidates.length)return Promise.reject(new Error("network"));
+  var cand=candidates[index];
+  creds={type:"xtream",server:cand.url,user:user,pass:pass,source:cand.source||"manual",serverName:cand.name||"",serverId:cand.id||"",configVersion:remoteConfig?remoteConfig.version:""};
+  return fetchJson(apiUrl("")).then(function(res){
+    if(!res||!res.user_info||String(res.user_info.auth)!=="1")throw new Error("auth");
+    storeAccountInfo(res);return cand;
+  }).catch(function(e){
+    if(e&&e.message==="auth")throw e;
+    if(index+1<candidates.length)return tryXtreamCandidate(candidates,index+1,user,pass);
+    throw e;
+  });
+}
+function connectWithCandidates(candidates,user,pass,btn){
   cache={live:null,movies:null,series:null};
-  var test=creds.type==="xtream"
-    ?fetchJson(apiUrl("")).then(function(res){
-        if(!res||!res.user_info||String(res.user_info.auth)!=="1")throw new Error("auth");
-        creds.allowedFormats=normFormats(res.user_info.allowed_output_formats);
-      })
-    :loadSection("live").then(function(){});
-  test.then(function(){
-    localStorage.setItem("svk_creds",JSON.stringify(creds));
-    updateAcct();msg("loginMsg",t("welcome"),"ok");
-    ["live","movies","series"].forEach(function(s){loadSection(s).then(updateCounts).catch(function(){});});
+  return tryXtreamCandidate(candidates,0,user,pass).then(function(){
+    finishConnect();
   }).catch(function(e){
     var auth=e&&e.message==="auth";
     creds=null;updateAcct();
     msg("loginMsg",t(auth?"loginFail":(proxyBase?"netFailProxy":"netFail")),"err");
   }).then(function(){
     btn.disabled=false;btn.innerHTML=esc(t("connect"))+" →";
+  });
+}
+function beginConnect(btn){
+  msg("loginMsg","","");
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span>'+esc(t("connecting"));
+}
+function connect(){
+  var btn=$("btn-connect"),user=$("in-user").value.trim(),pass=$("in-pass").value;
+  if(!user||!pass){msg("loginMsg",t("fillUserPass"),"err");return Promise.resolve(false);}
+  beginConnect(btn);
+  return fetchRemoteConfig(false).then(function(){
+    if(updateBlockReason()==="required"){
+      btn.disabled=false;btn.innerHTML=esc(t("connect"))+" →";
+      msg("loginMsg",t("updateRequired"),"err");return false;
+    }
+    var candidates=panelCandidates().map(function(x){x.source="panel";return x;});
+    if(!candidates.length){
+      btn.disabled=false;btn.innerHTML=esc(t("connect"))+" →";
+      msg("loginMsg",t(!configServiceUrl&&!remoteConfig?"configNotSet":configStatus==="invalid"?"configInvalid":"configInactive"),"err");
+      var adv=$("advancedBox");if(adv)adv.open=true;
+      return false;
+    }
+    return connectWithCandidates(candidates,user,pass,btn).then(function(){return !!creds;});
+  });
+}
+function connectManual(){
+  var btn=$("btn-connect"),server=normServer($("in-server").value),user=$("in-user").value.trim(),pass=$("in-pass").value;
+  if(!user||!pass){msg("loginMsg",t("fillUserPass"),"err");return Promise.resolve(false);}
+  if(!server){msg("loginMsg",t($("in-server").value.trim()?"badServer":"fillAll"),"err");return Promise.resolve(false);}
+  beginConnect(btn);
+  return connectWithCandidates([{url:server,name:t("manualServer"),source:"manual"}],user,pass,btn).then(function(){return !!creds;});
+}
+function connectM3u(){
+  var btn=$("btn-connect"),m3u=$("in-m3u").value.trim();
+  if(!m3u){msg("loginMsg",t("fillM3u"),"err");return Promise.resolve(false);}
+  beginConnect(btn);
+  creds={type:"m3u",m3u:m3u,source:"manual"};
+  cache={live:null,movies:null,series:null};
+  return loadSection("live").then(function(){
+    finishConnect();return true;
+  }).catch(function(){
+    creds=null;updateAcct();msg("loginMsg",t(proxyBase?"netFailProxy":"netFail"),"err");return false;
+  }).then(function(ok){
+    btn.disabled=false;btn.innerHTML=esc(t("connect"))+" →";return ok;
   });
 }
 /* ---------- yan menü: sürekli güncellenen uygulamalar ---------- */
@@ -800,21 +1887,87 @@ function closeDrawer(){
 }
 /* ---------- olaylar ---------- */
 document.querySelectorAll("[data-open]").forEach(function(b){
-  b.onclick=function(){var s=b.getAttribute("data-open");if(s==="settings")show("settings");else openSection(s);};
+  b.onclick=function(){navigate(b.getAttribute("data-open"));};
 });
-document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){show("home");};});
-$("playerBack").onclick=function(){stopPlayer();show(curSection==="favs"?"list":"list");if(curSection==="favs")renderFavs();};
+document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.onclick=function(){navigate(b.getAttribute("data-nav"));};
+});
+document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){show("home");renderContinue();};});
+$("playerBack").onclick=function(){stopPlayer();show("list");if(curSection==="favs")renderFavs();else if(curSection==="recent")renderRecent();else if(cache[curSection])renderList(cache[curSection]);};
 $("btn-apps").onclick=openDrawer;
+$("acct").onclick=function(){navigate("account");};
 $("drawerClose").onclick=closeDrawer;
 $("drawerBg").onclick=closeDrawer;
-$("tab-xtream").onclick=function(){setMode("xtream");};
-$("tab-m3u").onclick=function(){setMode("m3u");};
 $("btn-connect").onclick=connect;
+$("catSearch").addEventListener("input",function(){catQuery=this.value;if(cache[curSection])renderChips(cache[curSection]);});
+$("btn-open-cats").onclick=function(){$("categoryPanel").classList.add("open");$("catBackdrop").classList.add("open");};
+$("catBackdrop").onclick=closeCategoryDrawer;
+$("btn-live-view").onclick=function(){
+  liveViewMode=liveViewMode==="grid"?"list":"grid";
+  try{localStorage.setItem("svk_live_view",liveViewMode);}catch(e){}
+  updateListLayoutClass();
+  if(cache[curSection])renderList(cache[curSection]);
+};
+$("btn-refresh-catalog").onclick=function(){refreshCatalog(true);};
+$("btn-refresh-catalog-settings").onclick=function(){refreshCatalog(true);};
+$("set-auto-update").value=autoUpdateMode;
+$("set-auto-update").onchange=function(){
+  autoUpdateMode=this.value;
+  try{localStorage.setItem("svk_auto_update",autoUpdateMode);}catch(e){}
+  scheduleCatalogUpdate();renderCatalogMeta();
+  if(catalogDue())refreshCatalog(false);
+};
+$("btn-connect-manual").onclick=connectManual;
+$("btn-connect-m3u").onclick=connectM3u;
+$("btn-save-config-service").onclick=saveConfigService;
 $("search").addEventListener("input",function(){
   curQuery=this.value;shown=200;
   if(curSection==="favs")renderFavs();
+  else if(curSection==="recent")renderRecent();
   else if(cache[curSection])renderList(cache[curSection]);
 });
+$("sortMode").value=sortMode;
+$("sortMode").onchange=function(){sortMode=this.value;localStorage.setItem("svk_sort",sortMode);if(cache[curSection])renderList(cache[curSection]);};
+$("btn-edit-order").onclick=function(){
+  editOrder=!editOrder;
+  if(editOrder){sortMode="custom";localStorage.setItem("svk_sort",sortMode);$("sortMode").value=sortMode;}
+  this.textContent=t(editOrder?"doneOrder":"editOrder");this.classList.toggle("sel",editOrder);
+  if(cache[curSection])renderList(cache[curSection]);
+};
+$("btn-reset-order").onclick=function(){
+  delete customOrder[orderKey()];
+  try{localStorage.setItem("svk_custom_order",JSON.stringify(customOrder));}catch(e){}
+  sortMode="provider";localStorage.setItem("svk_sort",sortMode);$("sortMode").value=sortMode;
+  if(cache[curSection])renderList(cache[curSection]);
+};
+$("btn-manage-cats").onclick=function(){
+  var box=$("catManager");box.classList.toggle("open");
+  if(cache[curSection])renderCatManager(cache[curSection]);
+};
+$("btn-prev").onclick=function(){stepChannel(-1);};
+$("btn-next").onclick=function(){stepChannel(1);};
+$("btn-chan-list").onclick=function(){renderOverlay();$("playerOverlay").classList.add("open");};
+$("btn-close-overlay").onclick=function(){$("playerOverlay").classList.remove("open");};
+$("btn-fullscreen").onclick=function(){
+  var wrap=document.querySelector(".playerWrap"),v=$("video");
+  try{
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(wrap&&wrap.requestFullscreen)wrap.requestFullscreen();
+    else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+  }catch(e){}
+};
+$("volRange").addEventListener("input",function(){var v=$("video");v.volume=Number(this.value)/100;v.muted=Number(this.value)===0;$("btn-mute").textContent=v.muted?"🔇":"🔊";});
+$("btn-mute").onclick=function(){var v=$("video");v.muted=!v.muted;this.textContent=v.muted?"🔇":"🔊";if(!v.muted&&v.volume===0){v.volume=1;$("volRange").value=100;}};
+$("playerBuffer").value=String(bufferSec);
+$("playerBuffer").onchange=function(){bufferSec=parseInt(this.value,10);localStorage.setItem("svk_buffer",String(bufferSec));var sb=$("set-buffer");if(sb)sb.value=String(bufferSec);if(curItem&&streamActive)restartStream();};
+$("audioTrack").onchange=function(){if(hls&&Number(this.value)>=0)hls.audioTrack=Number(this.value);};
+$("subtitleTrack").onchange=function(){
+  var idx=Number(this.value);
+  if(this.dataset.mode==="hls"&&hls)hls.subtitleTrack=idx;
+  else if(this.dataset.mode==="text"){var v=$("video");Array.prototype.forEach.call(v.textTracks,function(tr,i){tr.mode=i===idx?"showing":"disabled";});}
+};
+$("video").addEventListener("timeupdate",function(){if(curItem&&curItem.kind!=="live"&&Math.floor(this.currentTime)%5===0)saveProgress();});
+$("video").addEventListener("loadedmetadata",function(){updateTrackSelectors();});
 $("btn-reload").onclick=function(){if(curItem)restartStream();};
 $("btn-alt-format").onclick=function(){if(!curItem)return;var nxt=nextStreamCandidate(curItem,curItem.format);if(nxt)play(curItem,{format:nxt.format,force:true});};
 $("btn-live-edge").onclick=goLive;
@@ -822,15 +1975,20 @@ $("video").addEventListener("waiting",function(){$("playerState").textContent=t(
 $("video").addEventListener("playing",function(){$("playerState").textContent=t("playing");lastProgress=Date.now();recoveries=0;playFailed=false;lastPlayErr="";msg("playMsg","","");if(curItem&&curItem.format&&curItem.format!=="direct")rememberFormat(curItem.kind,curItem.format);updateAltButton();});
 $("video").addEventListener("error",function(){if(teardownGuard||!curItem||playFailed)return;var v=$("video");if(v.error&&v.error.code)lastPlayErr="media-"+v.error.code;if(!hls&&!mpegtsPlayer)onStreamError();});
 $("set-lang").value=lang;
-$("set-lang").onchange=function(){lang=this.value;localStorage.setItem("svk_lang",lang);applyLang();updateCounts();renderApps();};
+$("set-lang").onchange=function(){lang=this.value;localStorage.setItem("svk_lang",lang);applyLang();updateCounts();renderApps();
+  if(currentView==="list"){if(curSection==="favs")renderFavs();else if(curSection==="recent")renderRecent();else if(cache[curSection]){renderChips(cache[curSection]);renderList(cache[curSection]);}}
+  $("listTitle").textContent=t(curSection==="live"?"liveTv":curSection==="movies"?"movies":curSection==="series"?"series":curSection==="favs"?"favs":curSection==="new"?"newAdded":"recent");
+};
 $("set-buffer").value=String(bufferSec);
-$("set-buffer").onchange=function(){bufferSec=parseInt(this.value,10);localStorage.setItem("svk_buffer",String(bufferSec));};
-$("btn-disconnect").onclick=function(){
+$("set-buffer").onchange=function(){bufferSec=parseInt(this.value,10);localStorage.setItem("svk_buffer",String(bufferSec));var pb=$("playerBuffer");if(pb)pb.value=String(bufferSec);};
+function disconnectAll(){
   stopPlayer();
-  creds=null;cache={live:null,movies:null,series:null};
+  creds=null;cache={live:null,movies:null,series:null};catalogMeta.lastUpdated=0;saveCatalogState();renderCatalogMeta();renderNewBox();
   localStorage.removeItem("svk_creds");localStorage.removeItem("svk_stream_format");
   $("in-pass").value="";updateAcct();msg("loginMsg",t("disconnected"),"ok");show("home");
-};
+}
+$("btn-disconnect").onclick=disconnectAll;
+var _dba=$("btn-disconnect-account");if(_dba)_dba.onclick=disconnectAll;
 $("in-proxy").value=proxyBase;
 $("in-proxy").addEventListener("change",function(){
   var raw=this.value.trim();
@@ -841,22 +1999,47 @@ $("in-proxy").addEventListener("change",function(){
   cache={live:null,movies:null,series:null};
   msg("proxyMsg",t("proxySaved"),"ok");
 });
+/* ---------- tema kontrolleri ---------- */
+$("customAccent").addEventListener("input",function(){themeState.accent=this.value;applyTheme(false);});
+$("customRadius").addEventListener("input",function(){themeState.radius=Number(this.value);applyTheme(false);});
+$("layoutMode").onchange=function(){themeState.layout=this.value;applyTheme(true);if(cache[curSection])renderList(cache[curSection]);};
+$("btn-save-theme").onclick=function(){applyTheme(true);msg("themeMsg",t("themeSaved"),"ok");};
+$("btn-reset-theme").onclick=function(){themeState={id:"gece",accent:"",radius:22,layout:"cards"};applyTheme(true);msg("themeMsg",t("themeReset"),"ok");};
+$("btn-export-theme").onclick=function(){
+  var data=JSON.stringify({app:"SvkPlay",type:"theme",version:1,theme:themeState},null,2);
+  var blob=new Blob([data],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="svkplay-tema.svktheme.json";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+};
+$("btn-import-theme").onclick=function(){$("themeFile").click();};
+$("themeFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  f.text().then(function(text){
+    var o=JSON.parse(text),th=o.theme||o;
+    if(!th||!THEMES[th.id])throw new Error("bad theme");
+    themeState={id:th.id,accent:/^#[0-9a-f]{6}$/i.test(th.accent||"")?th.accent:"",radius:Math.min(32,Math.max(8,Number(th.radius)||22)),layout:["cards","list","epg","cinema"].indexOf(th.layout)>=0?th.layout:"cards"};
+    applyTheme(true);msg("themeMsg",t("themeImported"),"ok");
+  }).catch(function(){msg("themeMsg",t("themeBad"),"err");});
+  this.value="";
+});
 /* ---------- başlangıç ---------- */
 if(creds){
-  if(creds.type==="xtream"){$("in-server").value=creds.server;$("in-user").value=creds.user;$("in-pass").value=creds.pass;setMode("xtream");}
-  else{$("in-m3u").value=creds.m3u;setMode("m3u");}
+  if(creds.type==="xtream"){
+    if(creds.source!=="panel")$("in-server").value=creds.server;
+    $("in-user").value=creds.user;$("in-pass").value=creds.pass;setMode("xtream");
+  }else{$("in-m3u").value=creds.m3u;setMode("m3u");}
 }
+$("in-config-service").value=configServiceUrl||"";
+applyTheme(false);
 applyLang();
-if(creds&&creds.type==="xtream"&&!Array.isArray(creds.allowedFormats)){
-  fetchJson(apiUrl("")).then(function(res){
-    if(res&&res.user_info){creds.allowedFormats=normFormats(res.user_info.allowed_output_formats);
-      try{localStorage.setItem("svk_creds",JSON.stringify(creds));}catch(e){}}
-  }).catch(function(){});
-}
-if(creds){["live","movies","series"].forEach(function(s){loadSection(s).then(updateCounts).catch(function(){});});}
+updateTrackSelectors();
+renderContinue();
+refreshAccountInfo();
+fetchRemoteConfig(false);
+maybeUpdateCatalogOnStartup();
 window.__svk={t:t,I18N:I18N,parseM3u:parseM3u,normServer:normServer,openSection:openSection,setMode:setMode,
   getCache:function(){return cache;},getFavs:function(){return favs;},toggleFav:toggleFav,isMixed:isMixed,proxify:proxify,normProxy:normProxy,getProxy:function(){return proxyBase;},
-  streamUrl:streamUrl,altStreamUrl:altStreamUrl,APPS:APPS,extractVersion:extractVersion,fetchAppVersion:fetchAppVersion,renderApps:renderApps,openDrawer:openDrawer,closeDrawer:closeDrawer,getAppVersions:function(){return appVersions;},setSwitchDelay:function(ms){switchDelayMs=ms;},APP_VERSION:APP_VERSION,streamCandidates:streamCandidates,chooseStream:chooseStream,nextStreamCandidate:nextStreamCandidate,teardownStream:teardownStream,restartStream:restartStream,getRecoveries:function(){return recoveries;},isStreamActive:function(){return streamActive;},normFormats:normFormats,rememberedFormat:rememberedFormat,play:play,getCurItem:function(){return curItem;},setCreds:function(c){creds=c;},getCreds:function(){return creds;}};
+  streamUrl:streamUrl,altStreamUrl:altStreamUrl,APPS:APPS,extractVersion:extractVersion,fetchAppVersion:fetchAppVersion,renderApps:renderApps,openDrawer:openDrawer,closeDrawer:closeDrawer,getAppVersions:function(){return appVersions;},setSwitchDelay:function(ms){switchDelayMs=ms;},APP_VERSION:APP_VERSION,streamCandidates:streamCandidates,chooseStream:chooseStream,nextStreamCandidate:nextStreamCandidate,teardownStream:teardownStream,restartStream:restartStream,getRecoveries:function(){return recoveries;},isStreamActive:function(){return streamActive;},normFormats:normFormats,rememberedFormat:rememberedFormat,play:play,getCurItem:function(){return curItem;},setCreds:function(c){creds=c;updateAcct();},getCreds:function(){return creds;},navigate:navigate,applyTheme:applyTheme,getTheme:function(){return themeState;},setTheme:function(x){themeState=Object.assign(themeState,x);applyTheme(true);},sortItems:sortItems,setSort:function(x){sortMode=x;},getSort:function(){return sortMode;},moveInList:moveInList,orderedCats:orderedCats,catPref:catPref,saveCatPrefs:saveCatPrefs,addRecent:addRecent,getRecent:function(){return recent;},renderRecent:renderRecent,renderContinue:renderContinue,setCache:function(sec,data){cache[sec]=data;},renderList:renderList,renderChips:renderChips,renderPreview:renderPreview,stepChannel:stepChannel,getPlayContext:function(){return playContext;},setPlayContext:function(x){playContext=x;},updateAccountInfo:updateAccountInfo,storeAccountInfo:storeAccountInfo,qualityScore:qualityScore,THEMES:THEMES,DEFAULT_CONFIG_SERVICE_URL:DEFAULT_CONFIG_SERVICE_URL,normConfigServiceUrl:normConfigServiceUrl,validateRemoteConfig:validateRemoteConfig,fetchRemoteConfig:fetchRemoteConfig,saveConfigService:saveConfigService,panelCandidates:panelCandidates,activePanelServers:activePanelServers,compareVersions:compareVersions,updateBlockReason:updateBlockReason,connect:connect,connectManual:connectManual,connectM3u:connectM3u,getRemoteConfig:function(){return remoteConfig;},setRemoteConfig:function(cfg,status){remoteConfig=validateRemoteConfig(cfg);configStatus=status||(remoteConfig?"online":"not-set");renderRemoteConfig();return remoteConfig;},getConfigStatus:function(){return configStatus;},setConfigServiceUrl:function(u){configServiceUrl=normConfigServiceUrl(u)||"";try{configServiceUrl?localStorage.setItem("svk_config_service",configServiceUrl):localStorage.removeItem("svk_config_service");}catch(e){}renderRemoteConfig();return configServiceUrl;},getConfigServiceUrl:function(){return configServiceUrl;},refreshCatalog:refreshCatalog,catalogDue:catalogDue,isNewItem:isNewItem,allNewItems:allNewItems,renderNew:renderNew,getCatalogMeta:function(){return catalogMeta;},setCatalogMeta:function(x){catalogMeta=Object.assign(catalogMeta,x);saveCatalogState();renderCatalogMeta();},getAutoUpdateMode:function(){return autoUpdateMode;},setAutoUpdateMode:function(x){autoUpdateMode=x;try{localStorage.setItem("svk_auto_update",x);}catch(e){}renderCatalogMeta();},getLiveViewMode:function(){return liveViewMode;},setLiveViewMode:function(x){liveViewMode=x;try{localStorage.setItem("svk_live_view",x);}catch(e){}updateListLayoutClass();},qualityLabel:qualityLabel,categoryCounts:categoryCounts,filtered:filtered,loadRowEpg:loadRowEpg,getEpgCache:function(){return epgCache;}};
 </script>
 </body>
 </html>
