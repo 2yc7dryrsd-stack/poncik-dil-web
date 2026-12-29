@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.18.0 Gemini Live -->
+<!-- Atlas v0.19.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,13 +28,14 @@ body.locked #core{animation:hint 1.6s ease-in-out infinite}
 <div id="core"></div>
 <div id="status"></div><button id="setBtn" aria-label="Ayarlar">⚙</button>
 <div id="dots"><i class="on"></i><i></i></div>
-<script src="atlas-videos.js?v=18"></script>
+<script src="atlas-videos.js?v=19"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const core=$('core'),track=$('track'),pages=[...document.querySelectorAll('.page')],dots=[...document.querySelectorAll('#dots i')];
 const videos=[$('faceVideo'),$('orbVideo')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.loop=true;v.controls=false;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.removeAttribute('controls')});videos[0].src=window.ATLAS_FACE||'';videos[1].src=window.ATLAS_ORB||'';
 const MODEL='models/gemini-4-live'; // Poncik Dil'de çalışan Gemini Live modeli
+const QUEUE_URL='https://atlas-queue.fahrettinsevik.workers.dev'; // otomatik, kullanıcı girmez
 let idx=Math.min(1,Math.max(0,+localStorage.getItem('atlasPage')||0));
 let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catch(e){}
 
@@ -194,8 +195,8 @@ function systemInstruction(){
  'Şu an '+days[now.getDay()]+', saat '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')+'. '+
  'Kayıtlı görevler: '+(tasks.length?tasks.join('; '):'yok')+'. '+
  'Fahrettin görev veya hatırlatma söylerse kısaça onaylayıp not aldığını söyle. '+
- 'Bilmediğin şeyi uydurma; bilmediğini söyle. Fahrettin Luna\'ya söyle derse görev kuyruğa yazılır; '+
- 'ona Luna\'ya ilettiğini ve cevap gelince söyleyeceğini belirt.';
+ 'Bilmediğin şeyi uydurma; bilmediğini söyle. Fahrettin Luna\'ya söyle, Luna\'ya ilet veya Luna\'ya haber ver derse görev kuyruğa yazılır; '+
+ 'ona Luna\'ya ilettiğini ve cevap gelince söyleyeceğini belirt. Sadece Luna\'ya söyle deyip durursa ne söyleyeceğini sor.';
 }
 function setupMessage(){
  const setup={
@@ -221,19 +222,50 @@ function sendText(text){
   turns:[{role:'user',parts:[{text}]}],turnComplete:true}}));
  return true;
 }
-let transcriptBuf='',transcriptTimer=0,lastTaskSent='';
+let transcriptBuf='',transcriptTimer=0,lastTaskSent='',lastTaskAt=0,pendingLuna=false,pendingTimer=0;
+function normTr(s){return String(s||'').toLocaleLowerCase('tr-TR')
+ .replace(/[\u2019\u2018`\u00b4]/g,"'").replace(/'/g,'')
+ .replace(/[.,!?;:\"()]/g,' ').replace(/\s+/g,' ').trim()}
+/* luna-extract-start */
+function extractLunaTask(raw){
+ let t=normTr(raw);
+ t=t.replace(/^(?:atlas|bir de|ayrıca|ve)\s+/,'').replace(/^(?:atlas|bir de|ayrıca|ve)\s+/,'');
+ const name='(?:luna|nuna|poncik)(?:ya|ye|a|e)?';
+ const verb='(?:söyle|soyle|ilet|haber ver|görev ver|mesaj gönder|mesaj gonder|yaz|anlat)';
+ let m=t.match(new RegExp('^'+name+'\\s+'+verb+'\\s+(.+)$'));
+ if(m)return m[1].replace(/^ki\s+/,'').trim();
+ m=t.match(new RegExp('^'+name+'\\s+(.+?)\\s+(?:söyle|soyle|ilet|haber ver)$'));
+ if(m)return m[1].replace(/^ki\s+/,'').trim();
+ m=t.match(/^(?:luna|nuna|poncik)\s+için\s+(?:görev|mesaj)?\s*(.+)$/);
+ if(m)return m[1].trim();
+ if(new RegExp('^'+name+'\\s+'+verb+'$').test(t))return '';
+ return null;
+}
+/* luna-extract-end */
 function handleTranscript(text){
  transcriptBuf=(transcriptBuf+' '+text).trim();
  clearTimeout(transcriptTimer);
- transcriptTimer=setTimeout(()=>{const full=transcriptBuf;transcriptBuf='';handleFullTranscript(full)},900);
+ const n=normTr(transcriptBuf);
+ const incomplete=/(?:luna|nuna|poncik)(?:ya|ye|a|e)?\s*(?:söyle|soyle|ilet|haber ver)?$/.test(n);
+ transcriptTimer=setTimeout(()=>{const full=transcriptBuf;transcriptBuf='';handleFullTranscript(full)},incomplete?2500:900);
 }
 function handleFullTranscript(text){
- const t=(text||'').toLocaleLowerCase('tr-TR');
+ const t=normTr(text);
  if(t.includes('küre'))show(1);
  else if(t.includes('yüz ekran')||t.includes('yüze dön'))show(0);
- const pm=text.match(/(?:luna|poncik)'?(?:ya|ye|a|e)?\s*(?:söyle|ilet|görev ver|haber ver)[: ,]+(.+)/i);
- if(pm&&pm[1].trim()&&pm[1].trim()!==lastTaskSent){lastTaskSent=pm[1].trim();sendTaskToLuna(lastTaskSent)}
- if(/cevap var mı|luna cevap|poncik cevap/i.test(text))checkReplies(true);
+ const task=extractLunaTask(text);
+ if(task===null&&pendingLuna&&t){
+  pendingLuna=false;clearTimeout(pendingTimer);
+  if(t!==lastTaskSent||Date.now()-lastTaskAt>60000){lastTaskSent=t;lastTaskAt=Date.now();sendTaskToLuna(t)}
+ }else if(task===''){
+  pendingLuna=true;clearTimeout(pendingTimer);
+  pendingTimer=setTimeout(()=>pendingLuna=false,30000);
+  showStatus("Luna'ya ne söyleyeyim?");
+ }else if(task){
+  pendingLuna=false;clearTimeout(pendingTimer);
+  if(task!==lastTaskSent||Date.now()-lastTaskAt>60000){lastTaskSent=task;lastTaskAt=Date.now();sendTaskToLuna(task)}
+ }
+ if(/cevap var mı|luna cevap|poncik cevap/.test(t))checkReplies(true);
  const m=text.match(/(?:görev ekle|hatırlat)[: ]+(.+)/i);
  if(m&&m[1].trim()){tasks.push(m[1].trim());
   try{localStorage.setItem('atlasTasks',JSON.stringify(tasks))}catch(e){}
@@ -241,13 +273,13 @@ function handleFullTranscript(text){
 }
 
 /* ---------- Luna görev kuyruğu ---------- */
-function queueCfg(){return{url:localStorage.getItem('atlas-queue-url')||'',secret:localStorage.getItem('atlas-queue-secret')||''}}
-async function queueFetch(path,opts={}){const c=queueCfg();if(!c.url||!c.secret)return null;
+function queueCfg(){try{localStorage.setItem('atlas-queue-url',QUEUE_URL)}catch(e){}return{url:QUEUE_URL,secret:localStorage.getItem('atlas-queue-secret')||''}}
+async function queueFetch(path,opts={}){const c=queueCfg();if(!c.secret)return null;
  const r=await fetch(c.url+path,{...opts,headers:{'Authorization':'Bearer '+c.secret,'Content-Type':'application/json',...(opts.headers||{})}});
  if(!r.ok)throw new Error('kuyruk HTTP '+r.status);return r.json()}
 async function sendTaskToLuna(text){
  try{const r=await queueFetch('/tasks',{method:'POST',body:JSON.stringify({text})});
-  if(r&&r.ok){showStatus('✅ Görev Luna\'ya iletildi');return true}showStatus('⚠️ Görev iletilemedi: bağlantı ayarı eksik')}catch(e){showStatus('⚠️ Görev iletilemedi: '+e.message)}
+  if(r&&r.ok){showStatus('✅ Görev Luna\'ya iletildi');return true}showStatus('⚠️ Görev iletilemedi: önce ⚙ → 2 ile gizli kodu gir')}catch(e){showStatus('⚠️ Görev iletilemedi: '+e.message)}
  return false}
 let replyCheckBusy=false;
 async function checkReplies(announce){
@@ -261,7 +293,7 @@ async function checkReplies(announce){
  replyCheckBusy=false}
 setInterval(()=>checkReplies(false),60000);
 async function testQueue(){const c=queueCfg();
- if(!c.url||!c.secret){showStatus('⚠️ Luna bağlantısı eksik: adres/anahtar gir');return}
+ if(!c.secret){showStatus('⚠️ Luna bağlantısı eksik: gizli kodu gir');return}
  try{const r=await fetch(c.url+'/health');const j=await r.json();
   if(j.ok&&j.kv&&j.secret)showStatus('✅ Luna bağlantısı hazır');
   else showStatus('⚠️ Bağlantı eksik: KV='+j.kv+' anahtar='+j.secret);
@@ -341,11 +373,10 @@ addEventListener('touchend',e=>{if(x0===null)return;
  if(dx<-50){show(idx+1);firstGesture()}else if(dx>50){show(idx-1);firstGesture()}x0=null},{passive:true});
 
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();
- const secim=prompt('1 = Gemini anahtarı\n2 = Luna bağlantısı (Worker adresi + gizli anahtar)','1');
- if(secim==='2'){const u=prompt('Worker adresi (https://atlas-queue....workers.dev)',localStorage.getItem('atlas-queue-url')||'');
-  const g=prompt('Gizli anahtar (ATLAS_SECRET)',localStorage.getItem('atlas-queue-secret')||'');
-  if(u)localStorage.setItem('atlas-queue-url',u.trim().replace(/\/$/,''));
-  if(g)localStorage.setItem('atlas-queue-secret',g.trim());
+ const secim=prompt('1 = Gemini anahtarı\n2 = Luna gizli kodu (Worker adresi otomatik)','1');
+ if(secim==='2'){try{localStorage.setItem('atlas-queue-url',QUEUE_URL)}catch(e){}
+  const g=prompt('Luna gizli kodunu yapıştır (Worker adresi otomatik girildi)',localStorage.getItem('atlas-queue-secret')||'');
+  if(g&&g.trim())localStorage.setItem('atlas-queue-secret',g.trim());
   testQueue();return}
  const k=prompt('Gemini anahtarını yapıştır (sadece bu telefonda saklanır)');
  if(k&&k.trim()){try{localStorage.setItem('atlas-gemini-key',k.trim())}catch(err){}
