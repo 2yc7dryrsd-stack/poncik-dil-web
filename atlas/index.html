@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.21.0 Gemini Live -->
+<!-- Atlas v0.22.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,13 +16,16 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden;font-family:-a
 body.locked #core{animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{0%,100%{opacity:.25}50%{opacity:.85}}
 #status{position:fixed;left:12px;right:76px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:51;background:#123c;color:#dff3ff;border:1px solid #57c8ff;border-radius:14px;padding:10px 12px;font-size:14px;display:none}
+#diag{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));z-index:60;max-width:min(92vw,360px);background:#000a;color:#bfe9ff;border:1px solid #57c8ff88;border-radius:10px;padding:8px 10px;font:11px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+#diag b{color:#fff}#diagClose{float:right;background:none;border:none;color:#bfe9ff;font-size:14px;padding:0 0 4px 8px}
+#diagOpen{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));z-index:60;background:#123;color:#bfe9ff;border:1px solid #57c8ff;border-radius:999px;padding:6px 10px;font-size:12px;display:none}
 #setBtn{position:fixed;right:8px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:51;background:#123;color:#bfe9ff;border:1px solid #57c8ff;border-radius:999px;padding:10px 14px}
 </style></head><body class="locked">
 <div id="track">
  <div class="page active"><canvas id="orbCanvas"></canvas><video id="orbVideo" muted loop playsinline preload="auto"></video></div>
 </div>
 <div id="core"></div>
-<div id="status"></div><button id="setBtn" aria-label="Ayarlar">⚙</button>
+<div id="diag"></div><button id="diagOpen">Teşhis</button><div id="status"></div><button id="setBtn" aria-label="Ayarlar">⚙</button>
 <script src="atlas-videos.js?v=20"></script>
 <script>
 'use strict';
@@ -35,9 +38,20 @@ let idx=0; // sadece küre ekranı
 let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catch(e){}
 
 /* ---------- teşhis (geçici) ---------- */
-let diagLog=[],liveState='kapalı',setupDone=false,lastIn='',lastOut='',lastErr='';
-function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>6)diagLog.shift();renderDiag()}
-function renderDiag(){}
+let diagLog=[],liveState='kapalı',setupDone=false,lastIn='',lastOut='',lastErr='',taskState='henüz görev yok',micLevel=0,audioChunks=0,diagClosed=false;
+function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>5)diagLog.shift();renderDiag()}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderDiag(){const el=$('diag');if(!el)return;
+ el.style.display=diagClosed?'none':'block';$('diagOpen').style.display=diagClosed?'block':'none';
+ if(diagClosed)return;
+ const mic=(micStream&&micStream.active)?'açık':'kapalı';
+ const ac=audioCtx?audioCtx.state:'yok';
+ el.innerHTML='<button id="diagClose" aria-label="Teşhisi kapat">✕</button><b>ATLAS v0.22 teşhis</b>\n'+
+ 'Live: '+esc(liveState)+' | kurulum: '+(setupDone?'tamam':'bekliyor')+'\n'+
+ 'Mikrofon: '+mic+' seviye '+micLevel.toFixed(3)+' | ses çıkışı: '+esc(ac)+' çalan: '+playingSources.size+' gelen parça: '+audioChunks+'\n'+
+ 'Sen: '+esc(lastIn.slice(-90)||'-')+'\nAtlas: '+esc(lastOut.slice(-90)||'-')+'\n'+
+ 'Görev: '+esc(taskState)+(lastErr?'\nHata: '+esc(lastErr):'')+'\n'+esc(diagLog.join('\n'));
+ const c=$('diagClose');if(c)c.onclick=e=>{e.stopPropagation();diagClosed=true;renderDiag()}}
 function showStatus(m,ms=6000){const el=$('status');el.textContent=m;el.style.display='block';clearTimeout(showStatus.t);showStatus.t=setTimeout(()=>el.style.display='none',ms)}
 
 function geminiKey(){try{return localStorage.getItem('atlas-gemini-key')||localStorage.getItem('poncik-dil-api-key')||''}catch(e){return ''}}
@@ -122,7 +136,7 @@ function analyserAmp(an){if(!an)return 0;const buf=new Uint8Array(an.fftSize);an
 function currentAmp(){return playingSources.size?analyserAmp(playbackAnalyser):analyserAmp(micAnalyser)}
 let ampLoopOn=false;
 function startAmpLoop(){if(ampLoopOn)return;ampLoopOn=true;
- const tick=()=>{const raw=currentAmp();setAmp(Math.min(1,raw*(playingSources.size?3.2:6)));
+ let diagTick=0;const tick=()=>{const raw=currentAmp();micLevel=analyserAmp(micAnalyser);if(++diagTick%30===0)renderDiag();setAmp(Math.min(1,raw*(playingSources.size?3.2:6)));
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}
 
@@ -284,7 +298,7 @@ function handleFullTranscript(text){
  const mentionsLuna=/(?:luna|nuna|poncik)/.test(t);
  const trySend=txt=>{
   if(txt===lastTaskSent&&Date.now()-lastTaskAt<60000){showStatus('ℹ️ Bu görev az önce iletildi',8000);return}
-  showStatus('📤 Görev Luna\'ya gönderiliyor…',15000);
+  taskState='gönderiliyor: '+txt;renderDiag();showStatus('📤 Görev Luna\'ya gönderiliyor…',15000);
   sendTaskToLuna(txt).then(ok=>{if(ok){lastTaskSent=txt;lastTaskAt=Date.now()}});
  };
  if(task===null&&pendingLuna&&t){
@@ -312,11 +326,12 @@ async function queueFetch(path,opts={}){const c=queueCfg();if(!c.secret)return n
  if(!r.ok){const e=new Error('kuyruk HTTP '+r.status);e.status=r.status;throw e}return r.json()}
 async function sendTaskToLuna(text){
  const c=queueCfg();
- if(!c.secret){showStatus('⚠️ Gizli kod yok: ⚙ → 2 ile kodu gir',15000);return false}
+ if(!c.secret){taskState='⚠️ iletilemedi: gizli kod yok';renderDiag();showStatus('⚠️ Gizli kod yok: ⚙ → 2 ile kodu gir',15000);return false}
  try{const r=await queueFetch('/tasks',{method:'POST',body:JSON.stringify({text})});
-  if(r&&r.ok){showStatus('✅ Görev Luna\'ya iletildi',12000);return true}
-  showStatus('⚠️ Görev iletilemedi: kuyruk cevap vermedi',15000);
+  if(r&&r.ok){taskState='✅ iletildi: '+text;dlog('Görev iletildi');showStatus('✅ Görev Luna\'ya iletildi',12000);return true}
+  taskState='⚠️ iletilemedi: kuyruk cevap vermedi';renderDiag();showStatus('⚠️ Görev iletilemedi: kuyruk cevap vermedi',15000);
  }catch(e){
+  taskState='⚠️ iletilemedi: '+(e.status===401?'gizli kod yanlış (401)':e.message);lastErr=taskState;renderDiag();
   if(e.status===401)showStatus('⚠️ Gizli kod yanlış (401): ⚙ → 2 ile kodu tekrar gir',20000);
   else showStatus('⚠️ Görev iletilemedi: '+e.message,15000);
  }
@@ -342,6 +357,62 @@ async function testQueue(){const c=queueCfg();
   else showStatus('⚠️ Bağlantı hatası: '+e.message,15000);
  }}
 
+
+/* ---------- Gemini Live bağlantısı ---------- */
+let connecting=false;
+async function connectLive(){
+ if(connecting||(ws&&(ws.readyState===WebSocket.OPEN||ws.readyState===WebSocket.CONNECTING)))return;
+ const key=geminiKey();
+ if(!key){liveState='anahtar yok';lastErr='Gemini anahtarı girilmemiş (⚙ → 1)';renderDiag();
+  showStatus('⚠️ Gemini anahtarı yok: ⚙ → 1 ile anahtarı gir',20000);return}
+ connecting=true;liveState='bağlanıyor';renderDiag();
+ try{ensureAudio()}catch(e){lastErr='ses: '+e.message}
+ try{await ensureMic()}catch(e){lastErr='mikrofon: '+(e.name||e.message);dlog('Mikrofon hatası: '+lastErr)}
+ const url='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
+ let socket;
+ try{socket=new WebSocket(url)}catch(e){connecting=false;liveState='kapalı';lastErr=e.message;renderDiag();return}
+ ws=socket;setupDone=false;
+ clearTimeout(connectTimer);
+ connectTimer=setTimeout(()=>{if(ws===socket&&!setupDone){lastErr='bağlantı zaman aşımı (15 sn)';dlog(lastErr);
+  try{socket.close()}catch(e){}}},15000);
+ socket.onopen=()=>{liveState='açık, kurulum bekleniyor';dlog('Live açıldı');renderDiag();
+  try{socket.send(JSON.stringify(setupMessage()))}catch(e){lastErr=e.message;renderDiag()}};
+ socket.onmessage=event=>{
+  const handle=raw=>{let msg;try{msg=JSON.parse(raw)}catch(e){return}
+   if(msg.error){lastErr='Live hata: '+((msg.error&&(msg.error.message||msg.error.status))||'bilinmiyor');dlog(lastErr);return}
+   if(msg.setupComplete){setupDone=true;connecting=false;clearTimeout(connectTimer);
+    liveState='bağlı';dlog('Kurulum tamam');maybeGreet();checkReplies(false);return}
+   if(msg.sessionResumptionUpdate&&msg.sessionResumptionUpdate.newHandle)
+    resumeHandle=msg.sessionResumptionUpdate.newHandle;
+   if(msg.goAway){dlog('Oturum yenileniyor (goAway)');
+    try{socket.close(1000)}catch(e){}return}
+   const sc=msg.serverContent;if(!sc)return;
+   if(sc.inputTranscription&&sc.inputTranscription.text){
+    lastIn=mergeTranscript(lastIn,sc.inputTranscription.text);renderDiag();
+    handleTranscript(sc.inputTranscription.text)}
+   if(sc.outputTranscription&&sc.outputTranscription.text){
+    lastOut=(lastOut+sc.outputTranscription.text).slice(-300);renderDiag()}
+   if(sc.modelTurn&&sc.modelTurn.parts)sc.modelTurn.parts.forEach(part=>{
+    if(part.inlineData&&part.inlineData.data){audioChunks++;
+     try{playPcm24(part.inlineData.data)}catch(e){lastErr='ses çalma: '+e.message}
+     if(audioChunks%10===1)renderDiag()}});
+   if(sc.interrupted)stopPlayback();
+   if(sc.turnComplete){dlog('Atlas turu bitti');lastOut='';renderDiag()}
+  };
+  if(typeof event.data==='string')handle(event.data);
+  else if(event.data&&event.data.text)event.data.text().then(handle);
+ };
+ socket.onerror=()=>{lastErr='Live bağlantı hatası';dlog(lastErr)};
+ socket.onclose=ev=>{
+  if(ws===socket)ws=null;
+  const wasSetup=setupDone;setupDone=false;connecting=false;clearTimeout(connectTimer);
+  liveState='kapalı ('+(ev&&ev.code?ev.code:'?')+')';
+  dlog('Live kapandı kod '+(ev&&ev.code));
+  if(unlocked&&!document.hidden){clearTimeout(reconnectTimer);
+   reconnectTimer=setTimeout(()=>{if(unlocked&&!ws)connectLive()},wasSetup?800:3000)}
+ };
+}
+
 /* ---------- dokunma / kaydırma ---------- */
 let x0=null;
 function firstGesture(){
@@ -357,6 +428,7 @@ addEventListener('touchend',e=>{if(x0===null)return;
  const dx=e.changedTouches[0].clientX-x0;
  if(Math.abs(dx)>50)firstGesture();x0=null},{passive:true});
 
+$('diagOpen').addEventListener('click',e=>{e.stopPropagation();diagClosed=false;renderDiag()});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();
  const secim=prompt('1 = Gemini anahtarı\n2 = Luna gizli kodu (Worker adresi otomatik)','1');
  if(secim==='2'){try{localStorage.setItem('atlas-queue-url',QUEUE_URL)}catch(e){}
@@ -371,5 +443,6 @@ $('setBtn').addEventListener('click',e=>{e.stopPropagation();
 
 addEventListener('error',e=>dlog('JS HATA: '+e.message));
 function autoStart(){playVideos();unlocked=true;document.body.classList.remove('locked');if(!ws)connectLive()}
+renderDiag();setInterval(renderDiag,1000);
 addEventListener('DOMContentLoaded',autoStart);addEventListener('load',autoStart);autoStart();setInterval(()=>{if(document.hidden)return;const v=videos[idx];if(v&&v.paused)playVideos();if(unlocked&&!ws)connectLive()},3000);
 </script></body></html>
