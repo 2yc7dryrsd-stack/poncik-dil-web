@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.19.0 Gemini Live -->
+<!-- Atlas v0.20.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,30 +13,25 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden;font-family:-a
 .page{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center}
 .page canvas{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;filter:brightness(var(--bright,1));transform:scale(var(--vscale,1));transition:filter .12s}.page video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:-10px;top:-10px}
 #core{position:fixed;left:50%;top:50%;width:190px;height:190px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,#dff3ffcc 0%,#57c8ff88 35%,transparent 70%);transform:translate(-50%,-50%) scale(var(--amp,1));opacity:var(--coreop,0);transition:opacity .25s}
-#dots{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
-#dots i{width:8px;height:8px;border-radius:50%;background:#ffffff44}
-#dots i.on{background:#57c8ff;box-shadow:0 0 10px #57c8ff}
 body.locked #core{animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{0%,100%{opacity:.25}50%{opacity:.85}}
 #status{position:fixed;left:12px;right:76px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:51;background:#123c;color:#dff3ff;border:1px solid #57c8ff;border-radius:14px;padding:10px 12px;font-size:14px;display:none}
 #setBtn{position:fixed;right:8px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:51;background:#123;color:#bfe9ff;border:1px solid #57c8ff;border-radius:999px;padding:10px 14px}
 </style></head><body class="locked">
 <div id="track">
- <div class="page active"><canvas id="faceCanvas"></canvas><video id="faceVideo" muted loop playsinline preload="auto"></video></div>
- <div class="page"><canvas id="orbCanvas"></canvas><video id="orbVideo" muted loop playsinline preload="auto"></video></div>
+ <div class="page active"><canvas id="orbCanvas"></canvas><video id="orbVideo" muted loop playsinline preload="auto"></video></div>
 </div>
 <div id="core"></div>
 <div id="status"></div><button id="setBtn" aria-label="Ayarlar">⚙</button>
-<div id="dots"><i class="on"></i><i></i></div>
-<script src="atlas-videos.js?v=19"></script>
+<script src="atlas-videos.js?v=20"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const core=$('core'),track=$('track'),pages=[...document.querySelectorAll('.page')],dots=[...document.querySelectorAll('#dots i')];
-const videos=[$('faceVideo'),$('orbVideo')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.loop=true;v.controls=false;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.removeAttribute('controls')});videos[0].src=window.ATLAS_FACE||'';videos[1].src=window.ATLAS_ORB||'';
+const core=$('core'),track=$('track'),pages=[...document.querySelectorAll('.page')];
+const videos=[$('orbVideo')];videos.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.loop=true;v.controls=false;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.removeAttribute('controls')});videos[0].src=window.ATLAS_ORB||'';
 const MODEL='models/gemini-4-live'; // Poncik Dil'de çalışan Gemini Live modeli
 const QUEUE_URL='https://atlas-queue.fahrettinsevik.workers.dev'; // otomatik, kullanıcı girmez
-let idx=Math.min(1,Math.max(0,+localStorage.getItem('atlasPage')||0));
+let idx=0; // sadece küre ekranı
 let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catch(e){}
 
 /* ---------- teşhis (geçici) ---------- */
@@ -47,13 +42,11 @@ function showStatus(m,ms=6000){const el=$('status');el.textContent=m;el.style.di
 
 function geminiKey(){try{return localStorage.getItem('atlas-gemini-key')||localStorage.getItem('poncik-dil-api-key')||''}catch(e){return ''}}
 
-/* ---------- yüz / küre ---------- */
-function playVideos(){videos.forEach((v,j)=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;if(j===idx){if(j===0&&!playingSources.size)v.playbackRate=.18;const p=v.play();if(p)p.catch(()=>setTimeout(playVideos,600))}else v.pause()}catch(e){}})}
-function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
- pages.forEach((p,j)=>p.classList.toggle('active',j===idx));dots.forEach((d,j)=>d.classList.toggle('on',j===idx));
- try{localStorage.setItem('atlasPage',idx)}catch(e){}playVideos()}
-show(idx);playVideos();
-const canvases=[$('faceCanvas'),$('orbCanvas')];
+/* ---------- küre ---------- */
+function playVideos(){videos.forEach(v=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;const p=v.play();if(p)p.catch(()=>setTimeout(playVideos,600))}catch(e){}})}
+function show(i){idx=0;track.style.transform='translateX(0)';playVideos()}
+show(0);playVideos();
+const canvases=[$('orbCanvas')];
 function drawLoop(){requestAnimationFrame(drawLoop);if(document.hidden)return;
  const v=videos[idx],c=canvases[idx];if(!v||!c||v.readyState<2)return;
  const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
@@ -104,13 +97,6 @@ function currentAmp(){return playingSources.size?analyserAmp(playbackAnalyser):a
 let ampLoopOn=false;
 function startAmpLoop(){if(ampLoopOn)return;ampLoopOn=true;
  const tick=()=>{const raw=currentAmp();setAmp(Math.min(1,raw*(playingSources.size?3.2:6)));
-  // Yüz senkronu: Atlas konuşurken yüz oynar/hızlanır, sessizken yavaşlar/durur
-  const fv=videos[0];
-  if(fv){const speaking=playingSources.size>0;
-   if(speaking){const rate=Math.max(.65,Math.min(1.7,.75+raw*3.5));
-    try{fv.playbackRate+=(rate-fv.playbackRate)*.25;if(fv.paused){const pr=fv.play();if(pr)pr.catch(()=>{})}}catch(e){}}
-   else{try{fv.playbackRate+=(.18-fv.playbackRate)*.08;
-    if(fv.playbackRate<.22&&!fv.paused)fv.pause()}catch(e){}}}
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}
 
@@ -251,8 +237,6 @@ function handleTranscript(text){
 }
 function handleFullTranscript(text){
  const t=normTr(text);
- if(t.includes('küre'))show(1);
- else if(t.includes('yüz ekran')||t.includes('yüze dön'))show(0);
  const task=extractLunaTask(text);
  if(task===null&&pendingLuna&&t){
   pendingLuna=false;clearTimeout(pendingTimer);
@@ -370,7 +354,7 @@ addEventListener('touchstart',e=>{x0=e.touches[0].clientX;firstGesture()},{passi
 addEventListener('click',()=>firstGesture());
 addEventListener('touchend',e=>{if(x0===null)return;
  const dx=e.changedTouches[0].clientX-x0;
- if(dx<-50){show(idx+1);firstGesture()}else if(dx>50){show(idx-1);firstGesture()}x0=null},{passive:true});
+ if(Math.abs(dx)>50)firstGesture();x0=null},{passive:true});
 
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();
  const secim=prompt('1 = Gemini anahtarı\n2 = Luna gizli kodu (Worker adresi otomatik)','1');
