@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.10.0 TEŞHİS sessizlik algılama -->
+<!-- Atlas v0.11.0 TEŞHİS transkripsiyon -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,7 +40,7 @@ let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catc
 let diagLog=[];function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>7)diagLog.shift();renderDiag()}
 function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  const amp=(typeof currentAmp==='function')?currentAmp():0;
- el.innerHTML='<b>ATLAS v0.10</b>\n'+
+ el.innerHTML='<b>ATLAS v0.11</b>\n'+
  'Mikrofon seviyesi: '+amp.toFixed(4)+'  (konuşunca artmalı)\n'+
  'Sessizlik: '+(recorder?(heardVoice?(silenceMs/1000).toFixed(1)+' sn / 1.2 sn':'konuşma bekleniyor'):'kayıt yok')+' | Eşik: '+voiceThreshold.toFixed(4)+' | Kayıt süresi: '+(recorder?((Date.now()-recStarted)/1000).toFixed(1)+' sn':'-')+'\n'+
  'AudioContext: '+(audioCtx?audioCtx.state:'yok')+' | Analyser: '+(analyser?'var':'yok')+'\n'+
@@ -48,10 +48,10 @@ function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  'Kayıt: '+(recorder?recorder.state:'yok')+'\n'+
  'Ses çıkışı: '+(geminiKey()?'Gemini TTS':'cihaz sesi')+'\n'+
  'Gemini anahtarı: '+(geminiKey()?'VAR':'YOK')+' | Kilit açıldı: '+unlocked+' | Konuşuyor: '+speaking+'\n'+
- 'TTS: '+ttsDiag+'\n'+
+ 'TTS: '+ttsDiag+'\n'+'Yazı çevirme: '+sttDiag+'\n'+
  diagLog.join('\n')}
 setInterval(renderDiag,400);
-let ttsDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=0;try{localStorage.removeItem('atlas-tts-cooldown')}catch(e){}let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false,silenceMs=0,voiceThreshold=0.02,noiseFloor=0.004;
+let ttsDiag='henüz yok',sttDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=0;try{localStorage.removeItem('atlas-tts-cooldown')}catch(e){}let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false,silenceMs=0,voiceThreshold=0.02,noiseFloor=0.004;
 
 function playVideos(){videos.forEach(v=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}})}
 function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
@@ -246,27 +246,71 @@ async function cmd(raw){const t=(raw||'').toLocaleLowerCase('tr-TR').trim();if(!
  speak('Not aldım, Poncik bakacak.')}
 
 function geminiKey(){try{return localStorage.getItem('atlas-gemini-key')||localStorage.getItem('poncik-dil-api-key')||''}catch(e){return ''}}
+function groqKey(){try{return localStorage.getItem('atlas-groq-key')||''}catch(e){return ''}}
 function blobToBase64(blob){return new Promise((res,rej)=>{const r=new FileReader();
  r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(blob)})}
+function fetchTimeout(url,opts,ms){
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const o=Object.assign({},opts);if(ctl)o.signal=ctl.signal;
+ const timer=ctl?setTimeout(()=>{try{ctl.abort()}catch(e){}},ms):null;
+ return fetch(url,o).finally(()=>{if(timer)clearTimeout(timer)});
+}
 async function transcribe(blob){
- const key=geminiKey();if(!key)return '';
- const b64=await blobToBase64(blob);
+ const key=geminiKey();
+ if(!key&&!groqKey()){sttDiag='anahtar yok';dlog('Yazı çevirme: anahtar yok');return ''}
  const mime=(blob.type||'audio/mp4').split(';')[0];
+ sttDiag='kayıt '+blob.size+' bayt '+mime;dlog('Yazı çevirme başlıyor '+blob.size+' bayt '+mime);
+ if(blob.size<2000){sttDiag+=' | kayıt çok küçük';dlog('Kayıt çok küçük, tekrar dinlenecek');return ''}
+ let b64='';try{b64=await blobToBase64(blob)}catch(e){sttDiag='HATA okuma: '+e.message;dlog('Kayıt okuma HATA: '+e.message);return ''}
+ const gk=groqKey();
+ if(gk){
+  const t0=Date.now();
+  try{
+   sttDiag='Groq Whisper isteniyor…';dlog('Groq Whisper isteniyor');
+   const ext=mime.includes('webm')?'webm':(mime.includes('aac')?'aac':'m4a');
+   const fd=new FormData();fd.append('file',blob,'kayit.'+ext);
+   fd.append('model','whisper-large-v3-turbo');fd.append('language','tr');fd.append('response_format','json');
+   const r=await fetchTimeout('https://api.groq.com/openai/v1/audio/transcriptions',
+    {method:'POST',headers:{'Authorization':'Bearer '+gk},body:fd},20000);
+   const secs=((Date.now()-t0)/1000).toFixed(1);
+   if(r.ok){const d=await r.json();const text=(d.text||'').trim();
+    sttDiag='Groq HTTP 200 ('+secs+' sn)'+(text?'':' | yazı boş');dlog('Groq HTTP 200 '+secs+' sn');
+    if(text)return text;
+   }else{let detail='';try{const ed=await r.json();detail=(ed.error&&ed.error.message)||''}catch(e){}
+    sttDiag='Groq HTTP '+r.status+' '+detail.slice(0,80);dlog('Groq HTTP '+r.status+' '+detail.slice(0,80));}
+  }catch(e){const msg=(e&&e.name==='AbortError')?'zaman aşımı 20 sn':(e.message||String(e));
+   sttDiag='Groq HATA '+msg;dlog('Groq HATA: '+msg);}
+ }
  const models=['gemini-2.5-flash','gemini-flash-latest','gemini-2.0-flash'];
  for(const model of models){
+  const t0=Date.now();
   try{
+   sttDiag=model+' isteniyor…';dlog('Gemini yazı: '+model+' isteniyor');
    const cfg={maxOutputTokens:256};if(model.indexOf('gemini-2.5')===0)cfg.thinkingConfig={thinkingBudget:0};
-   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+   const r=await fetchTimeout('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
     method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
     body:JSON.stringify({contents:[{parts:[
       {text:'Bu ses kaydini Turkce olarak aynen yaz. Sadece soylenen cumleyi yaz, aciklama ekleme. Ses yoksa bos birak.'},
-      {inlineData:{mimeType:mime,data:b64}}]}],generationConfig:cfg})});
-   if(!r.ok)continue;
+      {inlineData:{mimeType:mime,data:b64}}]}],generationConfig:cfg})},20000);
+   const secs=((Date.now()-t0)/1000).toFixed(1);
+   if(!r.ok){
+    let detail='';try{const ed=await r.json();detail=(ed.error&&ed.error.message)||''}catch(e){}
+    sttDiag=model+' HTTP '+r.status+' ('+secs+' sn) '+(detail||'').slice(0,90);
+    dlog('Gemini yazı HTTP '+r.status+' '+detail.slice(0,90));
+    if(r.status===400||r.status===401||r.status===403)break;
+    continue;
+   }
    const d=await r.json();
-   const text=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[])
-     .map(p=>p.text||'').join('').trim();
+   const cand=(d.candidates&&d.candidates[0])||{};
+   const text=((cand.content&&cand.content.parts)||[]).map(x=>x.text||'').join('').trim();
+   sttDiag=model+' HTTP 200 ('+secs+' sn)'+(cand.finishReason?' '+cand.finishReason:'')+(text?'':' | yazı boş');
+   dlog('Gemini yazı HTTP 200 '+secs+' sn'+(text?'':' (boş)'));
    if(text)return text;
-  }catch(e){}
+  }catch(e){
+   const secs=((Date.now()-t0)/1000).toFixed(1);
+   const msg=(e&&e.name==='AbortError')?'zaman aşımı 20 sn':(e.message||String(e));
+   sttDiag=model+' HATA '+msg+' ('+secs+' sn)';dlog('Gemini yazı HATA: '+msg);
+  }
  }
  return '';
 }
@@ -301,7 +345,7 @@ async function listen(){
  let ok=false;try{ok=await ensureMic()}catch(e){}
  if(!ok){setTimeout(listen,3000);return}
  if(!window.MediaRecorder){dlog('MediaRecorder yok');return}
- if(!geminiKey()){dlog('Anahtar yok: Anahtar gir düğmesine bas');return}
+ if(!geminiKey()&&!groqKey()){dlog('Anahtar yok: Anahtar gir düğmesine bas');return}
  document.body.className='listening';startAmpLoop();setAmp(.15);
  chunks=[];heardVoice=false;recStarted=Date.now();lastVoice=Date.now();silenceMs=0;noiseFloor=0.004;voiceThreshold=0.02;
  try{
@@ -317,7 +361,7 @@ async function listen(){
   const blob=new Blob(chunks,{type});
   let text='';try{text=await transcribe(blob)}catch(e){}
   busy=false;
-  dlog('Yazı: '+(text||'(boş)'));if(text)cmd(text);else setTimeout(listen,400);
+  dlog('Yazı: '+(text||'(boş)'));if(text)cmd(text);else{dlog('Boş yazı, tekrar dinleniyor');setTimeout(listen,400)}
  };
  try{recorder.start(250);dlog('Kayıt başladı '+recorder.mimeType)}catch(e){recorder=null;setTimeout(listen,1000);return}
  /* Seviye ölçeği: ortam ~0.004, konuşma ~0.05. Eşik ortam gürültüsüne uyarlanır;
@@ -341,7 +385,7 @@ async function listen(){
  const silenceTimer=setInterval(tick,100);tick();
 }
 document.getElementById('tapBtn').addEventListener('click',e=>{e.stopPropagation();dlog('Dokunma düğmesi');firstGesture();const b=document.getElementById('tapBtn');if(b)b.textContent='SES AÇILDI ✓'});
-document.getElementById('keyBtn').addEventListener('click',e=>{e.stopPropagation();const k=prompt('Gemini anahtarını yapıştır (sadece bu telefonda saklanır)');if(k&&k.trim()){localStorage.setItem('atlas-gemini-key',k.trim());dlog('Anahtar kaydedildi');speak('Buyur Fahrettin, dinliyorum.')}});
+document.getElementById('keyBtn').addEventListener('click',e=>{e.stopPropagation();const which=prompt('Hangi anahtar? 1 = Gemini, 2 = Groq (yazı çevirme)','1');const k=prompt((which==='2'?'Groq':'Gemini')+' anahtarını yapıştır (sadece bu telefonda saklanır)');if(k&&k.trim()){localStorage.setItem(which==='2'?'atlas-groq-key':'atlas-gemini-key',k.trim());dlog((which==='2'?'Groq':'Gemini')+' anahtarı kaydedildi');speak('Buyur Fahrettin, dinliyorum.')}});
 document.getElementById('testBtn').addEventListener('click',async e=>{e.stopPropagation();dlog('Test sesi');
  try{const AC=window.AudioContext||window.webkitAudioContext;audioCtx=audioCtx||new AC();await audioCtx.resume();
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=880;g.gain.value=.15;
