@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.6.0 TEŞHİS iOS duzeltmesi -->
+<!-- Atlas v0.7.0 TEŞHİS iOS duzeltmesi -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,7 +39,7 @@ let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catc
 let diagLog=[];function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>7)diagLog.shift();renderDiag()}
 function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  const amp=(typeof currentAmp==='function')?currentAmp():0;
- el.innerHTML='<b>ATLAS v0.6</b>\n'+
+ el.innerHTML='<b>ATLAS v0.7</b>\n'+
  'Mikrofon seviyesi: '+amp.toFixed(4)+'  (konuşunca artmalı)\n'+
  'AudioContext: '+(audioCtx?audioCtx.state:'yok')+' | Analyser: '+(analyser?'var':'yok')+'\n'+
  'Mikrofon akışı: '+(micStream?(micStream.active?'aktif':'pasif'):'yok')+'\n'+
@@ -49,7 +49,7 @@ function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  'TTS: '+ttsDiag+'\n'+
  diagLog.join('\n')}
 setInterval(renderDiag,400);
-let ttsDiag='henüz yok';let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
+let ttsDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=+localStorage.getItem('atlas-tts-cooldown')||0;let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
 
 function playVideos(){videos.forEach(v=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}})}
 function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
@@ -67,7 +67,7 @@ let x0=null,unlocked=false;
 function firstGesture(){playVideos();if(unlocked)return;unlocked=true;document.body.classList.remove('locked');
  try{if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume()}catch(e){}
  ensureMic().then(()=>{startAmpLoop()}).catch(()=>{});
- if(!greeted){speak('Buyur Fahrettin, dinliyorum.')}else if(!speaking&&!recorder)listen();}
+ pickVoice();unlockTTS();if(!greeted){speak('Buyur Fahrettin, dinliyorum.')}else if(!speaking&&!recorder)listen();}
 addEventListener('touchstart',e=>{x0=e.touches[0].clientX;firstGesture()},{passive:true});
 addEventListener('click',()=>firstGesture());
 addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
@@ -100,6 +100,32 @@ async function playWavBlob(blob){
   setTimeout(()=>fin(true,'zaman aşımı'),30000);
  });
 }
+
+function ttsCacheGet(t){try{const m=JSON.parse(localStorage.getItem('atlas-tts-cache')||'{}');return m[t]||null}catch(e){return null}}
+function ttsCacheSet(t,b64,rate){try{const m=JSON.parse(localStorage.getItem('atlas-tts-cache')||'{}');m[t]={b64,rate};const ks=Object.keys(m);while(ks.length>6)delete m[ks.shift()];localStorage.setItem('atlas-tts-cache',JSON.stringify(m))}catch(e){}}
+async function playCached(t){const c=ttsCacheGet(t);if(!c)return false;try{const bin=atob(c.b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);ttsDiag='önbellekten çalınıyor';dlog('TTS önbellek kullanıldı');return await playWavBlob(pcmToWav(bytes,c.rate||24000))}catch(e){return false}}
+function deviceSpeak(t){
+ return new Promise(res=>{
+  if(!('speechSynthesis' in window)){ttsDiag+=' | cihaz sesi yok';res(false);return}
+  try{
+   speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=1;u.pitch=1;u.volume=1;
+   if(!cachedVoice)pickVoice();if(cachedVoice)u.voice=cachedVoice;
+   let started=false,done=false;
+   const fin=ok=>{if(done)return;done=true;clearInterval(iv);res(ok)};
+   u.onstart=()=>{started=true;ttsDiag+=' | cihaz başladı';dlog('Cihaz sesi başladı'+(cachedVoice?' ('+cachedVoice.name+')':''))};
+   u.onend=()=>{ttsDiag+=' | cihaz bitti';dlog('Cihaz sesi bitti');fin(started)};
+   u.onerror=e=>{ttsDiag+=' | cihaz HATA '+(e.error||'');dlog('Cihaz sesi HATA '+(e.error||''));fin(false)};
+   u.onpause=()=>dlog('Cihaz sesi durakladı');
+   u.onresume=()=>dlog('Cihaz sesi devam');
+   ttsDiag+=' | cihaz istendi';dlog('Cihaz sesi istendi');
+   speechSynthesis.speak(u);
+   const iv=setInterval(()=>{try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}},250);
+   setTimeout(()=>{if(!started){ttsDiag+=' | cihaz başlamadı';dlog('Cihaz sesi başlamadı (pending='+speechSynthesis.pending+' speaking='+speechSynthesis.speaking+')');fin(false)}},3500);
+   setTimeout(()=>fin(started),30000);
+  }catch(e){ttsDiag+=' | cihaz istisna '+e.message;res(false)}
+ });
+}
 async function geminiTTS(t){
  const key=geminiKey();if(!key)return false;
  try{
@@ -109,6 +135,7 @@ async function geminiTTS(t){
    body:JSON.stringify({contents:[{parts:[{text:'Şunu Türkçe, sıcak ve net oku: '+t}]}],
     generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}}})});
   ttsDiag='HTTP '+r.status;
+  if(r.status===429){ttsCooldownUntil=Date.now()+3600000;try{localStorage.setItem('atlas-tts-cooldown',ttsCooldownUntil)}catch(e){}ttsDiag+=' | kota dolu, 1 saat cihaz sesi';dlog('Gemini TTS 429 kota dolu');return false}
   if(!r.ok){dlog('Gemini TTS HTTP '+r.status);return false}
   const d=await r.json();
   const part=((d.candidates||[])[0]?.content?.parts||[]).find(x=>x.inlineData);
@@ -118,7 +145,7 @@ async function geminiTTS(t){
   const bin=atob(part.inlineData.data);
   const pcmBytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)pcmBytes[i]=bin.charCodeAt(i);
-  ttsDiag+=' | '+mime+' | '+pcmBytes.length+' bayt | '+rate+'Hz';
+  ttsDiag+=' | '+mime+' | '+pcmBytes.length+' bayt | '+rate+'Hz';ttsCacheSet(t,part.inlineData.data,rate);
   dlog('TTS geldi '+pcmBytes.length+' bayt');
   // Mikrofon akışını kapat: iOS ses çıkışını ahizeye/kısık moda alabiliyor
   if(micStream){try{micStream.getTracks().forEach(tr=>tr.stop())}catch(e){}micStream=null;analyser=null}
@@ -131,23 +158,22 @@ async function geminiTTS(t){
 async function speak(t){
  speaking=true;document.body.className='speaking';speakAmp(true);dlog('Konuşma: '+t.slice(0,40));
  let ok=false;
- if(geminiKey())ok=await geminiTTS(t);
- if(!ok&&'speechSynthesis' in window){
-  ok=await new Promise(res=>{
-   const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';
-   const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;
-   let started=false;u.onstart=()=>{started=true;dlog('Cihaz sesi başladı')};
-   u.onend=()=>res(started);u.onerror=e=>{dlog('Cihaz sesi HATA '+(e.error||''));res(false)};
-   speechSynthesis.speak(u);
-   setTimeout(()=>{if(!started)res(false)},2500);
-  });
- }
+ // Kota beklemesinde ve önbellek yoksa cihaz sesini dokunma anında, beklemeden başlat (iOS şartı)
+ if(!ttsCacheGet(t)&&Date.now()<=ttsCooldownUntil){ttsDiag='kota beklemesi, cihaz sesi (dokunma anında)';ok=await deviceSpeak(t)}
+ // 1) Önbellek: kota harcamaz
+ if(!ok)ok=await playCached(t);
+ // 2) Gemini (kota beklemesindeyse atla)
+ if(!ok&&geminiKey()&&Date.now()>ttsCooldownUntil)ok=await geminiTTS(t);
+ else if(!ok&&Date.now()<=ttsCooldownUntil){ttsDiag='kota beklemesi, cihaz sesi';dlog('TTS kota beklemesinde')}
+ // 3) Cihaz sesi yedeği
+ if(!ok)ok=await deviceSpeak(t);
  greeted=true;speaking=false;speakAmp(false);document.body.className='';
  if(!ok)dlog('Ses çıkmadı');
  setTimeout(listen,350);
 }
 
-if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+function pickVoice(){try{const vs=speechSynthesis.getVoices();cachedVoice=vs.find(v=>/^tr[-_]/i.test(v.lang))||vs.find(v=>/turk/i.test(v.name))||null;if(vs.length)dlog('Cihaz sesleri: '+vs.length+(cachedVoice?' | TR: '+cachedVoice.name:' | TR yok'))}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 
 async function weather(){try{const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:6000}));
  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+'&current=temperature_2m');
@@ -273,7 +299,7 @@ addEventListener('load',()=>{dlog('Sayfa yüklendi');
   playVideos();
   /* iOS etkileşimsiz sesi engelleyebilir; engellenirse watchdog dinlemeye geçer,
      ilk dokunma/kaydırma sesi açıp karşılamayı söyler */
-  if(!unlocked&&!greeted){speak('Buyur Fahrettin, dinliyorum.')}
+  dlog('Karşılama dokunma bekliyor')
  },600);
 });
 </script></body></html>
