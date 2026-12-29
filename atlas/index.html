@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.15.0 Gemini Live -->
+<!-- Atlas v0.16.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@ body.locked #core{animation:hint 1.6s ease-in-out infinite}
 <div id="core"></div>
 <button id="setBtn" aria-label="Ayarlar">⚙</button>
 <div id="dots"><i class="on"></i><i></i></div>
-<script src="atlas-videos.js?v=15"></script>
+<script src="atlas-videos.js?v=16"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -46,7 +46,7 @@ function renderDiag(){}
 function geminiKey(){try{return localStorage.getItem('atlas-gemini-key')||localStorage.getItem('poncik-dil-api-key')||''}catch(e){return ''}}
 
 /* ---------- yüz / küre ---------- */
-function playVideos(){videos.forEach((v,j)=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;if(j===idx){const p=v.play();if(p)p.catch(()=>setTimeout(playVideos,600))}else v.pause()}catch(e){}})}
+function playVideos(){videos.forEach((v,j)=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;if(j===idx){if(j===0&&!playingSources.size)v.playbackRate=.18;const p=v.play();if(p)p.catch(()=>setTimeout(playVideos,600))}else v.pause()}catch(e){}})}
 function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
  pages.forEach((p,j)=>p.classList.toggle('active',j===idx));dots.forEach((d,j)=>d.classList.toggle('on',j===idx));
  try{localStorage.setItem('atlasPage',idx)}catch(e){}playVideos()}
@@ -92,7 +92,15 @@ function analyserAmp(an){if(!an)return 0;const buf=new Uint8Array(an.fftSize);an
 function currentAmp(){return playingSources.size?analyserAmp(playbackAnalyser):analyserAmp(micAnalyser)}
 let ampLoopOn=false;
 function startAmpLoop(){if(ampLoopOn)return;ampLoopOn=true;
- const tick=()=>{setAmp(Math.min(1,currentAmp()*(playingSources.size?3.2:6)));requestAnimationFrame(tick)};
+ const tick=()=>{const raw=currentAmp();setAmp(Math.min(1,raw*(playingSources.size?3.2:6)));
+  // Yüz senkronu: Atlas konuşurken yüz oynar/hızlanır, sessizken yavaşlar/durur
+  const fv=videos[0];
+  if(fv){const speaking=playingSources.size>0;
+   if(speaking){const rate=Math.max(.65,Math.min(1.7,.75+raw*3.5));
+    try{fv.playbackRate+=(rate-fv.playbackRate)*.25;if(fv.paused){const pr=fv.play();if(pr)pr.catch(()=>{})}}catch(e){}}
+   else{try{fv.playbackRate+=(.18-fv.playbackRate)*.08;
+    if(fv.playbackRate<.22&&!fv.paused)fv.pause()}catch(e){}}}
+  requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}
 
 function base64ToBytes(b64){const bin=atob(b64);const b=new Uint8Array(bin.length);
