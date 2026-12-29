@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.5.0 TEŞHİS iOS duzeltmesi -->
+<!-- Atlas v0.6.0 TEŞHİS iOS duzeltmesi -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,16 +39,17 @@ let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catc
 let diagLog=[];function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>7)diagLog.shift();renderDiag()}
 function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  const amp=(typeof currentAmp==='function')?currentAmp():0;
- el.innerHTML='<b>ATLAS v0.5</b>\n'+
+ el.innerHTML='<b>ATLAS v0.6</b>\n'+
  'Mikrofon seviyesi: '+amp.toFixed(4)+'  (konuşunca artmalı)\n'+
  'AudioContext: '+(audioCtx?audioCtx.state:'yok')+' | Analyser: '+(analyser?'var':'yok')+'\n'+
  'Mikrofon akışı: '+(micStream?(micStream.active?'aktif':'pasif'):'yok')+'\n'+
  'Kayıt: '+(recorder?recorder.state:'yok')+'\n'+
  'Ses çıkışı: '+(geminiKey()?'Gemini TTS':'cihaz sesi')+'\n'+
  'Gemini anahtarı: '+(geminiKey()?'VAR':'YOK')+' | Kilit açıldı: '+unlocked+' | Konuşuyor: '+speaking+'\n'+
+ 'TTS: '+ttsDiag+'\n'+
  diagLog.join('\n')}
 setInterval(renderDiag,400);
-let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
+let ttsDiag='henüz yok';let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
 
 function playVideos(){videos.forEach(v=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}})}
 function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
@@ -75,25 +76,57 @@ addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0]
 function unlockTTS(){if(ttsUnlocked||!('speechSynthesis' in window))return;ttsUnlocked=true;
  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 
+function pcmToWav(pcmBytes,rate){
+ const n=pcmBytes.length,buf=new ArrayBuffer(44+n),v=new DataView(buf);
+ const wstr=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ wstr(0,'RIFF');v.setUint32(4,36+n,true);wstr(8,'WAVEfmt ');v.setUint32(16,16,true);
+ v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);
+ v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+ wstr(36,'data');v.setUint32(40,n,true);
+ new Uint8Array(buf,44).set(pcmBytes);
+ return new Blob([buf],{type:'audio/wav'});
+}
+async function playWavBlob(blob){
+ return await new Promise(res=>{
+  const url=URL.createObjectURL(blob);
+  const a=new Audio();a.src=url;a.volume=1;a.muted=false;a.playsInline=true;a.preload='auto';
+  let done=false;const fin=(ok,why)=>{if(done)return;done=true;ttsDiag+=' | çalma: '+why;try{URL.revokeObjectURL(url)}catch(e){}res(ok)};
+  a.onplaying=()=>{ttsDiag+=' | başladı';dlog('Ses çalıyor')};
+  a.onended=()=>fin(true,'bitti');
+  a.onerror=()=>fin(false,'audio HATA '+(a.error?a.error.code:''));
+  const pr=a.play();
+  if(pr&&pr.catch)pr.catch(e=>fin(false,'play reddedildi: '+e.message));
+  setTimeout(()=>{if(!done&&a.paused&&a.currentTime===0)fin(false,'başlamadı (sessiz anahtarı?)')},4000);
+  setTimeout(()=>fin(true,'zaman aşımı'),30000);
+ });
+}
 async function geminiTTS(t){
  const key=geminiKey();if(!key)return false;
  try{
+  ttsDiag='istek gönderildi';
   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent',{
    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
    body:JSON.stringify({contents:[{parts:[{text:'Şunu Türkçe, sıcak ve net oku: '+t}]}],
     generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}}})});
+  ttsDiag='HTTP '+r.status;
   if(!r.ok){dlog('Gemini TTS HTTP '+r.status);return false}
   const d=await r.json();
   const part=((d.candidates||[])[0]?.content?.parts||[]).find(x=>x.inlineData);
-  if(!part)return false;
-  const bin=atob(part.inlineData.data);const pcm=new Int16Array(bin.length/2);
-  for(let i=0;i<pcm.length;i++)pcm[i]=bin.charCodeAt(i*2)|(bin.charCodeAt(i*2+1)<<8);
-  const AC=window.AudioContext||window.webkitAudioContext;audioCtx=audioCtx||new AC();await audioCtx.resume();
-  const buf=audioCtx.createBuffer(1,pcm.length,24000);const ch=buf.getChannelData(0);
-  for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;
-  const src=audioCtx.createBufferSource();src.buffer=buf;src.connect(audioCtx.destination);
-  await new Promise(res=>{src.onended=res;src.start()});return true;
- }catch(e){dlog('Gemini TTS HATA: '+e.message);return false}
+  if(!part){ttsDiag+=' | ses parçası yok';dlog('TTS ses parçası yok');return false}
+  const mime=part.inlineData.mimeType||'';
+  const rateMatch=/rate=(\d+)/.exec(mime);const rate=rateMatch?+rateMatch[1]:24000;
+  const bin=atob(part.inlineData.data);
+  const pcmBytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)pcmBytes[i]=bin.charCodeAt(i);
+  ttsDiag+=' | '+mime+' | '+pcmBytes.length+' bayt | '+rate+'Hz';
+  dlog('TTS geldi '+pcmBytes.length+' bayt');
+  // Mikrofon akışını kapat: iOS ses çıkışını ahizeye/kısık moda alabiliyor
+  if(micStream){try{micStream.getTracks().forEach(tr=>tr.stop())}catch(e){}micStream=null;analyser=null}
+  if(audioCtx&&audioCtx.state==='suspended'){try{await audioCtx.resume()}catch(e){}}
+  const wav=pcmToWav(pcmBytes,rate);
+  ttsDiag+=' | WAV '+wav.size+' bayt';
+  return await playWavBlob(wav);
+ }catch(e){ttsDiag='HATA: '+e.message;dlog('Gemini TTS HATA: '+e.message);return false}
 }
 async function speak(t){
  speaking=true;document.body.className='speaking';speakAmp(true);dlog('Konuşma: '+t.slice(0,40));
