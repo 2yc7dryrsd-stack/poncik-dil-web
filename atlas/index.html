@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.22.0 Gemini Live -->
+<!-- Atlas v0.23.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,7 +46,7 @@ function renderDiag(){const el=$('diag');if(!el)return;
  if(diagClosed)return;
  const mic=(micStream&&micStream.active)?'açık':'kapalı';
  const ac=audioCtx?audioCtx.state:'yok';
- el.innerHTML='<button id="diagClose" aria-label="Teşhisi kapat">✕</button><b>ATLAS v0.22 teşhis</b>\n'+
+ el.innerHTML='<button id="diagClose" aria-label="Teşhisi kapat">✕</button><b>ATLAS v0.23 teşhis</b>\n'+
  'Live: '+esc(liveState)+' | kurulum: '+(setupDone?'tamam':'bekliyor')+'\n'+
  'Mikrofon: '+mic+' seviye '+micLevel.toFixed(3)+' | ses çıkışı: '+esc(ac)+' çalan: '+playingSources.size+' gelen parça: '+audioChunks+'\n'+
  'Sen: '+esc(lastIn.slice(-90)||'-')+'\nAtlas: '+esc(lastOut.slice(-90)||'-')+'\n'+
@@ -151,7 +151,7 @@ function playPcm24(b64){
  const buffer=ctx.createBuffer(1,samples,24000),ch=buffer.getChannelData(0);
  const view=new DataView(bytes.buffer,bytes.byteOffset,samples*2);
  for(let i=0;i<samples;i++)ch[i]=view.getInt16(i*2,true)/32768;
- const src=ctx.createBufferSource();src.buffer=buffer;src.connect(playbackGain);
+ const src=ctx.createBufferSource();src.buffer=buffer;src.connect(playbackGain||ctx.destination);
  const startAt=Math.max(ctx.currentTime+.03,nextPlayTime);
  src.start(startAt);nextPlayTime=startAt+buffer.duration;
  playingSources.add(src);
@@ -165,11 +165,7 @@ function stopPlayback(){playingSources.forEach(s=>{try{s.stop()}catch(e){}});
 let captureBuffer=[],captureSamples=0;
 function sendAudioChunk(samples16k){
  if(!ws||ws.readyState!==WebSocket.OPEN||!setupDone)return;
- // Yankı engelleme: Atlas konuşurken zayıf ses kendi sesidir, gönderilmez
- if(playingSources.size||performance.now()<playbackTailUntil){
-  let s=0;for(let i=0;i<samples16k.length;i++)s+=samples16k[i]*samples16k[i];
-  if(Math.sqrt(s/Math.max(1,samples16k.length))<0.012)return;
- }
+ // Poncik Dil öğretmen düzeninde yankı engelleme yok; ses aynen gider
  const pcm=new Int16Array(samples16k.length);
  for(let j=0;j<samples16k.length;j++){const v=Math.max(-1,Math.min(1,samples16k[j]));
   pcm[j]=v<0?v*32768:v*32767}
@@ -195,7 +191,7 @@ async function ensureMic(){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
  dlog('Mikrofon isteniyor');
  micStream=await navigator.mediaDevices.getUserMedia(
-  {audio:{echoCancellation:true,noiseSuppression:true}});
+  {audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
  const ctx=ensureAudio();
  captureSource=ctx.createMediaStreamSource(micStream);
  micAnalyser=ctx.createAnalyser();micAnalyser.fftSize=512;
@@ -221,7 +217,7 @@ function systemInstruction(){
  'Şu an '+days[now.getDay()]+', saat '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')+'. '+
  'Kayıtlı görevler: '+(tasks.length?tasks.join('; '):'yok')+'. '+
  'Fahrettin görev veya hatırlatma söylerse kısaça onaylayıp not aldığını söyle. '+
- 'Bilmediğin şeyi uydurma; bilmediğini söyle. Fahrettin Luna\'ya söyle, Luna\'ya ilet veya Luna\'ya haber ver derse görev kuyruğa yazılır; '+
+ 'Bilmediğin şeyi uydurma; bilmediğini söyle. Normal konuşma Luna\'ya iletilmez; sadece Fahrettin açıkça Luna\'ya söyle veya Luna\'ya ilet derse görev kuyruğa yazılır; '+
  'ona kısaca Luna\'ya iletiyorum de; iletildiğini kesin söyleme, ekrandaki durum yazısı sonucu gösterir, cevap gelince söyleyeceğini belirt. Sadece Luna\'ya söyle deyip durursa ne söyleyeceğini sor.';
 }
 function setupMessage(){
@@ -256,15 +252,13 @@ function normTr(s){return String(s||'').toLocaleLowerCase('tr-TR')
 function extractLunaTask(raw){
  let t=normTr(raw);
  const name='(?:luna|nuna|poncik)(?:\\s*(?:ya|ye|a|e))?';
- const verb='(?:söyleyebilir|soyleyebilir|söyler|soyler|söyle|soyle|iletir|ilet|haber verir|haber ver|görev ver|gorev ver|mesaj gönder|mesaj gonder|anlat|yaz)(?:\\s*(?:misin|mısın|musun|müsün))?';
+ const verb='(?:söyleyebilir|soyleyebilir|söyler|soyler|söyle|soyle|iletir|ilet)(?:\\s*(?:misin|mısın|musun|müsün))?';
  const clean=x=>x.replace(/^(?:ki|lütfen|lutfen)\s+/,'').replace(/\s+(?:söyler|soyler|söyle|soyle|iletir|ilet)\s*(?:misin|mısın)?$/,'').trim();
- let m=t.match(new RegExp(name+'\\s+'+verb+'\\s+(.+)$'));
- if(m&&clean(m[1]))return clean(m[1]);
- m=t.match(new RegExp('^(.+?)\\s+'+name+'\\s+'+verb+'$'));
+ let m=t.match(new RegExp('^(.+?)\\s+'+name+'\\s+'+verb+'$'));
  if(m&&clean(m[1])&&!/^(?:atlas|bir de|ayrıca|ve)$/.test(clean(m[1])))return clean(m[1]);
+ m=t.match(new RegExp(name+'\\s+'+verb+'\\s+(.+)$'));
+ if(m&&clean(m[1])&&!/^(?:misin|mısın|musun|müsün)$/.test(clean(m[1])))return clean(m[1]);
  m=t.match(new RegExp(name+'\\s+(.+?)\\s+'+verb+'$'));
- if(m&&clean(m[1]))return clean(m[1]);
- m=t.match(/(?:luna|nuna|poncik)\s+için\s+(?:görev|gorev|mesaj)?\s*(.+)$/);
  if(m&&clean(m[1]))return clean(m[1]);
  if(new RegExp(name+'\\s+'+verb+'$').test(t))return '';
  if(new RegExp(name+'$').test(t))return '';
@@ -397,7 +391,7 @@ async function connectLive(){
      try{playPcm24(part.inlineData.data)}catch(e){lastErr='ses çalma: '+e.message}
      if(audioChunks%10===1)renderDiag()}});
    if(sc.interrupted)stopPlayback();
-   if(sc.turnComplete){dlog('Atlas turu bitti');lastOut='';renderDiag()}
+   if(sc.turnComplete){dlog('Atlas turu bitti');lastOut='';lastIn='';renderDiag()}
   };
   if(typeof event.data==='string')handle(event.data);
   else if(event.data&&event.data.text)event.data.text().then(handle);
