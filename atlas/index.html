@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.23.0 Gemini Live -->
+<!-- Atlas v0.24.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,7 +46,7 @@ function renderDiag(){const el=$('diag');if(!el)return;
  if(diagClosed)return;
  const mic=(micStream&&micStream.active)?'açık':'kapalı';
  const ac=audioCtx?audioCtx.state:'yok';
- el.innerHTML='<button id="diagClose" aria-label="Teşhisi kapat">✕</button><b>ATLAS v0.23 teşhis</b>\n'+
+ el.innerHTML='<button id="diagClose" aria-label="Teşhisi kapat">✕</button><b>ATLAS v0.24 teşhis</b>\n'+
  'Live: '+esc(liveState)+' | kurulum: '+(setupDone?'tamam':'bekliyor')+'\n'+
  'Mikrofon: '+mic+' seviye '+micLevel.toFixed(3)+' | ses çıkışı: '+esc(ac)+' çalan: '+playingSources.size+' gelen parça: '+audioChunks+'\n'+
  'Sen: '+esc(lastIn.slice(-90)||'-')+'\nAtlas: '+esc(lastOut.slice(-90)||'-')+'\n'+
@@ -217,8 +217,11 @@ function systemInstruction(){
  'Şu an '+days[now.getDay()]+', saat '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')+'. '+
  'Kayıtlı görevler: '+(tasks.length?tasks.join('; '):'yok')+'. '+
  'Fahrettin görev veya hatırlatma söylerse kısaça onaylayıp not aldığını söyle. '+
- 'Bilmediğin şeyi uydurma; bilmediğini söyle. Normal konuşma Luna\'ya iletilmez; sadece Fahrettin açıkça Luna\'ya söyle veya Luna\'ya ilet derse görev kuyruğa yazılır; '+
- 'ona kısaca Luna\'ya iletiyorum de; iletildiğini kesin söyleme, ekrandaki durum yazısı sonucu gösterir, cevap gelince söyleyeceğini belirt. Sadece Luna\'ya söyle deyip durursa ne söyleyeceğini sor.';
+ 'Bilmediğin şeyi uydurma; bilmediğini söyle. KESİN KURAL: Normal konuşmayı, soruları, notları ve görevleri Luna\'ya ASLA iletme ve ileteceğini söyleme. '+
+ 'İletim yalnızca Fahrettin aynı cümlede tam olarak Luna\'ya ilet veya Luna\'ya söyle deyip hemen ardından iletilecek görevi söylerse olur. '+
+ 'Görev önce söylenirse, sadece Luna adı geçerse, Luna\'ya söyler misin/iletir misin denirse veya cümle yarım kalırsa iletim yapma ve ileteceğini söyleme. '+
+ 'Sadece Luna\'ya ilet/söyle deyip görev söylemezse ne ileteceğini sor; sonraki cümleyi kendiliğinden iletme, tam kalıbı tekrar söylemesini iste. '+
+ 'Tam kalıp varsa kısaca Luna\'ya iletiyorum de; iletildiğini kesin söyleme, ekrandaki durum yazısı sonucu gösterir.';
 }
 function setupMessage(){
  const setup={
@@ -244,25 +247,26 @@ function sendText(text){
   turns:[{role:'user',parts:[{text}]}],turnComplete:true}}));
  return true;
 }
-let transcriptBuf='',transcriptTimer=0,lastTaskSent='',lastTaskAt=0,pendingLuna=false,pendingTimer=0;
+let transcriptBuf='',transcriptTimer=0,lastTaskSent='',lastTaskAt=0;
 function normTr(s){return String(s||'').toLocaleLowerCase('tr-TR')
  .replace(/[\u2019\u2018`\u00b4]/g,"'").replace(/'/g,'')
  .replace(/[.,!?;:\"()]/g,' ').replace(/\s+/g,' ').trim()}
 /* luna-extract-start */
 function extractLunaTask(raw){
- let t=normTr(raw);
- const name='(?:luna|nuna|poncik)(?:\\s*(?:ya|ye|a|e))?';
- const verb='(?:söyleyebilir|soyleyebilir|söyler|soyler|söyle|soyle|iletir|ilet)(?:\\s*(?:misin|mısın|musun|müsün))?';
- const clean=x=>x.replace(/^(?:ki|lütfen|lutfen)\s+/,'').replace(/\s+(?:söyler|soyler|söyle|soyle|iletir|ilet)\s*(?:misin|mısın)?$/,'').trim();
- let m=t.match(new RegExp('^(.+?)\\s+'+name+'\\s+'+verb+'$'));
- if(m&&clean(m[1])&&!/^(?:atlas|bir de|ayrıca|ve)$/.test(clean(m[1])))return clean(m[1]);
- m=t.match(new RegExp(name+'\\s+'+verb+'\\s+(.+)$'));
- if(m&&clean(m[1])&&!/^(?:misin|mısın|musun|müsün)$/.test(clean(m[1])))return clean(m[1]);
- m=t.match(new RegExp(name+'\\s+(.+?)\\s+'+verb+'$'));
- if(m&&clean(m[1]))return clean(m[1]);
- if(new RegExp(name+'\\s+'+verb+'$').test(t))return '';
- if(new RegExp(name+'$').test(t))return '';
- return null;
+ const t=normTr(raw);
+ // Tek geçerli kalıp: cümle başında açıkça "Luna'ya ilet/söyle" + aynı cümlede görev.
+ // Görev önce, "söyler misin", sadece Luna adı, yarım cümle: iletilmez.
+ const m=t.match(/^(?:atlas\s+)?(?:lütfen\s+|lutfen\s+)?luna\s*(?:ya|ye)\s+(?:ilet|söyle|soyle)(?:\s+ki)?\s+(.+)$/);
+ if(!m)return null;
+ const task=m[1].trim();
+ // İletim kuralının kendisi / olumsuz emir görev değildir.
+ if(/(?:demedikçe|demedikce|iletme|söyleme|soyleme|hiçbir şey|hicbir sey|her konuşulan|her konusulan)/.test(task))return null;
+ // Yarım/parça görevler iletilmez.
+ if(task.length<3)return null;
+ if(/^(?:bir\s+)?(?:not|şey|sey|bunu|şunu|sunu|onu|o|bu|şu|su)$/.test(task))return null;
+ if(/^(?:bir|ve|ama|fakat|çünkü|cunku|ki|da|de)$/.test(task))return null;
+ if(/\s(?:bir|ve|ama|fakat|çünkü|cunku|ki|da|de|için|icin|ile)$/.test(task))return null;
+ return task;
 }
 /* luna-extract-end */
 function mergeTranscript(buf,chunk){
@@ -283,30 +287,21 @@ function handleTranscript(text){
  transcriptBuf=mergeTranscript(transcriptBuf,text);
  clearTimeout(transcriptTimer);
  const n=normTr(transcriptBuf);
- const incomplete=/(?:luna|nuna|poncik)(?:\s*(?:ya|ye|a|e))?\s*(?:söyle|soyle|ilet|haber ver)?$/.test(n);
+ const incomplete=/^luna\s*(?:ya|ye)\s*(?:ilet|söyle|soyle)?$/.test(n);
  transcriptTimer=setTimeout(flushTranscript,incomplete?3000:1400);
 }
 function handleFullTranscript(text){
  const t=normTr(text);
  const task=extractLunaTask(text);
- const mentionsLuna=/(?:luna|nuna|poncik)/.test(t);
- const trySend=txt=>{
-  if(txt===lastTaskSent&&Date.now()-lastTaskAt<60000){showStatus('ℹ️ Bu görev az önce iletildi',8000);return}
-  taskState='gönderiliyor: '+txt;renderDiag();showStatus('📤 Görev Luna\'ya gönderiliyor…',15000);
-  sendTaskToLuna(txt).then(ok=>{if(ok){lastTaskSent=txt;lastTaskAt=Date.now()}});
- };
- if(task===null&&pendingLuna&&t){
-  pendingLuna=false;clearTimeout(pendingTimer);trySend(t);
- }else if(task===''){
-  pendingLuna=true;clearTimeout(pendingTimer);
-  pendingTimer=setTimeout(()=>pendingLuna=false,30000);
-  showStatus("Luna'ya ne söyleyeyim?",10000);
- }else if(task){
-  pendingLuna=false;clearTimeout(pendingTimer);trySend(task);
- }else if(mentionsLuna&&!/cevap/.test(t)){
-  showStatus('⚠️ Luna görevi anlaşılamadı: "Luna\'ya söyle …" diye tekrar söyle',12000);
+ if(task){
+  if(task===lastTaskSent&&Date.now()-lastTaskAt<60000){showStatus('ℹ️ Bu görev az önce iletildi',8000)}
+  else{taskState='gönderiliyor: '+task;renderDiag();showStatus('📤 Görev Luna\'ya gönderiliyor…',15000);
+   sendTaskToLuna(task).then(ok=>{if(ok){lastTaskSent=task;lastTaskAt=Date.now()}})}
+ }else if(/^luna\s*(?:ya|ye)\s+(?:ilet|söyle|soyle)$/.test(t)){
+  // Görevsiz kalıp: sonraki cümle otomatik iletilmez, tam kalıp tekrar istenir.
+  showStatus('⚠️ Görev yok: "Luna\'ya ilet …" diye tam cümle söyle',12000);
  }
- if(/cevap var mı|luna cevap|poncik cevap/.test(t))checkReplies(true);
+ if(/cevap var mı|luna cevap/.test(t))checkReplies(true);
  const m=text.match(/(?:görev ekle|hatırlat)[: ]+(.+)/i);
  if(m&&m[1].trim()){tasks.push(m[1].trim());
   try{localStorage.setItem('atlasTasks',JSON.stringify(tasks))}catch(e){}
