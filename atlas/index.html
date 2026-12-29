@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.9.0 TEŞHİS iOS duzeltmesi -->
+<!-- Atlas v0.10.0 TEŞHİS sessizlik algılama -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,8 +40,9 @@ let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catc
 let diagLog=[];function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>7)diagLog.shift();renderDiag()}
 function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  const amp=(typeof currentAmp==='function')?currentAmp():0;
- el.innerHTML='<b>ATLAS v0.9</b>\n'+
+ el.innerHTML='<b>ATLAS v0.10</b>\n'+
  'Mikrofon seviyesi: '+amp.toFixed(4)+'  (konuşunca artmalı)\n'+
+ 'Sessizlik: '+(recorder?(heardVoice?(silenceMs/1000).toFixed(1)+' sn / 1.2 sn':'konuşma bekleniyor'):'kayıt yok')+' | Eşik: '+voiceThreshold.toFixed(4)+' | Kayıt süresi: '+(recorder?((Date.now()-recStarted)/1000).toFixed(1)+' sn':'-')+'\n'+
  'AudioContext: '+(audioCtx?audioCtx.state:'yok')+' | Analyser: '+(analyser?'var':'yok')+'\n'+
  'Mikrofon akışı: '+(micStream?(micStream.active?'aktif':'pasif'):'yok')+'\n'+
  'Kayıt: '+(recorder?recorder.state:'yok')+'\n'+
@@ -50,7 +51,7 @@ function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  'TTS: '+ttsDiag+'\n'+
  diagLog.join('\n')}
 setInterval(renderDiag,400);
-let ttsDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=0;try{localStorage.removeItem('atlas-tts-cooldown')}catch(e){}let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
+let ttsDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=0;try{localStorage.removeItem('atlas-tts-cooldown')}catch(e){}let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false,silenceMs=0,voiceThreshold=0.02,noiseFloor=0.004;
 
 function playVideos(){videos.forEach(v=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}})}
 function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
@@ -302,7 +303,7 @@ async function listen(){
  if(!window.MediaRecorder){dlog('MediaRecorder yok');return}
  if(!geminiKey()){dlog('Anahtar yok: Anahtar gir düğmesine bas');return}
  document.body.className='listening';startAmpLoop();setAmp(.15);
- chunks=[];heardVoice=false;recStarted=Date.now();lastVoice=Date.now();
+ chunks=[];heardVoice=false;recStarted=Date.now();lastVoice=Date.now();silenceMs=0;noiseFloor=0.004;voiceThreshold=0.02;
  try{
   const mime=pickMime();
   recorder=mime?new MediaRecorder(micStream,{mimeType:mime}):new MediaRecorder(micStream);
@@ -319,19 +320,25 @@ async function listen(){
   dlog('Yazı: '+(text||'(boş)'));if(text)cmd(text);else setTimeout(listen,400);
  };
  try{recorder.start(250);dlog('Kayıt başladı '+recorder.mimeType)}catch(e){recorder=null;setTimeout(listen,1000);return}
+ /* Seviye ölçeği: ortam ~0.004, konuşma ~0.05. Eşik ortam gürültüsüne uyarlanır;
+    konuşma sonrası 1.2 sn sessizlikte durur. setInterval kullanılır (rAF iOS'ta durabilir). */
  const tick=()=>{
-  if(!recorder)return;
+  if(!recorder){clearInterval(silenceTimer);return}
   const a=currentAmp();
   const now=Date.now();
-  if(a>0.018){heardVoice=true;lastVoice=now}
-  const silentFor=now-lastVoice,total=now-recStarted;
-  if((heardVoice&&silentFor>1300&&total>900)||total>12000||(!heardVoice&&total>8000)){
+  if(!heardVoice&&a<0.02)noiseFloor=noiseFloor*0.9+a*0.1;
+  voiceThreshold=Math.min(0.035,Math.max(0.016,noiseFloor*3.5));
+  if(a>voiceThreshold){if(!heardVoice)dlog('Konuşma algılandı seviye '+a.toFixed(4));heardVoice=true;lastVoice=now}
+  silenceMs=heardVoice?now-lastVoice:0;
+  const total=now-recStarted;
+  if((heardVoice&&silenceMs>=1200&&total>900)||total>=10000||(!heardVoice&&total>=8000)){
+   clearInterval(silenceTimer);
+   dlog('Kayıt duruyor: '+(heardVoice?'sessizlik '+(silenceMs/1000).toFixed(1)+' sn':'konuşma yok')+', süre '+(total/1000).toFixed(1)+' sn');
    try{recorder.stop()}catch(e){}
    return;
   }
-  requestAnimationFrame(tick);
  };
- requestAnimationFrame(tick);
+ const silenceTimer=setInterval(tick,100);tick();
 }
 document.getElementById('tapBtn').addEventListener('click',e=>{e.stopPropagation();dlog('Dokunma düğmesi');firstGesture();const b=document.getElementById('tapBtn');if(b)b.textContent='SES AÇILDI ✓'});
 document.getElementById('keyBtn').addEventListener('click',e=>{e.stopPropagation();const k=prompt('Gemini anahtarını yapıştır (sadece bu telefonda saklanır)');if(k&&k.trim()){localStorage.setItem('atlas-gemini-key',k.trim());dlog('Anahtar kaydedildi');speak('Buyur Fahrettin, dinliyorum.')}});
