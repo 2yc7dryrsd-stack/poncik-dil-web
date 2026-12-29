@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.13.0 Gemini Live -->
+<!-- Atlas v0.14.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,17 +21,18 @@ body.locked #core{animation:hint 1.6s ease-in-out infinite}
 #setBtn{position:fixed;right:8px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:51;background:#123;color:#bfe9ff;border:1px solid #57c8ff;border-radius:999px;padding:10px 14px}
 </style></head><body class="locked">
 <div id="track">
- <div class="page active"><video id="faceVideo" src="face-loop.mp4" poster="face.webp" autoplay muted loop playsinline preload="auto"></video></div>
- <div class="page"><video id="orbVideo" src="orb-loop.mp4" poster="orb.webp" autoplay muted loop playsinline preload="auto"></video></div>
+ <div class="page active"><video id="faceVideo" autoplay muted loop playsinline preload="auto"></video></div>
+ <div class="page"><video id="orbVideo" autoplay muted loop playsinline preload="auto"></video></div>
 </div>
 <div id="core"></div>
 <button id="setBtn" aria-label="Ayarlar">⚙</button>
 <div id="dots"><i class="on"></i><i></i></div>
+<script src="atlas-videos.js?v=14"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const core=$('core'),track=$('track'),pages=[...document.querySelectorAll('.page')],dots=[...document.querySelectorAll('#dots i')];
-const videos=[$('faceVideo'),$('orbVideo')];
+const videos=[$('faceVideo'),$('orbVideo')];videos[0].src=window.ATLAS_FACE||'';videos[1].src=window.ATLAS_ORB||'';
 const MODEL='models/gemini-4-live'; // Poncik Dil'de çalışan Gemini Live modeli
 let idx=Math.min(1,Math.max(0,+localStorage.getItem('atlasPage')||0));
 let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catch(e){}
