@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.17.0 Gemini Live -->
+<!-- Atlas v0.18.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,8 +11,7 @@
 html,body{margin:0;height:100%;background:#04070f;overflow:hidden;font-family:-apple-system,system-ui,sans-serif}
 #track{display:flex;height:100%;transition:transform .45s cubic-bezier(.22,.9,.3,1)}
 .page{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center}
-.page video::-webkit-media-controls,.page video::-webkit-media-controls-panel,.page video::-webkit-media-controls-play-button,.page video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.page video{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;filter:brightness(var(--bright,1));transform:scale(var(--vscale,1));transition:filter .12s}
+.page canvas{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;filter:brightness(var(--bright,1));transform:scale(var(--vscale,1));transition:filter .12s}.page video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:-10px;top:-10px}
 #core{position:fixed;left:50%;top:50%;width:190px;height:190px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,#dff3ffcc 0%,#57c8ff88 35%,transparent 70%);transform:translate(-50%,-50%) scale(var(--amp,1));opacity:var(--coreop,0);transition:opacity .25s}
 #dots{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
 #dots i{width:8px;height:8px;border-radius:50%;background:#ffffff44}
@@ -23,13 +22,13 @@ body.locked #core{animation:hint 1.6s ease-in-out infinite}
 #setBtn{position:fixed;right:8px;bottom:calc(44px + env(safe-area-inset-bottom));z-index:51;background:#123;color:#bfe9ff;border:1px solid #57c8ff;border-radius:999px;padding:10px 14px}
 </style></head><body class="locked">
 <div id="track">
- <div class="page active"><video id="faceVideo" autoplay muted defaultmuted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto"></video></div>
- <div class="page"><video id="orbVideo" autoplay muted defaultmuted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto"></video></div>
+ <div class="page active"><canvas id="faceCanvas"></canvas><video id="faceVideo" muted loop playsinline preload="auto"></video></div>
+ <div class="page"><canvas id="orbCanvas"></canvas><video id="orbVideo" muted loop playsinline preload="auto"></video></div>
 </div>
 <div id="core"></div>
 <div id="status"></div><button id="setBtn" aria-label="Ayarlar">⚙</button>
 <div id="dots"><i class="on"></i><i></i></div>
-<script src="atlas-videos.js?v=17"></script>
+<script src="atlas-videos.js?v=18"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -53,6 +52,15 @@ function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX
  pages.forEach((p,j)=>p.classList.toggle('active',j===idx));dots.forEach((d,j)=>d.classList.toggle('on',j===idx));
  try{localStorage.setItem('atlasPage',idx)}catch(e){}playVideos()}
 show(idx);playVideos();
+const canvases=[$('faceCanvas'),$('orbCanvas')];
+function drawLoop(){requestAnimationFrame(drawLoop);if(document.hidden)return;
+ const v=videos[idx],c=canvases[idx];if(!v||!c||v.readyState<2)return;
+ const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const ctx=c.getContext('2d');const vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return;
+ const scale=Math.max(w/vw,h/vh),dw=vw*scale,dh=vh*scale;
+ ctx.drawImage(v,(w-dw)/2,(h-dh)/2,dw,dh)}
+drawLoop();
 addEventListener('pageshow',playVideos);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){playVideos();if(unlocked&&!ws)connectLive()}});
 videos.forEach(v=>{v.addEventListener('canplay',playVideos);v.addEventListener('loadeddata',playVideos)});
