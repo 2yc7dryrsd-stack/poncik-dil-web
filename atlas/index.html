@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.8.0 TEŞHİS iOS duzeltmesi -->
+<!-- Atlas v0.9.0 TEŞHİS iOS duzeltmesi -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,7 +40,7 @@ let tasks=[];try{tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]')}catc
 let diagLog=[];function dlog(m){diagLog.push(new Date().toLocaleTimeString('tr-TR')+' '+m);if(diagLog.length>7)diagLog.shift();renderDiag()}
 function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  const amp=(typeof currentAmp==='function')?currentAmp():0;
- el.innerHTML='<b>ATLAS v0.8</b>\n'+
+ el.innerHTML='<b>ATLAS v0.9</b>\n'+
  'Mikrofon seviyesi: '+amp.toFixed(4)+'  (konuşunca artmalı)\n'+
  'AudioContext: '+(audioCtx?audioCtx.state:'yok')+' | Analyser: '+(analyser?'var':'yok')+'\n'+
  'Mikrofon akışı: '+(micStream?(micStream.active?'aktif':'pasif'):'yok')+'\n'+
@@ -50,7 +50,7 @@ function renderDiag(){const el=document.getElementById('diag');if(!el)return;
  'TTS: '+ttsDiag+'\n'+
  diagLog.join('\n')}
 setInterval(renderDiag,400);
-let ttsDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=+localStorage.getItem('atlas-tts-cooldown')||0;let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
+let ttsDiag='henüz yok';let cachedVoice=null,ttsCooldownUntil=0;try{localStorage.removeItem('atlas-tts-cooldown')}catch(e){}let speaking=false,busy=false,micStream=null,analyser=null,audioCtx=null,recorder=null,chunks=[],recStarted=0,lastVoice=0,heardVoice=false,ampTimer=null,ttsUnlocked=false,greeted=false;
 
 function playVideos(){videos.forEach(v=>{try{v.muted=true;v.defaultMuted=true;v.playsInline=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}})}
 function show(i){idx=Math.max(0,Math.min(1,i));track.style.transform='translateX(-'+(idx*100)+'%)';
@@ -136,7 +136,7 @@ async function geminiTTS(t){
    body:JSON.stringify({contents:[{parts:[{text:'Şunu Türkçe, sıcak ve net oku: '+t}]}],
     generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}}})});
   ttsDiag='HTTP '+r.status;
-  if(r.status===429){ttsCooldownUntil=Date.now()+3600000;try{localStorage.setItem('atlas-tts-cooldown',ttsCooldownUntil)}catch(e){}ttsDiag+=' | kota dolu, 1 saat cihaz sesi';dlog('Gemini TTS 429 kota dolu');return false}
+  if(r.status===429){ttsDiag+=' | kota dolu (429), sonraki cevapta tekrar denenecek';dlog('Gemini TTS 429 kota dolu');return false}
   if(!r.ok){dlog('Gemini TTS HTTP '+r.status);return false}
   const d=await r.json();
   const part=((d.candidates||[])[0]?.content?.parts||[]).find(x=>x.inlineData);
@@ -168,16 +168,52 @@ async function playFixed(t){const src=FIXED_AUDIO[t];if(!src)return false;
   const pr=a.play();if(pr&&pr.catch)pr.catch(e=>fin(false,'play reddedildi: '+e.message));
   setTimeout(()=>{if(!done&&a.paused&&a.currentTime===0)fin(false,'başlamadı')},4000);
   setTimeout(()=>fin(true,'zaman aşımı'),30000);});}
+
+const TOKEN_AUDIO=window.ATLAS_TOKENS||{};
+function numberTokens(n){const out=[];if(n<0){out.push('eksi');n=-n}
+ if(n>=100){const h=Math.floor(n/100);if(h>1)out.push(String(h));out.push('100');n%=100}
+ if(n>=10){out.push(String(Math.floor(n/10)*10));n%=10}
+ if(n>0||!out.length)out.push(String(n));return out}
+function textTokens(t){
+ let x=' '+t.toLocaleLowerCase('tr-TR').replace(/[.,!]/g,' ')+' ';
+ const seq=[];let guard=0;
+ while(x.trim()&&guard++<40){
+  x=x.replace(/^\s+/,'');
+  let m;
+  if(m=x.match(/^saat\s+(\d{1,2}):(\d{2})\b/)){seq.push('saat',...numberTokens(+m[1]));if(+m[2]>0)seq.push(...numberTokens(+m[2]));x=x.slice(m[0].length);continue}
+  if(m=x.match(/^şu an\s+(-?\d+)\s+derece\b/)){seq.push('suan',...numberTokens(+m[1]),'derece');x=x.slice(m[0].length);continue}
+  if(m=x.match(/^(\d+)\s+görevin var\b/)){seq.push(...numberTokens(+m[1]),'gorevinvar');x=x.slice(m[0].length);continue}
+  if(m=x.match(/^merhaba fahrettin\b/)){seq.push('merhaba');x=x.slice(m[0].length);continue}
+  if(m=x.match(/^bugün\s+(pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)(?=\s|$)/)){const d=m[1];seq.push('bugun',d[0].toLocaleUpperCase('tr-TR')+d.slice(1));x=x.slice(m[0].length);continue}
+  if(m=x.match(/^(-?\d+)\b/)){seq.push(...numberTokens(+m[1]));x=x.slice(m[0].length);continue}
+  return null;
+ }
+ return seq.length?seq:null;
+}
+async function playTokens(t){const seq=textTokens(t);if(!seq||seq.some(k=>!TOKEN_AUDIO[k]))return false;
+ if(micStream){try{micStream.getTracks().forEach(tr=>tr.stop())}catch(e){}micStream=null;analyser=null}
+ ttsDiag='hazır ses parçaları: '+seq.join(' ');dlog('Parça ses: '+seq.join(' '));
+ for(const k of seq){
+  const ok=await new Promise(res=>{const a=new Audio(TOKEN_AUDIO[k]);a.volume=1;a.muted=false;a.playsInline=true;
+   let done=false;const fin=v=>{if(done)return;done=true;res(v)};
+   a.onended=()=>fin(true);a.onerror=()=>fin(false);
+   const pr=a.play();if(pr&&pr.catch)pr.catch(()=>fin(false));
+   setTimeout(()=>fin(true),5000);});
+  if(!ok)return false;
+ }
+ ttsDiag+=' | bitti';return true;
+}
 async function speak(t){
  speaking=true;document.body.className='speaking';speakAmp(true);dlog('Konuşma: '+t.slice(0,40));
  let ok=false;
- // 0) Sabit cümle: önceden üretilmiş mp3, kota ve cihaz sesinden bağımsız
- ok=await playFixed(t);
+ // 0) Sayısal cevap: hazır ses parçaları (saat, derece, görev sayısı)
+ ok=await playTokens(t);
+ // 1) Sabit cümle: önceden üretilmiş mp3, kota ve cihaz sesinden bağımsız
+ if(!ok)ok=await playFixed(t);
  // 1) Önbellek: kota harcamaz
  if(!ok)ok=await playCached(t);
  // 2) Gemini (kota beklemesindeyse atla)
- if(!ok&&geminiKey()&&Date.now()>ttsCooldownUntil)ok=await geminiTTS(t);
- else if(!ok&&Date.now()<=ttsCooldownUntil){ttsDiag='kota beklemesi, cihaz sesi';dlog('TTS kota beklemesinde')}
+ if(!ok&&geminiKey())ok=await geminiTTS(t);
  // 3) Cihaz sesi yedeği
  if(!ok)ok=await deviceSpeak(t);
  greeted=true;speaking=false;speakAmp(false);document.body.className='';
