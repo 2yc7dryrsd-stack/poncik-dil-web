@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Atlas v0.20.0 Gemini Live -->
+<!-- Atlas v0.21.0 Gemini Live -->
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,7 +55,7 @@ function drawLoop(){requestAnimationFrame(drawLoop);if(document.hidden)return;
  const scale=Math.max(w/vw,h/vh),dw=vw*scale,dh=vh*scale;
  ctx.drawImage(v,(w-dw)/2,(h-dh)/2,dw,dh)}
 drawLoop();
-addEventListener('pageshow',playVideos);
+addEventListener('pageshow',()=>{playVideos();if(audioCtx&&audioCtx.state==='suspended')unlockAudio()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){playVideos();if(unlocked&&!ws)connectLive()}});
 videos.forEach(v=>{v.addEventListener('canplay',playVideos);v.addEventListener('loadeddata',playVideos)});
 
@@ -67,7 +67,7 @@ function setAmp(a){smoothAmp=smoothAmp*.55+a*.45;const v=smoothAmp;
  document.documentElement.style.setProperty('--vscale',(1+v*.05).toFixed(4))}
 
 /* ---------- ses: Poncik Dil ile aynı düzen ---------- */
-let audioCtx=null,playbackGain=null,playbackAnalyser=null,outputAudioEl=null;
+let audioCtx=null,playbackGain=null,playbackAnalyser=null,outputAudioEl=null,destConnected=false,audioUnlocked=false;
 let micStream=null,micAnalyser=null,captureSource=null,captureNode=null;
 let nextPlayTime=0,playbackTailUntil=0;const playingSources=new Set();
 function ensureAudio(){
@@ -84,12 +84,38 @@ function ensureAudio(){
    outputAudioEl=new Audio();outputAudioEl.srcObject=dest.stream;
    outputAudioEl.setAttribute('playsinline','true');
    const p=outputAudioEl.play();
-   if(p&&p.catch)p.catch(()=>{try{playbackAnalyser.connect(audioCtx.destination)}catch(e){}});
-  }catch(e){playbackAnalyser.connect(audioCtx.destination)}
+   if(p&&p.catch)p.catch(()=>connectDestOnce());
+  }catch(e){connectDestOnce()}
  }
  if(audioCtx.resume){const r=audioCtx.resume();if(r&&r.catch)r.catch(()=>{})}
  if(outputAudioEl){const p=outputAudioEl.play();if(p&&p.catch)p.catch(()=>{})}
  return audioCtx;
+}
+
+function connectDestOnce(){if(destConnected||!audioCtx||!playbackAnalyser)return;
+ try{playbackAnalyser.connect(audioCtx.destination);destConnected=true}catch(e){}}
+function unlockAudio(){
+ try{ensureAudio()}catch(e){return}
+ try{
+  const buf=audioCtx.createBuffer(1,1,22050);
+  const src=audioCtx.createBufferSource();src.buffer=buf;
+  src.connect(audioCtx.destination);src.start(0);
+ }catch(e){}
+ if(audioCtx.resume){const r=audioCtx.resume();
+  if(r&&r.then)r.then(()=>{audioUnlocked=audioCtx.state==='running';maybeGreet()}).catch(()=>{})}
+ if(outputAudioEl){outputAudioEl.muted=false;outputAudioEl.volume=1;
+  const p=outputAudioEl.play();
+  if(p&&p.catch)p.catch(()=>connectDestOnce())}
+ audioUnlocked=audioCtx.state==='running';
+ if(audioUnlocked){const el=$('status');
+  if(el.textContent.indexOf('Ses için')===0)el.style.display='none';
+  maybeGreet()}
+}
+function maybeGreet(){
+ if(greeted||!setupDone||!audioCtx||audioCtx.state!=='running')return;
+ greeted=true;
+ sendText('Şimdi tam olarak "Buyur Fahrettin, dinliyorum" de.');
+ setTimeout(()=>checkReplies(false),4000);
 }
 function analyserAmp(an){if(!an)return 0;const buf=new Uint8Array(an.fftSize);an.getByteTimeDomainData(buf);
  let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v}return Math.sqrt(s/buf.length)}
@@ -182,7 +208,7 @@ function systemInstruction(){
  'Kayıtlı görevler: '+(tasks.length?tasks.join('; '):'yok')+'. '+
  'Fahrettin görev veya hatırlatma söylerse kısaça onaylayıp not aldığını söyle. '+
  'Bilmediğin şeyi uydurma; bilmediğini söyle. Fahrettin Luna\'ya söyle, Luna\'ya ilet veya Luna\'ya haber ver derse görev kuyruğa yazılır; '+
- 'ona Luna\'ya ilettiğini ve cevap gelince söyleyeceğini belirt. Sadece Luna\'ya söyle deyip durursa ne söyleyeceğini sor.';
+ 'ona kısaca Luna\'ya iletiyorum de; iletildiğini kesin söyleme, ekrandaki durum yazısı sonucu gösterir, cevap gelince söyleyeceğini belirt. Sadece Luna\'ya söyle deyip durursa ne söyleyeceğini sor.';
 }
 function setupMessage(){
  const setup={
@@ -215,39 +241,62 @@ function normTr(s){return String(s||'').toLocaleLowerCase('tr-TR')
 /* luna-extract-start */
 function extractLunaTask(raw){
  let t=normTr(raw);
- t=t.replace(/^(?:atlas|bir de|ayrıca|ve)\s+/,'').replace(/^(?:atlas|bir de|ayrıca|ve)\s+/,'');
- const name='(?:luna|nuna|poncik)(?:ya|ye|a|e)?';
- const verb='(?:söyle|soyle|ilet|haber ver|görev ver|mesaj gönder|mesaj gonder|yaz|anlat)';
- let m=t.match(new RegExp('^'+name+'\\s+'+verb+'\\s+(.+)$'));
- if(m)return m[1].replace(/^ki\s+/,'').trim();
- m=t.match(new RegExp('^'+name+'\\s+(.+?)\\s+(?:söyle|soyle|ilet|haber ver)$'));
- if(m)return m[1].replace(/^ki\s+/,'').trim();
- m=t.match(/^(?:luna|nuna|poncik)\s+için\s+(?:görev|mesaj)?\s*(.+)$/);
- if(m)return m[1].trim();
- if(new RegExp('^'+name+'\\s+'+verb+'$').test(t))return '';
+ const name='(?:luna|nuna|poncik)(?:\\s*(?:ya|ye|a|e))?';
+ const verb='(?:söyleyebilir|soyleyebilir|söyler|soyler|söyle|soyle|iletir|ilet|haber verir|haber ver|görev ver|gorev ver|mesaj gönder|mesaj gonder|anlat|yaz)(?:\\s*(?:misin|mısın|musun|müsün))?';
+ const clean=x=>x.replace(/^(?:ki|lütfen|lutfen)\s+/,'').replace(/\s+(?:söyler|soyler|söyle|soyle|iletir|ilet)\s*(?:misin|mısın)?$/,'').trim();
+ let m=t.match(new RegExp(name+'\\s+'+verb+'\\s+(.+)$'));
+ if(m&&clean(m[1]))return clean(m[1]);
+ m=t.match(new RegExp('^(.+?)\\s+'+name+'\\s+'+verb+'$'));
+ if(m&&clean(m[1])&&!/^(?:atlas|bir de|ayrıca|ve)$/.test(clean(m[1])))return clean(m[1]);
+ m=t.match(new RegExp(name+'\\s+(.+?)\\s+'+verb+'$'));
+ if(m&&clean(m[1]))return clean(m[1]);
+ m=t.match(/(?:luna|nuna|poncik)\s+için\s+(?:görev|gorev|mesaj)?\s*(.+)$/);
+ if(m&&clean(m[1]))return clean(m[1]);
+ if(new RegExp(name+'\\s+'+verb+'$').test(t))return '';
+ if(new RegExp(name+'$').test(t))return '';
  return null;
 }
 /* luna-extract-end */
+function mergeTranscript(buf,chunk){
+ if(!buf)return chunk;
+ const nb=normTr(buf),nc=normTr(chunk);
+ if(!nc)return buf;
+ if(nc===nb||nb.endsWith(' '+nc))return buf;
+ if(nc.startsWith(nb+' ')||nc.startsWith(nb))return chunk;
+ const bw=nb.split(' '),cw=nc.split(' ');
+ for(let k=Math.min(bw.length,cw.length);k>0;k--)
+  if(bw.slice(-k).join(' ')===cw.slice(0,k).join(' '))
+   return buf+' '+chunk.trim().split(/\s+/).slice(k).join(' ');
+ return buf+' '+chunk;
+}
+function flushTranscript(){clearTimeout(transcriptTimer);
+ if(!transcriptBuf)return;const full=transcriptBuf;transcriptBuf='';handleFullTranscript(full)}
 function handleTranscript(text){
- transcriptBuf=(transcriptBuf+' '+text).trim();
+ transcriptBuf=mergeTranscript(transcriptBuf,text);
  clearTimeout(transcriptTimer);
  const n=normTr(transcriptBuf);
- const incomplete=/(?:luna|nuna|poncik)(?:ya|ye|a|e)?\s*(?:söyle|soyle|ilet|haber ver)?$/.test(n);
- transcriptTimer=setTimeout(()=>{const full=transcriptBuf;transcriptBuf='';handleFullTranscript(full)},incomplete?2500:900);
+ const incomplete=/(?:luna|nuna|poncik)(?:\s*(?:ya|ye|a|e))?\s*(?:söyle|soyle|ilet|haber ver)?$/.test(n);
+ transcriptTimer=setTimeout(flushTranscript,incomplete?3000:1400);
 }
 function handleFullTranscript(text){
  const t=normTr(text);
  const task=extractLunaTask(text);
+ const mentionsLuna=/(?:luna|nuna|poncik)/.test(t);
+ const trySend=txt=>{
+  if(txt===lastTaskSent&&Date.now()-lastTaskAt<60000){showStatus('ℹ️ Bu görev az önce iletildi',8000);return}
+  showStatus('📤 Görev Luna\'ya gönderiliyor…',15000);
+  sendTaskToLuna(txt).then(ok=>{if(ok){lastTaskSent=txt;lastTaskAt=Date.now()}});
+ };
  if(task===null&&pendingLuna&&t){
-  pendingLuna=false;clearTimeout(pendingTimer);
-  if(t!==lastTaskSent||Date.now()-lastTaskAt>60000){lastTaskSent=t;lastTaskAt=Date.now();sendTaskToLuna(t)}
+  pendingLuna=false;clearTimeout(pendingTimer);trySend(t);
  }else if(task===''){
   pendingLuna=true;clearTimeout(pendingTimer);
   pendingTimer=setTimeout(()=>pendingLuna=false,30000);
-  showStatus("Luna'ya ne söyleyeyim?");
+  showStatus("Luna'ya ne söyleyeyim?",10000);
  }else if(task){
-  pendingLuna=false;clearTimeout(pendingTimer);
-  if(task!==lastTaskSent||Date.now()-lastTaskAt>60000){lastTaskSent=task;lastTaskAt=Date.now();sendTaskToLuna(task)}
+  pendingLuna=false;clearTimeout(pendingTimer);trySend(task);
+ }else if(mentionsLuna&&!/cevap/.test(t)){
+  showStatus('⚠️ Luna görevi anlaşılamadı: "Luna\'ya söyle …" diye tekrar söyle',12000);
  }
  if(/cevap var mı|luna cevap|poncik cevap/.test(t))checkReplies(true);
  const m=text.match(/(?:görev ekle|hatırlat)[: ]+(.+)/i);
@@ -260,10 +309,17 @@ function handleFullTranscript(text){
 function queueCfg(){try{localStorage.setItem('atlas-queue-url',QUEUE_URL)}catch(e){}return{url:QUEUE_URL,secret:localStorage.getItem('atlas-queue-secret')||''}}
 async function queueFetch(path,opts={}){const c=queueCfg();if(!c.secret)return null;
  const r=await fetch(c.url+path,{...opts,headers:{'Authorization':'Bearer '+c.secret,'Content-Type':'application/json',...(opts.headers||{})}});
- if(!r.ok)throw new Error('kuyruk HTTP '+r.status);return r.json()}
+ if(!r.ok){const e=new Error('kuyruk HTTP '+r.status);e.status=r.status;throw e}return r.json()}
 async function sendTaskToLuna(text){
+ const c=queueCfg();
+ if(!c.secret){showStatus('⚠️ Gizli kod yok: ⚙ → 2 ile kodu gir',15000);return false}
  try{const r=await queueFetch('/tasks',{method:'POST',body:JSON.stringify({text})});
-  if(r&&r.ok){showStatus('✅ Görev Luna\'ya iletildi');return true}showStatus('⚠️ Görev iletilemedi: önce ⚙ → 2 ile gizli kodu gir')}catch(e){showStatus('⚠️ Görev iletilemedi: '+e.message)}
+  if(r&&r.ok){showStatus('✅ Görev Luna\'ya iletildi',12000);return true}
+  showStatus('⚠️ Görev iletilemedi: kuyruk cevap vermedi',15000);
+ }catch(e){
+  if(e.status===401)showStatus('⚠️ Gizli kod yanlış (401): ⚙ → 2 ile kodu tekrar gir',20000);
+  else showStatus('⚠️ Görev iletilemedi: '+e.message,15000);
+ }
  return false}
 let replyCheckBusy=false;
 async function checkReplies(announce){
@@ -277,76 +333,21 @@ async function checkReplies(announce){
  replyCheckBusy=false}
 setInterval(()=>checkReplies(false),60000);
 async function testQueue(){const c=queueCfg();
- if(!c.secret){showStatus('⚠️ Luna bağlantısı eksik: gizli kodu gir');return}
- try{const r=await fetch(c.url+'/health');const j=await r.json();
-  if(j.ok&&j.kv&&j.secret)showStatus('✅ Luna bağlantısı hazır');
-  else showStatus('⚠️ Bağlantı eksik: KV='+j.kv+' anahtar='+j.secret);
- }catch(e){showStatus('⚠️ Bağlantı hatası: '+e.message)}}
-
-async function connectLive(){
- if(ws||!unlocked)return;
- const key=geminiKey();
- if(!key){liveState='anahtar yok';lastErr='Anahtar gir düğmesine bas';dlog('Anahtar yok');renderDiag();return}
- try{ensureAudio();await ensureMic()}
- catch(e){lastErr='Mikrofon: '+(e.message||e);dlog(lastErr);renderDiag();return}
- liveState='bağlanıyor';setupDone=false;lastErr='';renderDiag();
- const url='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key);
- let socket;
- try{socket=new WebSocket(url)}catch(e){lastErr=e.message;dlog('WebSocket HATA '+e.message);return}
- ws=socket;
- clearTimeout(connectTimer);
- connectTimer=setTimeout(()=>{if(ws===socket&&!setupDone){
-  lastErr='Bağlantı zaman aşımı (15 sn)';dlog(lastErr);try{socket.close()}catch(e){}}},15000);
- socket.onopen=()=>{liveState='açık, kurulum gönderildi';dlog('WebSocket açıldı');
-  socket.send(JSON.stringify(setupMessage()));renderDiag()};
- socket.onmessage=event=>{
-  const handle=raw=>{let msg;try{msg=JSON.parse(raw)}catch(e){return}
-   if(msg.error){lastErr=(msg.error.message||msg.error.status||'hata');
-    dlog('Live HATA: '+lastErr);renderDiag();return}
-   if(msg.setupComplete){setupDone=true;liveState='canlı, dinliyor';
-    clearTimeout(connectTimer);dlog('Kurulum tamam, dinliyor');
-    if(!greeted){greeted=true;
-     sendText('Şimdi tam olarak "Buyur Fahrettin, dinliyorum" de.');setTimeout(()=>checkReplies(false),4000)}
-    renderDiag();return}
-   if(msg.sessionResumptionUpdate&&msg.sessionResumptionUpdate.newHandle)
-    resumeHandle=msg.sessionResumptionUpdate.newHandle;
-   if(msg.goAway){dlog('Oturum yenilenecek (goAway)');
-    setTimeout(()=>{try{socket.close()}catch(e){}},500);return}
-   const sc=msg.serverContent;if(!sc)return;
-   if(sc.interrupted){stopPlayback();dlog('Söz kesildi, çalma durdu')}
-   if(sc.inputTranscription&&sc.inputTranscription.text){
-    lastIn=sc.inputTranscription.text;handleTranscript(lastIn)}
-   if(sc.outputTranscription&&sc.outputTranscription.text)
-    lastOut=sc.outputTranscription.text;
-   if(sc.modelTurn&&sc.modelTurn.parts)
-    for(const part of sc.modelTurn.parts)
-     if(part.inlineData&&part.inlineData.data){
-      try{playPcm24(part.inlineData.data)}catch(e){lastErr='Ses çalma: '+e.message}}
-   if(sc.turnComplete)dlog('Cevap bitti, dinliyor');
-   renderDiag();
-  };
-  if(typeof event.data==='string')handle(event.data);
-  else if(event.data&&event.data.text)event.data.text().then(handle);
- };
- socket.onerror=()=>{dlog('WebSocket hata olayı')};
- socket.onclose=ev=>{
-  if(ws===socket)ws=null;
-  setupDone=false;liveState='kapalı ('+(ev.code||'')+')';
-  if(ev.reason)lastErr=ev.reason;
-  dlog('Bağlantı kapandı kod='+(ev.code||'')+(ev.reason?' '+ev.reason:''));
-  renderDiag();
-  if(unlocked&&!document.hidden){clearTimeout(reconnectTimer);
-   reconnectTimer=setTimeout(connectLive,2500)}
- };
-}
+ if(!c.secret){showStatus('⚠️ Luna bağlantısı eksik: gizli kodu gir',15000);return}
+ showStatus('🔎 Luna bağlantısı test ediliyor…',15000);
+ try{await queueFetch('/replies');
+  showStatus('✅ Luna bağlantısı hazır (kod doğru)',12000);
+ }catch(e){
+  if(e.status===401)showStatus('⚠️ Gizli kod yanlış (401): kodu tekrar gir',20000);
+  else showStatus('⚠️ Bağlantı hatası: '+e.message,15000);
+ }}
 
 /* ---------- dokunma / kaydırma ---------- */
 let x0=null;
 function firstGesture(){
- playVideos();
+ playVideos();unlockAudio();
  if(unlocked){if(!ws)connectLive();return}
  unlocked=true;document.body.classList.remove('locked');
- try{ensureAudio()}catch(e){}
  dlog('Dokunma: Live başlatılıyor');
  connectLive();
 }
